@@ -170,6 +170,30 @@
     .body ul { margin: 4px 0 4px 18px; padding: 0; }
     .body li { margin-bottom: 4px; }
 
+    .kid-sticker-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 6px 0 12px;
+    }
+    .kid-sticker {
+      width: 100%;
+      max-width: 230px;
+      height: auto;
+      display: block;
+      transform: rotate(-3.5deg);
+      filter:
+        drop-shadow(0 0 0 #fff)
+        drop-shadow(4px 0 0 #fff)
+        drop-shadow(-4px 0 0 #fff)
+        drop-shadow(0 4px 0 #fff)
+        drop-shadow(0 -4px 0 #fff)
+        drop-shadow(3px 6px 8px rgba(0, 0, 0, 0.35));
+      transition: transform 0.16s ease;
+    }
+    .kid-sticker:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
     .track-line {
       font-size: 11px;
       color: #333;
@@ -449,6 +473,9 @@
           </span>
         </div>
         <div class="body">
+          <div class="kid-sticker-wrap">
+            <img class="kid-sticker" src="kid-sticker.png" alt="Childhood photo sticker of Abhimanyu" />
+          </div>
           <p>Production coordinator &amp; selector bridging underground club architecture, fine art logistics, and live rooms.</p>
         </div>
       </section>
