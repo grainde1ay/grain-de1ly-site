@@ -437,12 +437,61 @@
     a.xp-link { color: #003399; text-decoration: underline; }
     .status-note { font-size: 11px; color: #333; margin-top: 8px; min-height: 15px; }
 
-    .story-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .story-box { background: #fff; border: 1px solid #aca899; padding: 10px 12px; margin-bottom: 10px; }
-    .story-label { font-size: 11px; font-weight: bold; color: #b84300; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
-    .story-preview { font-size: 12px; color: #222; white-space: pre-wrap; line-height: 1.45; }
-    .story-input { width: 100%; padding: 6px 8px; margin-bottom: 8px; border: 1px solid #7f9db9; background: #fff; font-family: Tahoma, sans-serif; font-size: 12px; }
-    .story-area { width: 100%; min-height: 150px; padding: 10px; resize: vertical; border: 1px solid #7f9db9; background: #fff; font-family: "Courier New", monospace; font-size: 12px; line-height: 1.5; }
+    .story-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .desc-plain {
+      font-size: 13px;
+      color: #111;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      margin: 0 0 16px;
+    }
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .comment-input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #7f9db9;
+      background: #fff;
+      font-family: Tahoma, sans-serif;
+      font-size: 12px;
+    }
+    .comment-area {
+      width: 100%;
+      min-height: 90px;
+      padding: 8px 10px;
+      resize: vertical;
+      border: 1px solid #7f9db9;
+      background: #fff;
+      font-family: Tahoma, sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .comment-item {
+      background: #fff;
+      border: 1px solid #aca899;
+      padding: 8px 10px;
+    }
+    .comment-meta {
+      font-size: 11px;
+      font-weight: bold;
+      color: #003c74;
+      margin-bottom: 3px;
+    }
+    .comment-body {
+      font-size: 12px;
+      color: #222;
+      white-space: pre-wrap;
+    }
 
     .start-menu {
       position: fixed; left: 0; bottom: 32px; width: 240px; background: #ece9d8;
@@ -547,11 +596,11 @@
       </section>
 
       <section class="window hidden" id="win-sc-story" data-win data-title="SoundCloud_Stories.txt" data-closed="true">
-        <div class="titlebar"><span>SoundCloud Live Player &amp; Stories</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+        <div class="titlebar"><span>SoundCloud Live Player</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
           <div class="story-tabs">
-            <button class="btn" type="button" id="storyTabTracks">Tracks Story</button>
-            <button class="btn" type="button" id="storyTabSets">Sets Story</button>
+            <button class="btn" type="button" id="storyTabTracks">Tracks</button>
+            <button class="btn" type="button" id="storyTabSets">Sets</button>
             <button class="btn" type="button" id="scRefreshWidgetBtn">Reload Live SC</button>
             <a class="btn" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer">Open SoundCloud ↗</a>
           </div>
@@ -565,18 +614,16 @@
             data-tracks-url="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/inkalap&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
             data-sets-url="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/inkalap/sets&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
           ></iframe>
-          <div class="story-box">
-            <div class="story-label">Story behind</div>
-            <div class="story-preview" id="storyBehindPreview"></div>
-          </div>
-          <input class="story-input" id="storyTitleInput" type="text" placeholder="Track or set title..." />
-          <textarea class="story-area" id="storyTextArea" placeholder="Write the story, room feeling, gear notes, or memory behind this track/set..."></textarea>
-          <div class="btn-row">
-            <button class="btn" type="button" id="storySaveBtn">Save Draft</button>
-            <button class="btn" type="button" id="storyCopyBtn">Copy Story</button>
-            <button class="btn" type="button" id="storyExportBtn">Download .txt</button>
-          </div>
-          <div class="status-note" id="storyStatus">Live widget updates from SoundCloud; drafts save locally in your browser.</div>
+          <div class="desc-plain" id="scDescriptionText"></div>
+          <form class="comment-form" id="commentForm">
+            <input class="comment-input" id="commentNameInput" type="text" placeholder="Your name (optional)" />
+            <textarea class="comment-area" id="commentTextInput" placeholder="Leave a comment..."></textarea>
+            <div class="btn-row">
+              <button class="btn" type="submit">Leave a Comment</button>
+            </div>
+          </form>
+          <div class="status-note" id="commentStatus"></div>
+          <div class="comment-list" id="commentList"></div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
@@ -710,7 +757,7 @@
       <div class="sc-tabs">
         <button class="sc-chip active" id="scModeTracks" type="button">My Tracks</button>
         <button class="sc-chip" id="scModeSets" type="button">My Sets</button>
-        <button class="sc-chip" id="scStoryBtn" type="button">Live SC &amp; Story</button>
+        <button class="sc-chip" id="scStoryBtn" type="button">Live SC &amp; Comments</button>
       </div>
       <div class="sc-tabs">
         <a class="sc-chip" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer">SC Link ↗</a>
@@ -915,7 +962,7 @@
           syncTaskbar();
           if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); }
           if (win.id === "win-set") syncYoutubeSet();
-          if (win.id === "win-sc-story") syncScWidget(activeStoryTab);
+          if (win.id === "win-sc-story") syncScWidget(activeScTab);
         });
         taskButtons.appendChild(btn);
       });
@@ -1028,7 +1075,7 @@
       bringToFront(win); startMenu.classList.remove("open"); syncTaskbar();
       if (id === "win-about") syncAboutAudio();
       if (id === "win-set") syncYoutubeSet();
-      if (id === "win-sc-story") syncScWidget(activeStoryTab);
+      if (id === "win-sc-story") syncScWidget(activeScTab);
     };
 
     windows.forEach((win) => {
@@ -1046,7 +1093,7 @@
         syncTaskbar();
         if (win.id === "win-about") syncAboutAudio();
         if (win.id === "win-set") syncYoutubeSet();
-        if (win.id === "win-sc-story") syncScWidget(activeStoryTab);
+        if (win.id === "win-sc-story") syncScWidget(activeScTab);
       }));
       let sx, sy, ox = 0, oy = 0, drag = false;
       bar.addEventListener("pointerdown", (e) => {
@@ -1075,7 +1122,7 @@
     });
     document.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { openWindow(el.dataset.open); if (el.dataset.open === "win-about") triggerAboutBurst(el); }));
     startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
-    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); syncYoutubeSet(); syncScWidget(activeStoryTab); });
+    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); syncYoutubeSet(); syncScWidget(activeScTab); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
 
     /* Bouncing Gig Clips Screensaver */
@@ -1244,13 +1291,13 @@
     const activateSoundCloudMode = (subMode = "scTracks", openStory = true) => {
       deckMode = subMode; waIdx = 0; pauseWinamp(); syncDeckChrome(); renderWaPlaylist(); startMenu.classList.remove("open");
       if (openStory) openWindow("win-sc-story");
-      loadStoryTab(subMode === "scSets" ? "sets" : "tracks");
+      loadScTab(subMode === "scSets" ? "sets" : "tracks");
     };
 
     document.querySelectorAll("[data-sc-trigger]").forEach((el) => el.addEventListener("click", () => activateSoundCloudMode("scTracks", true)));
     document.getElementById("scModeTracks").addEventListener("click", () => activateSoundCloudMode("scTracks", false));
     document.getElementById("scModeSets").addEventListener("click", () => activateSoundCloudMode("scSets", false));
-    document.getElementById("scStoryBtn").addEventListener("click", () => { openWindow("win-sc-story"); loadStoryTab(deckMode === "scSets" ? "sets" : "tracks"); });
+    document.getElementById("scStoryBtn").addEventListener("click", () => { openWindow("win-sc-story"); loadScTab(deckMode === "scSets" ? "sets" : "tracks"); });
     document.getElementById("scBackGreenBtn").addEventListener("click", () => { deckMode = "picks"; waIdx = 0; pauseWinamp(); syncDeckChrome(); renderWaPlaylist(); });
 
     document.getElementById("waPlay").addEventListener("click", () => playWaTrack(false));
@@ -1263,50 +1310,100 @@
     waAudio.addEventListener("ended", () => { const list = currentDeckList(); waIdx = (waIdx + 1) % list.length; playWaTrack(true); });
     syncDeckChrome(); renderWaPlaylist();
 
-    const STORY_KEY = "grain_de1ay_sc_stories_v1";
-    const STORY_DEFAULTS = {
-      tracks: {
-        title: "Don't waste your saliva on the soupbowl",
-        text: "This is to the sacred dance floor, where there is no past and we don’t plan our future — all we have is now, and to be in “now” you have to lock in."
-      },
-      sets: {
-        title: "03:00–04:00 Peak-Time Test",
-        text: "Paste your SoundCloud set description here, or use the Tracks Story tab for the dance-floor manifesto."
+    /* Plain Description + Visitor Comments */
+    const COMMENTS_KEY = "grain_de1ay_sc_comments_v1";
+    const SC_DESCRIPTIONS = {
+      tracks:
+`This is to the sacred dance floor, where there is no past and we don’t plan our future — all we have is now, and to be in “now” you have to lock in.
+
+To dissolve our boundaries until we are no longer a room full of individuals, but one living, breathing field of energy.
+
+When you lock in, you become one with the speakers and the collective bubble of energy. Opening a portal is a tough job, and sometimes we are not enough on our own. So we gather every weekend, when the thumping of our feet makes a unison with some big-ass speakers that ignite a certain frequency collectively.
+
+It’s a journey to go within — deeper and deeper, deeper, and I repeat, deeper. And when you go deeper, you find there is nothingness, and in that sea of nothingness you will find your real self: the real you without any filters.
+
+Then you’ll ask yourself: “Am I happy with who I am? Am I happy with the people around me? Do I have a life, or am I just living?” This one — don’t waste your saliva.`,
+      sets: "Deep, driving techno built on hypnotic rhythms, atmospheric depth, and intricate layering—no pre-written tracklists, one of one in the moment."
+    };
+
+    let activeScTab = "tracks";
+    const scDescriptionText = document.getElementById("scDescriptionText");
+    const commentForm = document.getElementById("commentForm");
+    const commentNameInput = document.getElementById("commentNameInput");
+    const commentTextInput = document.getElementById("commentTextInput");
+    const commentStatus = document.getElementById("commentStatus");
+    const commentList = document.getElementById("commentList");
+
+    const loadComments = () => {
+      try { return JSON.parse(localStorage.getItem(COMMENTS_KEY) || "{}") || {}; }
+      catch { return {}; }
+    };
+    const saveComments = (data) => {
+      try { localStorage.setItem(COMMENTS_KEY, JSON.stringify(data)); return true; }
+      catch { return false; }
+    };
+
+    const renderComments = (tab) => {
+      const data = loadComments();
+      const items = Array.isArray(data[tab]) ? data[tab] : [];
+      commentList.innerHTML = "";
+      if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "status-note";
+        empty.textContent = "No comments yet.";
+        commentList.appendChild(empty);
+        return;
       }
+      items.forEach((c) => {
+        const card = document.createElement("div");
+        card.className = "comment-item";
+        const meta = document.createElement("div");
+        meta.className = "comment-meta";
+        meta.textContent = `${c.name || "Anon"} · ${c.time || ""}`;
+        const body = document.createElement("div");
+        body.className = "comment-body";
+        body.textContent = c.text;
+        card.append(meta, body);
+        commentList.appendChild(card);
+      });
     };
 
-    let activeStoryTab = "tracks";
-    const storyTitleInput = document.getElementById("storyTitleInput"), storyTextArea = document.getElementById("storyTextArea"), storyBehindPreview = document.getElementById("storyBehindPreview"), storyStatus = document.getElementById("storyStatus");
-
-    const syncStoryBehind = () => {
-      if (!storyBehindPreview) return;
-      storyBehindPreview.textContent = `${storyTitleInput.value.trim() || "Untitled"}\n\n${storyTextArea.value.trim() || "No description pasted yet."}`;
-    };
-    const loadStories = () => { try { return JSON.parse(localStorage.getItem(STORY_KEY) || "{}") || {}; } catch { return {}; } };
-    const saveStories = (obj) => { try { localStorage.setItem(STORY_KEY, JSON.stringify(obj)); return true; } catch { return false; } };
-    const loadStoryTab = (tab) => {
-      activeStoryTab = tab;
-      const entry = loadStories()[tab] || STORY_DEFAULTS[tab];
-      storyTitleInput.value = entry.title || ""; storyTextArea.value = entry.text || "";
+    const loadScTab = (tab) => {
+      activeScTab = tab;
+      scDescriptionText.textContent = SC_DESCRIPTIONS[tab] || SC_DESCRIPTIONS.tracks;
       document.getElementById("storyTabTracks").style.fontWeight = tab === "tracks" ? "bold" : "normal";
       document.getElementById("storyTabSets").style.fontWeight = tab === "sets" ? "bold" : "normal";
-      syncStoryBehind(); syncScWidget(tab);
-      storyStatus.textContent = `Live SC: ${tab === "sets" ? "Sets" : "Tracks"} view · Drafts saved locally.`;
+      renderComments(tab);
+      syncScWidget(tab);
     };
 
-    storyTitleInput.addEventListener("input", syncStoryBehind);
-    storyTextArea.addEventListener("input", syncStoryBehind);
-    document.getElementById("storyTabTracks").addEventListener("click", () => loadStoryTab("tracks"));
-    document.getElementById("storyTabSets").addEventListener("click", () => loadStoryTab("sets"));
-    document.getElementById("scRefreshWidgetBtn").addEventListener("click", () => { syncScWidget(activeStoryTab, true); storyStatus.textContent = "Reloaded live SoundCloud widget."; });
-    document.getElementById("storySaveBtn").addEventListener("click", () => { const d = loadStories(); d[activeStoryTab] = { title: storyTitleInput.value.trim(), text: storyTextArea.value }; storyStatus.textContent = saveStories(d) ? "Draft saved to browser storage." : "Storage unavailable."; });
-    document.getElementById("storyCopyBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(`${storyTitleInput.value}\n\n${storyTextArea.value}`); storyStatus.textContent = "Copied story."; } catch { storyStatus.textContent = "Copy failed in browser."; } });
-    document.getElementById("storyExportBtn").addEventListener("click", () => {
-      const blob = new Blob([`${storyTitleInput.value}\n\n${storyTextArea.value}`], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `soundcloud_${activeStoryTab}_story.txt`; a.click(); URL.revokeObjectURL(url);
-      storyStatus.textContent = "Downloaded .txt";
+    document.getElementById("storyTabTracks").addEventListener("click", () => loadScTab("tracks"));
+    document.getElementById("storyTabSets").addEventListener("click", () => loadScTab("sets"));
+    document.getElementById("scRefreshWidgetBtn").addEventListener("click", () => {
+      syncScWidget(activeScTab, true);
+      commentStatus.textContent = "Reloaded live SoundCloud widget.";
     });
-    loadStoryTab("tracks");
+
+    commentForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = commentTextInput.value.trim();
+      if (!text) {
+        commentStatus.textContent = "Write a comment first.";
+        return;
+      }
+      const name = commentNameInput.value.trim() || "Anon";
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const data = loadComments();
+      const list = Array.isArray(data[activeScTab]) ? data[activeScTab] : [];
+      list.unshift({ name, text, time });
+      data[activeScTab] = list;
+      const saved = saveComments(data);
+      commentTextInput.value = "";
+      renderComments(activeScTab);
+      commentStatus.textContent = saved ? "Comment posted (saved in this browser)." : "Posted for this session.";
+    });
+
+    loadScTab("tracks");
 
     futDeck.style.transform = "none";
     futDeck.style.cursor = "default";
