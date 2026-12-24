@@ -82,6 +82,11 @@
 
     @media (max-width: 720px) { .saver-box { width: 156px; } }
 
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; }
     .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
     .icon-btn {
@@ -94,9 +99,12 @@
     .icon-glyph { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.75)); }
     .icon-btn.sticker-icon { width: 108px; margin-top: 4px; padding-top: 6px; }
     .sticker-icon-img {
-      width: 78px; height: auto; display: block; transform: rotate(-2.5deg);
+      width: 78px; height: 78px; display: block;
+      border-radius: 50%; object-fit: cover;
+      animation: vinylSpin 7s linear infinite;
       filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(2px 5px 6px rgba(0,0,0,0.55));
     }
+    .icon-btn.sticker-icon:hover .sticker-icon-img { animation-play-state: paused; }
 
     .desktop { flex: 1; min-width: 0; position: relative; min-height: calc(100vh - 96px); }
     @media (max-width: 720px) {
@@ -104,7 +112,7 @@
       .desktop-layout { flex-direction: column; gap: 16px; }
       .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 8px; }
       .icon-btn, .icon-btn.sticker-icon { width: 88px; }
-      .sticker-icon-img { width: 64px; }
+      .sticker-icon-img { width: 64px; height: 64px; }
     }
 
     /* Green Winamp WEEKLY PICKS Deck pinned at bottom-right */
@@ -143,10 +151,16 @@
 
     .fut-cover {
       width: 50px; height: 50px;
-      background: #050906; border: 1px solid #358c39; border-radius: 4px;
+      background: #050906; border: 1px solid #358c39; border-radius: 50%;
       overflow: hidden; flex-shrink: 0;
     }
-    .fut-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fut-cover img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      border-radius: 50%;
+      animation: vinylSpin 4.5s linear infinite;
+      animation-play-state: paused;
+    }
+    .fut-deck.playing .fut-cover img { animation-play-state: running; }
 
     .fut-screen {
       background: linear-gradient(180deg, #050b06 0%, #09150b 100%);
@@ -242,8 +256,27 @@
     .body { padding: 18px; font-size: 13px; line-height: 1.5; background: #ece9d8; border-top: 1px solid #aca899; flex: 1; overflow-y: auto; }
     .body p { margin: 0 0 10px; }
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
-    .kid-sticker-wrap { display: flex; justify-content: center; margin: 14px 0 18px; }
-    .kid-sticker { width: 100%; max-width: 240px; height: auto; display: block; transform: rotate(-3.5deg); filter: drop-shadow(0 0 0 #fff) drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(3px 6px 8px rgba(0,0,0,0.35)); }
+    .kid-sticker-wrap { position: relative; display: flex; justify-content: center; margin: 14px 0 18px; }
+    .kid-sticker-wrap::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ece9d8;
+      border: 2px solid #111;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .kid-sticker {
+      width: 240px; max-width: 100%; height: 240px; display: block;
+      border-radius: 50%; object-fit: cover;
+      animation: vinylSpin 7s linear infinite;
+      filter: drop-shadow(0 0 0 #fff) drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(3px 6px 8px rgba(0,0,0,0.35));
+    }
+    .kid-sticker:hover { animation-play-state: paused; }
     .track-line { font-size: 12px; color: #333; margin-top: 10px; padding-top: 8px; border-top: 1px solid #aca899; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .btn {
