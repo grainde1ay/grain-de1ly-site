@@ -96,7 +96,7 @@
       <div class="body">
         <p><strong>Berlin</strong> · Techno / Sound / Event Production</p>
         <p>Opening album cue: <em>Standing Eyes of the Stairs</em>.</p>
-        <button class="btn" id="musicBtn" type="button">Click for music</button>
+        <button class="btn" id="musicBtn" type="button">Play track</button>
         <a class="btn" href="#contact">XP Contact</a>
         <a class="btn" href="resume.pdf">Resume.pdf</a>
       </div>
@@ -138,6 +138,8 @@
     </div>
   </footer>
 
+  <audio id="bgAudio" src="track.mp3" preload="none" loop></audio>
+
   <script>
     const clockEl = document.getElementById("clock");
     const tick = () => {
@@ -147,25 +149,23 @@
     tick();
     setInterval(tick, 15000);
 
-    let ctx, osc, playing = false;
-    document.getElementById("musicBtn").addEventListener("click", () => {
-      const state = document.getElementById("audioState");
-      if (!playing) {
-        ctx = new (window.AudioContext || window.webkitAudioContext)();
-        osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = 55;
-        gain.gain.value = 0.04;
-        osc.connect(gain).connect(ctx.destination);
-        osc.start();
-        playing = true;
-        state.textContent = "AUDIO: ON";
+    const audio = document.getElementById("bgAudio");
+    const state = document.getElementById("audioState");
+    const musicBtn = document.getElementById("musicBtn");
+
+    musicBtn.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          state.textContent = "AUDIO: ON";
+          musicBtn.textContent = "Pause track";
+        } catch {
+          state.textContent = "AUDIO: ERR";
+        }
       } else {
-        osc.stop();
-        ctx.close();
-        playing = false;
+        audio.pause();
         state.textContent = "AUDIO: OFF";
+        musicBtn.textContent = "Play track";
       }
     });
 
