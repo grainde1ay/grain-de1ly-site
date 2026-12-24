@@ -18,6 +18,33 @@
       overflow-x: hidden;
     }
 
+    body.kid-cursor-active,
+    body.kid-cursor-active * {
+      cursor: none !important;
+    }
+    .kid-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 76px;
+      max-width: none;
+      height: auto;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+      transform: translate(-50%, -50%) rotate(-4deg);
+      filter:
+        drop-shadow(0 0 0 #fff)
+        drop-shadow(2px 0 0 #fff)
+        drop-shadow(-2px 0 0 #fff)
+        drop-shadow(0 2px 0 #fff)
+        drop-shadow(0 -2px 0 #fff)
+        drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+    }
+    body.kid-cursor-active .kid-cursor {
+      display: block;
+    }
+
     .desktop-layout {
       max-width: 1180px;
       margin: 0 auto;
@@ -701,6 +728,8 @@
     <source src="about.wav" type="audio/wav">
   </audio>
 
+  <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
+
   <script>
     const clockEl = document.getElementById("clock");
     const tick = () => {
@@ -714,6 +743,39 @@
     const aboutAudio = document.getElementById("aboutAudio");
     const state = document.getElementById("audioState");
     const musicBtn = document.getElementById("musicBtn");
+
+    const kidCursor = document.getElementById("kidCursor");
+    const winAboutEl = document.getElementById("win-about");
+
+    const setKidCursor = (active) => {
+      document.body.classList.toggle("kid-cursor-active", active);
+    };
+
+    document.addEventListener("pointermove", (e) => {
+      if (!document.body.classList.contains("kid-cursor-active")) return;
+      kidCursor.style.left = `${e.clientX}px`;
+      kidCursor.style.top = `${e.clientY}px`;
+    });
+
+    winAboutEl.addEventListener("pointerdown", () => {
+      if (!winAboutEl.classList.contains("hidden") && winAboutEl.dataset.closed !== "true") {
+        setKidCursor(true);
+      }
+    });
+
+    document.addEventListener("pointerdown", (e) => {
+      if (
+        !winAboutEl.contains(e.target) &&
+        !e.target.closest('[data-open="win-about"]')
+      ) {
+        setKidCursor(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setKidCursor(false);
+    });
+    window.addEventListener("blur", () => setKidCursor(false));
 
     musicBtn.addEventListener("click", async () => {
       if (audio.paused) {
@@ -736,8 +798,8 @@
     });
 
     const syncAboutAudio = () => {
-      const winAbout = document.getElementById("win-about");
-      const isOpen = winAbout && winAbout.dataset.closed !== "true" && !winAbout.classList.contains("hidden");
+      const isOpen = winAboutEl && winAboutEl.dataset.closed !== "true" && !winAboutEl.classList.contains("hidden");
+      setKidCursor(isOpen);
 
       if (isOpen) {
         if (!audio.paused) {
