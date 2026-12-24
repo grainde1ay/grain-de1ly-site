@@ -374,158 +374,88 @@
     .ctrl:hover { filter: brightness(1.12); }
     .ctrl.close { background: linear-gradient(180deg, #f3a18f 0%, #d9462a 45%, #b82c12 100%); }
 
-    /* Classic Winamp 2.x Weekly Top Picks Player */
-    .winamp-win {
-      background: #23232e;
-      border: 2px solid #4a4a5e;
-      border-top-color: #7c7c96;
-      border-left-color: #7c7c96;
-      border-radius: 3px;
-      box-shadow: 3px 4px 14px rgba(0, 0, 0, 0.8);
-      color: #00e600;
+    /* Minimal pinned WEEKLY PICKS Winamp deck */
+    .wa-deck {
+      background: #141418;
+      border: 1px solid #3a3a44;
+      border-radius: 2px;
+      box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.7);
+      color: #9be59b;
       font-family: "Courier New", monospace;
-      width: 100%;
-      max-width: 360px;
-      overflow: hidden;
+      padding: 8px 10px;
       position: relative;
       z-index: 12;
     }
-    .winamp-win.hidden { display: none; }
-    .winamp-bar {
-      background: linear-gradient(90deg, #1b2238 0%, #3a476e 50%, #1b2238 100%);
-      color: #e6e8f2;
-      font-family: Tahoma, sans-serif;
-      font-size: 10px;
-      font-weight: bold;
-      letter-spacing: 0.8px;
-      padding: 3px 6px;
+    .wa-deck-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      cursor: grab;
-      user-select: none;
-      border-bottom: 1px solid #0d0d14;
-    }
-    .winamp-bar:active { cursor: grabbing; }
-    .winamp-ctrl-btn {
-      width: 15px;
-      height: 15px;
-      background: #3d4354;
-      border: 1px solid #8a92a8;
-      color: #fff;
-      font-size: 9px;
-      line-height: 1;
-      padding: 0;
-      cursor: pointer;
-    }
-    .winamp-body { padding: 8px; }
-    .winamp-lcd {
-      background: #080a0c;
-      border: 2px inset #121218;
-      padding: 6px 8px;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 8px;
+      margin-bottom: 6px;
     }
-    .winamp-time {
-      font-size: 15px;
-      font-weight: bold;
-      color: #00ff44;
-      letter-spacing: 1px;
-      min-width: 48px;
-    }
-    .winamp-info {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-    }
-    .winamp-marquee {
+    .wa-deck-label {
       font-size: 10px;
-      color: #00ff44;
+      letter-spacing: 1.6px;
+      color: #fff;
+      font-weight: bold;
+    }
+    .wa-deck-time {
+      font-size: 11px;
+      color: #4cff4c;
+    }
+    .wa-deck-now {
+      font-size: 11px;
+      color: #4cff4c;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      background: #0b0b0d;
+      border: 1px solid #26262e;
+      padding: 4px 6px;
+      margin-bottom: 6px;
     }
-    .winamp-meta {
-      font-size: 9px;
-      color: #7ca87c;
-      margin-top: 2px;
-    }
-    .winamp-eq {
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 16px;
-    }
-    .winamp-eq i {
-      display: block;
-      width: 3px;
-      height: 4px;
-      background: linear-gradient(to top, #00cc00 0%, #ffff00 65%, #ff2200 100%);
-      transition: height 0.12s ease;
-    }
-    .winamp-win.playing .winamp-eq i {
-      animation: eqBounce 0.55s infinite alternate ease-in-out;
-    }
-    .winamp-win.playing .winamp-eq i:nth-child(2) { animation-delay: 0.15s; }
-    .winamp-win.playing .winamp-eq i:nth-child(3) { animation-delay: 0.3s; }
-    .winamp-win.playing .winamp-eq i:nth-child(4) { animation-delay: 0.1s; }
-    .winamp-win.playing .winamp-eq i:nth-child(5) { animation-delay: 0.25s; }
-    @keyframes eqBounce {
-      0% { height: 3px; }
-      50% { height: 15px; }
-      100% { height: 6px; }
-    }
-    .winamp-controls {
+    .wa-deck-controls {
       display: flex;
       align-items: center;
       gap: 4px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .wa-btn {
-      background: linear-gradient(180deg, #52576e 0%, #2d303d 100%);
-      border: 1px solid #8c92ab;
-      border-right-color: #14151c;
-      border-bottom-color: #14151c;
-      color: #e2e6f5;
+    .wa-deck-btn {
+      background: #23232a;
+      border: 1px solid #484854;
+      color: #e6e6ec;
+      font-family: "Courier New", monospace;
       font-size: 10px;
-      padding: 3px 7px;
+      padding: 2px 7px;
       cursor: pointer;
     }
-    .wa-btn:active { border-color: #14151c #8c92ab #8c92ab #14151c; }
-    .wa-vol {
+    .wa-deck-btn:hover { border-color: #4cff4c; color: #fff; }
+    .wa-deck-vol {
       flex: 1;
-      accent-color: #00e600;
-      height: 4px;
+      accent-color: #4cff4c;
+      height: 3px;
       margin-left: 4px;
       cursor: pointer;
     }
-    .winamp-playlist {
-      background: #080a0c;
-      border: 2px inset #121218;
-      padding: 4px;
-      max-height: 145px;
+    .wa-deck-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      max-height: 104px;
       overflow-y: auto;
     }
-    .wa-track {
+    .wa-deck-row {
       display: flex;
       justify-content: space-between;
-      gap: 6px;
-      padding: 3px 5px;
+      gap: 8px;
       font-size: 10px;
-      color: #00c800;
+      color: #7eb87e;
+      padding: 2px 4px;
       cursor: pointer;
-      border-radius: 1px;
     }
-    .wa-track:hover { background: #162238; }
-    .wa-track.active {
-      background: #003a78;
-      color: #ffffff;
-      font-weight: bold;
-    }
-    .wa-track span:first-child {
+    .wa-deck-row:hover { background: #1f1f26; color: #fff; }
+    .wa-deck-row.active { background: #1f3322; color: #4cff4c; }
+    .wa-deck-row span:first-child {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -814,15 +744,6 @@
         <span>Gig Clips</span>
       </button>
 
-      <button class="icon-btn" type="button" data-open="win-winamp">
-        <span class="icon-glyph">
-          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-            <polygon points="18,2 8,17 15,17 13,30 24,14 17,14" fill="#ffcc00" stroke="#996600" stroke-width="1.5" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span>Winamp Picks</span>
-      </button>
-
       <button class="icon-btn sticker-icon" type="button" data-open="win-about" aria-label="Open About Me">
         <img class="sticker-icon-img" src="kid-sticker.png" alt="About Me sticker" />
         <span>About Me</span>
@@ -884,6 +805,23 @@
     </nav>
 
     <main class="desktop">
+      <section class="wa-deck" aria-label="Weekly Picks">
+        <div class="wa-deck-top">
+          <span class="wa-deck-label">WEEKLY PICKS</span>
+          <span class="wa-deck-time" id="waTime">00:00</span>
+        </div>
+        <div class="wa-deck-now" id="waNowTitle">1. GRAIN DE1LY — Wiesenstraße</div>
+        <div class="wa-deck-controls">
+          <button class="wa-deck-btn" id="waPrev" type="button" title="Previous">|&lt;</button>
+          <button class="wa-deck-btn" id="waPlay" type="button" title="Play">&gt;</button>
+          <button class="wa-deck-btn" id="waPause" type="button" title="Pause">||</button>
+          <button class="wa-deck-btn" id="waStop" type="button" title="Stop">[]</button>
+          <button class="wa-deck-btn" id="waNext" type="button" title="Next">&gt;|</button>
+          <input class="wa-deck-vol" id="waVol" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
+        </div>
+        <div class="wa-deck-list" id="waPlaylist"></div>
+      </section>
+
       <section class="window hidden" id="win-main" data-win data-title="GRAIN_DE1LY.exe" data-closed="true">
         <div class="titlebar">
           <span>GRAIN_DE1LY.exe</span>
@@ -899,44 +837,12 @@
           <p class="track-line"><strong>Now playing:</strong> GRAIN DE1LY — Wiesenstraße</p>
           <div class="btn-row">
             <button class="btn" id="musicBtn" type="button">Play track</button>
-            <button class="btn" type="button" data-open="win-winamp">Winamp Picks</button>
             <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
             <button class="btn" type="button" data-open="win-contact">XP Contact</button>
             <button class="btn" type="button" data-open="win-resume">Resume.pdf</button>
           </div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
-      </section>
-
-      <section class="winamp-win hidden" id="win-winamp" data-win data-title="Winamp — Top Picks" data-closed="true">
-        <div class="winamp-bar">
-          <span>WINAMP · WEEKLY TOP PICKS</span>
-          <span class="win-controls">
-            <button class="winamp-ctrl-btn" data-action="min" type="button" title="Minimize">_</button>
-            <button class="winamp-ctrl-btn" data-action="close" type="button" title="Close">×</button>
-          </span>
-        </div>
-        <div class="winamp-body">
-          <div class="winamp-lcd">
-            <div class="winamp-time" id="waTime">00:00</div>
-            <div class="winamp-info">
-              <div class="winamp-marquee" id="waNowTitle">Select a pick below</div>
-              <div class="winamp-meta" id="waMeta">128 kbps · 44 kHz · BER</div>
-            </div>
-            <div class="winamp-eq" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i>
-            </div>
-          </div>
-          <div class="winamp-controls">
-            <button class="wa-btn" id="waPrev" type="button" title="Previous">|◀</button>
-            <button class="wa-btn" id="waPlay" type="button" title="Play">▶</button>
-            <button class="wa-btn" id="waPause" type="button" title="Pause">❚❚</button>
-            <button class="wa-btn" id="waStop" type="button" title="Stop">■</button>
-            <button class="wa-btn" id="waNext" type="button" title="Next">▶|</button>
-            <input class="wa-vol" id="waVol" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
-          </div>
-          <div class="winamp-playlist" id="waPlaylist"></div>
-        </div>
       </section>
 
       <section class="window hidden" id="win-work" data-win data-title="My Work" data-closed="true">
@@ -1050,7 +956,6 @@
     <div class="start-header">GRAIN DE1LY</div>
     <div class="start-items">
       <button class="start-item" type="button" data-open="win-main">GRAIN_DE1LY.exe</button>
-      <button class="start-item" type="button" data-open="win-winamp">Winamp Picks</button>
       <button class="start-item" type="button" data-open="win-work">My Work</button>
       <button class="start-item" type="button" data-open="win-clips">Gig Clips</button>
       <button class="start-item" type="button" data-open="win-about">About Me</button>
@@ -1128,7 +1033,6 @@
         ready: "Ready",
         labels: {
           "win-main": "GRAIN_DE1LY.exe",
-          "win-winamp": "Winamp Picks",
           "win-work": "My Work",
           "win-clips": "Gig Clips",
           "win-about": "About Me",
@@ -1145,7 +1049,6 @@
         ready: "Bereit",
         labels: {
           "win-main": "GRAIN_DE1LY.exe",
-          "win-winamp": "Winamp Picks",
           "win-work": "Meine Arbeit",
           "win-clips": "Gig-Clips",
           "win-about": "Über mich",
@@ -1315,15 +1218,11 @@
       setKidCursor(false);
     });
 
-    const waWin = document.getElementById("win-winamp");
     const waAudio = new Audio();
     waAudio.preload = "none";
 
     const pauseWinampForOtherAudio = () => {
-      if (!waAudio.paused) {
-        waAudio.pause();
-        waWin.classList.remove("playing");
-      }
+      if (!waAudio.paused) waAudio.pause();
     };
 
     musicBtn.addEventListener("click", async () => {
@@ -1459,7 +1358,7 @@
     };
 
     windows.forEach((win) => {
-      const bar = win.querySelector(".titlebar, .winamp-bar");
+      const bar = win.querySelector(".titlebar");
       win.addEventListener("pointerdown", () => bringToFront(win));
       win.querySelectorAll("[data-action]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
@@ -1475,7 +1374,6 @@
             win.classList.add("hidden");
             win.classList.remove("maximized");
             win.dataset.closed = "true";
-            if (win.id === "win-winamp") pauseWinampForOtherAudio();
           }
           syncTaskbar();
           if (win.id === "win-about" && (act === "min" || act === "close")) syncAboutAudio();
@@ -1483,23 +1381,21 @@
       });
 
       let startX, startY, origX = 0, origY = 0, drag = false;
-      if (bar) {
-        bar.addEventListener("pointerdown", (e) => {
-          if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth < 700) return;
-          drag = true;
-          startX = e.clientX - origX;
-          startY = e.clientY - origY;
-          bar.setPointerCapture(e.pointerId);
-          bringToFront(win);
-        });
-        bar.addEventListener("pointermove", (e) => {
-          if (!drag) return;
-          origX = e.clientX - startX;
-          origY = e.clientY - startY;
-          win.style.transform = `translate(${origX}px, ${origY}px)`;
-        });
-        bar.addEventListener("pointerup", () => { drag = false; });
-      }
+      bar.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth < 700) return;
+        drag = true;
+        startX = e.clientX - origX;
+        startY = e.clientY - origY;
+        bar.setPointerCapture(e.pointerId);
+        bringToFront(win);
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        origX = e.clientX - startX;
+        origY = e.clientY - startY;
+        win.style.transform = `translate(${origX}px, ${origY}px)`;
+      });
+      bar.addEventListener("pointerup", () => { drag = false; });
 
       const handle = win.querySelector("[data-resize]");
       if (handle) {
@@ -1817,7 +1713,7 @@
     });
     saverResetBtn.addEventListener("click", resetSaverBoxes);
 
-    /* Winamp Weekly Top Picks Player */
+    /* Minimal WEEKLY PICKS Winamp Deck */
     const WEEKLY_PICKS = [
       { title: "1. GRAIN DE1LY — Wiesenstraße", src: "track.mp3", len: "04:12" },
       { title: "2. Quelza — Cloud Cream", src: "pick2.mp3", len: "05:40" },
@@ -1845,7 +1741,7 @@
       waPlaylistEl.innerHTML = "";
       WEEKLY_PICKS.forEach((item, i) => {
         const row = document.createElement("div");
-        row.className = "wa-track" + (i === waIdx ? " active" : "");
+        row.className = "wa-deck-row" + (i === waIdx ? " active" : "");
         row.innerHTML = `<span>${item.title}</span><span>${item.len}</span>`;
         row.addEventListener("click", () => {
           waIdx = i;
@@ -1880,24 +1776,18 @@
       waNowTitle.textContent = track.title;
       renderWaPlaylist();
       waAudio.play().then(() => {
-        waWin.classList.add("playing");
-        state.textContent = "AUDIO: WINAMP";
+        state.textContent = "AUDIO: PICKS";
       }).catch(() => {
         waNowTitle.textContent = `Missing: ${track.src}`;
-        waWin.classList.remove("playing");
       });
     };
 
     document.getElementById("waPlay").addEventListener("click", () => playWaTrack(false));
-    document.getElementById("waPause").addEventListener("click", () => {
-      waAudio.pause();
-      waWin.classList.remove("playing");
-    });
+    document.getElementById("waPause").addEventListener("click", () => waAudio.pause());
     document.getElementById("waStop").addEventListener("click", () => {
       waAudio.pause();
       waAudio.currentTime = 0;
       waTime.textContent = "00:00";
-      waWin.classList.remove("playing");
       state.textContent = I18N[currentLang].audioOff;
     });
     document.getElementById("waPrev").addEventListener("click", () => {
