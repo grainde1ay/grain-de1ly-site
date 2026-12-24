@@ -70,32 +70,76 @@
     .saver-box {
       position: fixed;
       width: 224px;
-      background: #140b07;
-      border: 2px solid #ff9900;
-      box-shadow: 0 0 0 2px #0055ea, 4px 6px 16px rgba(0, 0, 0, 0.72);
+      background: #ece9d8;
+      border: 3px solid #0055ea;
+      border-top: 0;
+      border-radius: 7px 7px 0 0;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+        3px 5px 16px rgba(0, 0, 0, 0.72);
       pointer-events: auto;
       user-select: none;
       overflow: hidden;
       transform: translate3d(0, 0, 0);
+      cursor: pointer;
+    }
+    .saver-box.is-audible {
+      border-color: #0055ea;
+      box-shadow:
+        0 0 0 2px #74b85e,
+        inset 0 0 0 1px #ffe680,
+        3px 5px 18px rgba(0, 0, 0, 0.85);
     }
     .saver-bar {
-      background: linear-gradient(90deg, #b81d13 0%, #e66a00 55%, #0053ee 100%);
-      color: #ffe680;
-      font-family: "Courier New", monospace;
-      font-size: 10px;
+      background: linear-gradient(180deg, #3b9eff 0%, #0997ff 9%, #0053ee 44%, #0050ee 86%, #003dd7 100%);
+      color: #fff;
+      font-family: Tahoma, "Trebuchet MS", sans-serif;
+      font-size: 11px;
       font-weight: bold;
-      padding: 2px 6px;
+      text-shadow: 1px 1px #0f1089;
+      padding: 3px 6px 4px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       cursor: grab;
+      border-top: 1px solid #8ecaff;
+      border-radius: 6px 6px 0 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .saver-bar span:first-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .saver-bar:active { cursor: grabbing; }
+    .saver-close {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      border: 1px solid #fff;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #f5a695 0%, #d9462a 48%, #b3260d 100%);
+      color: #fff;
+      font-family: Tahoma, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      line-height: 1;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-shadow: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .saver-close:hover { filter: brightness(1.12); }
     .saver-screen {
       position: relative;
       aspect-ratio: 16 / 10;
       background: #070504;
       overflow: hidden;
+      border-top: 1px solid #00349e;
     }
     .saver-screen video {
       width: 100%;
@@ -131,8 +175,9 @@
       bottom: 4px;
       font-family: "Courier New", monospace;
       font-size: 8px;
-      color: #ff9900;
-      background: rgba(0, 0, 0, 0.72);
+      color: #ffe680;
+      background: rgba(0, 61, 215, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 1px 4px;
       pointer-events: none;
     }
@@ -725,7 +770,7 @@
           </span>
         </div>
         <div class="body">
-          <p>Floating VHS boxes bounce across the desktop in DVD-screensaver style (<code>.MP4</code> + <code>.MOV</code> fallback).</p>
+          <p>Floating XP blue-frame VHS boxes bounce across the desktop in DVD-screensaver style (<code>.MP4</code> + <code>.MOV</code> fallback). Click any box to toggle its sound.</p>
           <div class="btn-row">
             <button class="btn" type="button" id="saverToggleBtn">Screensaver: OFF</button>
             <button class="btn" type="button" id="saverPauseBtn">Pause Bounce</button>
@@ -1297,10 +1342,10 @@
 
     /* DVD / Windows Screensaver Bouncing Gig Boxes (toggled OFF at boot) */
     const SAVER_CLIPS = [
-      { title: "SHADI 01", stamp: "14/11/98 · 02:40", sources: ["gig1.MP4", "gig1.mp4"] },
-      { title: "SHADI 02", stamp: "14/11/98 · 03:05", sources: ["gig2.MP4", "gig2.mp4"] },
-      { title: "SHADI 03", stamp: "15/11/98 · 03:20", sources: ["gig3.MOV", "gig3.mp4"] },
-      { title: "SHADI 04", stamp: "15/11/98 · 03:35", sources: ["gig4.MOV", "gig4.mp4"] }
+      { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 02:40", sources: ["gig1.MP4", "gig1.mp4"] },
+      { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 03:05", sources: ["gig2.MP4", "gig2.mp4"] },
+      { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:20", sources: ["gig3.MOV", "gig3.mp4"] },
+      { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:35", sources: ["gig4.MOV", "gig4.mp4"] }
     ];
 
     const saverLayer = document.getElementById("saverLayer");
@@ -1321,7 +1366,7 @@
       el.innerHTML = `
         <div class="saver-bar">
           <span>${clip.title}</span>
-          <span>×</span>
+          <button class="saver-close" type="button" title="Close">×</button>
         </div>
         <div class="saver-screen">
           <video muted loop playsinline preload="none"></video>
@@ -1336,6 +1381,7 @@
       const statusBadge = el.querySelector(".saver-status");
       let srcIdx = 0;
       let loaded = false;
+      let movedDuringDrag = false;
 
       const setSourceAndPlay = (idx) => {
         srcIdx = idx;
@@ -1346,7 +1392,7 @@
         statusBadge.textContent = `LOAD ${url}`;
         video.load();
         video.play().then(() => {
-          statusBadge.textContent = "PLAY";
+          statusBadge.textContent = video.muted ? "PLAY" : "PLAY (SND)";
         }).catch(() => {});
       };
 
@@ -1361,7 +1407,7 @@
       };
 
       video.addEventListener("loadeddata", () => {
-        statusBadge.textContent = "READY";
+        statusBadge.textContent = video.muted ? "READY" : "PLAY (SND)";
       });
       video.addEventListener("error", () => {
         if (srcIdx + 1 < clip.sources.length) {
@@ -1378,6 +1424,54 @@
 
       el.addEventListener("pointerenter", ensureLoaded);
 
+      const bar = el.querySelector(".saver-bar");
+      const closeBtn = el.querySelector(".saver-close");
+
+      el.addEventListener("click", (e) => {
+        if (e.target === closeBtn || movedDuringDrag) {
+          movedDuringDrag = false;
+          return;
+        }
+        ensureLoaded();
+
+        const shouldUnmute = video.muted;
+        saverBoxes.forEach((other) => {
+          other.video.muted = true;
+          other.el.classList.remove("is-audible");
+          const badge = other.el.querySelector(".saver-status");
+          if (badge && badge.textContent.endsWith(" (SND)")) {
+            badge.textContent = badge.textContent.replace(" (SND)", "");
+          }
+        });
+
+        if (shouldUnmute) {
+          if (!audio.paused) {
+            audio.pause();
+            musicBtn.textContent = "Play track";
+          }
+          if (!aboutAudio.paused) {
+            aboutAudio.pause();
+            aboutAudio.currentTime = 0;
+          }
+          saverMuted = false;
+          video.muted = false;
+          video.volume = 1;
+          video.play().catch(() => {});
+          el.classList.add("is-audible");
+          statusBadge.textContent = "PLAY (SND)";
+          saverMuteBtn.textContent = "Mute All";
+          state.textContent = `AUDIO: ${clip.title}`;
+          if (saverStatus) saverStatus.textContent = `Sound ON: ${clip.title} (click again to mute)`;
+        } else {
+          saverMuted = true;
+          video.muted = true;
+          statusBadge.textContent = "PLAY";
+          saverMuteBtn.textContent = "Unmute All";
+          state.textContent = I18N[currentLang].audioOff;
+          if (saverStatus) saverStatus.textContent = "Sound OFF";
+        }
+      });
+
       const box = {
         el,
         video,
@@ -1391,10 +1485,10 @@
         offsetY: 0
       };
 
-      const bar = el.querySelector(".saver-bar");
-      const closeBtn = bar.lastElementChild;
       closeBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        video.muted = true;
+        el.classList.remove("is-audible");
         el.style.display = "none";
       });
 
@@ -1403,12 +1497,14 @@
         topZ += 1;
         el.style.zIndex = topZ;
         box.dragging = true;
+        movedDuringDrag = false;
         box.offsetX = e.clientX - box.x;
         box.offsetY = e.clientY - box.y;
         bar.setPointerCapture(e.pointerId);
       });
       bar.addEventListener("pointermove", (e) => {
         if (!box.dragging) return;
+        movedDuringDrag = true;
         box.x = e.clientX - box.offsetX;
         box.y = e.clientY - box.offsetY;
       });
@@ -1457,14 +1553,18 @@
       saverLayer.classList.toggle("off", !saverEnabled);
       saverToggleBtn.textContent = `Screensaver: ${saverEnabled ? "ON" : "OFF"}`;
       if (saverEnabled) {
-        if (saverStatus) saverStatus.textContent = "Loading clips...";
+        if (saverStatus) saverStatus.textContent = "Loading clips... click any box for sound.";
         resetSaverBoxes();
         saverBoxes.forEach((b) => {
           b.ensureLoaded();
         });
         if (!saverRaf) saverRaf = requestAnimationFrame(stepSaver);
       } else {
-        saverBoxes.forEach((b) => b.video.pause());
+        saverBoxes.forEach((b) => {
+          b.video.muted = true;
+          b.video.pause();
+          b.el.classList.remove("is-audible");
+        });
         if (saverRaf) {
           cancelAnimationFrame(saverRaf);
           saverRaf = null;
@@ -1483,8 +1583,19 @@
     });
     saverMuteBtn.addEventListener("click", () => {
       saverMuted = !saverMuted;
-      saverBoxes.forEach((b) => { b.video.muted = saverMuted; });
+      saverBoxes.forEach((b, idx) => {
+        const shouldUnmuteFirst = !saverMuted && idx === 0;
+        b.video.muted = !shouldUnmuteFirst;
+        b.el.classList.toggle("is-audible", shouldUnmuteFirst);
+        const badge = b.el.querySelector(".saver-status");
+        if (badge && !badge.textContent.startsWith("ERR")) {
+          badge.textContent = shouldUnmuteFirst ? "PLAY (SND)" : "PLAY";
+        }
+      });
       saverMuteBtn.textContent = saverMuted ? "Unmute All" : "Mute All";
+      if (saverStatus) {
+        saverStatus.textContent = saverMuted ? "Sound OFF" : `Sound ON: ${SAVER_CLIPS[0].title}`;
+      }
     });
     saverResetBtn.addEventListener("click", resetSaverBoxes);
   </script>
