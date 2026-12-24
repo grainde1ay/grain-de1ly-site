@@ -98,13 +98,14 @@
     .icon-btn:hover { background: rgba(49,106,197,0.35); border-color: rgba(160,200,255,0.65); }
     .icon-glyph { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.75)); }
     .icon-btn.sticker-icon { width: 108px; margin-top: 4px; padding-top: 6px; }
+    .icon-btn.sticker-icon .sticker-icon-img,
     .sticker-icon-img {
-      width: 78px; height: 78px; display: block;
-      border-radius: 50%; object-fit: cover;
-      animation: vinylSpin 7s linear infinite;
+      width: 78px; height: auto; display: block;
+      border-radius: 0 !important;
+      animation: none !important;
+      transform: rotate(-2.5deg) !important;
       filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(2px 5px 6px rgba(0,0,0,0.55));
     }
-    .icon-btn.sticker-icon:hover .sticker-icon-img { animation-play-state: paused; }
 
     .desktop { flex: 1; min-width: 0; position: relative; min-height: calc(100vh - 96px); }
     @media (max-width: 720px) {
@@ -112,7 +113,7 @@
       .desktop-layout { flex-direction: column; gap: 16px; }
       .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 8px; }
       .icon-btn, .icon-btn.sticker-icon { width: 88px; }
-      .sticker-icon-img { width: 64px; height: 64px; }
+      .sticker-icon-img { width: 64px; }
     }
 
     /* Green Winamp WEEKLY PICKS Deck pinned at bottom-right */
@@ -252,31 +253,21 @@
     .xp-doc-path { flex: 1; min-width: 0; padding: 3px 6px; background: #fff; border: 1px solid #7f9db9; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .xp-doc-viewer { background: #808080; padding: 8px; flex: 1; min-height: 0; }
     .resume-frame { width: 100%; height: 100%; min-height: 360px; border: 1px solid #444; background: #fff; display: block; }
+    .yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #444; background: #000; display: block; }
     .xp-statusbar { padding: 2px 8px; background: #ece9d8; border-top: 1px solid #aca899; font-size: 11px; flex-shrink: 0; }
     .body { padding: 18px; font-size: 13px; line-height: 1.5; background: #ece9d8; border-top: 1px solid #aca899; flex: 1; overflow-y: auto; }
     .body p { margin: 0 0 10px; }
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
-    .kid-sticker-wrap { position: relative; display: flex; justify-content: center; margin: 14px 0 18px; }
-    .kid-sticker-wrap::after {
-      content: "";
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #ece9d8;
-      border: 2px solid #111;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-    .kid-sticker {
-      width: 240px; max-width: 100%; height: 240px; display: block;
-      border-radius: 50%; object-fit: cover;
-      animation: vinylSpin 7s linear infinite;
+    .kid-sticker-wrap { display: flex; justify-content: center; margin: 14px 0 18px; }
+    .kid-sticker-wrap::after { display: none !important; }
+    .kid-sticker,
+    .kid-sticker-wrap img {
+      width: 100%; max-width: 240px; height: auto; display: block;
+      border-radius: 0 !important;
+      animation: none !important;
+      transform: rotate(-3.5deg) !important;
       filter: drop-shadow(0 0 0 #fff) drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(3px 6px 8px rgba(0,0,0,0.35));
     }
-    .kid-sticker:hover { animation-play-state: paused; }
     .track-line { font-size: 12px; color: #333; margin-top: 10px; padding-top: 8px; border-top: 1px solid #aca899; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .btn {
@@ -346,6 +337,10 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h8l2 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z" fill="#ffc928" stroke="#b37400" stroke-width="1.5"/><path d="M3 12h26v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12z" fill="#ffe066" stroke="#b37400" stroke-width="1.2"/></svg></span>
         <span>My Work</span>
       </button>
+      <button class="icon-btn" type="button" data-open="win-set">
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="4" fill="#d91e2a" stroke="#7a0b12" stroke-width="1.5"/><polygon points="13,11 23,16 13,21" fill="#fff"/></svg></span>
+        <span>YouTube Set</span>
+      </button>
       <button class="icon-btn" type="button" data-open="win-clips">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="#222" stroke="#ff5500" stroke-width="1.5"/><polygon points="13,11 23,16 13,21" fill="#ff9800"/></svg></span>
         <span>Gig Clips</span>
@@ -376,9 +371,23 @@
           <p class="track-line"><strong>Now playing:</strong> GRAIN DE1LY — Wiesenstraße</p>
           <div class="btn-row">
             <button class="btn" id="musicBtn" type="button">Play track</button>
+            <button class="btn" type="button" data-open="win-set">YouTube Set</button>
             <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
             <button class="btn" type="button" data-open="win-contact">XP Contact</button>
             <button class="btn" type="button" data-open="win-resume">Resume.pdf</button>
+          </div>
+        </div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
+      </section>
+
+      <section class="window hidden" id="win-set" data-win data-title="YouTube Set" data-closed="true">
+        <div class="titlebar"><span>GRAIN DE1LY — Live Set (YouTube)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+        <div class="body">
+          <p><strong>Peak-Time Recording</strong> · Replace <code>VIDEO_ID</code> below with your YouTube set ID.</p>
+          <iframe class="yt-frame" id="ytSetFrame" data-yt-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="GRAIN DE1LY YouTube Set" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <div class="btn-row">
+            <a class="btn" id="ytWatchLink" href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noreferrer">Watch on YouTube</a>
+            <button class="btn" type="button" data-open="win-contact">Booking Inquiry</button>
           </div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
@@ -480,6 +489,7 @@
     <div class="start-header">GRAIN DE1LY</div>
     <div class="start-items">
       <button class="start-item" type="button" data-open="win-main">GRAIN_DE1LY.exe</button>
+      <button class="start-item" type="button" data-open="win-set">YouTube Set</button>
       <button class="start-item" type="button" data-open="win-work">My Work</button>
       <button class="start-item" type="button" data-open="win-clips">Gig Clips</button>
       <button class="start-item" type="button" data-open="win-about">About Me</button>
@@ -529,13 +539,15 @@
     const musicBtn = document.getElementById("musicBtn");
     const kidCursor = document.getElementById("kidCursor");
     const winAboutEl = document.getElementById("win-about");
+    const winSetEl = document.getElementById("win-set");
+    const ytSetFrame = document.getElementById("ytSetFrame");
     const burstCanvas = document.getElementById("burstCanvas");
     const burstCtx = burstCanvas.getContext("2d");
     const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
     const I18N = {
-      en: { toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT", download: "Download PDF", ready: "Ready", labels: { "win-main": "GRAIN_DE1LY.exe", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" } },
-      de: { toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER", download: "PDF herunterladen", ready: "Bereit", labels: { "win-main": "GRAIN_DE1LY.exe", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" } }
+      en: { toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT", download: "Download PDF", ready: "Ready", labels: { "win-main": "GRAIN_DE1LY.exe", "win-set": "YouTube Set", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" } },
+      de: { toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER", download: "PDF herunterladen", ready: "Bereit", labels: { "win-main": "GRAIN_DE1LY.exe", "win-set": "YouTube-Set", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" } }
     };
     let currentLang = "en";
     const langToggle = document.getElementById("langToggle");
@@ -608,6 +620,17 @@
       } else { aboutAudio.pause(); aboutAudio.currentTime = 0; if (audio.paused && waAudio.paused) state.textContent = I18N[currentLang].audioOff; }
     };
 
+    const syncYoutubeSet = () => {
+      if (!ytSetFrame) return;
+      const isOpen = winSetEl && winSetEl.dataset.closed !== "true" && !winSetEl.classList.contains("hidden");
+      if (isOpen) {
+        pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause();
+        if (!ytSetFrame.src && ytSetFrame.dataset.ytSrc) ytSetFrame.src = ytSetFrame.dataset.ytSrc;
+      } else {
+        ytSetFrame.src = "";
+      }
+    };
+
     document.getElementById("copyEmailBtn").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText("manyuabhi1625@gmail.com"); document.getElementById("copyStatus").textContent = "Copied to clipboard."; }
       catch { document.getElementById("copyStatus").textContent = "manyuabhi1625@gmail.com"; }
@@ -627,7 +650,7 @@
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "task-btn" + (!win.classList.contains("hidden") ? " active" : "");
         btn.dataset.target = win.id; btn.textContent = win.dataset.title;
-        btn.addEventListener("click", () => { const wasHidden = win.classList.contains("hidden"); win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); } });
+        btn.addEventListener("click", () => { const wasHidden = win.classList.contains("hidden"); win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); } if (win.id === "win-set") syncYoutubeSet(); });
         taskButtons.appendChild(btn);
       });
     };
@@ -642,7 +665,7 @@
       syncTaskbar();
     });
 
-    const openWindow = (id) => { const win = document.getElementById(id); if (!win) return; win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open"); syncTaskbar(); if (id === "win-about") syncAboutAudio(); };
+    const openWindow = (id) => { const win = document.getElementById(id); if (!win) return; win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open"); syncTaskbar(); if (id === "win-about") syncAboutAudio(); if (id === "win-set") syncYoutubeSet(); };
     windows.forEach((win) => {
       const bar = win.querySelector(".titlebar");
       win.addEventListener("pointerdown", () => bringToFront(win));
@@ -651,7 +674,7 @@
         if (act === "min") win.classList.add("hidden");
         else if (act === "max") { win.classList.toggle("maximized"); win.style.width = win.style.height = ""; bringToFront(win); }
         else if (act === "close") { win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true"; }
-        syncTaskbar(); if (win.id === "win-about") syncAboutAudio();
+        syncTaskbar(); if (win.id === "win-about") syncAboutAudio(); if (win.id === "win-set") syncYoutubeSet();
       }));
       let sx, sy, ox = 0, oy = 0, drag = false;
       bar.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth < 700) return; drag = true; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); bringToFront(win); });
@@ -667,7 +690,7 @@
     });
     document.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { openWindow(el.dataset.open); if (el.dataset.open === "win-about") triggerAboutBurst(el); }));
     startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
-    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); });
+    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); syncYoutubeSet(); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
 
     /* Bouncing Gig Clips Screensaver */
