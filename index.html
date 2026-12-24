@@ -37,29 +37,7 @@
     }
     .burst-canvas.active { display: block; }
 
-    /* Samurai Jack / Ninja Video Flash, Callout & Resume Tear */
-    .jack-callout {
-      position: fixed;
-      padding: 6px 12px;
-      background: #0b0b0b;
-      color: #fff;
-      border: 2px solid #ff3b1f;
-      box-shadow: 4px 4px 0 #000;
-      font-family: "Courier New", monospace;
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      pointer-events: none;
-      z-index: 9996;
-      animation: jackCalloutPop 0.95s ease-out forwards;
-    }
-    @keyframes jackCalloutPop {
-      0%   { opacity: 0; transform: translate(-50%, 8px) scale(0.85) rotate(-3deg); }
-      18%  { opacity: 1; transform: translate(-50%, -6px) scale(1.06) rotate(-2deg); }
-      75%  { opacity: 1; transform: translate(-50%, -14px) scale(1) rotate(-1deg); }
-      100% { opacity: 0; transform: translate(-50%, -26px) scale(0.95) rotate(0deg); }
-    }
+    /* Samurai Jack / Ninja Video Flash & Resume Tear */
     .resume-tear-half {
       position: fixed;
       background: #ece9d8;
@@ -167,6 +145,7 @@
       .sticker-icon-img { width: 64px; }
     }
 
+    /* Winamp WEEKLY PICKS Deck (Crimson / Vermilion Red Default) */
     .fut-deck {
       position: fixed;
       top: 16px;
@@ -174,13 +153,13 @@
       bottom: auto;
       width: 446px;
       max-width: calc(100vw - 156px);
-      background: linear-gradient(180deg, #162917 0%, #0b140c 58%, #060b07 100%);
-      border: 1px solid #48d64c;
-      outline: 1px solid rgba(116, 255, 122, 0.28);
+      background: linear-gradient(180deg, #2b1012 0%, #160809 58%, #0b0405 100%);
+      border: 1px solid #e03e2d;
+      outline: 1px solid rgba(255, 88, 66, 0.28);
       border-radius: 10px 2px 10px 2px;
-      box-shadow: inset 0 1px 0 rgba(168,255,172,0.22), 4px 7px 20px rgba(0,0,0,0.85);
+      box-shadow: inset 0 1px 0 rgba(255, 165, 152, 0.22), 4px 7px 20px rgba(0,0,0,0.85);
       padding: 7px 9px 8px;
-      color: #c8ffcb;
+      color: #ffd7d2;
       font-family: "Courier New", monospace;
       z-index: 900;
       cursor: default;
@@ -196,20 +175,20 @@
     }
     .fut-top {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      padding: 0 2px 5px; border-bottom: 1px solid rgba(92, 224, 98, 0.28); margin-bottom: 6px;
+      padding: 0 2px 5px; border-bottom: 1px solid rgba(224, 62, 45, 0.32); margin-bottom: 6px;
     }
-    .fut-brand { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: 2px; color: #eaffeb; font-weight: bold; }
-    .fut-led { width: 6px; height: 6px; border-radius: 50%; background: #2d5c30; }
-    .fut-deck.playing .fut-led { background: #5aff64; box-shadow: 0 0 8px #5aff64; }
-    .fut-status { font-size: 9px; letter-spacing: 1.4px; color: #72ba76; }
-    .fut-deck.playing .fut-status { color: #5aff64; }
+    .fut-brand { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: 2px; color: #fff1ef; font-weight: bold; }
+    .fut-led { width: 6px; height: 6px; border-radius: 50%; background: #6b1d16; }
+    .fut-deck.playing .fut-led { background: #ff472e; box-shadow: 0 0 8px #ff472e; }
+    .fut-status { font-size: 9px; letter-spacing: 1.4px; color: #d4867c; }
+    .fut-deck.playing .fut-status { color: #ff5b42; }
 
     .fut-shell { display: grid; grid-template-columns: 50px 1fr 104px; gap: 7px; align-items: stretch; }
     @media (max-width: 520px) { .fut-shell { grid-template-columns: 46px 1fr; } .fut-pod { grid-column: 1 / -1; } }
 
     .fut-cover {
       width: 50px; height: 50px;
-      background: #050906; border: 1px solid #358c39; border-radius: 50%;
+      background: #0c0405; border: 1px solid #c93424; border-radius: 50%;
       overflow: hidden; flex-shrink: 0;
     }
     .fut-cover img {
@@ -221,44 +200,45 @@
     .fut-deck.playing .fut-cover img { animation-play-state: running; }
 
     .fut-screen {
-      background: linear-gradient(180deg, #050b06 0%, #09150b 100%);
-      border: 1px solid #2b6e2e; border-radius: 5px 1px 5px 1px;
+      background: linear-gradient(180deg, #100506 0%, #1f0a0c 100%);
+      border: 1px solid #8f2419; border-radius: 5px 1px 5px 1px;
       padding: 5px 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
       min-width: 0;
     }
     .fut-readout { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .fut-track { font-size: 10px; color: #eaffeb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fut-time { font-size: 10px; color: #5aff64; flex-shrink: 0; }
+    .fut-track { font-size: 10px; color: #fff1ef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fut-time { font-size: 10px; color: #ff5b42; flex-shrink: 0; }
     .fut-scope { display: flex; align-items: flex-end; gap: 2px; height: 15px; }
-    .fut-scope i { flex: 1; display: block; height: 3px; background: linear-gradient(to top, #1f7a25 0%, #5aff64 100%); opacity: 0.55; transition: height 0.14s ease; }
+    .fut-scope i { flex: 1; display: block; height: 3px; background: linear-gradient(to top, #8c1d13 0%, #ff472e 100%); opacity: 0.55; transition: height 0.14s ease; }
     .fut-deck.playing .fut-scope i { opacity: 1; animation: futScope 0.58s infinite alternate ease-in-out; }
     .fut-deck.playing .fut-scope i:nth-child(2n) { animation-delay: 0.14s; }
     .fut-deck.playing .fut-scope i:nth-child(3n) { animation-delay: 0.28s; }
     @keyframes futScope { 0% { height: 2px; } 50% { height: 15px; } 100% { height: 5px; } }
 
     .fut-pod {
-      background: linear-gradient(180deg, #1d3b1f 0%, #0f1f10 100%);
-      border: 1px solid #3c8f40; border-radius: 2px 8px 2px 8px;
+      background: linear-gradient(180deg, #3d1417 0%, #1d090b 100%);
+      border: 1px solid #c93424; border-radius: 2px 8px 2px 8px;
       padding: 5px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
     }
     .fut-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
     .fut-btn {
-      background: linear-gradient(180deg, #274f29 0%, #132614 100%);
-      border: 1px solid #48a34c; border-radius: 2px; color: #dcffde;
+      background: linear-gradient(180deg, #541b20 0%, #240c0e 100%);
+      border: 1px solid #d93c2b; border-radius: 2px; color: #ffe5e2;
       font-family: "Courier New", monospace; font-size: 9px; padding: 2px 0; cursor: pointer;
     }
-    .fut-btn:hover { border-color: #7cff82; color: #7cff82; }
-    .fut-vol { width: 100%; accent-color: #5aff64; height: 3px; cursor: pointer; }
+    .fut-btn:hover { border-color: #ff7a66; color: #fff; }
+    .fut-vol { width: 100%; accent-color: #ff472e; height: 3px; cursor: pointer; }
 
     .fut-list {
-      margin-top: 6px; background: #050906; border: 1px solid #224d24; border-radius: 4px;
+      margin-top: 6px; background: #0c0405; border: 1px solid #6b1d16; border-radius: 4px;
       padding: 3px; max-height: 76px; overflow-y: auto; display: flex; flex-direction: column; gap: 1px;
     }
-    .fut-row { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #74b577; padding: 2px 5px; cursor: pointer; }
-    .fut-row:hover { background: #102412; color: #eaffeb; }
-    .fut-row.active { background: #173b1a; color: #5aff64; }
+    .fut-row { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #c77b72; padding: 2px 5px; cursor: pointer; }
+    .fut-row:hover { background: #260d10; color: #fff1ef; }
+    .fut-row.active { background: #421317; color: #ff6952; }
     .fut-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+    /* SoundCloud Orange Skin Mode */
     .sc-bar {
       display: none;
       align-items: center;
@@ -1000,16 +980,6 @@
       } catch {}
     };
 
-    const speakNineToFive = () => {
-      try {
-        if (!("speechSynthesis" in window)) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance("who the fuck wants a 9 to 5?");
-        utter.pitch = 0.72; utter.rate = 0.96; utter.volume = 1;
-        window.speechSynthesis.speak(utter);
-      } catch {}
-    };
-
     const playNinjaVideoOverlay = (rect) =>
       new Promise((resolve) => {
         const vid = document.createElement("video");
@@ -1052,20 +1022,8 @@
       if (!rect.width || !rect.height) return;
 
       playSwordSliceSfx();
-      speakNineToFive();
-
-      const callout = document.createElement("div");
-      callout.className = "jack-callout";
-      callout.textContent = "WHO THE FUCK WANTS A 9 TO 5?";
-      callout.style.left = `${rect.left + rect.width * 0.5}px`;
-      callout.style.top = `${Math.max(24, rect.top + 28)}px`;
-      document.body.appendChild(callout);
-      setTimeout(() => { callout.remove(); }, 1100);
-
-      // Play ninja-slash.mp4 if present, then fall through cleanly
       await playNinjaVideoOverlay(rect);
 
-      // Canvas ink slash fallback/finisher (always sits above iframes)
       const cvs = document.createElement("canvas");
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       cvs.width = Math.round(window.innerWidth * dpr);
