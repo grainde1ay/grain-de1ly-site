@@ -125,6 +125,17 @@
       text-shadow: 1px 1px 2px #000;
       pointer-events: none;
     }
+    .saver-status {
+      position: absolute;
+      right: 6px;
+      bottom: 4px;
+      font-family: "Courier New", monospace;
+      font-size: 8px;
+      color: #ff9900;
+      background: rgba(0, 0, 0, 0.72);
+      padding: 1px 4px;
+      pointer-events: none;
+    }
 
     @media (max-width: 720px) {
       .saver-box { width: 156px; }
@@ -721,6 +732,7 @@
             <button class="btn" type="button" id="saverMuteBtn">Unmute All</button>
             <button class="btn" type="button" id="saverResetBtn">Reset Boxes</button>
           </div>
+          <div class="status-note" id="saverStatus"></div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
@@ -1300,6 +1312,7 @@
     const saverPauseBtn = document.getElementById("saverPauseBtn");
     const saverMuteBtn = document.getElementById("saverMuteBtn");
     const saverResetBtn = document.getElementById("saverResetBtn");
+    const saverStatus = document.getElementById("saverStatus");
 
     let saverEnabled = false;
     let saverPaused = false;
@@ -1318,28 +1331,52 @@
           <video muted loop playsinline preload="none"></video>
           <div class="saver-scanlines"></div>
           <div class="saver-stamp">${clip.stamp}</div>
+          <div class="saver-status">IDLE</div>
         </div>
       `;
       saverLayer.appendChild(el);
 
       const video = el.querySelector("video");
+      const statusBadge = el.querySelector(".saver-status");
       let srcIdx = 0;
       let loaded = false;
 
-      const ensureLoaded = () => {
-        if (loaded) return;
-        loaded = true;
-        video.src = clip.sources[srcIdx];
+      const setSourceAndPlay = (idx) => {
+        srcIdx = idx;
+        const url = clip.sources[srcIdx];
+        video.preload = "auto";
+        video.src = url;
+        video.muted = saverMuted;
+        statusBadge.textContent = `LOAD ${url}`;
         video.load();
-        video.play().catch(() => {});
+        video.play().then(() => {
+          statusBadge.textContent = "PLAY";
+        }).catch(() => {});
       };
 
-      video.addEventListener("error", () => {
-        srcIdx += 1;
-        if (srcIdx < clip.sources.length) {
-          video.src = clip.sources[srcIdx];
-          video.load();
+      const ensureLoaded = () => {
+        if (loaded) {
+          video.muted = saverMuted;
           video.play().catch(() => {});
+          return;
+        }
+        loaded = true;
+        setSourceAndPlay(0);
+      };
+
+      video.addEventListener("loadeddata", () => {
+        statusBadge.textContent = "READY";
+      });
+      video.addEventListener("error", () => {
+        if (srcIdx + 1 < clip.sources.length) {
+          setSourceAndPlay(srcIdx + 1);
+        } else {
+          const code = video.error ? video.error.code : "?";
+          statusBadge.textContent = `ERR ${code}`;
+          const failed = saverBoxes.filter((item) => item.video.error).length;
+          if (failed > 0 && saverStatus) {
+            saverStatus.textContent = `${failed}/${saverBoxes.length} clips missing or unsupported (check MP4 H.264 / Git LFS).`;
+          }
         }
       });
 
@@ -1424,10 +1461,10 @@
       saverLayer.classList.toggle("off", !saverEnabled);
       saverToggleBtn.textContent = `Screensaver: ${saverEnabled ? "ON" : "OFF"}`;
       if (saverEnabled) {
+        if (saverStatus) saverStatus.textContent = "Loading clips...";
         resetSaverBoxes();
-        saverBoxes.forEach((b, idx) => {
-          if (idx < 2) b.ensureLoaded();
-          else b.video.play().catch(() => {});
+        saverBoxes.forEach((b) => {
+          b.ensureLoaded();
         });
         if (!saverRaf) saverRaf = requestAnimationFrame(stepSaver);
       } else {
