@@ -14,7 +14,7 @@
       font-family: Tahoma, "Trebuchet MS", Verdana, sans-serif;
       font-size: 12px;
       color: #000;
-      padding: 20px 16px 265px;
+      padding: 20px 16px 64px;
       overflow-x: hidden;
     }
 
@@ -109,20 +109,21 @@
 
     .desktop { flex: 1; min-width: 0; position: relative; min-height: calc(100vh - 96px); }
     @media (max-width: 720px) {
-      body { padding-bottom: 330px; }
+      body { padding-bottom: 84px; }
       .desktop-layout { flex-direction: column; gap: 16px; }
       .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 8px; }
       .icon-btn, .icon-btn.sticker-icon { width: 88px; }
       .sticker-icon-img { width: 64px; }
     }
 
-    /* Winamp WEEKLY PICKS Deck (switches to Orange Mini SoundCloud in sc-mode) */
+    /* Winamp WEEKLY PICKS Deck pinned permanently at top-right */
     .fut-deck {
       position: fixed;
+      top: 16px;
       right: 16px;
-      bottom: 40px;
+      bottom: auto;
       width: 446px;
-      max-width: calc(100vw - 32px);
+      max-width: calc(100vw - 156px);
       background: linear-gradient(180deg, #162917 0%, #0b140c 58%, #060b07 100%);
       border: 1px solid #48d64c;
       outline: 1px solid rgba(116, 255, 122, 0.28);
@@ -131,12 +132,18 @@
       padding: 7px 9px 8px;
       color: #c8ffcb;
       font-family: "Courier New", monospace;
-      z-index: 250;
-      cursor: grab;
+      z-index: 900;
+      cursor: default;
       user-select: none;
-      touch-action: none;
     }
-    .fut-deck:active { cursor: grabbing; }
+    @media (max-width: 720px) {
+      .fut-deck {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 14px;
+      }
+    }
     .fut-top {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
       padding: 0 2px 5px; border-bottom: 1px solid rgba(92, 224, 98, 0.28); margin-bottom: 6px;
@@ -278,7 +285,7 @@
     .window.hidden { display: none; }
     .window.maximized {
       top: 8px !important; left: 8px !important; right: 8px !important; bottom: 40px !important;
-      width: auto !important; height: auto !important; transform: none !important; zoom: 1 !important; z-index: 500 !important;
+      width: auto !important; height: auto !important; transform: none !important; zoom: 1 !important; z-index: 860 !important;
     }
     .window.maximized .resume-frame { height: calc(100vh - 205px); }
     .resize-handle {
@@ -453,7 +460,6 @@
             <button class="btn" type="button" id="scRefreshWidgetBtn">Reload Live SC</button>
             <a class="btn" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer">Open SoundCloud ↗</a>
           </div>
-          <!-- Live SoundCloud Widget: automatically reflects edits made on soundcloud.com/inkalap -->
           <iframe
             class="sc-widget-frame"
             id="scWidgetFrame"
@@ -544,7 +550,7 @@
     </main>
   </div>
 
-  <!-- Winamp WEEKLY PICKS Deck (converts to Orange Mini SoundCloud on click) -->
+  <!-- Winamp WEEKLY PICKS Deck pinned permanently at top-right -->
   <section class="fut-deck" id="futDeck" aria-label="Weekly Picks">
     <div class="fut-top">
       <div class="fut-brand"><span class="fut-led"></span><span id="deckBrandLabel">WEEKLY PICKS</span></div>
@@ -767,7 +773,11 @@
     const startBtn = document.getElementById("startBtn");
     const startMenu = document.getElementById("startMenu");
 
-    const bringToFront = (win) => { topZ += 1; win.style.zIndex = topZ; document.querySelectorAll(".task-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden"))); };
+    const bringToFront = (win) => {
+      topZ = Math.min(topZ + 1, 850);
+      win.style.zIndex = topZ;
+      document.querySelectorAll(".task-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden")));
+    };
     const syncTaskbar = () => {
       taskButtons.innerHTML = "";
       windows.forEach((win) => {
@@ -868,7 +878,7 @@
       });
       const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
       closeBtn.addEventListener("click", (e) => { e.stopPropagation(); video.muted = true; el.classList.remove("is-audible"); el.style.display = "none"; });
-      bar.addEventListener("pointerdown", (e) => { if (e.target === closeBtn) return; topZ += 1; el.style.zIndex = topZ; box.dragging = true; movedDuringDrag = false; box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y; bar.setPointerCapture(e.pointerId); });
+      bar.addEventListener("pointerdown", (e) => { if (e.target === closeBtn) return; topZ = Math.min(topZ + 1, 850); el.style.zIndex = topZ; box.dragging = true; movedDuringDrag = false; box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y; bar.setPointerCapture(e.pointerId); });
       bar.addEventListener("pointermove", (e) => { if (box.dragging) { movedDuringDrag = true; box.x = e.clientX - box.offsetX; box.y = e.clientY - box.offsetY; } });
       bar.addEventListener("pointerup", () => { box.dragging = false; });
       return box;
@@ -929,7 +939,6 @@
       ]
     };
 
-    /* Optional auto-sync from ./sc-feed.json if present in the repo */
     fetch("./sc-feed.json", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((feed) => {
@@ -942,7 +951,7 @@
 
     const waPlaylistEl = document.getElementById("waPlaylist"), waNowTitle = document.getElementById("waNowTitle"), waTime = document.getElementById("waTime"), waVol = document.getElementById("waVol"), waState = document.getElementById("waState"), waCover = document.getElementById("waCover"), deckBrandLabel = document.getElementById("deckBrandLabel");
     waAudio.volume = parseFloat(waVol.value);
-    let deckMode = "picks"; // "picks" | "scTracks" | "scSets"
+    let deckMode = "picks";
     let waIdx = 0;
     waCover.addEventListener("error", () => { waCover.src = "kid-sticker.png"; });
 
@@ -989,7 +998,6 @@
       pauseWinamp();
       syncDeckChrome();
       renderWaPlaylist();
-      topZ += 1; futDeck.style.zIndex = topZ;
       startMenu.classList.remove("open");
       if (openStory) openWindow("win-sc-story");
       loadStoryTab(subMode === "scSets" ? "sets" : "tracks");
@@ -1012,7 +1020,7 @@
     syncDeckChrome();
     renderWaPlaylist();
 
-    /* Story Popup (live SC widget tab switching + localStorage drafts) */
+    /* Story Popup */
     const STORY_KEY = "grain_de1ly_sc_stories_v1";
     let activeStoryTab = "tracks";
     const storyTitleInput = document.getElementById("storyTitleInput");
@@ -1020,9 +1028,8 @@
     const storyStatus = document.getElementById("storyStatus");
 
     const loadStories = () => {
-      try {
-        return JSON.parse(localStorage.getItem(STORY_KEY) || "{}") || {};
-      } catch { return {}; }
+      try { return JSON.parse(localStorage.getItem(STORY_KEY) || "{}") || {}; }
+      catch { return {}; }
     };
     const saveStories = (obj) => {
       try { localStorage.setItem(STORY_KEY, JSON.stringify(obj)); return true; }
@@ -1071,21 +1078,9 @@
     });
     loadStoryTab("tracks");
 
-    /* Drag WEEKLY PICKS / SoundCloud deck anywhere */
-    let waDrag = false, waSX = 0, waSY = 0, waOX = 0, waOY = 0;
-    futDeck.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button, input, .fut-row, a")) return;
-      waDrag = true; topZ += 1; futDeck.style.zIndex = topZ;
-      waSX = e.clientX - waOX; waSY = e.clientY - waOY;
-      futDeck.setPointerCapture(e.pointerId);
-    });
-    futDeck.addEventListener("pointermove", (e) => {
-      if (!waDrag) return;
-      waOX = e.clientX - waSX; waOY = e.clientY - waSY;
-      futDeck.style.transform = `translate3d(${waOX}px, ${waOY}px, 0)`;
-    });
-    futDeck.addEventListener("pointerup", () => { waDrag = false; });
-    futDeck.addEventListener("pointercancel", () => { waDrag = false; });
+    /* Lock WEEKLY PICKS / SoundCloud deck permanently at top-right */
+    futDeck.style.transform = "none";
+    futDeck.style.cursor = "default";
   </script>
 </body>
 </html>
