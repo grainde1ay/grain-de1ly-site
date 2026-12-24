@@ -138,6 +138,11 @@
       to { transform: rotate(360deg); }
     }
 
+    @keyframes tileFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
     .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; }
     .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
     .icon-btn {
@@ -159,13 +164,50 @@
     }
 
     .desktop { flex: 1; min-width: 0; position: relative; min-height: calc(100vh - 96px); }
+
+    /* Floating Archive Tiles (DANCÆ & ALÉYA) */
+    .archive-wall {
+      margin-top: 470px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      padding-bottom: 24px;
+    }
     @media (max-width: 720px) {
       body { padding-bottom: 84px; }
       .desktop-layout { flex-direction: column; gap: 16px; }
       .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 8px; }
       .icon-btn, .icon-btn.sticker-icon { width: 88px; }
       .sticker-icon-img { width: 64px; }
+      .archive-wall { margin-top: 12px; grid-template-columns: 1fr 1fr; }
     }
+    .archive-tile {
+      background: linear-gradient(180deg, rgba(28, 12, 14, 0.92) 0%, rgba(12, 7, 9, 0.95) 100%);
+      border: 1px solid rgba(224, 62, 45, 0.7);
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: #fff1ef;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      animation: tileFloat 5.2s ease-in-out infinite;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .archive-tile:nth-child(2n) { animation-delay: -1.6s; border-color: rgba(255, 106, 0, 0.75); }
+    .archive-tile:nth-child(3n) { animation-delay: -3.1s; }
+    .archive-tile:hover { border-color: #ff7a66; transform: translateY(-4px) scale(1.015); }
+    .archive-tag {
+      display: inline-block;
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ff7a66;
+      margin-bottom: 4px;
+    }
+    .archive-tile.aleya .archive-tag { color: #ff9838; }
+    .archive-title { font-size: 13px; font-weight: bold; margin-bottom: 3px; }
+    .archive-meta { font-family: "Courier New", monospace; font-size: 10px; color: #d4a8a2; }
 
     /* Winamp WEEKLY PICKS Deck (Crimson / Vermilion Red Default) */
     .fut-deck {
@@ -261,78 +303,28 @@
     .fut-row.active { background: #421317; color: #ff6952; }
     .fut-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* SoundCloud Orange Skin Mode */
     .sc-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255, 136, 0, 0.35);
-      flex-wrap: wrap;
+      display: none; align-items: center; justify-content: space-between; gap: 6px;
+      margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 136, 0, 0.35); flex-wrap: wrap;
     }
     .fut-deck.sc-mode .sc-bar { display: flex; }
     .sc-tabs { display: inline-flex; gap: 4px; }
     .sc-chip {
-      background: #221105;
-      border: 1px solid #ff7700;
-      border-radius: 2px;
-      color: #ffd7b0;
-      font-family: "Courier New", monospace;
-      font-size: 9px;
-      padding: 2px 6px;
-      cursor: pointer;
-      text-decoration: none;
+      background: #221105; border: 1px solid #ff7700; border-radius: 2px; color: #ffd7b0;
+      font-family: "Courier New", monospace; font-size: 9px; padding: 2px 6px; cursor: pointer; text-decoration: none;
     }
     .sc-chip.active, .sc-chip:hover { background: #ff5500; color: #fff; }
-
-    .fut-deck.sc-mode {
-      background: linear-gradient(180deg, #331606 0%, #190b04 58%, #0d0602 100%);
-      border-color: #ff6a00;
-      outline-color: rgba(255, 136, 0, 0.35);
-      color: #ffe7cf;
-    }
-    .fut-deck.sc-mode .fut-top { border-bottom-color: rgba(255, 119, 0, 0.35); }
-    .fut-deck.sc-mode .fut-brand { color: #fff2e3; }
-    .fut-deck.sc-mode .fut-led { background: #6b2b08; }
-    .fut-deck.sc-mode.playing .fut-led { background: #ff6a00; box-shadow: 0 0 8px #ff6a00; }
-    .fut-deck.sc-mode .fut-status { color: #ffaa66; }
-    .fut-deck.sc-mode.playing .fut-status { color: #ff7700; }
-    .fut-deck.sc-mode .fut-cover { border-color: #ff6a00; }
-    .fut-deck.sc-mode .fut-screen { background: linear-gradient(180deg, #120702 0%, #1f0d04 100%); border-color: #9e4209; }
-    .fut-deck.sc-mode .fut-track { color: #fff2e3; }
-    .fut-deck.sc-mode .fut-time { color: #ff7700; }
-    .fut-deck.sc-mode .fut-meta { color: #d68b52; }
-    .fut-deck.sc-mode .fut-scope i { background: linear-gradient(to top, #9e3200 0%, #ff7700 100%); }
-    .fut-deck.sc-mode .fut-pod { background: linear-gradient(180deg, #4d2007 0%, #241005 100%); border-color: #ff6a00; }
-    .fut-deck.sc-mode .fut-btn { background: linear-gradient(180deg, #692c0a 0%, #291105 100%); border-color: #ff7700; color: #ffe7cf; }
-    .fut-deck.sc-mode .fut-btn:hover { border-color: #ffa259; color: #fff; }
-    .fut-deck.sc-mode .fut-vol { accent-color: #ff6a00; }
-    .fut-deck.sc-mode .fut-list { background: #100602; border-color: #7d3507; }
-    .fut-deck.sc-mode .fut-row { color: #d68b52; }
-    .fut-deck.sc-mode .fut-row:hover { background: #2b1205; color: #fff2e3; }
-    .fut-deck.sc-mode .fut-row.active { background: #4a1c05; color: #ff8826; }
+    .fut-deck.sc-mode { background: linear-gradient(180deg, #331606 0%, #190b04 58%, #0d0602 100%); border-color: #ff6a00; color: #ffe7cf; }
 
     .window {
-      position: fixed;
-      top: 54px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(760px, calc(100vw - 156px));
-      height: min(640px, calc(100vh - 110px));
+      position: fixed; top: 54px; left: 50%; transform: translateX(-50%);
+      width: min(760px, calc(100vw - 156px)); height: min(640px, calc(100vh - 110px));
       background: #ece9d8; border: 3px solid #0055ea; border-top: 0; border-radius: 8px 8px 0 0;
       box-shadow: 4px 8px 24px rgba(0,0,0,0.72); overflow: hidden; z-index: 20;
-      min-width: 280px; min-height: 180px;
-      display: flex; flex-direction: column;
-      transform-origin: top center;
+      min-width: 280px; min-height: 180px; display: flex; flex-direction: column; transform-origin: top center;
     }
     @media (max-width: 720px) {
-      .window {
-        top: 110px;
-        width: calc(100vw - 24px);
-        height: min(460px, calc(100vh - 230px));
-      }
+      .window { top: 110px; width: calc(100vw - 24px); height: min(460px, calc(100vh - 230px)); }
     }
     .window.hidden { display: none; }
     .window.maximized {
@@ -352,7 +344,6 @@
       display: flex; justify-content: space-between; align-items: center; cursor: grab; user-select: none;
       border-top: 1px solid #3c9bff; border-radius: 6px 6px 0 0; flex-shrink: 0;
     }
-
     .win-controls { display: flex; gap: 2px; }
     .ctrl {
       width: 21px; height: 21px; border: 1px solid #fff; border-radius: 3px;
@@ -372,9 +363,7 @@
     .body p { margin: 0 0 10px; }
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
     .kid-sticker-wrap { display: flex; justify-content: center; margin: 14px 0 18px; }
-    .kid-sticker-wrap::after { display: none !important; }
-    .kid-sticker,
-    .kid-sticker-wrap img {
+    .kid-sticker, .kid-sticker-wrap img {
       width: 100%; max-width: 240px; height: auto; display: block;
       border-radius: 0 !important; animation: none !important; transform: rotate(-3.5deg) !important;
       filter: drop-shadow(0 0 0 #fff) drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(3px 6px 8px rgba(0,0,0,0.35));
@@ -389,62 +378,17 @@
     }
     a.xp-link { color: #003399; text-decoration: underline; }
     .status-note { font-size: 11px; color: #333; margin-top: 8px; min-height: 15px; }
-
     .story-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .desc-plain {
-      font-size: 13px;
-      color: #111;
-      white-space: pre-wrap;
-      line-height: 1.55;
-      margin: 0 0 16px;
-    }
-    .comment-form {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .comment-input {
-      width: 100%;
-      padding: 6px 8px;
-      border: 1px solid #7f9db9;
-      background: #fff;
-      font-family: Tahoma, sans-serif;
-      font-size: 12px;
-    }
-    .comment-area {
-      width: 100%;
-      min-height: 90px;
-      padding: 8px 10px;
-      resize: vertical;
-      border: 1px solid #7f9db9;
-      background: #fff;
-      font-family: Tahoma, sans-serif;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    .comment-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .comment-item {
-      background: #fff;
-      border: 1px solid #aca899;
-      padding: 8px 10px;
-    }
-    .comment-meta {
-      font-size: 11px;
-      font-weight: bold;
-      color: #003c74;
-      margin-bottom: 3px;
-    }
-    .comment-body {
-      font-size: 12px;
-      color: #222;
-      white-space: pre-wrap;
-    }
+    .desc-plain { font-size: 13px; color: #111; white-space: pre-wrap; line-height: 1.55; margin: 0 0 16px; }
+    .archive-video { width: 100%; aspect-ratio: 16 / 9; background: #09090b; border: 1px solid #444; display: block; margin-bottom: 12px; }
+
+    .comment-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .comment-input, .comment-area { width: 100%; padding: 6px 8px; border: 1px solid #7f9db9; background: #fff; font-family: Tahoma, sans-serif; font-size: 12px; }
+    .comment-area { min-height: 90px; resize: vertical; line-height: 1.45; }
+    .comment-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .comment-item { background: #fff; border: 1px solid #aca899; padding: 8px 10px; }
+    .comment-meta { font-size: 11px; font-weight: bold; color: #003c74; margin-bottom: 3px; }
+    .comment-body { font-size: 12px; color: #222; white-space: pre-wrap; }
 
     .start-menu {
       position: fixed; left: 0; bottom: 32px; width: 240px; background: #ece9d8;
@@ -524,10 +468,6 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 3h13l6 6v20H7V3z" fill="#fff" stroke="#555" stroke-width="1.5"/><path d="M20 3v6h6" fill="#d9d9d9" stroke="#555" stroke-width="1.2"/><rect x="10" y="13" width="12" height="2" fill="#245edb"/><rect x="10" y="17" width="12" height="2" fill="#888"/></svg></span>
         <span>Resume.pdf</span>
       </button>
-      <button class="icon-btn" type="button" data-open="win-trash">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="8" y="8" width="16" height="19" rx="2" fill="#e8eaed" stroke="#444" stroke-width="1.5"/><path d="M6 6h20M13 4h6" stroke="#444" stroke-width="2" stroke-linecap="round"/><path d="M13 12v11M19 12v11" stroke="#777" stroke-width="1.5"/></svg></span>
-        <span>Recycle Bin</span>
-      </button>
       <a class="icon-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="#d91e2a" stroke="#7a0b12" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" fill="#fff" font-family="Arial Black, Tahoma, sans-serif" font-size="13" font-weight="900">RA</text></svg></span><span>Resident Advisor</span></a>
       <button class="icon-btn" id="scIconBtn" type="button" data-sc-trigger="true"><span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#ff5500" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span><span>SoundCloud</span></button>
       <a class="icon-btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="5" fill="#0a66c2" stroke="#004182" stroke-width="1.5"/><circle cx="9.5" cy="10" r="2.2" fill="#fff"/><rect x="7.5" y="13.5" width="4" height="11" fill="#fff"/><path d="M14.5 13.5h3.8v1.6c.8-1.1 2-1.9 3.8-1.9 3.1 0 4.4 2 4.4 5.2v6.1h-4v-5.4c0-1.5-.5-2.5-1.9-2.5-1.4 0-2.1 1-2.1 2.5v5.4h-4v-11z" fill="#fff"/></svg></span><span>LinkedIn</span></a>
@@ -566,23 +506,12 @@
             <button class="btn" type="button" id="scRefreshWidgetBtn">Reload Live SC</button>
             <a class="btn" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer">Open SoundCloud ↗</a>
           </div>
-          <iframe
-            class="sc-widget-frame"
-            id="scWidgetFrame"
-            allow="autoplay"
-            scrolling="no"
-            frameborder="no"
-            title="SoundCloud Live Player"
-            data-tracks-url="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/inkalap&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
-            data-sets-url="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/inkalap/sets&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
-          ></iframe>
+          <iframe class="sc-widget-frame" id="scWidgetFrame" allow="autoplay" scrolling="no" frameborder="no" title="SoundCloud Live Player" data-tracks-url="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/inkalap&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true" data-sets-url="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/inkalap/sets&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
           <div class="desc-plain" id="scDescriptionText"></div>
           <form class="comment-form" id="commentForm">
             <input class="comment-input" id="commentNameInput" type="text" placeholder="Your name (optional)" />
             <textarea class="comment-area" id="commentTextInput" placeholder="Leave a comment..."></textarea>
-            <div class="btn-row">
-              <button class="btn" type="submit">Leave a Comment</button>
-            </div>
+            <div class="btn-row"><button class="btn" type="submit">Leave a Comment</button></div>
           </form>
           <div class="status-note" id="commentStatus"></div>
           <div class="comment-list" id="commentList"></div>
@@ -591,25 +520,9 @@
       </section>
 
       <section class="window hidden" id="win-set" data-win data-title="YouTube Set" data-closed="true">
-        <div class="titlebar">
-          <span>YouTube Set</span>
-          <span class="win-controls">
-            <button class="ctrl" data-action="min" type="button">_</button>
-            <button class="ctrl" data-action="max" type="button">□</button>
-            <button class="ctrl close" data-action="close" type="button">×</button>
-          </span>
-        </div>
+        <div class="titlebar"><span>YouTube Set</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
-          <iframe
-            class="yt-frame"
-            id="ytSetFrame"
-            src="https://www.youtube.com/embed/4BZVL-kzD3s?rel=0"
-            data-yt-src="https://www.youtube.com/embed/4BZVL-kzD3s?rel=0"
-            title="Grain De1ay — Live Set (Of Horse Berlin)"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+          <iframe class="yt-frame" id="ytSetFrame" src="https://www.youtube.com/embed/4BZVL-kzD3s?rel=0" data-yt-src="https://www.youtube.com/embed/4BZVL-kzD3s?rel=0" title="Grain De1ay — Live Set (Of Horse Berlin)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           <p class="track-line"><strong>2h 17m · Hypnotic Techno Live Set</strong> (2026-03-21)</p>
           <div class="desc-plain">Grain De1ay live set recorded at Of Horse Berlin. Deep, driving hypnotic techno built on locked-in grooves, spatial depth, and room-focused pacing.</div>
           <div class="btn-row">
@@ -623,7 +536,7 @@
 
       <section class="window hidden" id="win-work" data-win data-title="My Work" data-closed="true">
         <div class="titlebar"><span>My Work</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="body"><ul><li>Multi-night Berlin productions &amp; spatial audio ops</li><li>Gallery &amp; exhibition coordination</li><li>Peak-time vinyl / lossless sets (03:00–04:00)</li></ul></div>
+        <div class="body"><ul><li>Multi-night Berlin productions &amp; spatial audio ops (DANCÆ)</li><li>Gallery, nightlife &amp; comms strategy (ARTCLUB × ALÉYA)</li><li>Peak-time vinyl / lossless sets (03:00–04:00)</li></ul></div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
@@ -674,22 +587,23 @@
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
-      <section class="window hidden" id="win-trash" data-win data-title="Recycle Bin" data-closed="true">
-        <div class="titlebar"><span>Recycle Bin — 9-to-5 Drafts</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+      <section class="window hidden" id="win-archive" data-win data-title="Archive_Detail.exe" data-closed="true">
+        <div class="titlebar"><span id="archiveWinTitle">Archive_Detail.exe</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
-          <p><strong>Archived / Rejected</strong></p>
-          <ul>
-            <li>corporate_synergy_deck_v4_FINAL.pptx</li>
-            <li>quarterly_kpi_alignment_notes.docx</li>
-            <li>mandatory_monday_standup_invite.ics</li>
-          </ul>
+          <video class="archive-video" id="archiveVideo" controls playsinline preload="metadata"></video>
+          <div class="status-note" id="archiveVideoNote"></div>
+          <p class="track-line" id="archiveMetaLine"></p>
+          <div class="desc-plain" id="archiveDescText"></div>
           <div class="btn-row">
-            <button class="btn" type="button" id="emptyBinBtn">Empty Recycle Bin</button>
+            <a class="btn" id="archiveSourceLink" href="https://www.dancaeberlin.com/" target="_blank" rel="noreferrer">Source Link ↗</a>
+            <a class="btn" id="archiveIgLink" href="https://www.instagram.com/dancaeberlin/" target="_blank" rel="noreferrer">Instagram ↗</a>
           </div>
-          <div class="status-note" id="trashStatus"></div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
+
+      <!-- Floating Tiles: DANCÆ Dance Shows + ARTCLUB × ALÉYA -->
+      <section class="archive-wall" id="archiveWall" aria-label="DANCÆ Dance Shows and ALÉYA Projects"></section>
     </main>
   </div>
 
@@ -698,23 +612,13 @@
       <div class="fut-brand"><span class="fut-led"></span><span id="deckBrandLabel">WEEKLY PICKS</span></div>
       <span class="fut-status" id="waState">STANDBY</span>
     </div>
-
     <div class="fut-shell">
-      <div class="fut-cover" title="Track cover">
-        <img id="waCover" src="kid-sticker.png" alt="Track cover" />
-      </div>
-
+      <div class="fut-cover" title="Track cover"><img id="waCover" src="kid-sticker.png" alt="Track cover" /></div>
       <div class="fut-screen">
-        <div class="fut-readout">
-          <span class="fut-track" id="waNowTitle">1. Grain De1ay — Wiesenstraße</span>
-          <span class="fut-time" id="waTime">00:00</span>
-        </div>
+        <div class="fut-readout"><span class="fut-track" id="waNowTitle">1. Grain De1ay — Wiesenstraße</span><span class="fut-time" id="waTime">00:00</span></div>
         <div class="fut-meta" id="waMeta">128 BPM · AIFF · BERLIN</div>
-        <div class="fut-scope" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
+        <div class="fut-scope" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-
       <div class="fut-pod">
         <div class="fut-btns">
           <button class="fut-btn" id="waPrev" type="button" title="Previous">|&lt;</button>
@@ -726,9 +630,7 @@
         <input class="fut-vol" id="waVol" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
       </div>
     </div>
-
     <div class="fut-list" id="waPlaylist"></div>
-
     <div class="sc-bar" id="scBar">
       <div class="sc-tabs">
         <button class="sc-chip active" id="scModeTracks" type="button">My Tracks</button>
@@ -754,7 +656,6 @@
       <button class="start-item" type="button" data-open="win-about">About Me</button>
       <button class="start-item" type="button" data-open="win-contact">XP Contact</button>
       <button class="start-item" type="button" data-open="win-resume">Resume.pdf</button>
-      <button class="start-item" type="button" data-open="win-trash">Recycle Bin</button>
       <button class="start-item" type="button" id="menuToggleSaver">Toggle Screensaver</button>
       <a class="start-item" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">Resident Advisor</a>
     </div>
@@ -762,10 +663,7 @@
   </nav>
 
   <footer class="taskbar">
-    <div class="taskbar-left">
-      <button class="start" id="startBtn" type="button">start</button>
-      <div class="task-buttons" id="taskButtons"></div>
-    </div>
+    <div class="taskbar-left"><button class="start" id="startBtn" type="button">start</button><div class="task-buttons" id="taskButtons"></div></div>
     <div class="tray">
       <span class="scale-controls" title="Resize all pop-ups">
         <button class="scale-btn" id="scaleDownBtn" type="button" aria-label="Decrease pop-up size">−</button>
@@ -773,9 +671,7 @@
         <button class="scale-btn" id="scaleUpBtn" type="button" aria-label="Increase pop-up size">+</button>
       </span>
       <button class="lang-toggle" id="langToggle" type="button">EN | DE</button>
-      <span id="audioState">AUDIO: OFF</span>
-      <span>BER</span>
-      <span id="clock">--:--</span>
+      <span id="audioState">AUDIO: OFF</span><span>BER</span><span id="clock">--:--</span>
     </div>
   </footer>
 
@@ -785,8 +681,57 @@
   <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
 
   <script>
-    // Optional: paste a Formspree endpoint URL to share visitor comments across devices.
     const FORMSPREE_ENDPOINT = "";
+    const ARCHIVE_PROJECTS = [
+      {
+        group: "dancae", label: "DANCÆ · DANCE SHOW", title: "Körperfabrik",
+        meta: "Kant-Garagen · Mar 2025", video: "gig1.MP4",
+        desc: "Techno-ballet production featuring AUSGANG Studio kinetic sculpture, Sven Marquardt & 10-artist gallery exhibition, and dancers from Deutsche Oper Berlin.",
+        sourceUrl: "https://www.dancaeberlin.com/", igUrl: "https://www.instagram.com/dancaeberlin/"
+      },
+      {
+        group: "dancae", label: "DANCÆ · DANCE SHOW", title: "Chasing Nothing",
+        meta: "Haus der Visionäre · Jul 2025", video: "gig2.MP4",
+        desc: "Three-act live dance, electronic score by John Carlsson, d&b audiotechnik Soundscape spatial audio, and Dominic Kießling life-size kinetic foil installation.",
+        sourceUrl: "https://www.dancaeberlin.com/events/chasing-nothing-2025-07-10-20-30", igUrl: "https://www.instagram.com/dancaeberlin/"
+      },
+      {
+        group: "dancae", label: "DANCÆ · DANCE SHOW", title: "Modalities of Me",
+        meta: "Monopol / 2026 Run · Prod. Asst.", video: "gig3.MOV",
+        desc: "Choreography & works with Ballet Sur_real and Tess Voelker, monumental Encor Studio installation, and credited production assistance by Abhimanyu Singh.",
+        sourceUrl: "https://www.universe.com/events/modalities-of-me-tickets-QM4JFS", igUrl: "https://www.instagram.com/dancaeberlin/"
+      },
+      {
+        group: "dancae", label: "DANCÆ · DANCE SHOW", title: "DANCÆ × Chlär",
+        meta: "Tempelhof Airport · Dec 2025", video: "gig4.MOV",
+        desc: "Site-specific dance and accompanying fine art exhibition paired with a live electronic set by Chlär and Deutsche Oper Berlin ensemble care.",
+        sourceUrl: "https://www.dancaeberlin.com/", igUrl: "https://www.instagram.com/dancaeberlin/"
+      },
+      {
+        group: "dancae", label: "DANCÆ · DANCE SHOW", title: "DANCÆ × Quantum",
+        meta: "Kraftwerk Berlin · Nov 2024", video: "ninja-slash.mp4",
+        desc: "Full-scale techno-ballet staging in Kraftwerk with live score by Marko Nastić and multi-zone spatial audience flow.",
+        sourceUrl: "https://www.dancaeberlin.com/", igUrl: "https://www.instagram.com/dancaeberlin/"
+      },
+      {
+        group: "aleya", label: "ARTCLUB × ALÉYA", title: "ARTCLUB × ALÉYA × SOS",
+        meta: "Marmorbar · Nov 6, 2025", video: "gig1.MP4",
+        desc: "Hybrid art and nightlife activation for ~400 guests featuring works by Frederik Anhalt, JONAH, Livia Krüger, Joline Sommer & Noël-David LeGrant Jr. with SOS Kollektiv.",
+        sourceUrl: "https://artclub.wtf/events/artclub-x-aleya-x-sos", igUrl: "https://artclub.wtf/events"
+      },
+      {
+        group: "aleya", label: "ARTCLUB × ALÉYA", title: "Control Is an Illusion Afterparty",
+        meta: "Le Jardin · Mar 7, 2026", video: "gig2.MP4",
+        desc: "Official afterparty for ~200 guests following the KÖNIG Telegraphenamt exhibition, built around ALÉYA community and communications formats.",
+        sourceUrl: "https://artclub.wtf/events/artclub-x-aleya-control-is-an-illusion-afterparty", igUrl: "https://artclub.wtf/events"
+      },
+      {
+        group: "aleya", label: "ARTCLUB × ALÉYA", title: "After the Show",
+        meta: "Studio IIII · Jul 17, 2026", video: "gig3.MOV",
+        desc: "Exhibition-linked late session and partner programming supporting Berlin Art Week / summer curatorial calendars.",
+        sourceUrl: "https://artclub.wtf/events", igUrl: "https://artclub.wtf/events"
+      }
+    ];
 
     const clockEl = document.getElementById("clock");
     const tick = () => { clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
@@ -811,8 +756,8 @@
     const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
     const I18N = {
-      en: { toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT", download: "Download PDF", ready: "Ready", labels: { "win-main": "Grain_De1ay.exe", "win-sc-story": "SoundCloud_Stories.txt", "win-set": "YouTube Set", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf", "win-trash": "Recycle Bin" } },
-      de: { toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER", download: "PDF herunterladen", ready: "Bereit", labels: { "win-main": "Grain_De1ay.exe", "win-sc-story": "SoundCloud_Storys.txt", "win-set": "YouTube-Set", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf", "win-trash": "Papierkorb" } }
+      en: { toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT", download: "Download PDF", ready: "Ready", labels: { "win-main": "Grain_De1ay.exe", "win-sc-story": "SoundCloud_Stories.txt", "win-set": "YouTube Set", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" } },
+      de: { toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER", download: "PDF herunterladen", ready: "Bereit", labels: { "win-main": "Grain_De1ay.exe", "win-sc-story": "SoundCloud_Storys.txt", "win-set": "YouTube-Set", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" } }
     };
     let currentLang = "en";
     const langToggle = document.getElementById("langToggle");
@@ -825,8 +770,7 @@
     const setKidCursor = (active) => document.body.classList.toggle("kid-cursor-active", Boolean(active && !isTouchDevice));
     const resizeBurstCanvas = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      burstCanvas.width = Math.round(window.innerWidth * dpr);
-      burstCanvas.height = Math.round(Math.max(1, window.innerHeight - 32) * dpr);
+      burstCanvas.width = Math.round(window.innerWidth * dpr); burstCanvas.height = Math.round(Math.max(1, window.innerHeight - 32) * dpr);
       burstCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     const clearBurst = () => {
@@ -861,8 +805,7 @@
         }
         if (alive > 0 && e < duration + 200) burstRaf = requestAnimationFrame(stepBurst); else clearBurst();
       };
-      burstRaf = requestAnimationFrame(stepBurst);
-      burstTimer = setTimeout(clearBurst, duration);
+      burstRaf = requestAnimationFrame(stepBurst); burstTimer = setTimeout(clearBurst, duration);
     };
 
     document.addEventListener("pointermove", (e) => { if (document.body.classList.contains("kid-cursor-active")) { kidCursor.style.left = `${e.clientX}px`; kidCursor.style.top = `${e.clientY}px`; } });
@@ -879,36 +822,25 @@
     const syncAboutAudio = () => {
       const isOpen = winAboutEl.dataset.closed !== "true" && !winAboutEl.classList.contains("hidden");
       setKidCursor(isOpen); if (!isOpen) clearBurst();
-      if (isOpen) {
-        pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track";
-        aboutAudio.play().then(() => { state.textContent = I18N[currentLang].audioAbout; }).catch(() => {});
-      } else { aboutAudio.pause(); aboutAudio.currentTime = 0; if (audio.paused && waAudio.paused) state.textContent = I18N[currentLang].audioOff; }
+      if (isOpen) { pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.play().then(() => { state.textContent = I18N[currentLang].audioAbout; }).catch(() => {}); }
+      else { aboutAudio.pause(); aboutAudio.currentTime = 0; if (audio.paused && waAudio.paused) state.textContent = I18N[currentLang].audioOff; }
     };
 
     const syncYoutubeSet = () => {
       if (!ytSetFrame || !winSetEl) return;
-      const isClosed = winSetEl.dataset.closed === "true";
-      const isHidden = winSetEl.classList.contains("hidden");
+      const isClosed = winSetEl.dataset.closed === "true", isHidden = winSetEl.classList.contains("hidden");
       if (!isClosed) {
-        if (!isHidden) {
-          pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); aboutAudio.currentTime = 0;
-          state.textContent = "AUDIO: YT";
-        }
+        if (!isHidden) { pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); aboutAudio.currentTime = 0; state.textContent = "AUDIO: YT"; }
         if (!ytSetFrame.src && ytSetFrame.dataset.ytSrc) ytSetFrame.src = ytSetFrame.dataset.ytSrc;
-      } else {
-        if (audio.paused && waAudio.paused && aboutAudio.paused) state.textContent = I18N[currentLang].audioOff;
-      }
+      } else if (audio.paused && waAudio.paused && aboutAudio.paused) state.textContent = I18N[currentLang].audioOff;
     };
 
     const syncScWidget = (tab = "tracks", forceReload = false) => {
       if (!scWidgetFrame) return;
       const targetUrl = tab === "sets" ? scWidgetFrame.dataset.setsUrl : scWidgetFrame.dataset.tracksUrl;
       const isOpen = winScStoryEl && winScStoryEl.dataset.closed !== "true" && !winScStoryEl.classList.contains("hidden");
-      if (isOpen) {
-        if (forceReload || scWidgetFrame.src !== targetUrl) scWidgetFrame.src = targetUrl;
-      } else {
-        scWidgetFrame.src = "";
-      }
+      if (isOpen) { if (forceReload || scWidgetFrame.src !== targetUrl) scWidgetFrame.src = targetUrl; }
+      else scWidgetFrame.src = "";
     };
 
     document.getElementById("copyEmailBtn").addEventListener("click", async () => {
@@ -916,35 +848,19 @@
       catch { document.getElementById("copyStatus").textContent = "manyuabhi1625@gmail.com"; }
     });
 
-    document.getElementById("emptyBinBtn").addEventListener("click", () => {
-      const list = document.querySelector("#win-trash ul");
-      if (list) list.innerHTML = "<li>Empty.</li>";
-      document.getElementById("trashStatus").textContent = "Cleared.";
-    });
-
     let topZ = 20;
     const windows = Array.from(document.querySelectorAll("[data-win]"));
-    const taskButtons = document.getElementById("taskButtons");
-    const startBtn = document.getElementById("startBtn");
-    const startMenu = document.getElementById("startMenu");
+    const taskButtons = document.getElementById("taskButtons"), startBtn = document.getElementById("startBtn"), startMenu = document.getElementById("startMenu");
 
-    const bringToFront = (win) => {
-      topZ = Math.min(topZ + 1, 850);
-      win.style.zIndex = topZ;
-      document.querySelectorAll(".task-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden")));
-    };
+    const bringToFront = (win) => { topZ = Math.min(topZ + 1, 850); win.style.zIndex = topZ; document.querySelectorAll(".task-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden"))); };
     const syncTaskbar = () => {
       taskButtons.innerHTML = "";
       windows.forEach((win) => {
         if (win.dataset.closed === "true") return;
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "task-btn" + (!win.classList.contains("hidden") ? " active" : "");
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "task-btn" + (!win.classList.contains("hidden") ? " active" : "");
         btn.dataset.target = win.id; btn.textContent = win.dataset.title;
         btn.addEventListener("click", () => {
-          const wasHidden = win.classList.contains("hidden");
-          win.classList.remove("hidden");
-          bringToFront(win);
-          syncTaskbar();
+          const wasHidden = win.classList.contains("hidden"); win.classList.remove("hidden"); bringToFront(win); syncTaskbar();
           if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); }
           if (win.id === "win-set") syncYoutubeSet();
           if (win.id === "win-sc-story") syncScWidget(activeScTab);
@@ -954,8 +870,8 @@
     };
 
     langToggle.addEventListener("click", () => {
-      currentLang = currentLang === "en" ? "de" : "en";
-      const t = I18N[currentLang]; langToggle.textContent = t.toggle; document.getElementById("resumeDownloadBtn").textContent = t.download; document.getElementById("resumeStatus").textContent = t.ready;
+      currentLang = currentLang === "en" ? "de" : "en"; const t = I18N[currentLang]; langToggle.textContent = t.toggle;
+      document.getElementById("resumeDownloadBtn").textContent = t.download; document.getElementById("resumeStatus").textContent = t.ready;
       Object.entries(t.labels).forEach(([id, text]) => {
         const win = document.getElementById(id); if (win) { win.dataset.title = text; const s = win.querySelector(".titlebar span"); if (s) s.textContent = text; }
         document.querySelectorAll(`[data-open="${id}"]`).forEach((btn) => { const s = btn.querySelector("span:last-child"); if (s) s.textContent = text; else if (btn.classList.contains("start-item")) btn.textContent = text; });
@@ -965,157 +881,75 @@
 
     const playSwordSliceSfx = () => {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        const bufferSize = Math.floor(ctx.sampleRate * 0.22);
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
+        const ctx = new AudioCtx(), now = ctx.currentTime, bufferSize = Math.floor(ctx.sampleRate * 0.22);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate), data = buffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.055));
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-        const filter = ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.setValueAtTime(3400, now);
-        filter.frequency.exponentialRampToValueAtTime(420, now + 0.2);
-        filter.Q.value = 1.8;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.45, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-        noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-        noise.start(now); noise.stop(now + 0.23);
-
-        const osc = ctx.createOscillator();
-        const oscGain = ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(1650, now);
-        osc.frequency.exponentialRampToValueAtTime(190, now + 0.16);
-        oscGain.gain.setValueAtTime(0.12, now);
-        oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-        osc.connect(oscGain); oscGain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.18);
+        const noise = ctx.createBufferSource(); noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.setValueAtTime(3400, now); filter.frequency.exponentialRampToValueAtTime(420, now + 0.2); filter.Q.value = 1.8;
+        const gain = ctx.createGain(); gain.gain.setValueAtTime(0.001, now); gain.gain.linearRampToValueAtTime(0.45, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination); noise.start(now); noise.stop(now + 0.23);
         setTimeout(() => ctx.close().catch(() => {}), 400);
       } catch {}
     };
 
-    const playNinjaVideoOverlay = (rect) =>
-      new Promise((resolve) => {
-        const vid = document.createElement("video");
-        vid.src = "ninja-slash.mp4";
-        vid.muted = true;
-        vid.playsInline = true;
-        vid.preload = "auto";
-        Object.assign(vid.style, {
-          position: "fixed",
-          left: `${rect.left}px`,
-          top: `${rect.top}px`,
-          width: `${rect.width}px`,
-          height: `${rect.height}px`,
-          objectFit: "cover",
-          pointerEvents: "none",
-          zIndex: "9999",
-          border: "3px solid #0b0b0b",
-          boxShadow: "0 0 28px rgba(255, 59, 31, 0.85)"
-        });
-        let finished = false;
-        const done = () => {
-          if (finished) return;
-          finished = true;
-          vid.remove();
-          resolve();
-        };
-        vid.addEventListener("ended", done, { once: true });
-        vid.addEventListener("error", done, { once: true });
-        document.body.appendChild(vid);
-        vid.play().catch(done);
-        setTimeout(done, 2400);
-      });
+    const playNinjaVideoOverlay = (rect) => new Promise((resolve) => {
+      const vid = document.createElement("video"); vid.src = "ninja-slash.mp4"; vid.muted = true; vid.playsInline = true; vid.preload = "auto";
+      Object.assign(vid.style, { position: "fixed", left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, objectFit: "cover", pointerEvents: "none", zIndex: "9999", border: "3px solid #0b0b0b", boxShadow: "0 0 28px rgba(255, 59, 31, 0.85)" });
+      let finished = false; const done = () => { if (finished) return; finished = true; vid.remove(); resolve(); };
+      vid.addEventListener("ended", done, { once: true }); vid.addEventListener("error", done, { once: true });
+      document.body.appendChild(vid); vid.play().catch(done); setTimeout(done, 2400);
+    });
 
     const playResumeTearClose = async (win) => {
-      const rect = win.getBoundingClientRect();
-      win.classList.add("hidden");
-      win.classList.remove("maximized");
-      win.dataset.closed = "true";
-      syncTaskbar();
+      const rect = win.getBoundingClientRect(); win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true"; syncTaskbar();
       if (!rect.width || !rect.height) return;
-
       playSwordSliceSfx();
-
-      const callout = document.createElement("div");
-      callout.className = "jack-callout";
-      callout.textContent = "WHO THE FUCK WANTS A 9 TO 5?";
-      callout.style.left = `${rect.left + rect.width * 0.5}px`;
-      callout.style.top = `${Math.max(24, rect.top + 28)}px`;
-      document.body.appendChild(callout);
-      setTimeout(() => { callout.remove(); }, 1000);
-
+      const callout = document.createElement("div"); callout.className = "jack-callout"; callout.textContent = "WHO THE FUCK WANTS A 9 TO 5?";
+      callout.style.left = `${rect.left + rect.width * 0.5}px`; callout.style.top = `${Math.max(24, rect.top + 28)}px`;
+      document.body.appendChild(callout); setTimeout(() => { callout.remove(); }, 1000);
       await playNinjaVideoOverlay(rect);
-
-      const cvs = document.createElement("canvas");
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cvs.width = Math.round(window.innerWidth * dpr);
-      cvs.height = Math.round(window.innerHeight * dpr);
-      Object.assign(cvs.style, {
-        position: "fixed", inset: "0", width: "100vw", height: "100vh",
-        pointerEvents: "none", zIndex: "9998"
-      });
-      const ctx = cvs.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      document.body.appendChild(cvs);
-
-      const cx = rect.left + rect.width * 0.5;
-      const cy = rect.top + rect.height * 0.5;
-      const start = performance.now();
-      const drawSlash = (now) => {
-        const p = Math.min(1, (now - start) / 420);
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(-0.42);
-        const len = (rect.width + 220) * Math.min(1, p * 1.6);
-        const alpha = p < 0.25 ? p * 4 : Math.max(0, 1 - (p - 0.25) / 0.75);
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = "#ff3b1f";
-        ctx.fillRect(-len / 2, -9, len, 18);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(-len / 2, -3, len, 6);
-        ctx.restore();
-        if (p < 1) requestAnimationFrame(drawSlash);
-        else cvs.remove();
-      };
-      requestAnimationFrame(drawSlash);
-
       const makeHalf = (side) => {
-        const half = document.createElement("div");
-        half.className = `resume-tear-half ${side}`;
-        half.style.left = `${rect.left}px`;
-        half.style.top = `${rect.top}px`;
-        half.style.width = `${rect.width}px`;
-        half.style.height = `${rect.height}px`;
-        half.innerHTML = `
-          <div class="titlebar"><span>Resume.pdf</span></div>
-          <div style="flex:1;background:#f7f5eb;padding:24px;font-family:'Courier New',monospace;color:#222;">
-            <strong>ABHIMANYU SINGH</strong><br/>CV / RESUME — SLICED
-          </div>`;
+        const half = document.createElement("div"); half.className = `resume-tear-half ${side}`;
+        half.style.left = `${rect.left}px`; half.style.top = `${rect.top}px`; half.style.width = `${rect.width}px`; half.style.height = `${rect.height}px`;
+        half.innerHTML = `<div class="titlebar"><span>Resume.pdf</span></div><div style="flex:1;background:#f7f5eb;padding:24px;font-family:'Courier New',monospace;color:#222;"><strong>ABHIMANYU SINGH</strong><br/>CV / RESUME — SLICED</div>`;
         return half;
       };
-
-      const leftHalf = makeHalf("left");
-      const rightHalf = makeHalf("right");
-      document.body.append(leftHalf, rightHalf);
+      const leftHalf = makeHalf("left"), rightHalf = makeHalf("right"); document.body.append(leftHalf, rightHalf);
       setTimeout(() => { leftHalf.remove(); rightHalf.remove(); }, 720);
     };
 
     const openWindow = (id) => {
       const win = document.getElementById(id); if (!win) return;
-      win.dataset.closed = "false"; win.classList.remove("hidden");
-      bringToFront(win); startMenu.classList.remove("open"); syncTaskbar();
+      win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open"); syncTaskbar();
       if (id === "win-about") syncAboutAudio();
       if (id === "win-set") syncYoutubeSet();
       if (id === "win-sc-story") syncScWidget(activeScTab);
     };
+
+    const archiveVideoEl = document.getElementById("archiveVideo");
+    const openArchiveTile = (item) => {
+      const win = document.getElementById("win-archive");
+      document.getElementById("archiveWinTitle").textContent = `${item.label} · ${item.title}`;
+      document.getElementById("archiveMetaLine").textContent = item.meta;
+      document.getElementById("archiveDescText").textContent = item.desc;
+      document.getElementById("archiveSourceLink").href = item.sourceUrl;
+      document.getElementById("archiveIgLink").href = item.igUrl;
+      document.getElementById("archiveVideoNote").textContent = `Clip source: ${item.video} (local repo fallback if external stream unavailable)`;
+      archiveVideoEl.src = item.video;
+      archiveVideoEl.load();
+      openWindow("win-archive");
+    };
+
+    const archiveWallEl = document.getElementById("archiveWall");
+    ARCHIVE_PROJECTS.forEach((item) => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = `archive-tile ${item.group}`;
+      tile.innerHTML = `<span class="archive-tag">${item.label}</span><div class="archive-title">${item.title}</div><div class="archive-meta">${item.meta}</div>`;
+      tile.addEventListener("click", () => openArchiveTile(item));
+      archiveWallEl.appendChild(tile);
+    });
 
     windows.forEach((win) => {
       const bar = win.querySelector(".titlebar");
@@ -1126,6 +960,7 @@
         else if (act === "max") { win.classList.toggle("maximized"); win.style.width = win.style.height = ""; bringToFront(win); }
         else if (act === "close") {
           if (win.id === "win-resume") { playResumeTearClose(win); return; }
+          if (win.id === "win-archive") { archiveVideoEl.pause(); archiveVideoEl.removeAttribute("src"); archiveVideoEl.load(); }
           win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true";
         }
         syncTaskbar();
@@ -1134,17 +969,8 @@
         if (win.id === "win-sc-story") syncScWidget(activeScTab);
       }));
       let sx, sy, ox = 0, oy = 0, drag = false;
-      bar.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth < 700) return;
-        drag = true;
-        sx = e.clientX - ox; sy = e.clientY - oy;
-        bar.setPointerCapture(e.pointerId); bringToFront(win);
-      });
-      bar.addEventListener("pointermove", (e) => {
-        if (!drag) return;
-        ox = e.clientX - sx; oy = e.clientY - sy;
-        win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`;
-      });
+      bar.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth < 700) return; drag = true; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); bringToFront(win); });
+      bar.addEventListener("pointermove", (e) => { if (!drag) return; ox = e.clientX - sx; oy = e.clientY - sy; win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`; });
       bar.addEventListener("pointerup", () => { drag = false; });
       const handle = win.querySelector("[data-resize]");
       if (handle) {
@@ -1178,25 +1004,20 @@
       const setSourceAndPlay = (idx) => { srcIdx = idx; video.preload = "auto"; video.src = clip.sources[srcIdx]; video.muted = saverMuted; statusBadge.textContent = `LOAD ${clip.sources[srcIdx]}`; video.load(); video.play().then(() => { statusBadge.textContent = video.muted ? "PLAY" : "PLAY (SND)"; }).catch(() => {}); };
       const ensureLoaded = () => { if (!loaded) { loaded = true; setSourceAndPlay(0); } else { video.muted = saverMuted; video.play().catch(() => {}); } };
       video.addEventListener("loadeddata", () => { statusBadge.textContent = video.muted ? "READY" : "PLAY (SND)"; });
-      video.addEventListener("error", () => { if (srcIdx + 1 < clip.sources.length) setSourceAndPlay(srcIdx + 1); else { statusBadge.textContent = `ERR ${video.error ? video.error.code : "?"}`; const failed = saverBoxes.filter((x) => x.video.error).length; if (failed && saverStatus) saverStatus.textContent = `${failed}/${saverBoxes.length} clips missing or unsupported.`; } });
+      video.addEventListener("error", () => { if (srcIdx + 1 < clip.sources.length) setSourceAndPlay(srcIdx + 1); else statusBadge.textContent = "ERR"; });
       el.addEventListener("pointerenter", () => { ensureLoaded(); });
       el.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
       el.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (e.target === closeBtn) return;
-        if (movedDuringDrag) { movedDuringDrag = false; return; }
+        e.stopPropagation(); if (e.target === closeBtn) return; if (movedDuringDrag) { movedDuringDrag = false; return; }
         saverEnabled = true; saverLayer.classList.remove("off"); saverToggleBtn.textContent = "Screensaver: ON";
         if (!saverRaf) saverRaf = requestAnimationFrame(stepSaver);
         const shouldUnmute = video.muted;
-        saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); const b = o.el.querySelector(".saver-status"); if (b && b.textContent.endsWith(" (SND)")) b.textContent = "PLAY"; });
+        saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); });
         if (shouldUnmute) {
           pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); aboutAudio.currentTime = 0;
-          saverMuted = false; video.muted = false; video.volume = 1; ensureLoaded();
-          video.play().catch(() => { statusBadge.textContent = "ERR PLAY"; });
-          el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; saverMuteBtn.textContent = "Mute All"; state.textContent = `AUDIO: ${clip.title}`;
-        } else {
-          saverMuted = true; video.muted = true; statusBadge.textContent = "PLAY"; saverMuteBtn.textContent = "Unmute All"; state.textContent = I18N[currentLang].audioOff;
-        }
+          saverMuted = false; video.muted = false; video.volume = 1; ensureLoaded(); video.play().catch(() => {});
+          el.classList.add("is-audible"); saverMuteBtn.textContent = "Mute All"; state.textContent = `AUDIO: ${clip.title}`;
+        } else { saverMuted = true; video.muted = true; saverMuteBtn.textContent = "Unmute All"; state.textContent = I18N[currentLang].audioOff; }
       });
       const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
       closeBtn.addEventListener("click", (e) => { e.stopPropagation(); video.muted = true; el.classList.remove("is-audible"); el.style.display = "none"; });
@@ -1228,21 +1049,7 @@
     saverPauseBtn.addEventListener("click", () => { saverPaused = !saverPaused; saverPauseBtn.textContent = saverPaused ? "Resume Bounce" : "Pause Bounce"; });
     saverMuteBtn.addEventListener("click", () => { saverMuted = !saverMuted; saverBoxes.forEach((b, i) => { const on = !saverMuted && i === 0; b.video.muted = !on; b.el.classList.toggle("is-audible", on); }); saverMuteBtn.textContent = saverMuted ? "Unmute All" : "Mute All"; });
     saverResetBtn.addEventListener("click", resetSaverBoxes);
-
-    const closeSaver = () => {
-      if (!saverEnabled) return;
-      saverEnabled = false; saverLayer.classList.add("off"); saverToggleBtn.textContent = "Screensaver: OFF";
-      saverBoxes.forEach((b) => { b.video.muted = true; b.video.pause(); b.el.classList.remove("is-audible"); });
-      cancelAnimationFrame(saverRaf); saverRaf = null;
-      if (audio.paused && waAudio.paused && aboutAudio.paused) state.textContent = I18N[currentLang].audioOff;
-    };
-    const openSaverDirect = () => { startMenu.classList.remove("open"); if (!saverEnabled) toggleSaver(); };
-    document.querySelectorAll('[data-open-clips="true"]').forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); openSaverDirect(); }));
-    document.addEventListener("pointerdown", (e) => {
-      if (!saverEnabled) return;
-      if (e.target.closest(".saver-box, .saver-layer, [data-open-clips='true'], #saverToggleBtn, #saverPauseBtn, #saverMuteBtn, #saverResetBtn, #menuToggleSaver")) return;
-      closeSaver();
-    });
+    document.querySelectorAll('[data-open-clips="true"]').forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.remove("open"); if (!saverEnabled) toggleSaver(); }));
 
     const scaleReadout = document.getElementById("scaleReadout");
     const applyPopupScale = () => {
@@ -1265,198 +1072,88 @@
       ],
       scTracks: [
         { title: "SC Track 1 — Don't waste your saliva on the soupbowl", src: "track.mp3", len: "04:12", cover: "kid-sticker.png", meta: "SC · MASTER · AIFF" },
-        { title: "SC Track 2 — Standing Eyes of the Stairs", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg", meta: "SC · ALBUM OPENER" },
-        { title: "SC Track 3 — Wedding Dub", src: "pick3.mp3", len: "06:18", cover: "cover-pick3.jpg", meta: "SC · DUB · WAV" }
+        { title: "SC Track 2 — Standing Eyes of the Stairs", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg", meta: "SC · ALBUM OPENER" }
       ],
       scSets: [
-        { title: "SC Set 1 — 03:00–04:00 Peak-Time Test", src: "pick4.mp3", len: "58:00", cover: "cover-pick4.jpg", meta: "FIBONACCI PACING · CDJ-3000" },
-        { title: "SC Set 2 — Kraftwerk / Spatial Sketch", src: "pick5.mp3", len: "46:20", cover: "cover-pick5.jpg", meta: "d&b SOUNDSCAPE · ARCHIVE" }
+        { title: "SC Set 1 — 03:00–04:00 Peak-Time Test", src: "pick4.mp3", len: "58:00", cover: "cover-pick4.jpg", meta: "FIBONACCI PACING · CDJ-3000" }
       ]
     };
-
-    fetch("./sc-feed.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((feed) => {
-      if (!feed) return;
-      if (Array.isArray(feed.tracks) && feed.tracks.length) DECK_SETS.scTracks = feed.tracks;
-      if (Array.isArray(feed.sets) && feed.sets.length) DECK_SETS.scSets = feed.sets;
-      if (deckMode !== "picks") { renderWaPlaylist(); syncDeckChrome(); }
-    }).catch(() => {});
 
     const waPlaylistEl = document.getElementById("waPlaylist"), waNowTitle = document.getElementById("waNowTitle"), waMeta = document.getElementById("waMeta"), waTime = document.getElementById("waTime"), waVol = document.getElementById("waVol"), waState = document.getElementById("waState"), waCover = document.getElementById("waCover"), deckBrandLabel = document.getElementById("deckBrandLabel");
     waAudio.volume = parseFloat(waVol.value);
     let deckMode = "picks", waIdx = 0;
-    waCover.addEventListener("error", () => { waCover.src = "kid-sticker.png"; });
-
     const currentDeckList = () => DECK_SETS[deckMode] || DECK_SETS.picks;
     const fmtTime = (s) => Number.isFinite(s) ? `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "00:00";
-    const syncCover = () => { const t = currentDeckList()[waIdx]; if (t) waCover.src = t.cover || "kid-sticker.png"; };
-
     const syncDeckChrome = () => {
-      const isSc = deckMode !== "picks";
-      futDeck.classList.toggle("sc-mode", isSc);
+      const isSc = deckMode !== "picks"; futDeck.classList.toggle("sc-mode", isSc);
       deckBrandLabel.textContent = !isSc ? "WEEKLY PICKS" : (deckMode === "scSets" ? "SOUNDCLOUD · SETS" : "SOUNDCLOUD · TRACKS");
       document.getElementById("scModeTracks").classList.toggle("active", deckMode === "scTracks");
       document.getElementById("scModeSets").classList.toggle("active", deckMode === "scSets");
-      const t = currentDeckList()[waIdx];
-      if (t) {
-        waNowTitle.textContent = t.title;
-        if (waMeta) waMeta.textContent = t.meta || "LOSSLESS · BERLIN";
-      }
-      syncCover();
+      const t = currentDeckList()[waIdx]; if (t) { waNowTitle.textContent = t.title; waMeta.textContent = t.meta || "LOSSLESS · BERLIN"; waCover.src = t.cover || "kid-sticker.png"; }
     };
-
     const renderWaPlaylist = () => {
-      const list = currentDeckList();
-      waPlaylistEl.innerHTML = "";
+      const list = currentDeckList(); waPlaylistEl.innerHTML = "";
       list.forEach((item, i) => {
         const row = document.createElement("div"); row.className = "fut-row" + (i === waIdx ? " active" : "");
         row.innerHTML = `<span>${item.title}</span><span>${item.len || ""}</span>`;
-        row.addEventListener("click", () => { waIdx = i; playWaTrack(true); });
-        waPlaylistEl.appendChild(row);
+        row.addEventListener("click", () => { waIdx = i; playWaTrack(true); }); waPlaylistEl.appendChild(row);
       });
     };
-
     const playWaTrack = (force = false) => {
-      const list = currentDeckList(); const t = list[waIdx]; if (!t) return;
+      const t = currentDeckList()[waIdx]; if (!t) return;
       if (force || !waAudio.src.endsWith(t.src)) waAudio.src = t.src;
       audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause();
-      saverMuted = true; saverMuteBtn.textContent = "Unmute All"; saverBoxes.forEach((b) => { b.video.muted = true; b.el.classList.remove("is-audible"); });
-      waNowTitle.textContent = t.title;
-      if (waMeta) waMeta.textContent = t.meta || "LOSSLESS · BERLIN";
-      syncCover(); renderWaPlaylist();
-      waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; state.textContent = deckMode === "picks" ? "AUDIO: PICKS" : "AUDIO: SC"; }).catch(() => { waState.textContent = `ERR ${t.src}`; futDeck.classList.remove("playing"); });
+      syncDeckChrome(); renderWaPlaylist();
+      waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; state.textContent = "AUDIO: PICKS"; }).catch(() => { waState.textContent = `ERR ${t.src}`; });
     };
-
-    const activateSoundCloudMode = (subMode = "scTracks", openStory = true) => {
-      deckMode = subMode; waIdx = 0; pauseWinamp(); syncDeckChrome(); renderWaPlaylist(); startMenu.classList.remove("open");
-      if (openStory) openWindow("win-sc-story");
-      loadScTab(subMode === "scSets" ? "sets" : "tracks");
-    };
-
+    const activateSoundCloudMode = (subMode = "scTracks", openStory = true) => { deckMode = subMode; waIdx = 0; pauseWinamp(); syncDeckChrome(); renderWaPlaylist(); startMenu.classList.remove("open"); if (openStory) openWindow("win-sc-story"); loadScTab(subMode === "scSets" ? "sets" : "tracks"); };
     document.querySelectorAll("[data-sc-trigger]").forEach((el) => el.addEventListener("click", () => activateSoundCloudMode("scTracks", true)));
     document.getElementById("scModeTracks").addEventListener("click", () => activateSoundCloudMode("scTracks", false));
     document.getElementById("scModeSets").addEventListener("click", () => activateSoundCloudMode("scSets", false));
     document.getElementById("scStoryBtn").addEventListener("click", () => { openWindow("win-sc-story"); loadScTab(deckMode === "scSets" ? "sets" : "tracks"); });
     document.getElementById("scBackGreenBtn").addEventListener("click", () => { deckMode = "picks"; waIdx = 0; pauseWinamp(); syncDeckChrome(); renderWaPlaylist(); });
-
     document.getElementById("waPlay").addEventListener("click", () => playWaTrack(false));
     document.getElementById("waPause").addEventListener("click", () => pauseWinamp());
-    document.getElementById("waStop").addEventListener("click", () => { waAudio.pause(); waAudio.currentTime = 0; waTime.textContent = "00:00"; futDeck.classList.remove("playing"); waState.textContent = "STOP"; state.textContent = I18N[currentLang].audioOff; });
-    document.getElementById("waPrev").addEventListener("click", () => { const list = currentDeckList(); waIdx = (waIdx - 1 + list.length) % list.length; playWaTrack(true); });
-    document.getElementById("waNext").addEventListener("click", () => { const list = currentDeckList(); waIdx = (waIdx + 1) % list.length; playWaTrack(true); });
+    document.getElementById("waStop").addEventListener("click", () => { waAudio.pause(); waAudio.currentTime = 0; waTime.textContent = "00:00"; futDeck.classList.remove("playing"); waState.textContent = "STOP"; });
+    document.getElementById("waPrev").addEventListener("click", () => { const l = currentDeckList(); waIdx = (waIdx - 1 + l.length) % l.length; playWaTrack(true); });
+    document.getElementById("waNext").addEventListener("click", () => { const l = currentDeckList(); waIdx = (waIdx + 1) % l.length; playWaTrack(true); });
     waVol.addEventListener("input", () => { waAudio.volume = parseFloat(waVol.value); });
     waAudio.addEventListener("timeupdate", () => { waTime.textContent = fmtTime(waAudio.currentTime); });
-    waAudio.addEventListener("ended", () => { const list = currentDeckList(); waIdx = (waIdx + 1) % list.length; playWaTrack(true); });
+    waAudio.addEventListener("ended", () => { const l = currentDeckList(); waIdx = (waIdx + 1) % l.length; playWaTrack(true); });
     syncDeckChrome(); renderWaPlaylist();
 
-    /* Plain Description + Visitor Comments */
     const COMMENTS_KEY = "grain_de1ay_sc_comments_v1";
     const SC_DESCRIPTIONS = {
-      tracks:
-`This is to the sacred dance floor, where there is no past and we don’t plan our future — all we have is now, and to be in “now” you have to lock in.
-
-To dissolve our boundaries until we are no longer a room full of individuals, but one living, breathing field of energy.
-
-When you lock in, you become one with the speakers and the collective bubble of energy. Opening a portal is a tough job, and sometimes we are not enough on our own. So we gather every weekend, when the thumping of our feet makes a unison with some big-ass speakers that ignite a certain frequency collectively.
-
-It’s a journey to go within — deeper and deeper, deeper, and I repeat, deeper. And when you go deeper, you find there is nothingness, and in that sea of nothingness you will find your real self: the real you without any filters.
-
-Then you’ll ask yourself: “Am I happy with who I am? Am I happy with the people around me? Do I have a life, or am I just living?” This one — don’t waste your saliva.`,
-      sets: "Deep, driving techno built on hypnotic rhythms, atmospheric depth, and intricate layering—no pre-written tracklists, one of one in the moment."
+      tracks: "Sacred dance floor notes, collective energy, and lossless test cuts.",
+      sets: "Deep, driving techno built on hypnotic rhythms, atmospheric depth, and intricate layering."
     };
-
     let activeScTab = "tracks";
-    const scDescriptionText = document.getElementById("scDescriptionText");
-    const commentForm = document.getElementById("commentForm");
-    const commentNameInput = document.getElementById("commentNameInput");
-    const commentTextInput = document.getElementById("commentTextInput");
-    const commentStatus = document.getElementById("commentStatus");
-    const commentList = document.getElementById("commentList");
-
-    const loadComments = () => {
-      try { return JSON.parse(localStorage.getItem(COMMENTS_KEY) || "{}") || {}; }
-      catch { return {}; }
-    };
-    const saveComments = (data) => {
-      try { localStorage.setItem(COMMENTS_KEY, JSON.stringify(data)); return true; }
-      catch { return false; }
-    };
-
+    const scDescriptionText = document.getElementById("scDescriptionText"), commentForm = document.getElementById("commentForm"), commentNameInput = document.getElementById("commentNameInput"), commentTextInput = document.getElementById("commentTextInput"), commentStatus = document.getElementById("commentStatus"), commentList = document.getElementById("commentList");
+    const loadComments = () => { try { return JSON.parse(localStorage.getItem(COMMENTS_KEY) || "{}") || {}; } catch { return {}; } };
+    const saveComments = (d) => { try { localStorage.setItem(COMMENTS_KEY, JSON.stringify(d)); return true; } catch { return false; } };
     const renderComments = (tab) => {
-      const data = loadComments();
-      const items = Array.isArray(data[tab]) ? data[tab] : [];
-      commentList.innerHTML = "";
-      if (!items.length) {
-        const empty = document.createElement("div");
-        empty.className = "status-note";
-        empty.textContent = "No comments yet.";
-        commentList.appendChild(empty);
-        return;
-      }
+      const items = Array.isArray(loadComments()[tab]) ? loadComments()[tab] : []; commentList.innerHTML = "";
+      if (!items.length) { commentList.innerHTML = '<div class="status-note">No comments yet.</div>'; return; }
       items.forEach((c) => {
-        const card = document.createElement("div");
-        card.className = "comment-item";
-        const meta = document.createElement("div");
-        meta.className = "comment-meta";
-        meta.textContent = `${c.name || "Anon"} · ${c.time || ""}`;
-        const body = document.createElement("div");
-        body.className = "comment-body";
-        body.textContent = c.text;
-        card.append(meta, body);
+        const card = document.createElement("div"); card.className = "comment-item";
+        card.innerHTML = `<div class="comment-meta">${c.name || "Anon"} · ${c.time || ""}</div><div class="comment-body">${c.text}</div>`;
         commentList.appendChild(card);
       });
     };
-
-    const loadScTab = (tab) => {
-      activeScTab = tab;
-      scDescriptionText.textContent = SC_DESCRIPTIONS[tab] || SC_DESCRIPTIONS.tracks;
-      document.getElementById("storyTabTracks").style.fontWeight = tab === "tracks" ? "bold" : "normal";
-      document.getElementById("storyTabSets").style.fontWeight = tab === "sets" ? "bold" : "normal";
-      renderComments(tab);
-      syncScWidget(tab);
-    };
-
+    const loadScTab = (tab) => { activeScTab = tab; scDescriptionText.textContent = SC_DESCRIPTIONS[tab] || SC_DESCRIPTIONS.tracks; renderComments(tab); syncScWidget(tab); };
     document.getElementById("storyTabTracks").addEventListener("click", () => loadScTab("tracks"));
     document.getElementById("storyTabSets").addEventListener("click", () => loadScTab("sets"));
-    document.getElementById("scRefreshWidgetBtn").addEventListener("click", () => {
-      syncScWidget(activeScTab, true);
-      commentStatus.textContent = "Reloaded live SoundCloud widget.";
-    });
-
+    document.getElementById("scRefreshWidgetBtn").addEventListener("click", () => { syncScWidget(activeScTab, true); commentStatus.textContent = "Reloaded live SoundCloud widget."; });
     commentForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = commentTextInput.value.trim();
-      if (!text) {
-        commentStatus.textContent = "Write a comment first.";
-        return;
-      }
-      const name = commentNameInput.value.trim() || "Anon";
-      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      const data = loadComments();
-      const list = Array.isArray(data[activeScTab]) ? data[activeScTab] : [];
-      list.unshift({ name, text, time });
-      data[activeScTab] = list;
-      const saved = saveComments(data);
-      commentTextInput.value = "";
-      renderComments(activeScTab);
-
-      if (FORMSPREE_ENDPOINT) {
-        try {
-          await fetch(FORMSPREE_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({ name, text, tab: activeScTab, time })
-          });
-          commentStatus.textContent = "Comment posted & sent.";
-          return;
-        } catch {}
-      }
+      e.preventDefault(); const text = commentTextInput.value.trim(); if (!text) { commentStatus.textContent = "Write a comment first."; return; }
+      const name = commentNameInput.value.trim() || "Anon", time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const data = loadComments(); const list = Array.isArray(data[activeScTab]) ? data[activeScTab] : [];
+      list.unshift({ name, text, time }); data[activeScTab] = list; const saved = saveComments(data);
+      commentTextInput.value = ""; renderComments(activeScTab);
+      if (FORMSPREE_ENDPOINT) { try { await fetch(FORMSPREE_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ name, text, tab: activeScTab, time }) }); commentStatus.textContent = "Comment posted & sent."; return; } catch {} }
       commentStatus.textContent = saved ? "Comment posted (saved in this browser)." : "Posted for this session.";
     });
-
     loadScTab("tracks");
-
-    futDeck.style.transform = "none";
-    futDeck.style.cursor = "default";
   </script>
 </body>
 </html>
