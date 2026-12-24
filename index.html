@@ -60,10 +60,16 @@
       height: auto;
       pointer-events: none;
       will-change: transform, opacity;
-      border: 2px solid #fff;
-      border-radius: 4px;
-      background: #fff;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      filter:
+        drop-shadow(0 0 0 #fff)
+        drop-shadow(2.5px 0 0 #fff)
+        drop-shadow(-2.5px 0 0 #fff)
+        drop-shadow(0 2.5px 0 #fff)
+        drop-shadow(0 -2.5px 0 #fff)
+        drop-shadow(1px 3px 4px rgba(0, 0, 0, 0.45));
     }
 
     .saver-layer {
@@ -839,6 +845,7 @@
     const kidCursor = document.getElementById("kidCursor");
     const winAboutEl = document.getElementById("win-about");
     const burstLayer = document.getElementById("burstLayer");
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
     const I18N = {
       en: {
@@ -883,7 +890,7 @@
     let activeParticles = [];
 
     const setKidCursor = (active) => {
-      document.body.classList.toggle("kid-cursor-active", active);
+      document.body.classList.toggle("kid-cursor-active", Boolean(active && !isTouchDevice));
     };
 
     const clearBurst = () => {
