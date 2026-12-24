@@ -133,11 +133,6 @@
 
     @media (max-width: 720px) { .saver-box { width: 156px; } }
 
-    @keyframes vinylSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
     .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; }
     .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
     .icon-btn {
@@ -167,150 +162,146 @@
       .sticker-icon-img { width: 64px; }
     }
 
-    /* Winamp WEEKLY PICKS Deck (Crimson / Vermilion Red Default) */
-    .fut-deck {
+    /* Interactive CDJ + Xone:96 Booth */
+    .booth-deck {
       position: fixed;
       top: 16px;
       right: 16px;
-      bottom: auto;
-      width: 446px;
-      max-width: calc(100vw - 156px);
-      background: linear-gradient(180deg, #2b1012 0%, #160809 58%, #0b0405 100%);
-      border: 1px solid #e03e2d;
-      outline: 1px solid rgba(255, 88, 66, 0.28);
-      border-radius: 10px 2px 10px 2px;
-      box-shadow: inset 0 1px 0 rgba(255, 165, 152, 0.22), 4px 7px 20px rgba(0,0,0,0.85);
-      padding: 7px 9px 8px;
-      color: #ffd7d2;
+      width: min(560px, calc(100vw - 156px));
+      background: linear-gradient(180deg, #1b1d21 0%, #0d0f12 100%);
+      border: 2px solid #3a3f47;
+      border-radius: 6px;
+      padding: 8px;
+      color: #e6eaef;
       font-family: "Courier New", monospace;
       z-index: 900;
-      cursor: default;
+      box-shadow: 4px 8px 24px rgba(0, 0, 0, 0.85);
       user-select: none;
     }
-    @media (max-width: 720px) {
-      .fut-deck {
-        position: static;
-        width: 100%;
-        max-width: 100%;
-        margin-bottom: 14px;
-      }
-    }
-    .fut-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      padding: 0 2px 5px; border-bottom: 1px solid rgba(224, 62, 45, 0.32); margin-bottom: 6px;
-    }
-    .fut-brand { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: 2px; color: #fff1ef; font-weight: bold; }
-    .fut-led { width: 6px; height: 6px; border-radius: 50%; background: #6b1d16; }
-    .fut-deck.playing .fut-led { background: #ff472e; box-shadow: 0 0 8px #ff472e; }
-    .fut-status { font-size: 9px; letter-spacing: 1.4px; color: #d4867c; }
-    .fut-deck.playing .fut-status { color: #ff5b42; }
-
-    .fut-shell { display: grid; grid-template-columns: 50px 1fr 104px; gap: 7px; align-items: stretch; }
-    @media (max-width: 520px) { .fut-shell { grid-template-columns: 46px 1fr; } .fut-pod { grid-column: 1 / -1; } }
-
-    .fut-cover {
-      width: 50px; height: 50px;
-      background: #0c0405; border: 1px solid #c93424; border-radius: 50%;
-      overflow: hidden; flex-shrink: 0;
-    }
-    .fut-cover img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      border-radius: 50%;
-      animation: vinylSpin 4.5s linear infinite;
-      animation-play-state: paused;
-    }
-    .fut-deck.playing .fut-cover img { animation-play-state: running; }
-
-    .fut-screen {
-      background: linear-gradient(180deg, #100506 0%, #1f0a0c 100%);
-      border: 1px solid #8f2419; border-radius: 5px 1px 5px 1px;
-      padding: 5px 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
-      min-width: 0;
-    }
-    .fut-readout { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .fut-track { font-size: 10px; color: #fff1ef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fut-time { font-size: 10px; color: #ff5b42; flex-shrink: 0; }
-    .fut-scope { display: flex; align-items: flex-end; gap: 2px; height: 15px; }
-    .fut-scope i { flex: 1; display: block; height: 3px; background: linear-gradient(to top, #8c1d13 0%, #ff472e 100%); opacity: 0.55; transition: height 0.14s ease; }
-    .fut-deck.playing .fut-scope i { opacity: 1; animation: futScope 0.58s infinite alternate ease-in-out; }
-    .fut-deck.playing .fut-scope i:nth-child(2n) { animation-delay: 0.14s; }
-    .fut-deck.playing .fut-scope i:nth-child(3n) { animation-delay: 0.28s; }
-    @keyframes futScope { 0% { height: 2px; } 50% { height: 15px; } 100% { height: 5px; } }
-
-    .fut-pod {
-      background: linear-gradient(180deg, #3d1417 0%, #1d090b 100%);
-      border: 1px solid #c93424; border-radius: 2px 8px 2px 8px;
-      padding: 5px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
-    }
-    .fut-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
-    .fut-btn {
-      background: linear-gradient(180deg, #541b20 0%, #240c0e 100%);
-      border: 1px solid #d93c2b; border-radius: 2px; color: #ffe5e2;
-      font-family: "Courier New", monospace; font-size: 9px; padding: 2px 0; cursor: pointer;
-    }
-    .fut-btn:hover { border-color: #ff7a66; color: #fff; }
-    .fut-vol { width: 100%; accent-color: #ff472e; height: 3px; cursor: pointer; }
-
-    .fut-list {
-      margin-top: 6px; background: #0c0405; border: 1px solid #6b1d16; border-radius: 4px;
-      padding: 3px; max-height: 76px; overflow-y: auto; display: flex; flex-direction: column; gap: 1px;
-    }
-    .fut-row { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #c77b72; padding: 2px 5px; cursor: pointer; }
-    .fut-row:hover { background: #260d10; color: #fff1ef; }
-    .fut-row.active { background: #421317; color: #ff6952; }
-    .fut-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* SoundCloud Orange Skin Mode */
-    .sc-bar {
-      display: none;
-      align-items: center;
+    .booth-top, .cdj-head, .xone-head {
+      display: flex;
       justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: #ff6952;
+      margin-bottom: 6px;
+    }
+    .booth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 8px;
+    }
+    .cdj-unit, .xone-unit {
+      background: #121519;
+      border: 1px solid #2b3038;
+      border-radius: 4px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cdj-select {
+      width: 100%;
+      background: #090b0e;
+      color: #e6eaef;
+      border: 1px solid #3a3f47;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      padding: 3px;
+    }
+    .jog-wheel {
+      height: 76px;
+      width: 76px;
+      border-radius: 50%;
+      margin: 2px auto;
+      background: radial-gradient(circle, #181b20 38%, #2d323b 68%, #101216 100%);
+      border: 2px solid #e03e2d;
+      color: #fff1ef;
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      cursor: grab;
+      transition: transform 0.05s linear;
+    }
+    .jog-wheel:active { cursor: grabbing; }
+    .cdj-transport {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .xone-channels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .xone-ch {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #0b0d10;
+      padding: 4px;
+      border: 1px solid #23272e;
+      font-size: 9px;
+    }
+    .xone-ch label, .booth-slider {
+      display: flex;
+      flex-direction: column;
+      font-size: 9px;
+      color: #aeb6c2;
+      gap: 2px;
+    }
+    .xone-ch input[type="range"], .booth-slider input[type="range"] {
+      width: 100%;
+      accent-color: #ff472e;
+      cursor: pointer;
+    }
+    .booth-btn {
+      background: #23272e;
+      color: #fff;
+      border: 1px solid #555c68;
+      border-radius: 2px;
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      padding: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .booth-btn.active, .booth-btn:hover {
+      background: #d93c2b;
+      border-color: #ff7a66;
+      color: #fff;
+    }
+    .booth-readout {
+      font-size: 9px;
+      color: #9aa3b0;
+      text-align: center;
+    }
+    .booth-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 6px;
       margin-top: 6px;
       padding-top: 6px;
-      border-top: 1px solid rgba(255, 136, 0, 0.35);
+      border-top: 1px solid #2b3038;
       flex-wrap: wrap;
     }
-    .fut-deck.sc-mode .sc-bar { display: flex; }
-    .sc-tabs { display: inline-flex; gap: 4px; }
-    .sc-chip {
-      background: #221105;
-      border: 1px solid #ff7700;
-      border-radius: 2px;
-      color: #ffd7b0;
-      font-family: "Courier New", monospace;
-      font-size: 9px;
-      padding: 2px 6px;
-      cursor: pointer;
-      text-decoration: none;
+    .booth-footer-group {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
     }
-    .sc-chip.active, .sc-chip:hover { background: #ff5500; color: #fff; }
-
-    .fut-deck.sc-mode {
-      background: linear-gradient(180deg, #331606 0%, #190b04 58%, #0d0602 100%);
-      border-color: #ff6a00;
-      outline-color: rgba(255, 136, 0, 0.35);
-      color: #ffe7cf;
+    @media (max-width: 720px) {
+      .booth-deck {
+        position: static;
+        width: 100%;
+        margin-bottom: 14px;
+      }
+      .booth-grid {
+        grid-template-columns: 1fr;
+      }
     }
-    .fut-deck.sc-mode .fut-top { border-bottom-color: rgba(255, 119, 0, 0.35); }
-    .fut-deck.sc-mode .fut-brand { color: #fff2e3; }
-    .fut-deck.sc-mode .fut-led { background: #6b2b08; }
-    .fut-deck.sc-mode.playing .fut-led { background: #ff6a00; box-shadow: 0 0 8px #ff6a00; }
-    .fut-deck.sc-mode .fut-status { color: #ffaa66; }
-    .fut-deck.sc-mode.playing .fut-status { color: #ff7700; }
-    .fut-deck.sc-mode .fut-cover { border-color: #ff6a00; }
-    .fut-deck.sc-mode .fut-screen { background: linear-gradient(180deg, #120702 0%, #1f0d04 100%); border-color: #9e4209; }
-    .fut-deck.sc-mode .fut-track { color: #fff2e3; }
-    .fut-deck.sc-mode .fut-time { color: #ff7700; }
-    .fut-deck.sc-mode .fut-scope i { background: linear-gradient(to top, #9e3200 0%, #ff7700 100%); }
-    .fut-deck.sc-mode .fut-pod { background: linear-gradient(180deg, #4d2007 0%, #241005 100%); border-color: #ff6a00; }
-    .fut-deck.sc-mode .fut-btn { background: linear-gradient(180deg, #692c0a 0%, #291105 100%); border-color: #ff7700; color: #ffe7cf; }
-    .fut-deck.sc-mode .fut-btn:hover { border-color: #ffa259; color: #fff; }
-    .fut-deck.sc-mode .fut-vol { accent-color: #ff6a00; }
-    .fut-deck.sc-mode .fut-list { background: #100602; border-color: #7d3507; }
-    .fut-deck.sc-mode .fut-row { color: #d68b52; }
-    .fut-deck.sc-mode .fut-row:hover { background: #2b1205; color: #fff2e3; }
-    .fut-deck.sc-mode .fut-row.active { background: #4a1c05; color: #ff8826; }
 
     .window {
       position: fixed;
@@ -522,6 +513,10 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 3h13l6 6v20H7V3z" fill="#fff" stroke="#555" stroke-width="1.5"/><path d="M20 3v6h6" fill="#d9d9d9" stroke="#555" stroke-width="1.2"/><rect x="10" y="13" width="12" height="2" fill="#245edb"/><rect x="10" y="17" width="12" height="2" fill="#888"/></svg></span>
         <span>Resume.pdf</span>
       </button>
+      <button class="icon-btn" type="button" data-open="win-trash">
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="8" y="8" width="16" height="19" rx="2" fill="#e8eaed" stroke="#444" stroke-width="1.5"/><path d="M6 6h20M13 4h6" stroke="#444" stroke-width="2" stroke-linecap="round"/><path d="M13 12v11M19 12v11" stroke="#777" stroke-width="1.5"/></svg></span>
+        <span>Recycle Bin</span>
+      </button>
       <a class="icon-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="#d91e2a" stroke="#7a0b12" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" fill="#fff" font-family="Arial Black, Tahoma, sans-serif" font-size="13" font-weight="900">RA</text></svg></span><span>Resident Advisor</span></a>
       <button class="icon-btn" id="scIconBtn" type="button" data-sc-trigger="true"><span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#ff5500" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span><span>SoundCloud</span></button>
       <a class="icon-btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="5" fill="#0a66c2" stroke="#004182" stroke-width="1.5"/><circle cx="9.5" cy="10" r="2.2" fill="#fff"/><rect x="7.5" y="13.5" width="4" height="11" fill="#fff"/><path d="M14.5 13.5h3.8v1.6c.8-1.1 2-1.9 3.8-1.9 3.1 0 4.4 2 4.4 5.2v6.1h-4v-5.4c0-1.5-.5-2.5-1.9-2.5-1.4 0-2.1 1-2.1 2.5v5.4h-4v-11z" fill="#fff"/></svg></span><span>LinkedIn</span></a>
@@ -534,9 +529,14 @@
           <p><strong>Berlin</strong> · Techno / Sound / Event Production</p>
           <p>Production, spatial audio, and club-ready lossless sets.</p>
           <p class="track-line"><strong>Now playing:</strong> Grain De1ay — Wiesenstraße</p>
+          <p class="track-line">
+            <strong>GRAIN DE1AY</strong> · RA: <a class="xp-link" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">ra.co/dj/grainde1ly</a> ·
+            SC: <a class="xp-link" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer">soundcloud.com/inkalap</a> ·
+            Booking: <a class="xp-link" href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a>
+          </p>
           <div class="btn-row">
             <button class="btn" id="musicBtn" type="button">Play track</button>
-            <button class="btn" type="button" data-sc-trigger="true">SoundCloud Deck</button>
+            <button class="btn" type="button" data-sc-trigger="true">SoundCloud &amp; Comments</button>
             <button class="btn" type="button" data-open="win-set">YouTube Set</button>
             <button class="btn" type="button" data-open-clips="true">Gig Clips</button>
             <button class="btn" type="button" data-open="win-contact">XP Contact</button>
@@ -662,53 +662,93 @@
         <div class="xp-statusbar" id="resumeStatus">Ready</div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
+
+      <section class="window hidden" id="win-trash" data-win data-title="Recycle Bin" data-closed="true">
+        <div class="titlebar"><span>Recycle Bin — 9-to-5 Drafts</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+        <div class="body">
+          <p><strong>Archived / Rejected</strong></p>
+          <ul>
+            <li>corporate_synergy_deck_v4_FINAL.pptx</li>
+            <li>quarterly_kpi_alignment_notes.docx</li>
+            <li>mandatory_monday_standup_invite.ics</li>
+          </ul>
+          <div class="btn-row">
+            <button class="btn" type="button" id="emptyBinBtn">Empty Recycle Bin</button>
+          </div>
+          <div class="status-note" id="trashStatus"></div>
+        </div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
+      </section>
     </main>
   </div>
 
-  <section class="fut-deck" id="futDeck" aria-label="Weekly Picks">
-    <div class="fut-top">
-      <div class="fut-brand"><span class="fut-led"></span><span id="deckBrandLabel">WEEKLY PICKS</span></div>
-      <span class="fut-status" id="waState">STANDBY</span>
+  <!-- Interactive CDJ + Xone:96 Booth -->
+  <section class="booth-deck" id="boothDeck" aria-label="CDJ + Xone:96 Booth">
+    <div class="booth-top">
+      <span>BOOTH · CDJ + XONE:96</span>
+      <span id="boothStatus">STANDBY</span>
     </div>
 
-    <div class="fut-shell">
-      <div class="fut-cover" title="Track cover">
-        <img id="waCover" src="kid-sticker.png" alt="Track cover" />
+    <div class="booth-grid">
+      <div class="cdj-unit" data-deck="A">
+        <div class="cdj-head"><span>DECK A</span><span id="bpmA">128</span></div>
+        <select class="cdj-select" id="trackA" aria-label="Deck A track"></select>
+        <button class="jog-wheel" id="jogA" type="button" aria-label="Deck A Jog Wheel">SCRATCH A</button>
+        <div class="cdj-transport">
+          <button class="booth-btn" id="playA" type="button">PLAY</button>
+          <button class="booth-btn" id="cueA" type="button">CUE</button>
+          <button class="booth-btn" id="setCueA" type="button">SET</button>
+        </div>
+        <label class="booth-slider">TEMPO <input id="tempoA" type="range" min="0.92" max="1.08" step="0.005" value="1" /></label>
+        <div class="booth-readout" id="timeA">00:00 · CUE 00:00</div>
       </div>
 
-      <div class="fut-screen">
-        <div class="fut-readout">
-          <span class="fut-track" id="waNowTitle">1. Grain De1ay — Wiesenstraße</span>
-          <span class="fut-time" id="waTime">00:00</span>
+      <div class="xone-unit">
+        <div class="xone-head"><span>XONE:96</span><span>VCF</span></div>
+        <div class="xone-channels">
+          <div class="xone-ch">
+            <span>CH 1 (A)</span>
+            <label>HI <input id="hiA" type="range" min="-18" max="6" step="0.5" value="0" /></label>
+            <label>MID <input id="midA" type="range" min="-18" max="6" step="0.5" value="0" /></label>
+            <label>LO <input id="loA" type="range" min="-18" max="6" step="0.5" value="0" /></label>
+            <label>FLT <input id="fltA" type="range" min="0" max="1" step="0.01" value="0.5" /></label>
+            <button class="booth-btn" id="pflA" type="button">PFL A</button>
+          </div>
+          <div class="xone-ch">
+            <span>CH 2 (B)</span>
+            <label>HI <input id="hiB" type="range" min="-18" max="6" step="0.5" value="0" /></label>
+            <label>MID <input id="midB" type="range" min="-18" max="6" step="0.5" value="0" /></label>
+            <label>LO <input id="loB" type="range" min="-18" max="6" step="0.5" value="0" /></label>
+            <label>FLT <input id="fltB" type="range" min="0" max="1" step="0.01" value="0.5" /></label>
+            <button class="booth-btn" id="pflB" type="button">PFL B</button>
+          </div>
         </div>
-        <div class="fut-scope" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
+        <label class="booth-slider">X-FADER <input id="xfader" type="range" min="0" max="1" step="0.01" value="0.5" /></label>
       </div>
 
-      <div class="fut-pod">
-        <div class="fut-btns">
-          <button class="fut-btn" id="waPrev" type="button" title="Previous">|&lt;</button>
-          <button class="fut-btn" id="waPlay" type="button" title="Play">&gt;</button>
-          <button class="fut-btn" id="waPause" type="button" title="Pause">||</button>
-          <button class="fut-btn" id="waStop" type="button" title="Stop">[]</button>
-          <button class="fut-btn" id="waNext" type="button" title="Next">&gt;|</button>
+      <div class="cdj-unit" data-deck="B">
+        <div class="cdj-head"><span>DECK B</span><span id="bpmB">132</span></div>
+        <select class="cdj-select" id="trackB" aria-label="Deck B track"></select>
+        <button class="jog-wheel" id="jogB" type="button" aria-label="Deck B Jog Wheel">SCRATCH B</button>
+        <div class="cdj-transport">
+          <button class="booth-btn" id="playB" type="button">PLAY</button>
+          <button class="booth-btn" id="cueB" type="button">CUE</button>
+          <button class="booth-btn" id="setCueB" type="button">SET</button>
         </div>
-        <input class="fut-vol" id="waVol" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
+        <label class="booth-slider">TEMPO <input id="tempoB" type="range" min="0.92" max="1.08" step="0.005" value="1" /></label>
+        <div class="booth-readout" id="timeB">00:00 · CUE 00:00</div>
       </div>
     </div>
 
-    <div class="fut-list" id="waPlaylist"></div>
-
-    <div class="sc-bar" id="scBar">
-      <div class="sc-tabs">
-        <button class="sc-chip active" id="scModeTracks" type="button">My Tracks</button>
-        <button class="sc-chip" id="scModeSets" type="button">My Sets</button>
-        <button class="sc-chip" id="scStoryBtn" type="button">Live SC &amp; Comments</button>
+    <div class="booth-footer">
+      <div class="booth-footer-group">
+        <button class="booth-btn" id="boothStopAll" type="button">STOP ALL</button>
+        <button class="booth-btn" id="boothResetEq" type="button">FLAT EQ</button>
+        <button class="booth-btn" id="scStoryBtn" type="button">SC &amp; COMMENTS</button>
       </div>
-      <div class="sc-tabs">
-        <a class="sc-chip" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer">SC Link ↗</a>
-        <button class="sc-chip" id="scBackGreenBtn" type="button">XP Deck</button>
+      <div class="booth-footer-group">
+        <a class="booth-btn" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer">SC ↗</a>
+        <a class="booth-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">RA ↗</a>
       </div>
     </div>
   </section>
@@ -717,14 +757,14 @@
     <div class="start-header">Grain De1ay</div>
     <div class="start-items">
       <button class="start-item" type="button" data-open="win-main">Grain_De1ay.exe</button>
-      <button class="start-item" type="button" data-sc-trigger="true">SoundCloud (Orange Deck)</button>
-      <button class="start-item" type="button" data-open="win-sc-story">SoundCloud_Stories.txt</button>
+      <button class="start-item" type="button" data-sc-trigger="true">SoundCloud &amp; Comments</button>
       <button class="start-item" type="button" data-open="win-set">YouTube Set</button>
       <button class="start-item" type="button" data-open="win-work">My Work</button>
       <button class="start-item" type="button" data-open-clips="true">Gig Clips (Floating)</button>
       <button class="start-item" type="button" data-open="win-about">About Me</button>
       <button class="start-item" type="button" data-open="win-contact">XP Contact</button>
       <button class="start-item" type="button" data-open="win-resume">Resume.pdf</button>
+      <button class="start-item" type="button" data-open="win-trash">Recycle Bin</button>
       <button class="start-item" type="button" id="menuToggleSaver">Toggle Screensaver</button>
       <a class="start-item" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">Resident Advisor</a>
     </div>
@@ -755,6 +795,9 @@
   <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
 
   <script>
+    // Optional: paste a Formspree endpoint URL to share visitor comments across devices.
+    const FORMSPREE_ENDPOINT = "";
+
     const clockEl = document.getElementById("clock");
     const tick = () => { clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
     tick(); setInterval(tick, 15000);
@@ -778,16 +821,206 @@
     const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
     const I18N = {
-      en: { toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT", download: "Download PDF", ready: "Ready", labels: { "win-main": "Grain_De1ay.exe", "win-sc-story": "SoundCloud_Stories.txt", "win-set": "YouTube Set", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" } },
-      de: { toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER", download: "PDF herunterladen", ready: "Bereit", labels: { "win-main": "Grain_De1ay.exe", "win-sc-story": "SoundCloud_Storys.txt", "win-set": "YouTube-Set", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" } }
+      en: { toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT", download: "Download PDF", ready: "Ready", labels: { "win-main": "Grain_De1ay.exe", "win-sc-story": "SoundCloud_Stories.txt", "win-set": "YouTube Set", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf", "win-trash": "Recycle Bin" } },
+      de: { toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER", download: "PDF herunterladen", ready: "Bereit", labels: { "win-main": "Grain_De1ay.exe", "win-sc-story": "SoundCloud_Storys.txt", "win-set": "YouTube-Set", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf", "win-trash": "Papierkorb" } }
     };
     let currentLang = "en";
     const langToggle = document.getElementById("langToggle");
 
-    const waAudio = new Audio(); waAudio.preload = "none";
-    const futDeck = document.getElementById("futDeck");
-    const pauseWinamp = () => { if (!waAudio.paused) { waAudio.pause(); futDeck.classList.remove("playing"); document.getElementById("waState").textContent = "PAUSED"; } };
+    /* Interactive CDJ + Xone:96 Engine */
+    const BOOTH_TRACKS = [
+      { title: "1. Grain De1ay — Wiesenstraße", src: "track.mp3", bpm: 128 },
+      { title: "2. Quelza — Cloud Cream", src: "pick2.mp3", bpm: 132 },
+      { title: "3. Claudio PRC — Ebony Feathers", src: "pick3.mp3", bpm: 134 },
+      { title: "4. Peryl — Specular Echoes", src: "pick4.mp3", bpm: 135 },
+      { title: "5. Marcel Dettmann — Dawning", src: "pick5.mp3", bpm: 136 }
+    ];
+    const boothStatusEl = document.getElementById("boothStatus");
+    let boothAudioCtx = null;
 
+    const createDeckEngine = (side, defaultIdx) => {
+      const deckAudio = new Audio();
+      deckAudio.preload = "auto";
+      deckAudio.crossOrigin = "anonymous";
+      let cueTime = 0;
+      let srcNode = null, hi = null, mid = null, lo = null, filter = null, xfGain = null, pflGain = null;
+
+      const selectEl = document.getElementById(`track${side}`);
+      const bpmEl = document.getElementById(`bpm${side}`);
+      const playBtn = document.getElementById(`play${side}`);
+      const cueBtn = document.getElementById(`cue${side}`);
+      const setCueBtn = document.getElementById(`setCue${side}`);
+      const tempoEl = document.getElementById(`tempo${side}`);
+      const jogEl = document.getElementById(`jog${side}`);
+      const pflBtn = document.getElementById(`pfl${side}`);
+      const readout = document.getElementById(`time${side}`);
+
+      BOOTH_TRACKS.forEach((t, i) => {
+        const opt = document.createElement("option");
+        opt.value = t.src;
+        opt.textContent = t.title;
+        opt.dataset.bpm = t.bpm;
+        if (i === defaultIdx) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+
+      const syncBpm = () => {
+        const baseBpm = parseFloat(selectEl.selectedOptions[0]?.dataset.bpm || 128);
+        const rate = parseFloat(tempoEl.value || 1);
+        bpmEl.textContent = (baseBpm * rate).toFixed(1);
+      };
+
+      deckAudio.src = selectEl.value;
+      syncBpm();
+
+      const initGraph = () => {
+        if (srcNode) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!boothAudioCtx) boothAudioCtx = new AudioCtx();
+        srcNode = boothAudioCtx.createMediaElementSource(deckAudio);
+        hi = boothAudioCtx.createBiquadFilter(); hi.type = "highshelf"; hi.frequency.value = 3200;
+        mid = boothAudioCtx.createBiquadFilter(); mid.type = "peaking"; mid.frequency.value = 1000; mid.Q.value = 1;
+        lo = boothAudioCtx.createBiquadFilter(); lo.type = "lowshelf"; lo.frequency.value = 180;
+        filter = boothAudioCtx.createBiquadFilter(); filter.type = "allpass"; filter.frequency.value = 1200;
+        xfGain = boothAudioCtx.createGain();
+        pflGain = boothAudioCtx.createGain(); pflGain.gain.value = 0;
+
+        const xfInit = parseFloat(document.getElementById("xfader").value || 0.5);
+        xfGain.gain.value = side === "A" ? Math.cos(xfInit * Math.PI * 0.5) : Math.sin(xfInit * Math.PI * 0.5);
+
+        srcNode.connect(hi);
+        hi.connect(mid);
+        mid.connect(lo);
+        lo.connect(filter);
+        filter.connect(xfGain);
+        xfGain.connect(boothAudioCtx.destination);
+        filter.connect(pflGain);
+        pflGain.connect(boothAudioCtx.destination);
+      };
+
+      const bindEq = () => {
+        if (!hi) return;
+        hi.gain.value = parseFloat(document.getElementById(`hi${side}`).value);
+        mid.gain.value = parseFloat(document.getElementById(`mid${side}`).value);
+        lo.gain.value = parseFloat(document.getElementById(`lo${side}`).value);
+        const f = parseFloat(document.getElementById(`flt${side}`).value);
+        if (f < 0.45) {
+          filter.type = "lowpass";
+          filter.frequency.value = 180 + (f / 0.45) * 4000;
+        } else if (f > 0.55) {
+          filter.type = "highpass";
+          filter.frequency.value = 120 + ((f - 0.55) / 0.45) * 5000;
+        } else {
+          filter.type = "allpass";
+        }
+      };
+
+      selectEl.addEventListener("change", () => {
+        deckAudio.src = selectEl.value;
+        cueTime = 0;
+        syncBpm();
+      });
+
+      const stopOtherSources = () => {
+        audio.pause(); musicBtn.textContent = "Play track";
+        aboutAudio.pause(); aboutAudio.currentTime = 0;
+        saverMuted = true; saverMuteBtn.textContent = "Unmute All";
+        saverBoxes.forEach((b) => { b.video.muted = true; b.el.classList.remove("is-audible"); });
+      };
+
+      playBtn.addEventListener("click", async () => {
+        initGraph();
+        if (boothAudioCtx && boothAudioCtx.state === "suspended") await boothAudioCtx.resume();
+        if (deckAudio.paused) {
+          stopOtherSources();
+          await deckAudio.play().catch(() => {});
+          playBtn.classList.add("active");
+          boothStatusEl.textContent = `DECK ${side} LIVE`;
+          state.textContent = "AUDIO: BOOTH";
+        } else {
+          deckAudio.pause();
+          playBtn.classList.remove("active");
+          boothStatusEl.textContent = "PAUSED";
+        }
+      });
+
+      cueBtn.addEventListener("click", async () => {
+        initGraph();
+        if (boothAudioCtx && boothAudioCtx.state === "suspended") await boothAudioCtx.resume();
+        deckAudio.pause();
+        playBtn.classList.remove("active");
+        deckAudio.currentTime = cueTime;
+        boothStatusEl.textContent = `CUE ${side}`;
+      });
+
+      setCueBtn.addEventListener("click", () => {
+        cueTime = deckAudio.currentTime || 0;
+        boothStatusEl.textContent = `CUE ${side} SET`;
+      });
+
+      tempoEl.addEventListener("input", () => {
+        deckAudio.playbackRate = parseFloat(tempoEl.value);
+        syncBpm();
+      });
+
+      let lastX = null;
+      jogEl.addEventListener("pointerdown", (e) => { lastX = e.clientX; jogEl.setPointerCapture(e.pointerId); });
+      jogEl.addEventListener("pointermove", (e) => {
+        if (lastX === null) return;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+        deckAudio.currentTime = Math.max(0, (deckAudio.currentTime || 0) + dx * 0.03);
+        jogEl.style.transform = `rotate(${((deckAudio.currentTime || 0) * 120) % 360}deg)`;
+      });
+      jogEl.addEventListener("pointerup", () => { lastX = null; });
+
+      ["hi", "mid", "lo", "flt"].forEach((k) => {
+        document.getElementById(`${k}${side}`).addEventListener("input", bindEq);
+      });
+
+      pflBtn.addEventListener("click", () => {
+        initGraph();
+        const on = pflBtn.classList.toggle("active");
+        if (pflGain) pflGain.gain.value = on ? 0.45 : 0;
+      });
+
+      setInterval(() => {
+        const fmt = (v) => `${String(Math.floor(v / 60)).padStart(2, "0")}:${String(Math.floor(v % 60)).padStart(2, "0")}`;
+        readout.textContent = `${fmt(deckAudio.currentTime || 0)} · CUE ${fmt(cueTime)}`;
+      }, 250);
+
+      return {
+        setCrossfade: (val) => { if (xfGain) xfGain.gain.value = val; },
+        resetEq: () => {
+          ["hi", "mid", "lo"].forEach((k) => { document.getElementById(`${k}${side}`).value = 0; });
+          document.getElementById(`flt${side}`).value = 0.5;
+          bindEq();
+        },
+        pause: () => { deckAudio.pause(); playBtn.classList.remove("active"); }
+      };
+    };
+
+    const deckA = createDeckEngine("A", 0);
+    const deckB = createDeckEngine("B", 1);
+    const pauseBooth = () => { deckA.pause(); deckB.pause(); boothStatusEl.textContent = "STANDBY"; };
+
+    document.getElementById("xfader").addEventListener("input", (e) => {
+      const x = parseFloat(e.target.value);
+      deckA.setCrossfade(Math.cos(x * Math.PI * 0.5));
+      deckB.setCrossfade(Math.sin(x * Math.PI * 0.5));
+    });
+    document.getElementById("boothStopAll").addEventListener("click", () => {
+      pauseBooth();
+      if (audio.paused && aboutAudio.paused) state.textContent = I18N[currentLang].audioOff;
+    });
+    document.getElementById("boothResetEq").addEventListener("click", () => {
+      deckA.resetEq();
+      deckB.resetEq();
+      boothStatusEl.textContent = "EQ FLAT";
+    });
+
+    /* About Sticker Burst & Audio */
     let burstTimer = null, burstRaf = null, activeParticles = [];
     const setKidCursor = (active) => document.body.classList.toggle("kid-cursor-active", Boolean(active && !isTouchDevice));
     const resizeBurstCanvas = () => {
@@ -838,7 +1071,7 @@
 
     musicBtn.addEventListener("click", async () => {
       if (audio.paused) {
-        pauseWinamp(); aboutAudio.pause(); aboutAudio.currentTime = 0;
+        pauseBooth(); aboutAudio.pause(); aboutAudio.currentTime = 0;
         try { await audio.play(); state.textContent = I18N[currentLang].audioOn; musicBtn.textContent = "Pause track"; } catch { state.textContent = "AUDIO: ERR"; }
       } else { audio.pause(); state.textContent = I18N[currentLang].audioOff; musicBtn.textContent = "Play track"; }
     });
@@ -847,9 +1080,9 @@
       const isOpen = winAboutEl.dataset.closed !== "true" && !winAboutEl.classList.contains("hidden");
       setKidCursor(isOpen); if (!isOpen) clearBurst();
       if (isOpen) {
-        pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track";
+        pauseBooth(); audio.pause(); musicBtn.textContent = "Play track";
         aboutAudio.play().then(() => { state.textContent = I18N[currentLang].audioAbout; }).catch(() => {});
-      } else { aboutAudio.pause(); aboutAudio.currentTime = 0; if (audio.paused && waAudio.paused) state.textContent = I18N[currentLang].audioOff; }
+      } else { aboutAudio.pause(); aboutAudio.currentTime = 0; if (audio.paused) state.textContent = I18N[currentLang].audioOff; }
     };
 
     const syncYoutubeSet = () => {
@@ -858,12 +1091,12 @@
       const isHidden = winSetEl.classList.contains("hidden");
       if (!isClosed) {
         if (!isHidden) {
-          pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); aboutAudio.currentTime = 0;
+          pauseBooth(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); aboutAudio.currentTime = 0;
           state.textContent = "AUDIO: YT";
         }
         if (!ytSetFrame.src && ytSetFrame.dataset.ytSrc) ytSetFrame.src = ytSetFrame.dataset.ytSrc;
       } else {
-        if (audio.paused && waAudio.paused && aboutAudio.paused) state.textContent = I18N[currentLang].audioOff;
+        if (audio.paused && aboutAudio.paused) state.textContent = I18N[currentLang].audioOff;
       }
     };
 
@@ -883,6 +1116,13 @@
       catch { document.getElementById("copyStatus").textContent = "manyuabhi1625@gmail.com"; }
     });
 
+    document.getElementById("emptyBinBtn").addEventListener("click", () => {
+      const list = document.querySelector("#win-trash ul");
+      if (list) list.innerHTML = "<li>Empty.</li>";
+      document.getElementById("trashStatus").textContent = "Cleared.";
+    });
+
+    /* Window Manager */
     let topZ = 20;
     const windows = Array.from(document.querySelectorAll("[data-win]"));
     const taskButtons = document.getElementById("taskButtons");
@@ -1116,6 +1356,8 @@
       }
     });
     document.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { openWindow(el.dataset.open); if (el.dataset.open === "win-about") triggerAboutBurst(el); }));
+    document.querySelectorAll("[data-sc-trigger]").forEach((el) => el.addEventListener("click", () => { openWindow("win-sc-story"); loadScTab(activeScTab); }));
+    document.getElementById("scStoryBtn").addEventListener("click", () => { openWindow("win-sc-story"); loadScTab(activeScTab); });
     startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
     document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); syncYoutubeSet(); syncScWidget(activeScTab); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
@@ -1151,7 +1393,7 @@
         const shouldUnmute = video.muted;
         saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); const b = o.el.querySelector(".saver-status"); if (b && b.textContent.endsWith(" (SND)")) b.textContent = "PLAY"; });
         if (shouldUnmute) {
-          pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); aboutAudio.currentTime = 0;
+          pauseBooth(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); aboutAudio.currentTime = 0;
           saverMuted = false; video.muted = false; video.volume = 1; ensureLoaded();
           video.play().catch(() => { statusBadge.textContent = "ERR PLAY"; });
           el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; saverMuteBtn.textContent = "Mute All"; state.textContent = `AUDIO: ${clip.title}`;
@@ -1195,7 +1437,7 @@
       saverEnabled = false; saverLayer.classList.add("off"); saverToggleBtn.textContent = "Screensaver: OFF";
       saverBoxes.forEach((b) => { b.video.muted = true; b.video.pause(); b.el.classList.remove("is-audible"); });
       cancelAnimationFrame(saverRaf); saverRaf = null;
-      if (audio.paused && waAudio.paused && aboutAudio.paused) state.textContent = I18N[currentLang].audioOff;
+      if (audio.paused && aboutAudio.paused) state.textContent = I18N[currentLang].audioOff;
     };
     const openSaverDirect = () => { startMenu.classList.remove("open"); if (!saverEnabled) toggleSaver(); };
     document.querySelectorAll('[data-open-clips="true"]').forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); openSaverDirect(); }));
@@ -1215,93 +1457,6 @@
     document.getElementById("scaleDownBtn").addEventListener("click", () => { popupScale = Math.max(0.6, +(popupScale - 0.1).toFixed(2)); applyPopupScale(); });
     document.getElementById("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); applyPopupScale(); });
     scaleReadout.addEventListener("dblclick", () => { popupScale = 1; applyPopupScale(); });
-
-    const DECK_SETS = {
-      picks: [
-        { title: "1. Grain De1ay — Wiesenstraße", src: "track.mp3", len: "04:12", cover: "kid-sticker.png" },
-        { title: "2. Quelza — Cloud Cream", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg" },
-        { title: "3. Claudio PRC — Ebony Feathers", src: "pick3.mp3", len: "06:18", cover: "cover-pick3.jpg" },
-        { title: "4. Peryl — Specular Echoes", src: "pick4.mp3", len: "05:25", cover: "cover-pick4.jpg" },
-        { title: "5. Marcel Dettmann — Dawning", src: "pick5.mp3", len: "06:04", cover: "cover-pick5.jpg" }
-      ],
-      scTracks: [
-        { title: "SC Track 1 — Don't waste your saliva on the soupbowl", src: "track.mp3", len: "04:12", cover: "kid-sticker.png" },
-        { title: "SC Track 2 — Standing Eyes of the Stairs", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg" },
-        { title: "SC Track 3 — Wedding Dub", src: "pick3.mp3", len: "06:18", cover: "cover-pick3.jpg" }
-      ],
-      scSets: [
-        { title: "SC Set 1 — 03:00–04:00 Peak-Time Test", src: "pick4.mp3", len: "58:00", cover: "cover-pick4.jpg" },
-        { title: "SC Set 2 — Kraftwerk / Spatial Sketch", src: "pick5.mp3", len: "46:20", cover: "cover-pick5.jpg" }
-      ]
-    };
-
-    fetch("./sc-feed.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((feed) => {
-      if (!feed) return;
-      if (Array.isArray(feed.tracks) && feed.tracks.length) DECK_SETS.scTracks = feed.tracks;
-      if (Array.isArray(feed.sets) && feed.sets.length) DECK_SETS.scSets = feed.sets;
-      if (deckMode !== "picks") { renderWaPlaylist(); syncDeckChrome(); }
-    }).catch(() => {});
-
-    const waPlaylistEl = document.getElementById("waPlaylist"), waNowTitle = document.getElementById("waNowTitle"), waTime = document.getElementById("waTime"), waVol = document.getElementById("waVol"), waState = document.getElementById("waState"), waCover = document.getElementById("waCover"), deckBrandLabel = document.getElementById("deckBrandLabel");
-    waAudio.volume = parseFloat(waVol.value);
-    let deckMode = "picks", waIdx = 0;
-    waCover.addEventListener("error", () => { waCover.src = "kid-sticker.png"; });
-
-    const currentDeckList = () => DECK_SETS[deckMode] || DECK_SETS.picks;
-    const fmtTime = (s) => Number.isFinite(s) ? `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "00:00";
-    const syncCover = () => { const t = currentDeckList()[waIdx]; if (t) waCover.src = t.cover || "kid-sticker.png"; };
-
-    const syncDeckChrome = () => {
-      const isSc = deckMode !== "picks";
-      futDeck.classList.toggle("sc-mode", isSc);
-      deckBrandLabel.textContent = !isSc ? "WEEKLY PICKS" : (deckMode === "scSets" ? "SOUNDCLOUD · SETS" : "SOUNDCLOUD · TRACKS");
-      document.getElementById("scModeTracks").classList.toggle("active", deckMode === "scTracks");
-      document.getElementById("scModeSets").classList.toggle("active", deckMode === "scSets");
-      const t = currentDeckList()[waIdx]; if (t) waNowTitle.textContent = t.title;
-      syncCover();
-    };
-
-    const renderWaPlaylist = () => {
-      const list = currentDeckList();
-      waPlaylistEl.innerHTML = "";
-      list.forEach((item, i) => {
-        const row = document.createElement("div"); row.className = "fut-row" + (i === waIdx ? " active" : "");
-        row.innerHTML = `<span>${item.title}</span><span>${item.len || ""}</span>`;
-        row.addEventListener("click", () => { waIdx = i; playWaTrack(true); });
-        waPlaylistEl.appendChild(row);
-      });
-    };
-
-    const playWaTrack = (force = false) => {
-      const list = currentDeckList(); const t = list[waIdx]; if (!t) return;
-      if (force || !waAudio.src.endsWith(t.src)) waAudio.src = t.src;
-      audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause();
-      saverMuted = true; saverMuteBtn.textContent = "Unmute All"; saverBoxes.forEach((b) => { b.video.muted = true; b.el.classList.remove("is-audible"); });
-      waNowTitle.textContent = t.title; syncCover(); renderWaPlaylist();
-      waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; state.textContent = deckMode === "picks" ? "AUDIO: PICKS" : "AUDIO: SC"; }).catch(() => { waState.textContent = `ERR ${t.src}`; futDeck.classList.remove("playing"); });
-    };
-
-    const activateSoundCloudMode = (subMode = "scTracks", openStory = true) => {
-      deckMode = subMode; waIdx = 0; pauseWinamp(); syncDeckChrome(); renderWaPlaylist(); startMenu.classList.remove("open");
-      if (openStory) openWindow("win-sc-story");
-      loadScTab(subMode === "scSets" ? "sets" : "tracks");
-    };
-
-    document.querySelectorAll("[data-sc-trigger]").forEach((el) => el.addEventListener("click", () => activateSoundCloudMode("scTracks", true)));
-    document.getElementById("scModeTracks").addEventListener("click", () => activateSoundCloudMode("scTracks", false));
-    document.getElementById("scModeSets").addEventListener("click", () => activateSoundCloudMode("scSets", false));
-    document.getElementById("scStoryBtn").addEventListener("click", () => { openWindow("win-sc-story"); loadScTab(deckMode === "scSets" ? "sets" : "tracks"); });
-    document.getElementById("scBackGreenBtn").addEventListener("click", () => { deckMode = "picks"; waIdx = 0; pauseWinamp(); syncDeckChrome(); renderWaPlaylist(); });
-
-    document.getElementById("waPlay").addEventListener("click", () => playWaTrack(false));
-    document.getElementById("waPause").addEventListener("click", () => pauseWinamp());
-    document.getElementById("waStop").addEventListener("click", () => { waAudio.pause(); waAudio.currentTime = 0; waTime.textContent = "00:00"; futDeck.classList.remove("playing"); waState.textContent = "STOP"; state.textContent = I18N[currentLang].audioOff; });
-    document.getElementById("waPrev").addEventListener("click", () => { const list = currentDeckList(); waIdx = (waIdx - 1 + list.length) % list.length; playWaTrack(true); });
-    document.getElementById("waNext").addEventListener("click", () => { const list = currentDeckList(); waIdx = (waIdx + 1) % list.length; playWaTrack(true); });
-    waVol.addEventListener("input", () => { waAudio.volume = parseFloat(waVol.value); });
-    waAudio.addEventListener("timeupdate", () => { waTime.textContent = fmtTime(waAudio.currentTime); });
-    waAudio.addEventListener("ended", () => { const list = currentDeckList(); waIdx = (waIdx + 1) % list.length; playWaTrack(true); });
-    syncDeckChrome(); renderWaPlaylist();
 
     /* Plain Description + Visitor Comments */
     const COMMENTS_KEY = "grain_de1ay_sc_comments_v1";
@@ -1377,7 +1532,7 @@ Then you’ll ask yourself: “Am I happy with who I am? Am I happy with the peo
       commentStatus.textContent = "Reloaded live SoundCloud widget.";
     });
 
-    commentForm.addEventListener("submit", (e) => {
+    commentForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = commentTextInput.value.trim();
       if (!text) {
@@ -1393,13 +1548,22 @@ Then you’ll ask yourself: “Am I happy with who I am? Am I happy with the peo
       const saved = saveComments(data);
       commentTextInput.value = "";
       renderComments(activeScTab);
+
+      if (FORMSPREE_ENDPOINT) {
+        try {
+          await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ name, text, tab: activeScTab, time })
+          });
+          commentStatus.textContent = "Comment posted & sent.";
+          return;
+        } catch {}
+      }
       commentStatus.textContent = saved ? "Comment posted (saved in this browser)." : "Posted for this session.";
     });
 
     loadScTab("tracks");
-
-    futDeck.style.transform = "none";
-    futDeck.style.cursor = "default";
   </script>
 </body>
 </html>
