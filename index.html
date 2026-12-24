@@ -37,22 +37,7 @@
     }
     .burst-canvas.active { display: block; }
 
-    /* Samurai Jack 2D Ink Slash, Callout & Resume Tear */
-    .slash-beam {
-      position: fixed;
-      height: 6px;
-      background: linear-gradient(90deg, transparent 0%, #fff 18%, #ff3b1f 50%, #fff 82%, transparent 100%);
-      box-shadow: 0 0 18px #fff, 0 0 36px #ff3b1f;
-      transform-origin: center;
-      pointer-events: none;
-      z-index: 9980;
-      animation: jackSlash 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes jackSlash {
-      0%   { opacity: 0; transform: scaleX(0.05) rotate(-24deg); }
-      25%  { opacity: 1; transform: scaleX(1.15) rotate(-24deg); }
-      100% { opacity: 0; transform: scaleX(1.35) rotate(-24deg); }
-    }
+    /* Samurai Jack / Ninja Video Flash, Callout & Resume Tear */
     .jack-callout {
       position: fixed;
       padding: 6px 12px;
@@ -66,7 +51,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       pointer-events: none;
-      z-index: 9985;
+      z-index: 9996;
       animation: jackCalloutPop 0.95s ease-out forwards;
     }
     @keyframes jackCalloutPop {
@@ -1025,7 +1010,40 @@
       } catch {}
     };
 
-    const playResumeTearClose = (win) => {
+    const playNinjaVideoOverlay = (rect) =>
+      new Promise((resolve) => {
+        const vid = document.createElement("video");
+        vid.src = "ninja-slash.mp4";
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.preload = "auto";
+        Object.assign(vid.style, {
+          position: "fixed",
+          left: `${rect.left}px`,
+          top: `${rect.top}px`,
+          width: `${rect.width}px`,
+          height: `${rect.height}px`,
+          objectFit: "cover",
+          pointerEvents: "none",
+          zIndex: "9999",
+          border: "3px solid #0b0b0b",
+          boxShadow: "0 0 28px rgba(255, 59, 31, 0.85)"
+        });
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          vid.remove();
+          resolve();
+        };
+        vid.addEventListener("ended", done, { once: true });
+        vid.addEventListener("error", done, { once: true });
+        document.body.appendChild(vid);
+        vid.play().catch(done);
+        setTimeout(done, 2400);
+      });
+
+    const playResumeTearClose = async (win) => {
       const rect = win.getBoundingClientRect();
       win.classList.add("hidden");
       win.classList.remove("maximized");
@@ -1036,37 +1054,71 @@
       playSwordSliceSfx();
       speakNineToFive();
 
-      const slash = document.createElement("div");
-      slash.className = "slash-beam";
-      slash.style.left = `${rect.left - 40}px`;
-      slash.style.top = `${rect.top + rect.height * 0.5}px`;
-      slash.style.width = `${rect.width + 80}px`;
-
       const callout = document.createElement("div");
       callout.className = "jack-callout";
       callout.textContent = "WHO THE FUCK WANTS A 9 TO 5?";
       callout.style.left = `${rect.left + rect.width * 0.5}px`;
       callout.style.top = `${Math.max(24, rect.top + 28)}px`;
+      document.body.appendChild(callout);
+      setTimeout(() => { callout.remove(); }, 1100);
 
-      const leftHalf = document.createElement("div");
-      leftHalf.className = "resume-tear-half left";
-      leftHalf.style.left = `${rect.left}px`;
-      leftHalf.style.top = `${rect.top}px`;
-      leftHalf.style.width = `${rect.width}px`;
-      leftHalf.style.height = `${rect.height}px`;
-      leftHalf.innerHTML = win.innerHTML;
+      // Play ninja-slash.mp4 if present, then fall through cleanly
+      await playNinjaVideoOverlay(rect);
 
-      const rightHalf = document.createElement("div");
-      rightHalf.className = "resume-tear-half right";
-      rightHalf.style.left = `${rect.left}px`;
-      rightHalf.style.top = `${rect.top}px`;
-      rightHalf.style.width = `${rect.width}px`;
-      rightHalf.style.height = `${rect.height}px`;
-      rightHalf.innerHTML = win.innerHTML;
+      // Canvas ink slash fallback/finisher (always sits above iframes)
+      const cvs = document.createElement("canvas");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cvs.width = Math.round(window.innerWidth * dpr);
+      cvs.height = Math.round(window.innerHeight * dpr);
+      Object.assign(cvs.style, {
+        position: "fixed", inset: "0", width: "100vw", height: "100vh",
+        pointerEvents: "none", zIndex: "9998"
+      });
+      const ctx = cvs.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      document.body.appendChild(cvs);
 
-      document.body.append(leftHalf, rightHalf, slash, callout);
-      setTimeout(() => { leftHalf.remove(); rightHalf.remove(); slash.remove(); }, 720);
-      setTimeout(() => { callout.remove(); }, 980);
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      const start = performance.now();
+      const drawSlash = (now) => {
+        const p = Math.min(1, (now - start) / 420);
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.42);
+        const len = (rect.width + 220) * Math.min(1, p * 1.6);
+        const alpha = p < 0.25 ? p * 4 : Math.max(0, 1 - (p - 0.25) / 0.75);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#ff3b1f";
+        ctx.fillRect(-len / 2, -9, len, 18);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-len / 2, -3, len, 6);
+        ctx.restore();
+        if (p < 1) requestAnimationFrame(drawSlash);
+        else cvs.remove();
+      };
+      requestAnimationFrame(drawSlash);
+
+      const makeHalf = (side) => {
+        const half = document.createElement("div");
+        half.className = `resume-tear-half ${side}`;
+        half.style.left = `${rect.left}px`;
+        half.style.top = `${rect.top}px`;
+        half.style.width = `${rect.width}px`;
+        half.style.height = `${rect.height}px`;
+        half.innerHTML = `
+          <div class="titlebar"><span>Resume.pdf</span></div>
+          <div style="flex:1;background:#f7f5eb;padding:24px;font-family:'Courier New',monospace;color:#222;">
+            <strong>ABHIMANYU SINGH</strong><br/>CV / RESUME — SLICED
+          </div>`;
+        return half;
+      };
+
+      const leftHalf = makeHalf("left");
+      const rightHalf = makeHalf("right");
+      document.body.append(leftHalf, rightHalf);
+      setTimeout(() => { leftHalf.remove(); rightHalf.remove(); }, 720);
     };
 
     const openWindow = (id) => {
