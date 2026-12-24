@@ -106,109 +106,181 @@
       .sticker-icon-img { width: 64px; }
     }
 
-    /* Green Head Winamp WEEKLY PICKS Deck (pinned on main screen) */
-    .head-deck {
+    /* Minimal Futuristic Y2K / OMITRON WEEKLY PICKS Deck (draggable) */
+    .fut-deck {
       grid-column: 1 / -1;
-      max-width: 560px;
-      background: #0d140c;
-      border: 2px solid #59e838;
-      border-radius: 10px;
-      box-shadow: 0 0 0 2px #143612, 4px 6px 16px rgba(0,0,0,0.78);
+      max-width: 520px;
+      background: linear-gradient(180deg, #252b34 0%, #11151b 55%, #090b0f 100%);
+      border: 1px solid #6f7c8d;
+      outline: 1px solid rgba(155, 224, 255, 0.22);
+      border-radius: 12px 2px 12px 2px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 4px 7px 20px rgba(0,0,0,0.82);
       padding: 8px 10px 9px;
-      color: #c8ffba;
+      color: #d7e6f2;
       font-family: "Courier New", monospace;
+      position: relative;
+      z-index: 12;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
     }
-    .head-rig {
-      display: grid;
-      grid-template-columns: 92px 1fr 92px;
-      gap: 6px;
+    .fut-deck:active { cursor: grabbing; }
+    .fut-top {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      padding: 0 2px 6px;
+      border-bottom: 1px solid rgba(145, 165, 188, 0.25);
+      margin-bottom: 7px;
     }
-    @media (max-width: 560px) {
-      .head-rig { grid-template-columns: 1fr; }
+    .fut-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      letter-spacing: 2.2px;
+      color: #eef6fc;
+      font-weight: bold;
     }
-    .head-pod {
-      background: linear-gradient(180deg, #74f54e 0%, #37b81d 55%, #1d730d 100%);
-      border: 2px solid #c9ffba;
-      border-radius: 16px;
-      padding: 7px 6px;
+    .fut-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #475463;
+      box-shadow: none;
+    }
+    .fut-deck.playing .fut-led {
+      background: #7ef9ff;
+      box-shadow: 0 0 8px #7ef9ff;
+    }
+    .fut-status {
+      font-size: 9px;
+      letter-spacing: 1.4px;
+      color: #8ba3b8;
+    }
+    .fut-deck.playing .fut-status { color: #7ef9ff; }
+
+    .fut-shell {
+      display: grid;
+      grid-template-columns: 1fr 104px;
+      gap: 8px;
+      align-items: stretch;
+    }
+    @media (max-width: 520px) {
+      .fut-shell { grid-template-columns: 1fr; }
+    }
+    .fut-screen {
+      background: linear-gradient(180deg, #06090d 0%, #0b1219 100%);
+      border: 1px solid #394554;
+      border-radius: 6px 1px 6px 1px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      justify-content: space-between;
       gap: 5px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
     }
-    .head-pod-row { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; }
-    .head-btn {
-      background: #0d1b0c;
-      color: #9eff85;
-      border: 1px solid #d5ffca;
-      border-radius: 3px;
-      font-family: "Courier New", monospace;
-      font-size: 10px;
-      font-weight: bold;
-      padding: 2px 6px;
-      cursor: pointer;
+    .fut-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
     }
-    .head-btn:hover { background: #1e421b; color: #fff; }
-    .head-vol { width: 100%; accent-color: #0d1b0c; height: 6px; cursor: pointer; }
-    .head-face {
-      position: relative;
-      background: radial-gradient(circle at 50% 35%, #8aff66 0%, #39b81e 68%, #186b0b 100%);
-      border: 2px solid #d2ffca;
-      border-radius: 26px 26px 18px 18px;
-      padding: 6px 10px 8px;
-      text-align: center;
-      box-shadow: inset 0 2px 8px rgba(255,255,255,0.45);
+    .fut-track {
+      font-size: 11px;
+      color: #e8f4ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .head-eyes { display: flex; justify-content: center; gap: 18px; font-size: 11px; color: #092106; font-weight: bold; letter-spacing: 2px; }
-    .head-visor {
-      margin: 4px auto 3px;
-      background: #070d06;
-      border: 2px solid #163d10;
-      border-radius: 4px;
-      padding: 4px 7px;
+    .fut-time {
+      font-size: 11px;
+      color: #7ef9ff;
+      flex-shrink: 0;
+    }
+    .fut-scope {
       display: flex;
       align-items: flex-end;
-      justify-content: space-between;
-      gap: 6px;
-      height: 30px;
+      gap: 2px;
+      height: 18px;
     }
-    .head-bars { display: flex; align-items: flex-end; gap: 2px; height: 18px; flex: 1; }
-    .head-bars i {
-      flex: 1; display: block; height: 4px;
-      background: linear-gradient(to top, #29e014 0%, #d4ff3b 70%, #ffffff 100%);
+    .fut-scope i {
+      flex: 1;
+      display: block;
+      height: 3px;
+      background: linear-gradient(to top, #27789e 0%, #7ef9ff 100%);
+      opacity: 0.55;
       transition: height 0.14s ease;
     }
-    .head-deck.playing .head-bars i { animation: headEq 0.5s infinite alternate ease-in-out; }
-    .head-deck.playing .head-bars i:nth-child(2n) { animation-delay: 0.18s; }
-    .head-deck.playing .head-bars i:nth-child(3n) { animation-delay: 0.32s; }
-    @keyframes headEq { 0% { height: 3px; } 50% { height: 18px; } 100% { height: 7px; } }
-    .head-time { font-size: 11px; color: #7dff66; font-weight: bold; }
-    .head-title {
-      font-size: 10px; color: #091d06; font-weight: bold;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .fut-deck.playing .fut-scope i {
+      opacity: 1;
+      animation: futScope 0.58s infinite alternate ease-in-out;
     }
-    .head-picks {
+    .fut-deck.playing .fut-scope i:nth-child(2n) { animation-delay: 0.14s; }
+    .fut-deck.playing .fut-scope i:nth-child(3n) { animation-delay: 0.28s; }
+    @keyframes futScope {
+      0% { height: 2px; }
+      50% { height: 18px; }
+      100% { height: 6px; }
+    }
+
+    .fut-pod {
+      background: linear-gradient(180deg, #323a46 0%, #181d24 100%);
+      border: 1px solid #596575;
+      border-radius: 2px 10px 2px 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .fut-btns {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+    .fut-btn {
+      background: linear-gradient(180deg, #3c4654 0%, #1b2129 100%);
+      border: 1px solid #728196;
+      border-radius: 2px;
+      color: #e4eef7;
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      padding: 3px 0;
+      cursor: pointer;
+    }
+    .fut-btn:hover { border-color: #7ef9ff; color: #7ef9ff; }
+    .fut-vol {
+      width: 100%;
+      accent-color: #7ef9ff;
+      height: 3px;
+      cursor: pointer;
+    }
+
+    .fut-list {
       margin-top: 7px;
-      background: #080d07;
-      border: 1px solid #2b6b20;
+      background: #070a0e;
+      border: 1px solid #2a333f;
       border-radius: 4px;
-      padding: 5px 7px;
+      padding: 3px;
+      max-height: 88px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
     }
-    .head-picks-hdr {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 10px; font-weight: bold; letter-spacing: 1.5px; color: #7dff66;
-      margin-bottom: 4px;
+    .fut-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10px;
+      color: #8fa3b5;
+      padding: 2px 5px;
+      cursor: pointer;
     }
-    .head-picks-list { display: flex; flex-direction: column; gap: 1px; max-height: 92px; overflow-y: auto; }
-    .head-row {
-      display: flex; justify-content: space-between; gap: 8px;
-      font-size: 10px; color: #9be88a; padding: 2px 4px; cursor: pointer;
-    }
-    .head-row:hover { background: #162e14; color: #fff; }
-    .head-row.active { background: #265921; color: #fff; font-weight: bold; }
-    .head-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fut-row:hover { background: #141c24; color: #eef6fc; }
+    .fut-row.active { background: #132836; color: #7ef9ff; }
+    .fut-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .window {
       background: #ece9d8; border: 3px solid #0055ea; border-top: 0; border-radius: 8px 8px 0 0;
@@ -345,44 +417,36 @@
     </nav>
 
     <main class="desktop">
-      <section class="head-deck" id="headDeck" aria-label="Weekly Picks">
-        <div class="head-rig">
-          <div class="head-pod">
-            <div class="head-pod-row">
-              <button class="head-btn" id="waPrev" type="button" title="Previous">|&lt;</button>
-              <button class="head-btn" id="waPlay" type="button" title="Play">&gt;</button>
-              <button class="head-btn" id="waPause" type="button" title="Pause">||</button>
+      <section class="fut-deck" id="futDeck" aria-label="Weekly Picks">
+        <div class="fut-top">
+          <div class="fut-brand"><span class="fut-led"></span><span>WEEKLY PICKS</span></div>
+          <span class="fut-status" id="waState">STANDBY</span>
+        </div>
+
+        <div class="fut-shell">
+          <div class="fut-screen">
+            <div class="fut-readout">
+              <span class="fut-track" id="waNowTitle">1. GRAIN DE1LY — Wiesenstraße</span>
+              <span class="fut-time" id="waTime">00:00</span>
             </div>
-            <input class="head-vol" id="waVol" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
+            <div class="fut-scope" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
           </div>
 
-          <div class="head-face">
-            <div class="head-eyes"><span>(•)</span><span>(•)</span></div>
-            <div class="head-visor">
-              <div class="head-bars" aria-hidden="true">
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
-              <span class="head-time" id="waTime">00:00</span>
+          <div class="fut-pod">
+            <div class="fut-btns">
+              <button class="fut-btn" id="waPrev" type="button" title="Previous">|&lt;</button>
+              <button class="fut-btn" id="waPlay" type="button" title="Play">&gt;</button>
+              <button class="fut-btn" id="waPause" type="button" title="Pause">||</button>
+              <button class="fut-btn" id="waStop" type="button" title="Stop">[]</button>
+              <button class="fut-btn" id="waNext" type="button" title="Next">&gt;|</button>
             </div>
-            <div class="head-title" id="waNowTitle">1. GRAIN DE1LY — Wiesenstraße</div>
-          </div>
-
-          <div class="head-pod">
-            <div class="head-pod-row">
-              <button class="head-btn" id="waStop" type="button" title="Stop">[]</button>
-              <button class="head-btn" id="waNext" type="button" title="Next">&gt;|</button>
-            </div>
-            <span style="font-size:9px;color:#092106;font-weight:bold;">WINAMP</span>
+            <input class="fut-vol" id="waVol" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
           </div>
         </div>
 
-        <div class="head-picks">
-          <div class="head-picks-hdr">
-            <span>WEEKLY PICKS</span>
-            <span id="waState">IDLE</span>
-          </div>
-          <div class="head-picks-list" id="waPlaylist"></div>
-        </div>
+        <div class="fut-list" id="waPlaylist"></div>
       </section>
 
       <section class="window hidden" id="win-main" data-win data-title="GRAIN_DE1LY.exe" data-closed="true">
@@ -521,8 +585,8 @@
     const langToggle = document.getElementById("langToggle");
 
     const waAudio = new Audio(); waAudio.preload = "none";
-    const headDeck = document.getElementById("headDeck");
-    const pauseWinamp = () => { if (!waAudio.paused) { waAudio.pause(); headDeck.classList.remove("playing"); document.getElementById("waState").textContent = "PAUSED"; } };
+    const futDeck = document.getElementById("futDeck");
+    const pauseWinamp = () => { if (!waAudio.paused) { waAudio.pause(); futDeck.classList.remove("playing"); document.getElementById("waState").textContent = "PAUSED"; } };
 
     let burstTimer = null, burstRaf = null, activeParticles = [];
     const setKidCursor = (active) => document.body.classList.toggle("kid-cursor-active", Boolean(active && !isTouchDevice));
@@ -737,7 +801,7 @@
     const renderWaPlaylist = () => {
       waPlaylistEl.innerHTML = "";
       WEEKLY_PICKS.forEach((item, i) => {
-        const row = document.createElement("div"); row.className = "head-row" + (i === waIdx ? " active" : "");
+        const row = document.createElement("div"); row.className = "fut-row" + (i === waIdx ? " active" : "");
         row.innerHTML = `<span>${item.title}</span><span>${item.len}</span>`;
         row.addEventListener("click", () => { waIdx = i; playWaTrack(true); });
         waPlaylistEl.appendChild(row);
@@ -749,17 +813,33 @@
       audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause();
       saverMuted = true; saverMuteBtn.textContent = "Unmute All"; saverBoxes.forEach((b) => { b.video.muted = true; b.el.classList.remove("is-audible"); });
       waNowTitle.textContent = t.title; renderWaPlaylist();
-      waAudio.play().then(() => { headDeck.classList.add("playing"); waState.textContent = "PLAY"; state.textContent = "AUDIO: PICKS"; }).catch(() => { waState.textContent = `ERR ${t.src}`; headDeck.classList.remove("playing"); });
+      waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; state.textContent = "AUDIO: PICKS"; }).catch(() => { waState.textContent = `ERR ${t.src}`; futDeck.classList.remove("playing"); });
     };
     document.getElementById("waPlay").addEventListener("click", () => playWaTrack(false));
     document.getElementById("waPause").addEventListener("click", () => pauseWinamp());
-    document.getElementById("waStop").addEventListener("click", () => { waAudio.pause(); waAudio.currentTime = 0; waTime.textContent = "00:00"; headDeck.classList.remove("playing"); waState.textContent = "STOP"; state.textContent = I18N[currentLang].audioOff; });
+    document.getElementById("waStop").addEventListener("click", () => { waAudio.pause(); waAudio.currentTime = 0; waTime.textContent = "00:00"; futDeck.classList.remove("playing"); waState.textContent = "STOP"; state.textContent = I18N[currentLang].audioOff; });
     document.getElementById("waPrev").addEventListener("click", () => { waIdx = (waIdx - 1 + WEEKLY_PICKS.length) % WEEKLY_PICKS.length; playWaTrack(true); });
     document.getElementById("waNext").addEventListener("click", () => { waIdx = (waIdx + 1) % WEEKLY_PICKS.length; playWaTrack(true); });
     waVol.addEventListener("input", () => { waAudio.volume = parseFloat(waVol.value); });
     waAudio.addEventListener("timeupdate", () => { waTime.textContent = fmtTime(waAudio.currentTime); });
     waAudio.addEventListener("ended", () => { waIdx = (waIdx + 1) % WEEKLY_PICKS.length; playWaTrack(true); });
     renderWaPlaylist();
+
+    /* Drag WEEKLY PICKS deck anywhere */
+    let waDrag = false, waSX = 0, waSY = 0, waOX = 0, waOY = 0;
+    futDeck.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, input, .fut-row")) return;
+      waDrag = true; topZ += 1; futDeck.style.zIndex = topZ;
+      waSX = e.clientX - waOX; waSY = e.clientY - waOY;
+      futDeck.setPointerCapture(e.pointerId);
+    });
+    futDeck.addEventListener("pointermove", (e) => {
+      if (!waDrag) return;
+      waOX = e.clientX - waSX; waOY = e.clientY - waSY;
+      futDeck.style.transform = `translate3d(${waOX}px, ${waOY}px, 0)`;
+    });
+    futDeck.addEventListener("pointerup", () => { waDrag = false; });
+    futDeck.addEventListener("pointercancel", () => { waDrag = false; });
   </script>
 </body>
 </html>
