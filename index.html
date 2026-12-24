@@ -240,6 +240,10 @@
       overflow: hidden;
       position: relative;
       z-index: 10;
+      min-width: 260px;
+      min-height: 150px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 64px);
     }
     .window.hidden { display: none; }
     .window.maximized {
@@ -250,6 +254,8 @@
       bottom: 42px !important;
       width: auto !important;
       height: auto !important;
+      max-width: none !important;
+      max-height: none !important;
       transform: none !important;
       z-index: 500 !important;
       display: flex;
@@ -257,6 +263,20 @@
     }
     .window.maximized .body { flex: 1; overflow-y: auto; }
     .window.maximized .resume-frame { height: calc(100vh - 205px); }
+
+    .resize-handle {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 14px;
+      height: 14px;
+      cursor: nwse-resize;
+      background:
+        linear-gradient(135deg, transparent 55%, #808080 55%, #808080 65%, transparent 65%),
+        linear-gradient(135deg, transparent 72%, #ffffff 72%, #ffffff 82%, transparent 82%);
+      z-index: 20;
+    }
+    .window.maximized .resize-handle { display: none; }
 
     .titlebar {
       background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #06f 93%, #005bff 95%, #003dd7 100%);
@@ -662,6 +682,7 @@
             <button class="btn" type="button" data-open="win-resume">Resume.pdf</button>
           </div>
         </div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
       <section class="window hidden" id="win-work" data-win data-title="My Work" data-closed="true">
@@ -680,6 +701,7 @@
             <li>Peak-time vinyl / lossless sets (03:00–04:00)</li>
           </ul>
         </div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
       <section class="window hidden" id="win-clips" data-win data-title="Gig Clips" data-closed="true">
@@ -700,6 +722,7 @@
             <button class="btn" type="button" id="saverResetBtn">Reset Boxes</button>
           </div>
         </div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
       <section class="window hidden" id="win-about" data-win data-title="About Me" data-closed="true">
@@ -717,6 +740,7 @@
           </div>
           <p>Production coordinator &amp; selector bridging underground club architecture, fine art logistics, and live rooms.</p>
         </div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
       <section class="window hidden" id="win-contact" data-win data-title="XP Contact" data-closed="true">
@@ -737,6 +761,7 @@
           </div>
           <div class="status-note" id="copyStatus"></div>
         </div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
       <section class="window hidden" id="win-resume" data-win data-title="Resume.pdf" data-closed="true">
@@ -761,6 +786,7 @@
           <iframe class="resume-frame" src="resume.pdf#toolbar=0" title="Resume PDF Preview"></iframe>
         </div>
         <div class="xp-statusbar" id="resumeStatus">Ready</div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
     </main>
   </div>
@@ -819,9 +845,11 @@
     tick();
     setInterval(tick, 15000);
 
-    const stickerPreload = new Image();
-    stickerPreload.src = "kid-sticker.png";
-    if (stickerPreload.decode) stickerPreload.decode().catch(() => {});
+    const stickerImg = new Image();
+    stickerImg.src = "kid-sticker.png";
+    let stickerReady = false;
+    stickerImg.addEventListener("load", () => { stickerReady = true; });
+    if (stickerImg.decode) stickerImg.decode().then(() => { stickerReady = true; }).catch(() => {});
 
     const audio = document.getElementById("bgAudio");
     const aboutAudio = document.getElementById("aboutAudio");
@@ -909,8 +937,6 @@
       }
     };
 
-    const TRI_COLORS = ["#ffe680", "#ff9900", "#0997ff", "#ffffff", "#74b85e", "#f25022"];
-
     const triggerAboutBurst = (originEl) => {
       clearBurst();
       setKidCursor(true);
@@ -927,24 +953,23 @@
       const originX = rect ? rect.left + rect.width / 2 : vw * 0.2;
       const originY = rect ? rect.top + rect.height / 2 : vh * 0.4;
 
-      const count = vw < 720 ? 110 : 220;
+      const count = vw < 720 ? 36 : 72;
       const now = performance.now();
       const duration = 10000;
 
       activeParticles = [];
       for (let i = 0; i < count; i += 1) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 2.4 + Math.random() * 10.5;
+        const speed = 2.2 + Math.random() * 9.5;
         activeParticles.push({
-          x: originX + (Math.random() - 0.5) * 16,
-          y: originY + (Math.random() - 0.5) * 16,
+          x: originX + (Math.random() - 0.5) * 18,
+          y: originY + (Math.random() - 0.5) * 18,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 1.4,
-          size: 10 + Math.random() * 20,
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.14,
-          color: TRI_COLORS[i % TRI_COLORS.length],
-          delay: Math.random() * 220,
+          size: 28 + Math.random() * 34,
+          rot: (Math.random() - 0.5) * 0.9,
+          vRot: (Math.random() - 0.5) * 0.08,
+          delay: Math.random() * 240,
           life: duration * (0.7 + Math.random() * 0.3)
         });
       }
@@ -967,30 +992,29 @@
           if (progress >= 1) continue;
 
           alive += 1;
-          p.vx *= 0.988;
-          p.vy = p.vy * 0.988 + 0.04;
+          p.vx *= 0.986;
+          p.vy = p.vy * 0.986 + 0.045;
           p.x += p.vx;
           p.y += p.vy;
           p.rot += p.vRot;
 
-          if (p.x < 0) { p.x = 0; p.vx = Math.abs(p.vx) * 0.85; }
-          if (p.x > vw) { p.x = vw; p.vx = -Math.abs(p.vx) * 0.85; }
-          if (p.y < 0) { p.y = 0; p.vy = Math.abs(p.vy) * 0.85; }
-          if (p.y > vh) { p.y = vh; p.vy = -Math.abs(p.vy) * 0.85; }
+          if (p.x < -20) { p.x = -20; p.vx = Math.abs(p.vx) * 0.85; }
+          if (p.x > vw + 20) { p.x = vw + 20; p.vx = -Math.abs(p.vx) * 0.85; }
+          if (p.y < -20) { p.y = -20; p.vy = Math.abs(p.vy) * 0.85; }
+          if (p.y > vh + 20) { p.y = vh + 20; p.vy = -Math.abs(p.vy) * 0.85; }
 
           const alpha = progress < 0.35 ? 0.95 : Math.max(0, (1 - progress) / 0.65);
-          burstCtx.save();
-          burstCtx.globalAlpha = alpha;
-          burstCtx.translate(p.x, p.y);
-          burstCtx.rotate(p.rot);
-          burstCtx.beginPath();
-          burstCtx.moveTo(0, -p.size * 0.65);
-          burstCtx.lineTo(p.size * 0.6, p.size * 0.45);
-          burstCtx.lineTo(-p.size * 0.6, p.size * 0.45);
-          burstCtx.closePath();
-          burstCtx.fillStyle = p.color;
-          burstCtx.fill();
-          burstCtx.restore();
+          if (stickerReady || stickerImg.complete) {
+            const aspect = (stickerImg.naturalHeight || 1) / (stickerImg.naturalWidth || 1);
+            const w = p.size;
+            const h = w * aspect;
+            burstCtx.save();
+            burstCtx.globalAlpha = alpha;
+            burstCtx.translate(p.x, p.y);
+            burstCtx.rotate(p.rot);
+            burstCtx.drawImage(stickerImg, -w / 2, -h / 2, w, h);
+            burstCtx.restore();
+          }
         }
 
         if (alive > 0 && elapsed < duration + 200) {
@@ -1171,8 +1195,16 @@
           e.stopPropagation();
           const act = btn.dataset.action;
           if (act === "min") win.classList.add("hidden");
-          else if (act === "max") { win.classList.toggle("maximized"); bringToFront(win); }
-          else if (act === "close") { win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true"; }
+          else if (act === "max") {
+            win.classList.toggle("maximized");
+            win.style.width = "";
+            win.style.height = "";
+            bringToFront(win);
+          } else if (act === "close") {
+            win.classList.add("hidden");
+            win.classList.remove("maximized");
+            win.dataset.closed = "true";
+          }
           syncTaskbar();
           if (win.id === "win-about" && (act === "min" || act === "close")) syncAboutAudio();
         });
@@ -1194,6 +1226,31 @@
         win.style.transform = `translate(${origX}px, ${origY}px)`;
       });
       bar.addEventListener("pointerup", () => { drag = false; });
+
+      const handle = win.querySelector("[data-resize]");
+      if (handle) {
+        let rStartX = 0, rStartY = 0, startW = 0, startH = 0, resizing = false;
+        handle.addEventListener("pointerdown", (e) => {
+          if (win.classList.contains("maximized") || window.innerWidth < 700) return;
+          e.stopPropagation();
+          resizing = true;
+          const rect = win.getBoundingClientRect();
+          startW = rect.width;
+          startH = rect.height;
+          rStartX = e.clientX;
+          rStartY = e.clientY;
+          handle.setPointerCapture(e.pointerId);
+          bringToFront(win);
+        });
+        handle.addEventListener("pointermove", (e) => {
+          if (!resizing) return;
+          const nextW = Math.max(260, Math.min(window.innerWidth - 32, startW + (e.clientX - rStartX)));
+          const nextH = Math.max(150, Math.min(window.innerHeight - 64, startH + (e.clientY - rStartY)));
+          win.style.width = `${Math.round(nextW)}px`;
+          win.style.height = `${Math.round(nextH)}px`;
+        });
+        handle.addEventListener("pointerup", () => { resizing = false; });
+      }
     });
 
     document.querySelectorAll("[data-open]").forEach((el) => {
@@ -1214,6 +1271,8 @@
         win.dataset.closed = "false";
         win.classList.remove("hidden", "maximized");
         win.style.transform = "";
+        win.style.width = "";
+        win.style.height = "";
       });
       startMenu.classList.remove("open");
       syncTaskbar();
