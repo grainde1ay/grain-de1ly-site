@@ -862,16 +862,17 @@
       el.innerHTML = `<div class="saver-bar"><span>${clip.title}</span><button class="saver-close" type="button">×</button></div><div class="saver-screen"><video muted loop playsinline preload="none"></video><div class="saver-scanlines"></div><div class="saver-stamp">${clip.stamp}</div><div class="saver-status">IDLE</div></div>`;
       saverLayer.appendChild(el);
       const video = el.querySelector("video"), statusBadge = el.querySelector(".saver-status"), closeBtn = el.querySelector(".saver-close"), bar = el.querySelector(".saver-bar");
-      let srcIdx = 0, loaded = false, movedDuringDrag = false;
+      let srcIdx = 0, loaded = false, movedDuringDrag = false, dragStartX = 0, dragStartY = 0;
       const setSourceAndPlay = (idx) => { srcIdx = idx; video.preload = "auto"; video.src = clip.sources[srcIdx]; video.muted = saverMuted; statusBadge.textContent = `LOAD ${clip.sources[srcIdx]}`; video.load(); video.play().then(() => { statusBadge.textContent = video.muted ? "PLAY" : "PLAY (SND)"; }).catch(() => {}); };
       const ensureLoaded = () => { if (!loaded) { loaded = true; setSourceAndPlay(0); } else { video.muted = saverMuted; video.play().catch(() => {}); } };
       video.addEventListener("loadeddata", () => { statusBadge.textContent = video.muted ? "READY" : "PLAY (SND)"; });
       video.addEventListener("error", () => { if (srcIdx + 1 < clip.sources.length) setSourceAndPlay(srcIdx + 1); else { statusBadge.textContent = `ERR ${video.error ? video.error.code : "?"}`; const failed = saverBoxes.filter((x) => x.video.error).length; if (failed && saverStatus) saverStatus.textContent = `${failed}/${saverBoxes.length} clips missing or unsupported (check MP4 H.264 / Git LFS).`; } });
-      el.addEventListener("pointerenter", ensureLoaded);
+      el.addEventListener("pointerenter", () => { ensureLoaded(); });
       el.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
       el.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (e.target === closeBtn || movedDuringDrag) { movedDuringDrag = false; return; }
+        if (e.target === closeBtn) return;
+        if (movedDuringDrag) { movedDuringDrag = false; return; }
 
         saverEnabled = true;
         saverLayer.classList.remove("off");
@@ -913,9 +914,24 @@
       });
       const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
       closeBtn.addEventListener("click", (e) => { e.stopPropagation(); video.muted = true; el.classList.remove("is-audible"); el.style.display = "none"; });
-      bar.addEventListener("pointerdown", (e) => { if (e.target === closeBtn) return; e.stopPropagation(); topZ = Math.min(topZ + 1, 850); el.style.zIndex = topZ; box.dragging = true; movedDuringDrag = false; box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y; bar.setPointerCapture(e.pointerId); });
-      bar.addEventListener("pointermove", (e) => { if (box.dragging) { movedDuringDrag = true; box.x = e.clientX - box.offsetX; box.y = e.clientY - box.offsetY; } });
-      bar.addEventListener("pointerup", () => { box.dragging = false; });
+      bar.addEventListener("pointerdown", (e) => {
+        if (e.target === closeBtn) return;
+        e.stopPropagation();
+        topZ = Math.min(topZ + 1, 850); el.style.zIndex = topZ;
+        box.dragging = true; movedDuringDrag = false;
+        dragStartX = e.clientX; dragStartY = e.clientY;
+        box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y;
+        bar.setPointerCapture(e.pointerId);
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!box.dragging) return;
+        if (Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 5) movedDuringDrag = true;
+        box.x = e.clientX - box.offsetX; box.y = e.clientY - box.offsetY;
+      });
+      bar.addEventListener("pointerup", (e) => {
+        box.dragging = false;
+        try { bar.releasePointerCapture(e.pointerId); } catch {}
+      });
       return box;
     });
 
