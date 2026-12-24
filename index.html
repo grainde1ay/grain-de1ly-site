@@ -14,7 +14,7 @@
       font-family: Tahoma, "Trebuchet MS", Verdana, sans-serif;
       font-size: 12px;
       color: #000;
-      padding: 20px 16px 265px;
+      padding: 20px 16px 56px;
       overflow-x: hidden;
     }
 
@@ -100,92 +100,22 @@
 
     .desktop { flex: 1; min-width: 0; position: relative; min-height: calc(100vh - 96px); }
     @media (max-width: 720px) {
-      body { padding-bottom: 290px; }
       .desktop-layout { flex-direction: column; gap: 16px; }
       .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 8px; }
       .icon-btn, .icon-btn.sticker-icon { width: 88px; }
       .sticker-icon-img { width: 64px; }
     }
 
-    /* Green Winamp WEEKLY PICKS Deck pinned at bottom-right */
-    .fut-deck {
+    /* Webamp Mount Layer */
+    #webamp-app {
       position: fixed;
-      right: 16px;
-      bottom: 40px;
-      width: 440px;
-      max-width: calc(100vw - 32px);
-      background: linear-gradient(180deg, #162917 0%, #0b140c 58%, #060b07 100%);
-      border: 1px solid #48d64c;
-      outline: 1px solid rgba(116, 255, 122, 0.28);
-      border-radius: 10px 2px 10px 2px;
-      box-shadow: inset 0 1px 0 rgba(168,255,172,0.22), 4px 7px 20px rgba(0,0,0,0.85);
-      padding: 7px 9px 8px;
-      color: #c8ffcb;
-      font-family: "Courier New", monospace;
-      z-index: 250;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
+      inset: 0;
+      pointer-events: none;
+      z-index: 260;
     }
-    .fut-deck:active { cursor: grabbing; }
-    .fut-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 0 2px 5px; border-bottom: 1px solid rgba(92, 224, 98, 0.28); margin-bottom: 6px;
+    #webamp-app > * {
+      pointer-events: auto;
     }
-    .fut-brand { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: 2px; color: #eaffeb; font-weight: bold; }
-    .fut-led { width: 6px; height: 6px; border-radius: 50%; background: #2d5c30; }
-    .fut-deck.playing .fut-led { background: #5aff64; box-shadow: 0 0 8px #5aff64; }
-    .fut-status { font-size: 9px; letter-spacing: 1.4px; color: #72ba76; }
-    .fut-deck.playing .fut-status { color: #5aff64; }
-
-    .fut-shell { display: grid; grid-template-columns: 50px 1fr 104px; gap: 7px; align-items: stretch; }
-    @media (max-width: 520px) { .fut-shell { grid-template-columns: 46px 1fr; } .fut-pod { grid-column: 1 / -1; } }
-
-    .fut-cover {
-      width: 50px; height: 50px;
-      background: #050906; border: 1px solid #358c39; border-radius: 4px;
-      overflow: hidden; flex-shrink: 0;
-    }
-    .fut-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .fut-screen {
-      background: linear-gradient(180deg, #050b06 0%, #09150b 100%);
-      border: 1px solid #2b6e2e; border-radius: 5px 1px 5px 1px;
-      padding: 5px 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
-      min-width: 0;
-    }
-    .fut-readout { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .fut-track { font-size: 10px; color: #eaffeb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fut-time { font-size: 10px; color: #5aff64; flex-shrink: 0; }
-    .fut-scope { display: flex; align-items: flex-end; gap: 2px; height: 15px; }
-    .fut-scope i { flex: 1; display: block; height: 3px; background: linear-gradient(to top, #1f7a25 0%, #5aff64 100%); opacity: 0.55; transition: height 0.14s ease; }
-    .fut-deck.playing .fut-scope i { opacity: 1; animation: futScope 0.58s infinite alternate ease-in-out; }
-    .fut-deck.playing .fut-scope i:nth-child(2n) { animation-delay: 0.14s; }
-    .fut-deck.playing .fut-scope i:nth-child(3n) { animation-delay: 0.28s; }
-    @keyframes futScope { 0% { height: 2px; } 50% { height: 15px; } 100% { height: 5px; } }
-
-    .fut-pod {
-      background: linear-gradient(180deg, #1d3b1f 0%, #0f1f10 100%);
-      border: 1px solid #3c8f40; border-radius: 2px 8px 2px 8px;
-      padding: 5px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
-    }
-    .fut-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
-    .fut-btn {
-      background: linear-gradient(180deg, #274f29 0%, #132614 100%);
-      border: 1px solid #48a34c; border-radius: 2px; color: #dcffde;
-      font-family: "Courier New", monospace; font-size: 9px; padding: 2px 0; cursor: pointer;
-    }
-    .fut-btn:hover { border-color: #7cff82; color: #7cff82; }
-    .fut-vol { width: 100%; accent-color: #5aff64; height: 3px; cursor: pointer; }
-
-    .fut-list {
-      margin-top: 6px; background: #050906; border: 1px solid #224d24; border-radius: 4px;
-      padding: 3px; max-height: 76px; overflow-y: auto; display: flex; flex-direction: column; gap: 1px;
-    }
-    .fut-row { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #74b577; padding: 2px 5px; cursor: pointer; }
-    .fut-row:hover { background: #102412; color: #eaffeb; }
-    .fut-row.active { background: #173b1a; color: #5aff64; }
-    .fut-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Big centered XP popups */
     .window {
@@ -329,7 +259,7 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 3h13l6 6v20H7V3z" fill="#fff" stroke="#555" stroke-width="1.5"/><path d="M20 3v6h6" fill="#d9d9d9" stroke="#555" stroke-width="1.2"/><rect x="10" y="13" width="12" height="2" fill="#245edb"/><rect x="10" y="17" width="12" height="2" fill="#888"/></svg></span>
         <span>Resume.pdf</span>
       </button>
-      <a class="icon-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="#111" stroke="#fff" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" fill="#fff" font-family="Arial Black, Tahoma, sans-serif" font-size="13" font-weight="900">RA</text></svg></span><span>Resident Advisor</span></a>
+      <a class="icon-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="#d91e2a" stroke="#7a0b12" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" fill="#fff" font-family="Arial Black, Tahoma, sans-serif" font-size="13" font-weight="900">RA</text></svg></span><span>Resident Advisor</span></a>
       <a class="icon-btn" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#ff5500" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span><span>SoundCloud</span></a>
       <a class="icon-btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="5" fill="#0a66c2" stroke="#004182" stroke-width="1.5"/><circle cx="9.5" cy="10" r="2.2" fill="#fff"/><rect x="7.5" y="13.5" width="4" height="11" fill="#fff"/><path d="M14.5 13.5h3.8v1.6c.8-1.1 2-1.9 3.8-1.9 3.1 0 4.4 2 4.4 5.2v6.1h-4v-5.4c0-1.5-.5-2.5-1.9-2.5-1.4 0-2.1 1-2.1 2.5v5.4h-4v-11z" fill="#fff"/></svg></span><span>LinkedIn</span></a>
     </nav>
@@ -406,41 +336,8 @@
     </main>
   </div>
 
-  <section class="fut-deck" id="futDeck" aria-label="Weekly Picks">
-    <div class="fut-top">
-      <div class="fut-brand"><span class="fut-led"></span><span>WEEKLY PICKS</span></div>
-      <span class="fut-status" id="waState">STANDBY</span>
-    </div>
-
-    <div class="fut-shell">
-      <div class="fut-cover" title="Track cover">
-        <img id="waCover" src="kid-sticker.png" alt="Track cover" />
-      </div>
-
-      <div class="fut-screen">
-        <div class="fut-readout">
-          <span class="fut-track" id="waNowTitle">1. GRAIN DE1LY — Wiesenstraße</span>
-          <span class="fut-time" id="waTime">00:00</span>
-        </div>
-        <div class="fut-scope" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-      </div>
-
-      <div class="fut-pod">
-        <div class="fut-btns">
-          <button class="fut-btn" id="waPrev" type="button" title="Previous">|&lt;</button>
-          <button class="fut-btn" id="waPlay" type="button" title="Play">&gt;</button>
-          <button class="fut-btn" id="waPause" type="button" title="Pause">||</button>
-          <button class="fut-btn" id="waStop" type="button" title="Stop">[]</button>
-          <button class="fut-btn" id="waNext" type="button" title="Next">&gt;|</button>
-        </div>
-        <input class="fut-vol" id="waVol" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
-      </div>
-    </div>
-
-    <div class="fut-list" id="waPlaylist"></div>
-  </section>
+  <!-- Real Webamp Container (Carrie-Anne Moss.wsz) -->
+  <div id="webamp-app"></div>
 
   <nav class="start-menu" id="startMenu" aria-label="Start Menu">
     <div class="start-header">GRAIN DE1LY</div>
@@ -480,6 +377,7 @@
   <canvas class="burst-canvas" id="burstCanvas" aria-hidden="true"></canvas>
   <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
 
+  <script src="https://unpkg.com/webamp@latest/built/webamp.bundle.min.js"></script>
   <script>
     const clockEl = document.getElementById("clock");
     const tick = () => { clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
@@ -505,10 +403,6 @@
     };
     let currentLang = "en";
     const langToggle = document.getElementById("langToggle");
-
-    const waAudio = new Audio(); waAudio.preload = "none";
-    const futDeck = document.getElementById("futDeck");
-    const pauseWinamp = () => { if (!waAudio.paused) { waAudio.pause(); futDeck.classList.remove("playing"); document.getElementById("waState").textContent = "PAUSED"; } };
 
     let burstTimer = null, burstRaf = null, activeParticles = [];
     const setKidCursor = (active) => document.body.classList.toggle("kid-cursor-active", Boolean(active && !isTouchDevice));
@@ -560,7 +454,7 @@
 
     musicBtn.addEventListener("click", async () => {
       if (audio.paused) {
-        pauseWinamp(); aboutAudio.pause(); aboutAudio.currentTime = 0;
+        aboutAudio.pause(); aboutAudio.currentTime = 0;
         try { await audio.play(); state.textContent = I18N[currentLang].audioOn; musicBtn.textContent = "Pause track"; } catch { state.textContent = "AUDIO: ERR"; }
       } else { audio.pause(); state.textContent = I18N[currentLang].audioOff; musicBtn.textContent = "Play track"; }
     });
@@ -569,9 +463,9 @@
       const isOpen = winAboutEl.dataset.closed !== "true" && !winAboutEl.classList.contains("hidden");
       setKidCursor(isOpen); if (!isOpen) clearBurst();
       if (isOpen) {
-        pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track";
+        audio.pause(); musicBtn.textContent = "Play track";
         aboutAudio.play().then(() => { state.textContent = I18N[currentLang].audioAbout; }).catch(() => {});
-      } else { aboutAudio.pause(); aboutAudio.currentTime = 0; if (audio.paused && waAudio.paused) state.textContent = I18N[currentLang].audioOff; }
+      } else { aboutAudio.pause(); aboutAudio.currentTime = 0; if (audio.paused) state.textContent = I18N[currentLang].audioOff; }
     };
 
     document.getElementById("copyEmailBtn").addEventListener("click", async () => {
@@ -662,7 +556,7 @@
         ensureLoaded();
         const shouldUnmute = video.muted;
         saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); });
-        if (shouldUnmute) { pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); saverMuted = false; video.muted = false; video.volume = 1; video.play().catch(() => {}); el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; saverMuteBtn.textContent = "Mute All"; state.textContent = `AUDIO: ${clip.title}`; }
+        if (shouldUnmute) { audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); saverMuted = false; video.muted = false; video.volume = 1; video.play().catch(() => {}); el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; saverMuteBtn.textContent = "Mute All"; state.textContent = `AUDIO: ${clip.title}`; }
         else { saverMuted = true; video.muted = true; statusBadge.textContent = "PLAY"; saverMuteBtn.textContent = "Unmute All"; state.textContent = I18N[currentLang].audioOff; }
       });
       const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
@@ -708,63 +602,52 @@
     document.getElementById("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); applyPopupScale(); });
     scaleReadout.addEventListener("dblclick", () => { popupScale = 1; applyPopupScale(); });
 
-    /* WEEKLY PICKS */
-    const WEEKLY_PICKS = [
-      { title: "1. GRAIN DE1LY — Wiesenstraße", src: "track.mp3", len: "04:12", cover: "kid-sticker.png" },
-      { title: "2. Quelza — Cloud Cream", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg" },
-      { title: "3. Claudio PRC — Ebony Feathers", src: "pick3.mp3", len: "06:18", cover: "cover-pick3.jpg" },
-      { title: "4. Peryl — Specular Echoes", src: "pick4.mp3", len: "05:25", cover: "cover-pick4.jpg" },
-      { title: "5. Marcel Dettmann — Dawning", src: "pick5.mp3", len: "06:04", cover: "cover-pick5.jpg" }
-    ];
-    const waPlaylistEl = document.getElementById("waPlaylist"), waNowTitle = document.getElementById("waNowTitle"), waTime = document.getElementById("waTime"), waVol = document.getElementById("waVol"), waState = document.getElementById("waState"), waCover = document.getElementById("waCover");
-    waAudio.volume = parseFloat(waVol.value);
-    let waIdx = 0;
-    waCover.addEventListener("error", () => { waCover.src = "kid-sticker.png"; });
+    /* Real Webamp Player (Carrie-Anne Moss.wsz) */
+    (function initWebamp() {
+      if (!window.Webamp || !Webamp.browserIsSupported()) return;
 
-    const fmtTime = (s) => Number.isFinite(s) ? `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "00:00";
-    const syncCover = () => { const t = WEEKLY_PICKS[waIdx]; if (t) waCover.src = t.cover || "kid-sticker.png"; };
-    const renderWaPlaylist = () => {
-      waPlaylistEl.innerHTML = "";
-      WEEKLY_PICKS.forEach((item, i) => {
-        const row = document.createElement("div"); row.className = "fut-row" + (i === waIdx ? " active" : "");
-        row.innerHTML = `<span>${item.title}</span><span>${item.len}</span>`;
-        row.addEventListener("click", () => { waIdx = i; playWaTrack(true); });
-        waPlaylistEl.appendChild(row);
+      const startX = Math.max(12, window.innerWidth - 295);
+      const startY = Math.max(12, window.innerHeight - 280);
+
+      const webamp = new Webamp({
+        initialSkin: { url: "./carrie-anne-moss.wsz" },
+        initialTracks: [
+          { metaData: { artist: "GRAIN DE1LY", title: "Wiesenstraße" }, url: "./track.mp3" },
+          { metaData: { artist: "Quelza", title: "Cloud Cream" }, url: "./pick2.mp3" },
+          { metaData: { artist: "Claudio PRC", title: "Ebony Feathers" }, url: "./pick3.mp3" },
+          { metaData: { artist: "Peryl", title: "Specular Echoes" }, url: "./pick4.mp3" },
+          { metaData: { artist: "Marcel Dettmann", title: "Dawning" }, url: "./pick5.mp3" }
+        ],
+        __initialWindowLayout: {
+          main: { position: { x: startX, y: startY } },
+          playlist: { position: { x: startX, y: startY + 116 } }
+        }
       });
-    };
-    const playWaTrack = (force = false) => {
-      const t = WEEKLY_PICKS[waIdx]; if (!t) return;
-      if (force || !waAudio.src.endsWith(t.src)) waAudio.src = t.src;
-      audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause();
-      saverMuted = true; saverMuteBtn.textContent = "Unmute All"; saverBoxes.forEach((b) => { b.video.muted = true; b.el.classList.remove("is-audible"); });
-      waNowTitle.textContent = t.title; syncCover(); renderWaPlaylist();
-      waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; state.textContent = "AUDIO: PICKS"; }).catch(() => { waState.textContent = `ERR ${t.src}`; futDeck.classList.remove("playing"); });
-    };
-    document.getElementById("waPlay").addEventListener("click", () => playWaTrack(false));
-    document.getElementById("waPause").addEventListener("click", () => pauseWinamp());
-    document.getElementById("waStop").addEventListener("click", () => { waAudio.pause(); waAudio.currentTime = 0; waTime.textContent = "00:00"; futDeck.classList.remove("playing"); waState.textContent = "STOP"; state.textContent = I18N[currentLang].audioOff; });
-    document.getElementById("waPrev").addEventListener("click", () => { waIdx = (waIdx - 1 + WEEKLY_PICKS.length) % WEEKLY_PICKS.length; playWaTrack(true); });
-    document.getElementById("waNext").addEventListener("click", () => { waIdx = (waIdx + 1) % WEEKLY_PICKS.length; playWaTrack(true); });
-    waVol.addEventListener("input", () => { waAudio.volume = parseFloat(waVol.value); });
-    waAudio.addEventListener("timeupdate", () => { waTime.textContent = fmtTime(waAudio.currentTime); });
-    waAudio.addEventListener("ended", () => { waIdx = (waIdx + 1) % WEEKLY_PICKS.length; playWaTrack(true); });
-    syncCover(); renderWaPlaylist();
 
-    /* Drag WEEKLY PICKS deck anywhere */
-    let waDrag = false, waSX = 0, waSY = 0, waOX = 0, waOY = 0;
-    futDeck.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button, input, .fut-row")) return;
-      waDrag = true; topZ += 1; futDeck.style.zIndex = topZ;
-      waSX = e.clientX - waOX; waSY = e.clientY - waOY;
-      futDeck.setPointerCapture(e.pointerId);
-    });
-    futDeck.addEventListener("pointermove", (e) => {
-      if (!waDrag) return;
-      waOX = e.clientX - waSX; waOY = e.clientY - waSY;
-      futDeck.style.transform = `translate3d(${waOX}px, ${waOY}px, 0)`;
-    });
-    futDeck.addEventListener("pointerup", () => { waDrag = false; });
-    futDeck.addEventListener("pointercancel", () => { waDrag = false; });
+      webamp.onTrackDidChange(() => {
+        if (!audio.paused) {
+          audio.pause();
+          musicBtn.textContent = "Play track";
+        }
+        if (!aboutAudio.paused) {
+          aboutAudio.pause();
+          aboutAudio.currentTime = 0;
+        }
+        saverMuted = true;
+        saverMuteBtn.textContent = "Unmute All";
+        saverBoxes.forEach((b) => {
+          b.video.muted = true;
+          b.el.classList.remove("is-audible");
+          const badge = b.el.querySelector(".saver-status");
+          if (badge && badge.textContent.endsWith(" (SND)")) {
+            badge.textContent = badge.textContent.replace(" (SND)", "");
+          }
+        });
+        state.textContent = "AUDIO: WEBAMP";
+      });
+
+      webamp.renderWhenReady(document.getElementById("webamp-app"));
+    })();
   </script>
 </body>
 </html>
