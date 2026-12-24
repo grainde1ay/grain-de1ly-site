@@ -27,7 +27,7 @@
     }
 
     .desktop-icons {
-      width: 96px;
+      width: 112px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
@@ -35,7 +35,7 @@
       padding-top: 4px;
     }
     .icon-btn {
-      width: 92px;
+      width: 108px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -78,6 +78,29 @@
       transform: translateY(-2px) scale(1.06);
     }
 
+    .icon-btn.sticker-icon {
+      width: 108px;
+      margin-top: 6px;
+      padding-top: 8px;
+    }
+    .sticker-icon-img {
+      width: 92px;
+      height: auto;
+      display: block;
+      transform: rotate(-2.5deg);
+      filter:
+        drop-shadow(0 0 0 #fff)
+        drop-shadow(3px 0 0 #fff)
+        drop-shadow(-3px 0 0 #fff)
+        drop-shadow(0 3px 0 #fff)
+        drop-shadow(0 -3px 0 #fff)
+        drop-shadow(2px 5px 6px rgba(0, 0, 0, 0.55));
+      transition: transform 0.14s ease;
+    }
+    .icon-btn.sticker-icon:hover .sticker-icon-img {
+      transform: rotate(0deg) scale(1.05);
+    }
+
     .desktop {
       flex: 1;
       min-width: 0;
@@ -90,7 +113,8 @@
     @media (max-width: 720px) {
       .desktop-layout { flex-direction: column; gap: 16px; }
       .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
-      .icon-btn { width: 78px; }
+      .icon-btn, .icon-btn.sticker-icon { width: 88px; }
+      .sticker-icon-img { width: 72px; }
     }
 
     .window {
@@ -421,6 +445,11 @@
         </span>
         <span>LinkedIn</span>
       </a>
+
+      <button class="icon-btn sticker-icon" type="button" data-open="win-about" aria-label="Open About Me">
+        <img class="sticker-icon-img" src="kid-sticker.png" alt="About Me sticker" />
+        <span>About Me</span>
+      </button>
     </nav>
 
     <main class="desktop">
