@@ -1,770 +1,755 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GRAIN DE1LY — Windows XP</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230055ea'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23f25022'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%237fba00'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%2300a4ef'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23ffb900'/%3E%3C/svg%3E" />
   <style>
+    :root {
+      --taskbar-h: 32px;
+      --xp-blue: #0a246a;
+      --xp-title-grad: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 92%, #003dd9 100%);
+      --xp-gray: #ece9d8;
+      --xp-border: #003c74;
+      --popup-scale: 1;
+    }
+
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(rgba(10, 12, 16, 0.3), rgba(10, 12, 16, 0.45)), url("wallpaper.jpg") center / cover no-repeat fixed;
-      font-family: Tahoma, "Trebuchet MS", Verdana, sans-serif;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Tahoma", "Segoe UI", sans-serif;
       font-size: 12px;
-      color: #000;
-      padding: 20px 16px 265px;
-      overflow-x: hidden;
-    }
-
-    body.kid-cursor-active,
-    body.kid-cursor-active * { cursor: none !important; }
-    .kid-cursor {
-      position: fixed;
-      top: 0; left: 0;
-      width: 76px; max-width: none; height: auto;
-      pointer-events: none; z-index: 9999; display: none;
-      transform: translate(-50%, -50%) rotate(-4deg);
-      filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 6px rgba(0,0,0,0.55));
-    }
-    body.kid-cursor-active .kid-cursor { display: block; }
-
-    .burst-canvas {
-      position: fixed; inset: 0 0 32px 0;
-      width: 100vw; height: calc(100vh - 32px);
-      pointer-events: none; z-index: 9990; display: none;
-    }
-    .burst-canvas.active { display: block; }
-
-    .saver-layer {
-      position: fixed; inset: 0 0 32px 0;
-      pointer-events: none; z-index: 2; overflow: hidden;
-    }
-    .saver-layer.off { display: none; }
-
-    .saver-box {
-      position: fixed;
-      width: 224px;
-      background: #ece9d8;
-      border: 3px solid #0055ea;
-      border-top: 0;
-      border-radius: 7px 7px 0 0;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45), 3px 5px 16px rgba(0,0,0,0.72);
-      pointer-events: auto; user-select: none; overflow: hidden;
-      transform: translate3d(0,0,0); cursor: pointer;
-    }
-    .saver-box.is-audible {
-      box-shadow: 0 0 0 2px #74b85e, inset 0 0 0 1px #ffe680, 3px 5px 18px rgba(0,0,0,0.85);
-    }
-    .saver-bar {
-      background: linear-gradient(180deg, #3b9eff 0%, #0997ff 9%, #0053ee 44%, #0050ee 86%, #003dd7 100%);
-      color: #fff; font-size: 11px; font-weight: bold;
-      text-shadow: 1px 1px #0f1089;
-      padding: 3px 6px 4px 8px;
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      cursor: grab; border-top: 1px solid #8ecaff; border-radius: 6px 6px 0 0;
-    }
-    .saver-bar span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .saver-bar:active { cursor: grabbing; }
-    .saver-close {
-      width: 17px; height: 17px; flex-shrink: 0;
-      border: 1px solid #fff; border-radius: 2px;
-      background: linear-gradient(180deg, #f5a695 0%, #d9462a 48%, #b3260d 100%);
-      color: #fff; font-size: 11px; font-weight: bold; line-height: 1; padding: 0;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .saver-screen { position: relative; aspect-ratio: 16 / 10; background: #070504; overflow: hidden; border-top: 1px solid #00349e; }
-    .saver-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .saver-scanlines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 2px, transparent 4px); }
-    .saver-stamp { position: absolute; left: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 9px; color: #ffd27d; text-shadow: 1px 1px 2px #000; pointer-events: none; }
-    .saver-status { position: absolute; right: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 8px; color: #ffe680; background: rgba(0,61,215,0.82); border: 1px solid rgba(255,255,255,0.35); padding: 1px 4px; pointer-events: none; }
-
-    @media (max-width: 720px) { .saver-box { width: 156px; } }
-
-    .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; }
-    .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
-    .icon-btn {
-      width: 108px; display: flex; flex-direction: column; align-items: center; gap: 5px;
-      background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 5px 4px;
-      color: #fff; font-family: Tahoma, sans-serif; font-size: 11px; line-height: 1.25; text-align: center; text-decoration: none;
-      text-shadow: 1px 1px 2px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.8); cursor: pointer;
-    }
-    .icon-btn:hover { background: rgba(49,106,197,0.35); border-color: rgba(160,200,255,0.65); }
-    .icon-glyph { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.75)); }
-    .icon-btn.sticker-icon { width: 108px; margin-top: 4px; padding-top: 6px; }
-    .sticker-icon-img {
-      width: 78px; height: auto; display: block; transform: rotate(-2.5deg);
-      filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(2px 5px 6px rgba(0,0,0,0.55));
-    }
-
-    .desktop { flex: 1; min-width: 0; position: relative; min-height: calc(100vh - 96px); }
-    @media (max-width: 720px) {
-      body { padding-bottom: 290px; }
-      .desktop-layout { flex-direction: column; gap: 16px; }
-      .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 8px; }
-      .icon-btn, .icon-btn.sticker-icon { width: 88px; }
-      .sticker-icon-img { width: 64px; }
-    }
-
-    /* Green Winamp WEEKLY PICKS Deck pinned at bottom-right */
-    .fut-deck {
-      position: fixed;
-      right: 16px;
-      bottom: 40px;
-      width: 440px;
-      max-width: calc(100vw - 32px);
-      background: linear-gradient(180deg, #162917 0%, #0b140c 58%, #060b07 100%);
-      border: 1px solid #48d64c;
-      outline: 1px solid rgba(116, 255, 122, 0.28);
-      border-radius: 10px 2px 10px 2px;
-      box-shadow: inset 0 1px 0 rgba(168,255,172,0.22), 4px 7px 20px rgba(0,0,0,0.85);
-      padding: 7px 9px 8px;
-      color: #c8ffcb;
-      font-family: "Courier New", monospace;
-      z-index: 250;
-      cursor: grab;
       user-select: none;
-      touch-action: none;
+      background: #245edb;
     }
-    .fut-deck:active { cursor: grabbing; }
-    .fut-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 0 2px 5px; border-bottom: 1px solid rgba(92, 224, 98, 0.28); margin-bottom: 6px;
-    }
-    .fut-brand { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: 2px; color: #eaffeb; font-weight: bold; }
-    .fut-led { width: 6px; height: 6px; border-radius: 50%; background: #2d5c30; }
-    .fut-deck.playing .fut-led { background: #5aff64; box-shadow: 0 0 8px #5aff64; }
-    .fut-status { font-size: 9px; letter-spacing: 1.4px; color: #72ba76; }
-    .fut-deck.playing .fut-status { color: #5aff64; }
 
-    .fut-shell { display: grid; grid-template-columns: 50px 1fr 104px; gap: 7px; align-items: stretch; }
-    @media (max-width: 520px) { .fut-shell { grid-template-columns: 46px 1fr; } .fut-pod { grid-column: 1 / -1; } }
-
-    .fut-cover {
-      width: 50px; height: 50px;
-      background: #050906; border: 1px solid #358c39; border-radius: 4px;
-      overflow: hidden; flex-shrink: 0;
+    /* Bliss-inspired XP desktop */
+    .desktop {
+      position: relative;
+      width: 100%;
+      height: calc(100% - var(--taskbar-h));
+      background:
+        radial-gradient(ellipse at 70% 82%, #7cc63b 0%, #4e9a1e 42%, #2f6b12 75%, transparent 76%),
+        linear-gradient(180deg, #1d5fd6 0%, #4b94f2 52%, #9ed0ff 68%, #6cb333 68.5%, #3c7d18 100%);
+      overflow: hidden;
     }
-    .fut-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .fut-screen {
-      background: linear-gradient(180deg, #050b06 0%, #09150b 100%);
-      border: 1px solid #2b6e2e; border-radius: 5px 1px 5px 1px;
-      padding: 5px 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
-      min-width: 0;
-    }
-    .fut-readout { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .fut-track { font-size: 10px; color: #eaffeb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fut-time { font-size: 10px; color: #5aff64; flex-shrink: 0; }
-    .fut-scope { display: flex; align-items: flex-end; gap: 2px; height: 15px; }
-    .fut-scope i { flex: 1; display: block; height: 3px; background: linear-gradient(to top, #1f7a25 0%, #5aff64 100%); opacity: 0.55; transition: height 0.14s ease; }
-    .fut-deck.playing .fut-scope i { opacity: 1; animation: futScope 0.58s infinite alternate ease-in-out; }
-    .fut-deck.playing .fut-scope i:nth-child(2n) { animation-delay: 0.14s; }
-    .fut-deck.playing .fut-scope i:nth-child(3n) { animation-delay: 0.28s; }
-    @keyframes futScope { 0% { height: 2px; } 50% { height: 15px; } 100% { height: 5px; } }
-
-    .fut-pod {
-      background: linear-gradient(180deg, #1d3b1f 0%, #0f1f10 100%);
-      border: 1px solid #3c8f40; border-radius: 2px 8px 2px 8px;
-      padding: 5px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
-    }
-    .fut-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
-    .fut-btn {
-      background: linear-gradient(180deg, #274f29 0%, #132614 100%);
-      border: 1px solid #48a34c; border-radius: 2px; color: #dcffde;
-      font-family: "Courier New", monospace; font-size: 9px; padding: 2px 0; cursor: pointer;
-    }
-    .fut-btn:hover { border-color: #7cff82; color: #7cff82; }
-    .fut-vol { width: 100%; accent-color: #5aff64; height: 3px; cursor: pointer; }
-
-    .fut-list {
-      margin-top: 6px; background: #050906; border: 1px solid #224d24; border-radius: 4px;
-      padding: 3px; max-height: 76px; overflow-y: auto; display: flex; flex-direction: column; gap: 1px;
-    }
-    .fut-row { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #74b577; padding: 2px 5px; cursor: pointer; }
-    .fut-row:hover { background: #102412; color: #eaffeb; }
-    .fut-row.active { background: #173b1a; color: #5aff64; }
-    .fut-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Big centered XP popups */
-    .window {
+    /* Top-right EN | DE toggle */
+    .lang-bar {
       position: fixed;
-      top: 54px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(760px, calc(100vw - 156px));
-      height: min(640px, calc(100vh - 110px));
-      background: #ece9d8; border: 3px solid #0055ea; border-top: 0; border-radius: 8px 8px 0 0;
-      box-shadow: 4px 8px 24px rgba(0,0,0,0.72); overflow: hidden; z-index: 20;
-      min-width: 280px; min-height: 180px;
-      display: flex; flex-direction: column;
-      transform-origin: top center;
+      top: 10px;
+      right: 12px;
+      z-index: 40;
+      display: flex;
+      gap: 4px;
+      padding: 3px 6px;
+      background: rgba(236, 233, 216, 0.92);
+      border: 1px solid var(--xp-border);
+      border-radius: 3px;
+      box-shadow: 1px 1px 0 #fff inset;
     }
-    @media (max-width: 720px) {
-      .window {
-        top: 110px;
-        width: calc(100vw - 24px);
-        height: min(460px, calc(100vh - 230px));
+
+    .lang-bar button {
+      border: 1px solid #7f9db9;
+      background: #fff;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-bar button.active {
+      background: #0054e3;
+      color: #fff;
+    }
+
+    /* Desktop icons */
+    .icons {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 88px);
+      gap: 12px;
+      padding: 14px;
+      max-width: 520px;
+    }
+
+    .xp-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 84px;
+      padding: 6px 4px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #fff;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.85);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .xp-icon:hover,
+    .xp-icon:focus-visible {
+      background: rgba(49, 106, 197, 0.45);
+      border-color: rgba(255, 255, 255, 0.55);
+      outline: none;
+    }
+
+    .xp-icon .glyph {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #fff 0%, #d4e3fb 100%);
+      border: 1px solid #003c74;
+      border-radius: 4px;
+      color: #003c74;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    /* Bottom-rising INKÂLAP sticker triggered by RA */
+    .inkalap-layer {
+      position: fixed;
+      inset: 0 0 var(--taskbar-h) 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 18;
+    }
+
+    .inkalap-sticker {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: clamp(320px, 64vw, 980px);
+      max-width: 96vw;
+      max-height: 60dvh;
+      object-fit: contain;
+      object-position: bottom center;
+      transform: translate(-50%, 106%);
+      opacity: 0;
+      transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, 0.32));
+    }
+
+    .inkalap-layer.is-open .inkalap-sticker {
+      transform: translate(-50%, -6%);
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .inkalap-sticker {
+        width: 96vw;
+        max-height: 50dvh;
+      }
+      .inkalap-layer.is-open .inkalap-sticker {
+        transform: translate(-50%, -4%);
       }
     }
-    .window.hidden { display: none; }
-    .window.maximized {
-      top: 8px !important; left: 8px !important; right: 8px !important; bottom: 40px !important;
-      width: auto !important; height: auto !important; transform: none !important; zoom: 1 !important; z-index: 500 !important;
-    }
-    .window.maximized .resume-frame { height: calc(100vh - 205px); }
-    .resize-handle {
-      position: absolute; right: 2px; bottom: 2px; width: 14px; height: 14px; cursor: nwse-resize;
-      background: linear-gradient(135deg, transparent 55%, #808080 55%, #808080 65%, transparent 65%), linear-gradient(135deg, transparent 72%, #fff 72%, #fff 82%, transparent 82%);
-      z-index: 20;
-    }
-    .window.maximized .resize-handle { display: none; }
-    .titlebar {
-      background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #06f 93%, #005bff 95%, #003dd7 100%);
-      color: #fff; padding: 4px 6px 5px 8px; font-size: 13px; font-weight: bold; text-shadow: 1px 1px #0f1089;
-      display: flex; justify-content: space-between; align-items: center; cursor: grab; user-select: none;
-      border-top: 1px solid #3c9bff; border-radius: 6px 6px 0 0; flex-shrink: 0;
-    }
-    .win-controls { display: flex; gap: 2px; }
-    .ctrl {
-      width: 21px; height: 21px; border: 1px solid #fff; border-radius: 3px;
-      background: linear-gradient(180deg, #74a9ff 0%, #245edb 50%, #1c4ebf 100%);
-      color: #fff; font-size: 11px; font-weight: bold; padding: 0; cursor: pointer;
-    }
-    .ctrl.close { background: linear-gradient(180deg, #f3a18f 0%, #d9462a 45%, #b82c12 100%); }
-    .xp-menubar { display: flex; gap: 14px; padding: 3px 10px; background: #ece9d8; border-bottom: 1px solid #aca899; font-size: 11px; flex-shrink: 0; }
-    .xp-addressbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; background: #ece9d8; border-bottom: 1px solid #aca899; flex-shrink: 0; }
-    .xp-doc-path { flex: 1; min-width: 0; padding: 3px 6px; background: #fff; border: 1px solid #7f9db9; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .xp-doc-viewer { background: #808080; padding: 8px; flex: 1; min-height: 0; }
-    .resume-frame { width: 100%; height: 100%; min-height: 360px; border: 1px solid #444; background: #fff; display: block; }
-    .xp-statusbar { padding: 2px 8px; background: #ece9d8; border-top: 1px solid #aca899; font-size: 11px; flex-shrink: 0; }
-    .body { padding: 18px; font-size: 13px; line-height: 1.5; background: #ece9d8; border-top: 1px solid #aca899; flex: 1; overflow-y: auto; }
-    .body p { margin: 0 0 10px; }
-    .body ul { margin: 6px 0 6px 20px; padding: 0; }
-    .kid-sticker-wrap { display: flex; justify-content: center; margin: 14px 0 18px; }
-    .kid-sticker { width: 100%; max-width: 240px; height: auto; display: block; transform: rotate(-3.5deg); filter: drop-shadow(0 0 0 #fff) drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(3px 6px 8px rgba(0,0,0,0.35)); }
-    .track-line { font-size: 12px; color: #333; margin-top: 10px; padding-top: 8px; border-top: 1px solid #aca899; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .btn {
-      display: inline-block; padding: 5px 13px;
-      background: linear-gradient(180deg, #fff 0%, #f1efe2 65%, #d6d0c4 100%);
-      color: #000; text-decoration: none; border: 1px solid #003c74; border-radius: 3px;
-      font-family: Tahoma, sans-serif; font-size: 11px; cursor: pointer;
-    }
-    a.xp-link { color: #003399; text-decoration: underline; }
-    .status-note { font-size: 11px; color: #333; margin-top: 8px; min-height: 15px; }
 
-    .start-menu {
-      position: fixed; left: 0; bottom: 32px; width: 240px; background: #ece9d8;
-      border: 2px solid #0055ea; border-bottom: 0; border-radius: 8px 8px 0 0;
-      box-shadow: 4px -2px 14px rgba(0,0,0,0.55); z-index: 1000; display: none; overflow: hidden;
+    /* XP popup windows */
+    .xp-window {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: min(820px, 92vw);
+      height: min(560px, 78dvh);
+      min-width: 280px;
+      min-height: 200px;
+      display: none;
+      flex-direction: column;
+      background: var(--xp-gray);
+      border: 2px solid var(--xp-border);
+      border-radius: 6px 6px 0 0;
+      box-shadow: 4px 6px 24px rgba(0, 0, 0, 0.45);
+      resize: both;
+      overflow: hidden;
+      z-index: 30;
+      transform: translate(-50%, -50%) scale(var(--popup-scale));
+      transform-origin: center center;
     }
-    .start-menu.open { display: block; }
-    .start-header { background: linear-gradient(180deg, #1b65d6 0%, #3d8ef5 50%, #1659c7 100%); color: #fff; font-weight: bold; font-size: 13px; padding: 10px 12px; border-bottom: 2px solid #e68b2c; }
-    .start-items { background: #fff; padding: 6px 0; border-bottom: 1px solid #aca899; }
-    .start-item { display: block; width: 100%; text-align: left; padding: 7px 14px; background: transparent; border: 0; font-family: Tahoma, sans-serif; font-size: 12px; color: #000; cursor: pointer; text-decoration: none; }
-    .start-item:hover { background: #2f71cd; color: #fff; }
-    .start-footer { padding: 6px 10px; background: linear-gradient(180deg, #3c8cf0 0%, #245edb 100%); text-align: right; }
-    .start-footer button { background: transparent; border: 1px solid rgba(255,255,255,0.4); border-radius: 3px; color: #fff; font-size: 11px; padding: 3px 8px; cursor: pointer; }
 
+    .xp-window.open { display: flex; }
+
+    .xp-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+      background: var(--xp-title-grad);
+      color: #fff;
+      font-weight: 700;
+      cursor: grab;
+    }
+
+    .xp-titlebar:active { cursor: grabbing; }
+
+    .xp-controls button {
+      width: 21px;
+      height: 21px;
+      border: 1px solid #fff;
+      border-radius: 3px;
+      background: #d9432f;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .xp-body {
+      flex: 1;
+      padding: 12px;
+      overflow: auto;
+      background: #fff;
+      user-select: text;
+    }
+
+    .xp-body iframe {
+      width: 100%;
+      height: 100%;
+      border: 1px solid #999;
+    }
+
+    /* Bouncing screensaver (OFF at boot) */
+    .screensaver {
+      position: fixed;
+      inset: 0 0 var(--taskbar-h) 0;
+      background: rgba(3, 12, 32, 0.92);
+      display: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .screensaver.active { display: block; }
+
+    .saver-frame {
+      position: absolute;
+      width: min(320px, 44vw);
+      padding: 6px;
+      background: linear-gradient(180deg, #3b8bff 0%, #0d47c4 100%);
+      border: 2px solid #9ed0ff;
+      border-radius: 6px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      color: #fff;
+    }
+
+    .saver-frame video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      cursor: pointer;
+    }
+
+    .saver-caption {
+      margin-top: 4px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Pinned bottom-right Winamp-style WEEKLY PICKS deck */
+    .winamp {
+      position: fixed;
+      right: 14px;
+      bottom: calc(var(--taskbar-h) + 12px);
+      width: 286px;
+      background: #14361e;
+      border: 2px solid #48b865;
+      border-radius: 4px;
+      color: #9effb8;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      z-index: 35;
+    }
+
+    .winamp-header {
+      padding: 5px 8px;
+      background: linear-gradient(90deg, #1b5e2e, #2e8b47);
+      color: #eafff0;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: grab;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .winamp-top {
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+    }
+
+    .winamp-art {
+      width: 64px;
+      height: 64px;
+      background: #0b1f11;
+      border: 1px solid #48b865;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .winamp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .winamp-controls button {
+      background: #235933;
+      color: #eafff0;
+      border: 1px solid #68d483;
+      padding: 3px 7px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .winamp-list {
+      max-height: 112px;
+      overflow: auto;
+      border-top: 1px solid #2e8b47;
+    }
+
+    .winamp-track {
+      padding: 5px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(104, 212, 131, 0.16);
+    }
+
+    .winamp-track.active {
+      background: #2e8b47;
+      color: #fff;
+    }
+
+    /* Taskbar */
     .taskbar {
-      position: fixed; left: 0; right: 0; bottom: 0; height: 32px;
-      background: linear-gradient(180deg, #3168d5 0%, #4993e6 8%, #245edb 20%, #245edb 88%, #1941a5 100%);
-      display: flex; align-items: center; justify-content: space-between; z-index: 999;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--taskbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      background: linear-gradient(180deg, #245edb 0%, #3f8cf3 9%, #245edb 18%, #1941a5 100%);
+      border-top: 1px solid #6aa7ff;
+      z-index: 50;
+      color: #fff;
     }
-    .taskbar-left { display: flex; align-items: center; height: 100%; min-width: 0; flex: 1; overflow: hidden; }
-    .start {
-      height: 100%; padding: 0 18px 0 14px;
-      background: linear-gradient(180deg, #74b85e 0%, #3d9a3d 15%, #378d37 82%, #296b29 100%);
-      color: #fff; font-family: "Trebuchet MS", Tahoma, sans-serif; font-size: 14px; font-style: italic; font-weight: bold;
-      border: 0; border-right: 1px solid #1d421d; border-radius: 0 12px 12px 0; cursor: pointer; flex-shrink: 0;
+
+    .taskbar-left, .taskbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .task-buttons { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
-    .task-btn {
-      height: 24px; padding: 0 10px; background: linear-gradient(180deg, #3c81f3 0%, #2b6be6 100%);
-      color: #fff; border: 1px solid #1644a8; border-radius: 3px; font-size: 11px; cursor: pointer; white-space: nowrap;
+
+    .start-btn {
+      height: 26px;
+      padding: 0 12px;
+      border-radius: 0 10px 10px 0;
+      border: 1px solid #498d35;
+      background: linear-gradient(180deg, #5cb847 0%, #399327 65%, #2b751c 100%);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .task-btn.active { background: linear-gradient(180deg, #1b4fb8 0%, #153e96 100%); }
-    .tray {
-      height: 100%; padding: 0 12px;
-      background: linear-gradient(180deg, #16adf0 0%, #1193e6 14%, #0f82da 88%, #0b6ab3 100%);
-      border-left: 1px solid #0c59b9; color: #fff; font-size: 11px; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+
+    .scale-group button, .saver-toggle {
+      height: 22px;
+      padding: 0 7px;
+      font-size: 11px;
+      border: 1px solid #0f2c73;
+      background: #dce8fc;
+      color: #000;
+      cursor: pointer;
     }
-    .scale-controls { display: inline-flex; align-items: center; gap: 2px; }
-    .scale-btn, .lang-toggle {
-      height: 20px; padding: 0 6px; background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.55); border-radius: 3px; color: #fff;
-      font-family: Tahoma, sans-serif; font-size: 10px; font-weight: bold; cursor: pointer;
+
+    /* Sticker burst particles */
+    .burst-sticker {
+      position: fixed;
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 45;
+      animation: burstOut 700ms ease-out forwards;
     }
-    .scale-readout { font-size: 10px; min-width: 30px; text-align: center; }
+
+    @keyframes burstOut {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) - 40px)) scale(1.1); opacity: 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
-
-  <div class="desktop-layout">
-    <nav class="desktop-icons" aria-label="Desktop Shortcuts">
-      <button class="icon-btn" type="button" data-open="win-main">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="4" width="26" height="19" rx="2" fill="#d4d0c8" stroke="#003c74" stroke-width="1.5"/><rect x="5" y="6" width="22" height="15" fill="#1e88e5"/><rect x="11" y="24" width="10" height="3" fill="#b0b0b0" stroke="#444"/><rect x="7" y="27" width="18" height="2" rx="1" fill="#888"/></svg></span>
-        <span>GRAIN_DE1LY.exe</span>
-      </button>
-      <button class="icon-btn" type="button" data-open="win-work">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h8l2 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z" fill="#ffc928" stroke="#b37400" stroke-width="1.5"/><path d="M3 12h26v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12z" fill="#ffe066" stroke="#b37400" stroke-width="1.2"/></svg></span>
-        <span>My Work</span>
-      </button>
-      <button class="icon-btn" type="button" data-open="win-clips">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="#222" stroke="#ff5500" stroke-width="1.5"/><polygon points="13,11 23,16 13,21" fill="#ff9800"/></svg></span>
-        <span>Gig Clips</span>
-      </button>
-      <button class="icon-btn sticker-icon" type="button" data-open="win-about" aria-label="Open About Me">
-        <img class="sticker-icon-img" src="kid-sticker.png" alt="About Me sticker" />
-        <span>About Me</span>
-      </button>
-      <button class="icon-btn" type="button" data-open="win-contact">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="2" fill="#fff9c4" stroke="#c78b00" stroke-width="1.5"/><path d="M4 8l12 10L28 8" fill="none" stroke="#e6a100" stroke-width="2" stroke-linejoin="round"/></svg></span>
-        <span>XP Contact</span>
-      </button>
-      <button class="icon-btn" type="button" data-open="win-resume">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 3h13l6 6v20H7V3z" fill="#fff" stroke="#555" stroke-width="1.5"/><path d="M20 3v6h6" fill="#d9d9d9" stroke="#555" stroke-width="1.2"/><rect x="10" y="13" width="12" height="2" fill="#245edb"/><rect x="10" y="17" width="12" height="2" fill="#888"/></svg></span>
-        <span>Resume.pdf</span>
-      </button>
-      <a class="icon-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="#111" stroke="#fff" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" fill="#fff" font-family="Arial Black, Tahoma, sans-serif" font-size="13" font-weight="900">RA</text></svg></span><span>Resident Advisor</span></a>
-      <a class="icon-btn" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#ff5500" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span><span>SoundCloud</span></a>
-      <a class="icon-btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="5" fill="#0a66c2" stroke="#004182" stroke-width="1.5"/><circle cx="9.5" cy="10" r="2.2" fill="#fff"/><rect x="7.5" y="13.5" width="4" height="11" fill="#fff"/><path d="M14.5 13.5h3.8v1.6c.8-1.1 2-1.9 3.8-1.9 3.1 0 4.4 2 4.4 5.2v6.1h-4v-5.4c0-1.5-.5-2.5-1.9-2.5-1.4 0-2.1 1-2.1 2.5v5.4h-4v-11z" fill="#fff"/></svg></span><span>LinkedIn</span></a>
-    </nav>
-
-    <main class="desktop">
-      <section class="window hidden" id="win-main" data-win data-title="GRAIN_DE1LY.exe" data-closed="true">
-        <div class="titlebar"><span>GRAIN_DE1LY.exe</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="body">
-          <p><strong>Berlin</strong> · Techno / Sound / Event Production</p>
-          <p>Production, spatial audio, and club-ready lossless sets.</p>
-          <p class="track-line"><strong>Now playing:</strong> GRAIN DE1LY — Wiesenstraße</p>
-          <div class="btn-row">
-            <button class="btn" id="musicBtn" type="button">Play track</button>
-            <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
-            <button class="btn" type="button" data-open="win-contact">XP Contact</button>
-            <button class="btn" type="button" data-open="win-resume">Resume.pdf</button>
-          </div>
-        </div>
-        <div class="resize-handle" data-resize title="Resize window"></div>
-      </section>
-
-      <section class="window hidden" id="win-work" data-win data-title="My Work" data-closed="true">
-        <div class="titlebar"><span>My Work</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="body"><ul><li>Multi-night Berlin productions &amp; spatial audio ops</li><li>Gallery &amp; exhibition coordination</li><li>Peak-time vinyl / lossless sets (03:00–04:00)</li></ul></div>
-        <div class="resize-handle" data-resize title="Resize window"></div>
-      </section>
-
-      <section class="window hidden" id="win-clips" data-win data-title="Gig Clips" data-closed="true">
-        <div class="titlebar"><span>Gig Clips — Screensaver</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="body">
-          <p>Floating XP blue-frame VHS boxes bounce across the desktop (<code>.MP4</code> + <code>.MOV</code> fallback). Click any box to toggle sound.</p>
-          <div class="btn-row">
-            <button class="btn" type="button" id="saverToggleBtn">Screensaver: OFF</button>
-            <button class="btn" type="button" id="saverPauseBtn">Pause Bounce</button>
-            <button class="btn" type="button" id="saverMuteBtn">Unmute All</button>
-            <button class="btn" type="button" id="saverResetBtn">Reset Boxes</button>
-          </div>
-          <div class="status-note" id="saverStatus"></div>
-        </div>
-        <div class="resize-handle" data-resize title="Resize window"></div>
-      </section>
-
-      <section class="window hidden" id="win-about" data-win data-title="About Me" data-closed="true">
-        <div class="titlebar"><span>About Me</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="body">
-          <div class="kid-sticker-wrap"><img class="kid-sticker" src="kid-sticker.png" alt="Childhood photo sticker of Abhimanyu" /></div>
-          <p>Production coordinator &amp; selector bridging underground club architecture, fine art logistics, and live rooms.</p>
-        </div>
-        <div class="resize-handle" data-resize title="Resize window"></div>
-      </section>
-
-      <section class="window hidden" id="win-contact" data-win data-title="XP Contact" data-closed="true">
-        <div class="titlebar"><span>XP Contact</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="body">
-          <p>Bookings &amp; press: <a class="xp-link" href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></p>
-          <div class="btn-row">
-            <button class="btn" id="copyEmailBtn" type="button">Copy email</button>
-            <a class="btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">RA</a>
-            <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
-          </div>
-          <div class="status-note" id="copyStatus"></div>
-        </div>
-        <div class="resize-handle" data-resize title="Resize window"></div>
-      </section>
-
-      <section class="window hidden" id="win-resume" data-win data-title="Resume.pdf" data-closed="true">
-        <div class="titlebar"><span>Resume.pdf</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="xp-menubar"><span>File</span><span>View</span><span>Help</span></div>
-        <div class="xp-addressbar"><span class="xp-doc-path">resume.pdf</span><a class="btn" id="resumeDownloadBtn" href="resume.pdf" download="Abhimanyu_Singh_Resume.pdf">Download PDF</a></div>
-        <div class="xp-doc-viewer"><iframe class="resume-frame" src="resume.pdf#toolbar=0" title="Resume PDF Preview"></iframe></div>
-        <div class="xp-statusbar" id="resumeStatus">Ready</div>
-        <div class="resize-handle" data-resize title="Resize window"></div>
-      </section>
-    </main>
+  <div class="lang-bar" role="group" aria-label="Language">
+    <button type="button" id="btn-en" class="active">EN</button>
+    <button type="button" id="btn-de">DE</button>
   </div>
 
-  <section class="fut-deck" id="futDeck" aria-label="Weekly Picks">
-    <div class="fut-top">
-      <div class="fut-brand"><span class="fut-led"></span><span>WEEKLY PICKS</span></div>
-      <span class="fut-status" id="waState">STANDBY</span>
+  <main class="desktop" id="desktop">
+    <div class="icons">
+      <button type="button" class="xp-icon" data-open="win-resume">
+        <span class="glyph">PDF</span>
+        <span data-i18n="resume">Resume.pdf</span>
+      </button>
+
+      <button type="button" class="xp-icon" data-open="win-bio">
+        <span class="glyph">BIO</span>
+        <span data-i18n="bio">INKÂLAP Bio</span>
+      </button>
+
+      <button type="button" class="xp-icon" data-open="win-rider">
+        <span class="glyph">RIDER</span>
+        <span data-i18n="rider">Tech Rider</span>
+      </button>
+
+      <button type="button" class="xp-icon" id="ra-trigger" aria-pressed="false">
+        <span class="glyph">RA</span>
+        <span>Resident Advisor</span>
+      </button>
     </div>
+  </main>
 
-    <div class="fut-shell">
-      <div class="fut-cover" title="Track cover">
-        <img id="waCover" src="kid-sticker.png" alt="Track cover" />
-      </div>
+  <!-- Bottom-rising INKÂLAP sticker overlay -->
+  <div id="inkalap-sticker-layer" class="inkalap-layer" aria-hidden="true">
+    <img src="inkalap-sticker.png" alt="INKÂLAP sticker" class="inkalap-sticker" />
+  </div>
 
-      <div class="fut-screen">
-        <div class="fut-readout">
-          <span class="fut-track" id="waNowTitle">1. GRAIN DE1LY — Wiesenstraße</span>
-          <span class="fut-time" id="waTime">00:00</span>
-        </div>
-        <div class="fut-scope" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-      </div>
-
-      <div class="fut-pod">
-        <div class="fut-btns">
-          <button class="fut-btn" id="waPrev" type="button" title="Previous">|&lt;</button>
-          <button class="fut-btn" id="waPlay" type="button" title="Play">&gt;</button>
-          <button class="fut-btn" id="waPause" type="button" title="Pause">||</button>
-          <button class="fut-btn" id="waStop" type="button" title="Stop">[]</button>
-          <button class="fut-btn" id="waNext" type="button" title="Next">&gt;|</button>
-        </div>
-        <input class="fut-vol" id="waVol" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
-      </div>
+  <!-- Bouncing screensaver (toggled OFF at boot) -->
+  <section class="screensaver" id="screensaver" aria-hidden="true">
+    <div class="saver-frame" data-vx="1.5" data-vy="1.2">
+      <video src="gig1.MP4" muted loop playsinline preload="metadata"></video>
+      <div class="saver-caption"><span>AVA Club - Berlin 2026</span><span>Click audio</span></div>
     </div>
-
-    <div class="fut-list" id="waPlaylist"></div>
+    <div class="saver-frame" data-vx="-1.3" data-vy="1.4">
+      <video src="gig2.MP4" muted loop playsinline preload="metadata"></video>
+      <div class="saver-caption"><span>AVA Club - Berlin 2026</span><span>Click audio</span></div>
+    </div>
+    <div class="saver-frame" data-vx="1.2" data-vy="-1.5">
+      <video src="gig3.MOV" muted loop playsinline preload="metadata"></video>
+      <div class="saver-caption"><span>Sensorium Club - Berlin 2026</span><span>Click audio</span></div>
+    </div>
+    <div class="saver-frame" data-vx="-1.6" data-vy="-1.1">
+      <video src="gig4.MOV" muted loop playsinline preload="metadata"></video>
+      <div class="saver-caption"><span>Sensorium Club - Berlin 2026</span><span>Click audio</span></div>
+    </div>
   </section>
 
-  <nav class="start-menu" id="startMenu" aria-label="Start Menu">
-    <div class="start-header">GRAIN DE1LY</div>
-    <div class="start-items">
-      <button class="start-item" type="button" data-open="win-main">GRAIN_DE1LY.exe</button>
-      <button class="start-item" type="button" data-open="win-work">My Work</button>
-      <button class="start-item" type="button" data-open="win-clips">Gig Clips</button>
-      <button class="start-item" type="button" data-open="win-about">About Me</button>
-      <button class="start-item" type="button" data-open="win-contact">XP Contact</button>
-      <button class="start-item" type="button" data-open="win-resume">Resume.pdf</button>
-      <button class="start-item" type="button" id="menuToggleSaver">Toggle Screensaver</button>
-      <a class="start-item" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">Resident Advisor</a>
-    </div>
-    <div class="start-footer"><button type="button" id="restoreAllBtn">Restore All Windows</button></div>
-  </nav>
+  <!-- Windows XP Popups -->
+  <section class="xp-window" id="win-resume" data-title="Resume.pdf">
+    <div class="xp-titlebar"><span>Resume.pdf</span><div class="xp-controls"><button type="button" data-close>X</button></div></div>
+    <div class="xp-body"><iframe src="Resume.pdf" title="Resume PDF"></iframe></div>
+  </section>
 
+  <section class="xp-window" id="win-bio" data-title="INKÂLAP — Biography">
+    <div class="xp-titlebar"><span>INKÂLAP — Biography</span><div class="xp-controls"><button type="button" data-close>X</button></div></div>
+    <div class="xp-body">
+      <h3>INKÂLAP (Abhimanyu Singh)</h3>
+      <p id="bio-copy">
+        INKÂLAP is a project of Abhimanyu Singh from Uttarakhand, India, rooted in Berlin's club scene,
+        co-founder of collective Lithium, former Pump Room resident, with appearances on Ibiza Live Radio,
+        Offhorse, Sensorium, AVA, and Mena.
+      </p>
+      <p><strong>Bookings:</strong> <a href="mailto:inkalap.bookings@gmail.com">inkalap.bookings@gmail.com</a></p>
+      <p><a href="inkalap-bio.pdf" target="_blank" rel="noopener">Open inkalap-bio.pdf</a></p>
+    </div>
+  </section>
+
+  <section class="xp-window" id="win-rider" data-title="INKÂLAP — Technical Rider">
+    <div class="xp-titlebar"><span>INKÂLAP — Technical Rider</span><div class="xp-controls"><button type="button" data-close>X</button></div></div>
+    <div class="xp-body">
+      <h3>Booth &amp; Sound Requirements</h3>
+      <ul>
+        <li>Mixer: 1× Allen &amp; Heath Xone:96 or Xone:92</li>
+        <li>CDJs: 3× Pioneer DJ CDJ-2000NXS2 (140 cm table/riser, min. 1 m² + space left of mixer for Boss RV-5)</li>
+        <li>Booth Monitor: 2× Large Stereo Monitors at ear level (prefer not JBL or Mackie self-powered)</li>
+        <li>Dance Floor: 1× Powerful sound system + reasonable guestlist</li>
+      </ul>
+      <p><a href="inkalap-tech-rider.pdf" target="_blank" rel="noopener">Download inkalap-tech-rider.pdf</a></p>
+    </div>
+  </section>
+
+  <!-- Pinned bottom-right Winamp-style WEEKLY PICKS deck -->
+  <aside class="winamp" id="winamp">
+    <div class="winamp-header" id="winamp-drag">
+      <span>WEEKLY PICKS</span>
+      <span id="winamp-status">READY</span>
+    </div>
+    <div class="winamp-top">
+      <div class="winamp-art" id="winamp-art">COVER</div>
+      <div class="winamp-controls">
+        <button type="button" id="wa-prev">|&lt;</button>
+        <button type="button" id="wa-play">PLAY</button>
+        <button type="button" id="wa-pause">PAUSE</button>
+        <button type="button" id="wa-next">&gt;|</button>
+        <input type="range" id="wa-vol" min="0" max="1" step="0.05" value="0.8" aria-label="Volume" />
+      </div>
+    </div>
+    <div class="winamp-list" id="wa-list"></div>
+    <audio id="wa-audio" preload="none"></audio>
+  </aside>
+
+  <!-- Taskbar -->
   <footer class="taskbar">
     <div class="taskbar-left">
-      <button class="start" id="startBtn" type="button">start</button>
-      <div class="task-buttons" id="taskButtons"></div>
+      <button type="button" class="start-btn" id="start-btn">Start</button>
+      <button type="button" class="saver-toggle" id="saver-toggle">Screensaver: OFF</button>
     </div>
-    <div class="tray">
-      <span class="scale-controls" title="Resize all pop-ups">
-        <button class="scale-btn" id="scaleDownBtn" type="button" aria-label="Decrease pop-up size">−</button>
-        <span class="scale-readout" id="scaleReadout">100%</span>
-        <button class="scale-btn" id="scaleUpBtn" type="button" aria-label="Increase pop-up size">+</button>
-      </span>
-      <button class="lang-toggle" id="langToggle" type="button">EN | DE</button>
-      <span id="audioState">AUDIO: OFF</span>
-      <span>BER</span>
-      <span id="clock">--:--</span>
+    <div class="taskbar-right scale-group">
+      <button type="button" id="scale-down">-</button>
+      <button type="button" id="scale-reset">100%</button>
+      <button type="button" id="scale-up">+</button>
     </div>
   </footer>
 
-  <audio id="bgAudio" preload="none" loop><source src="track.mp3" type="audio/mpeg"></audio>
-  <audio id="aboutAudio" preload="none" loop><source src="about.mp3" type="audio/mpeg"></audio>
-  <canvas class="burst-canvas" id="burstCanvas" aria-hidden="true"></canvas>
-  <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
-
   <script>
-    const clockEl = document.getElementById("clock");
-    const tick = () => { clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
-    tick(); setInterval(tick, 15000);
+    (() => {
+      const root = document.documentElement;
+      let popupScale = 1;
+      let topZ = 30;
 
-    const stickerImg = new Image(); stickerImg.src = "kid-sticker.png";
-    let stickerReady = false;
-    stickerImg.addEventListener("load", () => { stickerReady = true; });
-
-    const audio = document.getElementById("bgAudio");
-    const aboutAudio = document.getElementById("aboutAudio");
-    const state = document.getElementById("audioState");
-    const musicBtn = document.getElementById("musicBtn");
-    const kidCursor = document.getElementById("kidCursor");
-    const winAboutEl = document.getElementById("win-about");
-    const burstCanvas = document.getElementById("burstCanvas");
-    const burstCtx = burstCanvas.getContext("2d");
-    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-
-    const I18N = {
-      en: { toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT", download: "Download PDF", ready: "Ready", labels: { "win-main": "GRAIN_DE1LY.exe", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" } },
-      de: { toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER", download: "PDF herunterladen", ready: "Bereit", labels: { "win-main": "GRAIN_DE1LY.exe", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" } }
-    };
-    let currentLang = "en";
-    const langToggle = document.getElementById("langToggle");
-
-    const waAudio = new Audio(); waAudio.preload = "none";
-    const futDeck = document.getElementById("futDeck");
-    const pauseWinamp = () => { if (!waAudio.paused) { waAudio.pause(); futDeck.classList.remove("playing"); document.getElementById("waState").textContent = "PAUSED"; } };
-
-    let burstTimer = null, burstRaf = null, activeParticles = [];
-    const setKidCursor = (active) => document.body.classList.toggle("kid-cursor-active", Boolean(active && !isTouchDevice));
-    const resizeBurstCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      burstCanvas.width = Math.round(window.innerWidth * dpr);
-      burstCanvas.height = Math.round(Math.max(1, window.innerHeight - 32) * dpr);
-      burstCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    const clearBurst = () => {
-      clearTimeout(burstTimer); cancelAnimationFrame(burstRaf); burstTimer = burstRaf = null;
-      activeParticles = []; burstCanvas.classList.remove("active");
-      if (burstCtx) burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
-    };
-    const triggerAboutBurst = (originEl) => {
-      clearBurst(); setKidCursor(true); resizeBurstCanvas(); burstCanvas.classList.add("active");
-      const anchor = originEl || document.querySelector('.desktop-icons [data-open="win-about"]') || winAboutEl;
-      const rect = anchor ? anchor.getBoundingClientRect() : null;
-      const vw = window.innerWidth, vh = Math.max(1, window.innerHeight - 32);
-      const originX = rect ? rect.left + rect.width / 2 : vw * 0.2, originY = rect ? rect.top + rect.height / 2 : vh * 0.4;
-      const now = performance.now(), duration = 10000;
-      activeParticles = Array.from({ length: vw < 720 ? 36 : 72 }, () => {
-        const a = Math.random() * Math.PI * 2, s = 2.2 + Math.random() * 9.5;
-        return { x: originX, y: originY, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1.4, size: 28 + Math.random() * 34, rot: (Math.random() - 0.5) * 0.9, vRot: (Math.random() - 0.5) * 0.08, delay: Math.random() * 240, life: duration * (0.7 + Math.random() * 0.3) };
-      });
-      const stepBurst = (t) => {
-        const e = t - now; burstCtx.clearRect(0, 0, vw, vh); let alive = 0;
-        for (const p of activeParticles) {
-          const lt = e - p.delay; if (lt < 0) { alive++; continue; }
-          const pr = lt / p.life; if (pr >= 1) continue;
-          alive++; p.vx *= 0.986; p.vy = p.vy * 0.986 + 0.045; p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
-          if (stickerReady || stickerImg.complete) {
-            const aspect = (stickerImg.naturalHeight || 1) / (stickerImg.naturalWidth || 1);
-            burstCtx.save(); burstCtx.globalAlpha = pr < 0.35 ? 0.95 : Math.max(0, (1 - pr) / 0.65);
-            burstCtx.translate(p.x, p.y); burstCtx.rotate(p.rot);
-            burstCtx.drawImage(stickerImg, -p.size / 2, -(p.size * aspect) / 2, p.size, p.size * aspect);
-            burstCtx.restore();
-          }
+      // EN | DE copy toggle
+      const i18n = {
+        en: {
+          resume: "Resume.pdf",
+          bio: "INKÂLAP Bio",
+          rider: "Tech Rider",
+          bioCopy: "INKÂLAP is a project of Abhimanyu Singh from Uttarakhand, India, rooted in Berlin's club scene, co-founder of Lithium, former Pump Room resident, with appearances on Ibiza Live Radio, Offhorse, Sensorium, AVA, and Mena."
+        },
+        de: {
+          resume: "Lebenslauf.pdf",
+          bio: "INKÂLAP Bio",
+          rider: "Tech Rider",
+          bioCopy: "INKÂLAP ist ein Projekt von Abhimanyu Singh aus Uttarakhand, Indien, verwurzelt in der Berliner Clubszene, Mitgründer von Lithium, ehemaliger Pump-Room-Resident mit Auftritten u. a. bei Ibiza Live Radio, Offhorse, Sensorium, AVA und Mena."
         }
-        if (alive > 0 && e < duration + 200) burstRaf = requestAnimationFrame(stepBurst); else clearBurst();
       };
-      burstRaf = requestAnimationFrame(stepBurst);
-      burstTimer = setTimeout(clearBurst, duration);
-    };
 
-    document.addEventListener("pointermove", (e) => { if (document.body.classList.contains("kid-cursor-active")) { kidCursor.style.left = `${e.clientX}px`; kidCursor.style.top = `${e.clientY}px`; } });
-    document.addEventListener("pointerdown", (e) => { if (!winAboutEl.contains(e.target) && !e.target.closest('[data-open="win-about"]')) setKidCursor(false); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { clearBurst(); setKidCursor(false); } });
-
-    musicBtn.addEventListener("click", async () => {
-      if (audio.paused) {
-        pauseWinamp(); aboutAudio.pause(); aboutAudio.currentTime = 0;
-        try { await audio.play(); state.textContent = I18N[currentLang].audioOn; musicBtn.textContent = "Pause track"; } catch { state.textContent = "AUDIO: ERR"; }
-      } else { audio.pause(); state.textContent = I18N[currentLang].audioOff; musicBtn.textContent = "Play track"; }
-    });
-
-    const syncAboutAudio = () => {
-      const isOpen = winAboutEl.dataset.closed !== "true" && !winAboutEl.classList.contains("hidden");
-      setKidCursor(isOpen); if (!isOpen) clearBurst();
-      if (isOpen) {
-        pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track";
-        aboutAudio.play().then(() => { state.textContent = I18N[currentLang].audioAbout; }).catch(() => {});
-      } else { aboutAudio.pause(); aboutAudio.currentTime = 0; if (audio.paused && waAudio.paused) state.textContent = I18N[currentLang].audioOff; }
-    };
-
-    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText("manyuabhi1625@gmail.com"); document.getElementById("copyStatus").textContent = "Copied to clipboard."; }
-      catch { document.getElementById("copyStatus").textContent = "manyuabhi1625@gmail.com"; }
-    });
-
-    let topZ = 20;
-    const windows = Array.from(document.querySelectorAll("[data-win]"));
-    const taskButtons = document.getElementById("taskButtons");
-    const startBtn = document.getElementById("startBtn");
-    const startMenu = document.getElementById("startMenu");
-
-    const bringToFront = (win) => { topZ += 1; win.style.zIndex = topZ; document.querySelectorAll(".task-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden"))); };
-    const syncTaskbar = () => {
-      taskButtons.innerHTML = "";
-      windows.forEach((win) => {
-        if (win.dataset.closed === "true") return;
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "task-btn" + (!win.classList.contains("hidden") ? " active" : "");
-        btn.dataset.target = win.id; btn.textContent = win.dataset.title;
-        btn.addEventListener("click", () => { const wasHidden = win.classList.contains("hidden"); win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); } });
-        taskButtons.appendChild(btn);
-      });
-    };
-
-    langToggle.addEventListener("click", () => {
-      currentLang = currentLang === "en" ? "de" : "en";
-      const t = I18N[currentLang]; langToggle.textContent = t.toggle; document.getElementById("resumeDownloadBtn").textContent = t.download; document.getElementById("resumeStatus").textContent = t.ready;
-      Object.entries(t.labels).forEach(([id, text]) => {
-        const win = document.getElementById(id); if (win) { win.dataset.title = text; const s = win.querySelector(".titlebar span"); if (s) s.textContent = text; }
-        document.querySelectorAll(`[data-open="${id}"]`).forEach((btn) => { const s = btn.querySelector("span:last-child"); if (s) s.textContent = text; else if (btn.classList.contains("start-item")) btn.textContent = text; });
-      });
-      syncTaskbar();
-    });
-
-    const openWindow = (id) => { const win = document.getElementById(id); if (!win) return; win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open"); syncTaskbar(); if (id === "win-about") syncAboutAudio(); };
-    windows.forEach((win) => {
-      const bar = win.querySelector(".titlebar");
-      win.addEventListener("pointerdown", () => bringToFront(win));
-      win.querySelectorAll("[data-action]").forEach((btn) => btn.addEventListener("click", (e) => {
-        e.stopPropagation(); const act = btn.dataset.action;
-        if (act === "min") win.classList.add("hidden");
-        else if (act === "max") { win.classList.toggle("maximized"); win.style.width = win.style.height = ""; bringToFront(win); }
-        else if (act === "close") { win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true"; }
-        syncTaskbar(); if (win.id === "win-about") syncAboutAudio();
-      }));
-      let sx, sy, ox = 0, oy = 0, drag = false;
-      bar.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth < 700) return; drag = true; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); bringToFront(win); });
-      bar.addEventListener("pointermove", (e) => { if (drag) { ox = e.clientX - sx; oy = e.clientY - sy; win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`; } });
-      bar.addEventListener("pointerup", () => { drag = false; });
-      const handle = win.querySelector("[data-resize]");
-      if (handle) {
-        let rx, ry, sw, sh, resizing = false;
-        handle.addEventListener("pointerdown", (e) => { if (win.classList.contains("maximized") || window.innerWidth < 700) return; e.stopPropagation(); resizing = true; const r = win.getBoundingClientRect(); sw = r.width; sh = r.height; rx = e.clientX; ry = e.clientY; handle.setPointerCapture(e.pointerId); });
-        handle.addEventListener("pointermove", (e) => { if (resizing) { win.style.width = `${Math.max(280, sw + (e.clientX - rx))}px`; win.style.height = `${Math.max(180, sh + (e.clientY - ry))}px`; } });
-        handle.addEventListener("pointerup", () => { resizing = false; });
+      function setLang(lang) {
+        document.getElementById("btn-en").classList.toggle("active", lang === "en");
+        document.getElementById("btn-de").classList.toggle("active", lang === "de");
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.dataset.i18n;
+          if (i18n[lang][key]) el.textContent = i18n[lang][key];
+        });
+        document.getElementById("bio-copy").textContent = i18n[lang].bioCopy;
       }
-    });
-    document.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { openWindow(el.dataset.open); if (el.dataset.open === "win-about") triggerAboutBurst(el); }));
-    startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
-    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); });
-    document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
 
-    /* Bouncing Gig Clips Screensaver */
-    const SAVER_CLIPS = [
-      { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 02:40", sources: ["gig1.MP4", "gig1.mp4"] },
-      { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 03:05", sources: ["gig2.MP4", "gig2.mp4"] },
-      { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:20", sources: ["gig3.MOV", "gig3.mp4"] },
-      { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:35", sources: ["gig4.MOV", "gig4.mp4"] }
-    ];
-    const saverLayer = document.getElementById("saverLayer"), saverToggleBtn = document.getElementById("saverToggleBtn"), saverPauseBtn = document.getElementById("saverPauseBtn"), saverMuteBtn = document.getElementById("saverMuteBtn"), saverResetBtn = document.getElementById("saverResetBtn"), saverStatus = document.getElementById("saverStatus");
-    let saverEnabled = false, saverPaused = false, saverMuted = true, saverRaf = null, popupScale = 1;
+      document.getElementById("btn-en").addEventListener("click", () => setLang("en"));
+      document.getElementById("btn-de").addEventListener("click", () => setLang("de"));
 
-    const saverBoxes = SAVER_CLIPS.map((clip, i) => {
-      const el = document.createElement("div"); el.className = "saver-box";
-      el.innerHTML = `<div class="saver-bar"><span>${clip.title}</span><button class="saver-close" type="button">×</button></div><div class="saver-screen"><video muted loop playsinline preload="none"></video><div class="saver-scanlines"></div><div class="saver-stamp">${clip.stamp}</div><div class="saver-status">IDLE</div></div>`;
-      saverLayer.appendChild(el);
-      const video = el.querySelector("video"), statusBadge = el.querySelector(".saver-status"), closeBtn = el.querySelector(".saver-close"), bar = el.querySelector(".saver-bar");
-      let srcIdx = 0, loaded = false, movedDuringDrag = false;
-      const setSourceAndPlay = (idx) => { srcIdx = idx; video.preload = "auto"; video.src = clip.sources[srcIdx]; video.muted = saverMuted; statusBadge.textContent = `LOAD ${clip.sources[srcIdx]}`; video.load(); video.play().then(() => { statusBadge.textContent = video.muted ? "PLAY" : "PLAY (SND)"; }).catch(() => {}); };
-      const ensureLoaded = () => { if (!loaded) { loaded = true; setSourceAndPlay(0); } else { video.muted = saverMuted; video.play().catch(() => {}); } };
-      video.addEventListener("loadeddata", () => { statusBadge.textContent = video.muted ? "READY" : "PLAY (SND)"; });
-      video.addEventListener("error", () => { if (srcIdx + 1 < clip.sources.length) setSourceAndPlay(srcIdx + 1); else { statusBadge.textContent = `ERR ${video.error ? video.error.code : "?"}`; const failed = saverBoxes.filter((x) => x.video.error).length; if (failed && saverStatus) saverStatus.textContent = `${failed}/${saverBoxes.length} clips missing or unsupported (check MP4 H.264 / Git LFS).`; } });
-      el.addEventListener("pointerenter", ensureLoaded);
-      el.addEventListener("click", (e) => {
-        if (e.target === closeBtn || movedDuringDrag) { movedDuringDrag = false; return; }
-        ensureLoaded();
-        const shouldUnmute = video.muted;
-        saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); });
-        if (shouldUnmute) { pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); saverMuted = false; video.muted = false; video.volume = 1; video.play().catch(() => {}); el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; saverMuteBtn.textContent = "Mute All"; state.textContent = `AUDIO: ${clip.title}`; }
-        else { saverMuted = true; video.muted = true; statusBadge.textContent = "PLAY"; saverMuteBtn.textContent = "Unmute All"; state.textContent = I18N[currentLang].audioOff; }
+      // Popup scaling (- / 100% / +)
+      const applyScale = () => root.style.setProperty("--popup-scale", popupScale.toFixed(2));
+      document.getElementById("scale-down").addEventListener("click", () => { popupScale = Math.max(0.65, popupScale - 0.1); applyScale(); });
+      document.getElementById("scale-reset").addEventListener("click", () => { popupScale = 1; applyScale(); });
+      document.getElementById("scale-up").addEventListener("click", () => { popupScale = Math.min(1.35, popupScale + 0.1); applyScale(); });
+
+      // Open / close / drag popups
+      document.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const win = document.getElementById(btn.dataset.open);
+          if (!win) return;
+          win.classList.add("open");
+          win.style.zIndex = ++topZ;
+        });
       });
-      const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
-      closeBtn.addEventListener("click", (e) => { e.stopPropagation(); video.muted = true; el.classList.remove("is-audible"); el.style.display = "none"; });
-      bar.addEventListener("pointerdown", (e) => { if (e.target === closeBtn) return; topZ += 1; el.style.zIndex = topZ; box.dragging = true; movedDuringDrag = false; box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y; bar.setPointerCapture(e.pointerId); });
-      bar.addEventListener("pointermove", (e) => { if (box.dragging) { movedDuringDrag = true; box.x = e.clientX - box.offsetX; box.y = e.clientY - box.offsetY; } });
-      bar.addEventListener("pointerup", () => { box.dragging = false; });
-      return box;
-    });
 
-    const resetSaverBoxes = () => {
-      const vw = window.innerWidth, vh = window.innerHeight - 32;
-      saverBoxes.forEach((b, i) => { b.el.style.display = ""; const bw = b.el.offsetWidth || 224, bh = b.el.offsetHeight || 160; b.x = Math.min(Math.max(120, (i * 210) % Math.max(240, vw - bw - 20)), Math.max(0, vw - bw)); b.y = Math.min(Math.max(16, (i * 135) % Math.max(120, vh - bh - 20)), Math.max(0, vh - bh)); b.el.style.transform = `translate3d(${Math.round(b.x)}px, ${Math.round(b.y)}px, 0)`; });
-    };
-    const stepSaver = () => {
-      saverRaf = null; if (!saverEnabled) return;
-      if (!document.hidden && !saverPaused) {
-        const vw = window.innerWidth, vh = window.innerHeight - 32;
-        saverBoxes.forEach((b) => { if (b.el.style.display === "none" || b.dragging) return; const bw = b.el.offsetWidth || 224, bh = b.el.offsetHeight || 160; b.x += b.vx; b.y += b.vy; if (b.x <= 0) { b.x = 0; b.vx = Math.abs(b.vx); } if (b.x + bw >= vw) { b.x = Math.max(0, vw - bw); b.vx = -Math.abs(b.vx); } if (b.y <= 0) { b.y = 0; b.vy = Math.abs(b.vy); } if (b.y + bh >= vh) { b.y = Math.max(0, vh - bh); b.vy = -Math.abs(b.vy); } b.el.style.transform = `translate3d(${Math.round(b.x)}px, ${Math.round(b.y)}px, 0)`; });
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => btn.closest(".xp-window").classList.remove("open"));
+      });
+
+      document.querySelectorAll(".xp-window").forEach((win) => {
+        const bar = win.querySelector(".xp-titlebar");
+        let dragging = false, offsetX = 0, offsetY = 0;
+        win.addEventListener("mousedown", () => { win.style.zIndex = ++topZ; });
+        bar.addEventListener("mousedown", (e) => {
+          if (e.target.closest("button")) return;
+          dragging = true;
+          const rect = win.getBoundingClientRect();
+          offsetX = e.clientX - (rect.left + rect.width / 2);
+          offsetY = e.clientY - (rect.top + rect.height / 2);
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!dragging) return;
+          win.style.left = `${e.clientX - offsetX}px`;
+          win.style.top = `${e.clientY - offsetY}px`;
+        });
+        window.addEventListener("mouseup", () => { dragging = false; });
+      });
+
+      // RA trigger -> bottom-rising INKÂLAP sticker
+      const raTrigger = document.getElementById("ra-trigger");
+      const stickerLayer = document.getElementById("inkalap-sticker-layer");
+      let stickerTimer = null;
+
+      raTrigger.addEventListener("click", () => {
+        clearTimeout(stickerTimer);
+        const isOpen = stickerLayer.classList.toggle("is-open");
+        stickerLayer.setAttribute("aria-hidden", String(!isOpen));
+        raTrigger.setAttribute("aria-pressed", String(isOpen));
+        if (isOpen) {
+          stickerTimer = setTimeout(() => {
+            stickerLayer.classList.remove("is-open");
+            stickerLayer.setAttribute("aria-hidden", "true");
+            raTrigger.setAttribute("aria-pressed", "false");
+          }, 4500);
+        }
+      });
+
+      // kid-sticker.png burst on desktop click
+      document.getElementById("desktop").addEventListener("click", (e) => {
+        if (e.target.closest(".xp-icon")) return;
+        for (let i = 0; i < 5; i++) {
+          const img = document.createElement("img");
+          img.src = "kid-sticker.png";
+          img.alt = "";
+          img.className = "burst-sticker";
+          img.style.left = `${e.clientX}px`;
+          img.style.top = `${e.clientY}px`;
+          img.style.setProperty("--dx", `${(Math.random() - 0.5) * 180}px`);
+          img.style.setProperty("--dy", `${(Math.random() - 0.5) * 140}px`);
+          document.body.appendChild(img);
+          setTimeout(() => img.remove(), 720);
+        }
+      });
+
+      // Bouncing screensaver + single-source audio
+      const saver = document.getElementById("screensaver");
+      const saverToggle = document.getElementById("saver-toggle");
+      const frames = [...document.querySelectorAll(".saver-frame")];
+      const videos = frames.map((f) => f.querySelector("video"));
+      let saverActive = false;
+
+      function muteAllVideos(except = null) {
+        videos.forEach((v) => { if (v !== except) v.muted = true; });
       }
-      saverRaf = requestAnimationFrame(stepSaver);
-    };
-    const toggleSaver = () => {
-      saverEnabled = !saverEnabled; saverLayer.classList.toggle("off", !saverEnabled); saverToggleBtn.textContent = `Screensaver: ${saverEnabled ? "ON" : "OFF"}`;
-      if (saverEnabled) { if (saverStatus) saverStatus.textContent = "Loading clips... click any box for sound."; resetSaverBoxes(); saverBoxes.forEach((b) => b.ensureLoaded()); if (!saverRaf) saverRaf = requestAnimationFrame(stepSaver); }
-      else { saverBoxes.forEach((b) => { b.video.muted = true; b.video.pause(); b.el.classList.remove("is-audible"); }); cancelAnimationFrame(saverRaf); saverRaf = null; }
-    };
-    saverToggleBtn.addEventListener("click", toggleSaver);
-    document.getElementById("menuToggleSaver").addEventListener("click", () => { toggleSaver(); startMenu.classList.remove("open"); });
-    saverPauseBtn.addEventListener("click", () => { saverPaused = !saverPaused; saverPauseBtn.textContent = saverPaused ? "Resume Bounce" : "Pause Bounce"; });
-    saverMuteBtn.addEventListener("click", () => { saverMuted = !saverMuted; saverBoxes.forEach((b, i) => { const on = !saverMuted && i === 0; b.video.muted = !on; b.el.classList.toggle("is-audible", on); }); saverMuteBtn.textContent = saverMuted ? "Unmute All" : "Mute All"; });
-    saverResetBtn.addEventListener("click", resetSaverBoxes);
 
-    /* Global Pop-Up Size System */
-    const scaleReadout = document.getElementById("scaleReadout");
-    const applyPopupScale = () => {
-      scaleReadout.textContent = `${Math.round(popupScale * 100)}%`;
-      windows.forEach((win) => { if (!win.classList.contains("maximized")) win.style.zoom = popupScale; });
-      const baseW = window.innerWidth <= 720 ? 156 : 224;
-      saverBoxes.forEach((b) => { b.el.style.width = `${Math.round(baseW * popupScale)}px`; });
-    };
-    document.getElementById("scaleDownBtn").addEventListener("click", () => { popupScale = Math.max(0.6, +(popupScale - 0.1).toFixed(2)); applyPopupScale(); });
-    document.getElementById("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); applyPopupScale(); });
-    scaleReadout.addEventListener("dblclick", () => { popupScale = 1; applyPopupScale(); });
+      function toggleSaver() {
+        saverActive = !saverActive;
+        saver.classList.toggle("active", saverActive);
+        saver.setAttribute("aria-hidden", String(!saverActive));
+        saverToggle.textContent = `Screensaver: ${saverActive ? "ON" : "OFF"}`;
+        videos.forEach((v) => {
+          if (saverActive) v.play().catch(() => {});
+          else { v.pause(); v.muted = true; }
+        });
+      }
 
-    /* WEEKLY PICKS */
-    const WEEKLY_PICKS = [
-      { title: "1. GRAIN DE1LY — Wiesenstraße", src: "track.mp3", len: "04:12", cover: "kid-sticker.png" },
-      { title: "2. Quelza — Cloud Cream", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg" },
-      { title: "3. Claudio PRC — Ebony Feathers", src: "pick3.mp3", len: "06:18", cover: "cover-pick3.jpg" },
-      { title: "4. Peryl — Specular Echoes", src: "pick4.mp3", len: "05:25", cover: "cover-pick4.jpg" },
-      { title: "5. Marcel Dettmann — Dawning", src: "pick5.mp3", len: "06:04", cover: "cover-pick5.jpg" }
-    ];
-    const waPlaylistEl = document.getElementById("waPlaylist"), waNowTitle = document.getElementById("waNowTitle"), waTime = document.getElementById("waTime"), waVol = document.getElementById("waVol"), waState = document.getElementById("waState"), waCover = document.getElementById("waCover");
-    waAudio.volume = parseFloat(waVol.value);
-    let waIdx = 0;
-    waCover.addEventListener("error", () => { waCover.src = "kid-sticker.png"; });
+      saverToggle.addEventListener("click", toggleSaver);
+      document.getElementById("start-btn").addEventListener("click", toggleSaver);
 
-    const fmtTime = (s) => Number.isFinite(s) ? `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "00:00";
-    const syncCover = () => { const t = WEEKLY_PICKS[waIdx]; if (t) waCover.src = t.cover || "kid-sticker.png"; };
-    const renderWaPlaylist = () => {
-      waPlaylistEl.innerHTML = "";
-      WEEKLY_PICKS.forEach((item, i) => {
-        const row = document.createElement("div"); row.className = "fut-row" + (i === waIdx ? " active" : "");
-        row.innerHTML = `<span>${item.title}</span><span>${item.len}</span>`;
-        row.addEventListener("click", () => { waIdx = i; playWaTrack(true); });
-        waPlaylistEl.appendChild(row);
+      videos.forEach((v) => {
+        v.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const waAudio = document.getElementById("wa-audio");
+          waAudio.pause();
+          const nextMuted = !v.muted;
+          muteAllVideos(v);
+          v.muted = nextMuted;
+          v.play().catch(() => {});
+        });
       });
-    };
-    const playWaTrack = (force = false) => {
-      const t = WEEKLY_PICKS[waIdx]; if (!t) return;
-      if (force || !waAudio.src.endsWith(t.src)) waAudio.src = t.src;
-      audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause();
-      saverMuted = true; saverMuteBtn.textContent = "Unmute All"; saverBoxes.forEach((b) => { b.video.muted = true; b.el.classList.remove("is-audible"); });
-      waNowTitle.textContent = t.title; syncCover(); renderWaPlaylist();
-      waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; state.textContent = "AUDIO: PICKS"; }).catch(() => { waState.textContent = `ERR ${t.src}`; futDeck.classList.remove("playing"); });
-    };
-    document.getElementById("waPlay").addEventListener("click", () => playWaTrack(false));
-    document.getElementById("waPause").addEventListener("click", () => pauseWinamp());
-    document.getElementById("waStop").addEventListener("click", () => { waAudio.pause(); waAudio.currentTime = 0; waTime.textContent = "00:00"; futDeck.classList.remove("playing"); waState.textContent = "STOP"; state.textContent = I18N[currentLang].audioOff; });
-    document.getElementById("waPrev").addEventListener("click", () => { waIdx = (waIdx - 1 + WEEKLY_PICKS.length) % WEEKLY_PICKS.length; playWaTrack(true); });
-    document.getElementById("waNext").addEventListener("click", () => { waIdx = (waIdx + 1) % WEEKLY_PICKS.length; playWaTrack(true); });
-    waVol.addEventListener("input", () => { waAudio.volume = parseFloat(waVol.value); });
-    waAudio.addEventListener("timeupdate", () => { waTime.textContent = fmtTime(waAudio.currentTime); });
-    waAudio.addEventListener("ended", () => { waIdx = (waIdx + 1) % WEEKLY_PICKS.length; playWaTrack(true); });
-    syncCover(); renderWaPlaylist();
 
-    /* Drag WEEKLY PICKS deck anywhere */
-    let waDrag = false, waSX = 0, waSY = 0, waOX = 0, waOY = 0;
-    futDeck.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button, input, .fut-row")) return;
-      waDrag = true; topZ += 1; futDeck.style.zIndex = topZ;
-      waSX = e.clientX - waOX; waSY = e.clientY - waOY;
-      futDeck.setPointerCapture(e.pointerId);
-    });
-    futDeck.addEventListener("pointermove", (e) => {
-      if (!waDrag) return;
-      waOX = e.clientX - waSX; waOY = e.clientY - waSY;
-      futDeck.style.transform = `translate3d(${waOX}px, ${waOY}px, 0)`;
-    });
-    futDeck.addEventListener("pointerup", () => { waDrag = false; });
-    futDeck.addEventListener("pointercancel", () => { waDrag = false; });
+      frames.forEach((frame, idx) => {
+        frame.style.left = `${(idx % 2) * 42 + 6}%`;
+        frame.style.top = `${Math.floor(idx / 2) * 38 + 6}%`;
+      });
+
+      setInterval(() => {
+        if (!saverActive) return;
+        const bounds = saver.getBoundingClientRect();
+        frames.forEach((frame) => {
+          let vx = parseFloat(frame.dataset.vx);
+          let vy = parseFloat(frame.dataset.vy);
+          const rect = frame.getBoundingClientRect();
+          let x = rect.left - bounds.left + vx;
+          let y = rect.top - bounds.top + vy;
+          if (x <= 0 || x + rect.width >= bounds.width) vx = -vx;
+          if (y <= 0 || y + rect.height >= bounds.height) vy = -vy;
+          frame.dataset.vx = vx;
+          frame.dataset.vy = vy;
+          frame.style.left = `${Math.max(0, Math.min(bounds.width - rect.width, x))}px`;
+          frame.style.top = `${Math.max(0, Math.min(bounds.height - rect.height, y))}px`;
+        });
+      }, 16);
+
+      // Winamp WEEKLY PICKS + cross-audio pausing
+      const tracks = [
+        { title: "01. Weekly Pick A", src: "audio/pick1.mp3", art: "PICK 01" },
+        { title: "02. Weekly Pick B", src: "audio/pick2.mp3", art: "PICK 02" }
+      ];
+      const waAudio = document.getElementById("wa-audio");
+      const waList = document.getElementById("wa-list");
+      const waArt = document.getElementById("winamp-art");
+      const waStatus = document.getElementById("winamp-status");
+      let trackIdx = 0;
+
+      function loadTrack(i, autoplay = false) {
+        trackIdx = (i + tracks.length) % tracks.length;
+        const t = tracks[trackIdx];
+        waAudio.src = t.src;
+        waArt.textContent = t.art;
+        [...waList.children].forEach((row, idx) => row.classList.toggle("active", idx === trackIdx));
+        if (autoplay) {
+          muteAllVideos(null);
+          waAudio.play().catch(() => {});
+          waStatus.textContent = "PLAYING";
+        }
+      }
+
+      tracks.forEach((t, idx) => {
+        const div = document.createElement("div");
+        div.className = "winamp-track";
+        div.textContent = t.title;
+        div.addEventListener("click", () => loadTrack(idx, true));
+        waList.appendChild(div);
+      });
+
+      document.getElementById("wa-play").addEventListener("click", () => {
+        if (!waAudio.src) loadTrack(0, false);
+        muteAllVideos(null);
+        waAudio.play().catch(() => {});
+        waStatus.textContent = "PLAYING";
+      });
+      document.getElementById("wa-pause").addEventListener("click", () => {
+        waAudio.pause();
+        waStatus.textContent = "PAUSED";
+      });
+      document.getElementById("wa-prev").addEventListener("click", () => loadTrack(trackIdx - 1, true));
+      document.getElementById("wa-next").addEventListener("click", () => loadTrack(trackIdx + 1, true));
+      document.getElementById("wa-vol").addEventListener("input", (e) => { waAudio.volume = e.target.value; });
+
+      // Drag Winamp deck
+      const winamp = document.getElementById("winamp");
+      const waDrag = document.getElementById("winamp-drag");
+      let waDragActive = false, waStartX = 0, waStartY = 0;
+      waDrag.addEventListener("mousedown", (e) => {
+        waDragActive = true;
+        const r = winamp.getBoundingClientRect();
+        waStartX = e.clientX - r.left;
+        waStartY = e.clientY - r.top;
+        winamp.style.right = "auto";
+        winamp.style.bottom = "auto";
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!waDragActive) return;
+        winamp.style.left = `${e.clientX - waStartX}px`;
+        winamp.style.top = `${e.clientY - waStartY}px`;
+      });
+      window.addEventListener("mouseup", () => { waDragActive = false; });
+
+      loadTrack(0, false);
+    })();
   </script>
 </body>
 </html>
