@@ -45,7 +45,6 @@
       display: block;
     }
 
-    /* 10-Second Sticker Burst Layer */
     .burst-layer {
       position: fixed;
       inset: 0 0 32px 0;
@@ -61,15 +60,12 @@
       height: auto;
       pointer-events: none;
       will-change: transform, opacity;
-      filter:
-        drop-shadow(0 0 0 #fff)
-        drop-shadow(1.5px 0 0 #fff)
-        drop-shadow(-1.5px 0 0 #fff)
-        drop-shadow(0 1.5px 0 #fff)
-        drop-shadow(0 -1.5px 0 #fff);
+      border: 2px solid #fff;
+      border-radius: 4px;
+      background: #fff;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
     }
 
-    /* Bouncing DVD / XP Screensaver Gig Boxes */
     .saver-layer {
       position: fixed;
       inset: 0 0 32px 0;
@@ -114,7 +110,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: sepia(0.26) contrast(1.14) saturate(1.22);
     }
     .saver-scanlines {
       position: absolute;
@@ -205,34 +200,11 @@
       transform: translateY(-2px) scale(1.06);
     }
 
-    .icon-btn.sticker-icon {
-      width: 108px;
-      margin-top: 6px;
-      padding-top: 8px;
-    }
-    .sticker-icon-img {
-      width: 92px;
-      height: auto;
-      display: block;
-      transform: rotate(-2.5deg);
-      filter:
-        drop-shadow(0 0 0 #fff)
-        drop-shadow(3px 0 0 #fff)
-        drop-shadow(-3px 0 0 #fff)
-        drop-shadow(0 3px 0 #fff)
-        drop-shadow(0 -3px 0 #fff)
-        drop-shadow(2px 5px 6px rgba(0, 0, 0, 0.55));
-      transition: transform 0.14s ease;
-    }
-    .icon-btn.sticker-icon:hover .sticker-icon-img {
-      transform: rotate(0deg) scale(1.05);
-    }
-
     .desktop {
       flex: 1;
       min-width: 0;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
       align-items: start;
     }
@@ -240,8 +212,7 @@
     @media (max-width: 720px) {
       .desktop-layout { flex-direction: column; gap: 16px; }
       .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
-      .icon-btn, .icon-btn.sticker-icon { width: 88px; }
-      .sticker-icon-img { width: 72px; }
+      .icon-btn { width: 88px; }
     }
 
     .window {
@@ -269,6 +240,7 @@
       flex-direction: column;
     }
     .window.maximized .body { flex: 1; overflow-y: auto; }
+    .window.maximized .resume-frame { height: calc(100vh - 155px); }
 
     .titlebar {
       background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #06f 93%, #005bff 95%, #003dd7 100%);
@@ -343,6 +315,14 @@
     }
     .kid-sticker:hover {
       transform: rotate(0deg) scale(1.03);
+    }
+
+    .resume-frame {
+      width: 100%;
+      height: 420px;
+      border: 1px solid #7f9db9;
+      background: #fff;
+      display: block;
     }
 
     .track-line {
@@ -493,7 +473,7 @@
   </style>
 </head>
 <body>
-  <div class="saver-layer" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
+  <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
 
   <div class="desktop-layout">
     <nav class="desktop-icons" aria-label="Desktop Shortcuts">
@@ -551,7 +531,7 @@
         <span>XP Contact</span>
       </button>
 
-      <a class="icon-btn" href="resume.pdf" target="_blank" rel="noreferrer">
+      <button class="icon-btn" type="button" data-open="win-resume">
         <span class="icon-glyph">
           <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
             <path d="M7 3h13l6 6v20H7V3z" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
@@ -562,7 +542,7 @@
           </svg>
         </span>
         <span>Resume.pdf</span>
-      </a>
+      </button>
 
       <a class="icon-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">
         <span class="icon-glyph">
@@ -594,15 +574,10 @@
         </span>
         <span>LinkedIn</span>
       </a>
-
-      <button class="icon-btn sticker-icon" type="button" data-open="win-about" aria-label="Open About Me">
-        <img class="sticker-icon-img" src="kid-sticker.png" alt="About Me sticker" />
-        <span>About Me</span>
-      </button>
     </nav>
 
     <main class="desktop">
-      <section class="window" id="win-main" data-win data-title="GRAIN_DE1LY.exe">
+      <section class="window hidden" id="win-main" data-win data-title="GRAIN_DE1LY.exe" data-closed="true">
         <div class="titlebar">
           <span>GRAIN_DE1LY.exe</span>
           <span class="win-controls">
@@ -619,12 +594,12 @@
             <button class="btn" id="musicBtn" type="button">Play track</button>
             <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
             <button class="btn" type="button" data-open="win-contact">XP Contact</button>
-            <a class="btn" href="resume.pdf" target="_blank" rel="noreferrer">Resume.pdf</a>
+            <button class="btn" type="button" data-open="win-resume">Resume.pdf</button>
           </div>
         </div>
       </section>
 
-      <section class="window" id="win-work" data-win data-title="My Work">
+      <section class="window hidden" id="win-work" data-win data-title="My Work" data-closed="true">
         <div class="titlebar">
           <span>My Work</span>
           <span class="win-controls">
@@ -642,7 +617,7 @@
         </div>
       </section>
 
-      <section class="window" id="win-clips" data-win data-title="Gig Clips">
+      <section class="window hidden" id="win-clips" data-win data-title="Gig Clips" data-closed="true">
         <div class="titlebar">
           <span>Gig Clips — Screensaver</span>
           <span class="win-controls">
@@ -654,7 +629,7 @@
         <div class="body">
           <p>Floating VHS boxes bounce across the desktop in DVD-screensaver style (<code>.mp4</code> + <code>.mov</code> fallback).</p>
           <div class="btn-row">
-            <button class="btn" type="button" id="saverToggleBtn">Screensaver: ON</button>
+            <button class="btn" type="button" id="saverToggleBtn">Screensaver: OFF</button>
             <button class="btn" type="button" id="saverPauseBtn">Pause Bounce</button>
             <button class="btn" type="button" id="saverMuteBtn">Unmute All</button>
             <button class="btn" type="button" id="saverResetBtn">Reset Boxes</button>
@@ -662,7 +637,7 @@
         </div>
       </section>
 
-      <section class="window" id="win-about" data-win data-title="About Me">
+      <section class="window hidden" id="win-about" data-win data-title="About Me" data-closed="true">
         <div class="titlebar">
           <span>About Me</span>
           <span class="win-controls">
@@ -679,7 +654,7 @@
         </div>
       </section>
 
-      <section class="window" id="win-contact" data-win data-title="XP Contact">
+      <section class="window hidden" id="win-contact" data-win data-title="XP Contact" data-closed="true">
         <div class="titlebar">
           <span>XP Contact</span>
           <span class="win-controls">
@@ -698,6 +673,24 @@
           <div class="status-note" id="copyStatus"></div>
         </div>
       </section>
+
+      <section class="window hidden" id="win-resume" data-win data-title="Resume.pdf" data-closed="true">
+        <div class="titlebar">
+          <span>Resume.pdf</span>
+          <span class="win-controls">
+            <button class="ctrl" data-action="min" title="Minimize" type="button">_</button>
+            <button class="ctrl" data-action="max" title="Maximize" type="button">□</button>
+            <button class="ctrl close" data-action="close" title="Close" type="button">×</button>
+          </span>
+        </div>
+        <div class="body">
+          <div class="btn-row" style="margin-top:0;margin-bottom:8px;">
+            <a class="btn" href="resume.pdf" download="Abhimanyu_Singh_Resume.pdf">Download PDF</a>
+            <a class="btn" href="resume.pdf" target="_blank" rel="noreferrer">Open raw tab</a>
+          </div>
+          <iframe class="resume-frame" src="resume.pdf" title="Resume PDF Preview"></iframe>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -709,9 +702,9 @@
       <button class="start-item" type="button" data-open="win-clips">Gig Clips</button>
       <button class="start-item" type="button" data-open="win-about">About Me</button>
       <button class="start-item" type="button" data-open="win-contact">XP Contact</button>
+      <button class="start-item" type="button" data-open="win-resume">Resume.pdf</button>
       <button class="start-item" type="button" id="menuToggleSaver">Toggle Screensaver</button>
       <a class="start-item" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">Resident Advisor</a>
-      <a class="start-item" href="resume.pdf" target="_blank" rel="noreferrer">Resume.pdf</a>
     </div>
     <div class="start-footer">
       <button type="button" id="restoreAllBtn">Restore All Windows</button>
@@ -754,6 +747,10 @@
     tick();
     setInterval(tick, 15000);
 
+    const stickerPreload = new Image();
+    stickerPreload.src = "kid-sticker.png";
+    if (stickerPreload.decode) stickerPreload.decode().catch(() => {});
+
     const audio = document.getElementById("bgAudio");
     const aboutAudio = document.getElementById("aboutAudio");
     const state = document.getElementById("audioState");
@@ -784,19 +781,13 @@
       burstLayer.innerHTML = "";
     };
 
-    const triggerAboutBurst = (originEl) => {
+    const triggerAboutBurst = () => {
       clearBurst();
-      setKidCursor(false);
-
-      const rect = originEl
-        ? originEl.getBoundingClientRect()
-        : winAboutEl.getBoundingClientRect();
-      const originX = rect.left + rect.width / 2;
-      const originY = rect.top + rect.height / 2;
+      setKidCursor(true);
 
       const vw = window.innerWidth;
       const vh = window.innerHeight - 32;
-      const count = vw < 720 ? 85 : 180;
+      const count = vw < 720 ? 32 : 60;
       const now = performance.now();
       const duration = 10000;
 
@@ -807,24 +798,23 @@
         const img = document.createElement("img");
         img.src = "kid-sticker.png";
         img.alt = "";
+        img.decoding = "async";
         img.className = "burst-piece";
 
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 1.6 + Math.random() * 8.5;
-        const size = 20 + Math.random() * 34;
+        const size = 24 + Math.random() * 34;
         img.style.width = `${Math.round(size)}px`;
 
         frag.appendChild(img);
         activeParticles.push({
           el: img,
-          x: originX + (Math.random() - 0.5) * 28,
-          y: originY + (Math.random() - 0.5) * 28,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.2,
+          x: Math.random() * Math.max(100, vw - size),
+          y: Math.random() * Math.max(100, vh - size),
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: (Math.random() - 0.5) * 1.4,
           rot: (Math.random() - 0.5) * 60,
-          vRot: (Math.random() - 0.5) * 5.5,
-          delay: Math.random() * 700,
-          life: duration * (0.65 + Math.random() * 0.35)
+          vRot: (Math.random() - 0.5) * 2.5,
+          delay: Math.random() * 120,
+          life: duration * (0.7 + Math.random() * 0.3)
         });
       }
 
@@ -832,8 +822,6 @@
 
       const finishBurst = () => {
         clearBurst();
-        const isOpen = winAboutEl && winAboutEl.dataset.closed !== "true" && !winAboutEl.classList.contains("hidden");
-        if (isOpen) setKidCursor(true);
       };
 
       const stepBurst = (t) => {
@@ -856,23 +844,21 @@
           }
 
           alive += 1;
-          p.vx *= 0.986;
-          p.vy = p.vy * 0.986 + 0.045;
           p.x += p.vx;
           p.y += p.vy;
           p.rot += p.vRot;
 
-          if (p.x < -20) { p.x = -20; p.vx = Math.abs(p.vx) * 0.8; }
-          if (p.x > vw + 20) { p.x = vw + 20; p.vx = -Math.abs(p.vx) * 0.8; }
-          if (p.y < -20) { p.y = -20; p.vy = Math.abs(p.vy) * 0.8; }
-          if (p.y > vh + 20) { p.y = vh + 20; p.vy = -Math.abs(p.vy) * 0.8; }
+          if (p.x < -20) { p.x = -20; p.vx = Math.abs(p.vx); }
+          if (p.x > vw + 20) { p.x = vw + 20; p.vx = -Math.abs(p.vx); }
+          if (p.y < -20) { p.y = -20; p.vy = Math.abs(p.vy); }
+          if (p.y > vh + 20) { p.y = vh + 20; p.vy = -Math.abs(p.vy); }
 
           const opacity = progress < 0.35 ? 0.95 : Math.max(0, (1 - progress) / 0.65);
           p.el.style.opacity = opacity.toFixed(3);
           p.el.style.transform = `translate3d(${Math.round(p.x)}px, ${Math.round(p.y)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
         }
 
-        if (alive > 0 && elapsed < duration + 800) {
+        if (alive > 0 && elapsed < duration + 200) {
           burstRaf = requestAnimationFrame(stepBurst);
         } else {
           finishBurst();
@@ -890,7 +876,7 @@
     });
 
     winAboutEl.addEventListener("pointerdown", () => {
-      if (!winAboutEl.classList.contains("hidden") && winAboutEl.dataset.closed !== "true" && !burstRaf) {
+      if (!winAboutEl.classList.contains("hidden") && winAboutEl.dataset.closed !== "true") {
         setKidCursor(true);
       }
     });
@@ -934,12 +920,9 @@
 
     const syncAboutAudio = () => {
       const isOpen = winAboutEl && winAboutEl.dataset.closed !== "true" && !winAboutEl.classList.contains("hidden");
-      if (!isOpen) {
-        clearBurst();
-        setKidCursor(false);
-      } else if (!burstRaf) {
-        setKidCursor(true);
-      }
+      setKidCursor(isOpen);
+
+      if (!isOpen) clearBurst();
 
       if (isOpen) {
         if (!audio.paused) {
@@ -997,7 +980,7 @@
           bringToFront(win);
           syncTaskbar();
           if (win.id === "win-about") {
-            if (wasHidden) triggerAboutBurst(btn);
+            if (wasHidden) triggerAboutBurst();
             syncAboutAudio();
           }
         });
@@ -1053,7 +1036,7 @@
       el.addEventListener("click", () => {
         const target = el.dataset.open;
         openWindow(target);
-        if (target === "win-about") triggerAboutBurst(el);
+        if (target === "win-about") triggerAboutBurst();
       });
     });
 
@@ -1077,7 +1060,7 @@
       if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open");
     });
 
-    /* DVD / Windows Screensaver Bouncing Gig Boxes (.mp4 & .mov fallback) */
+    /* DVD / Windows Screensaver Bouncing Gig Boxes (toggled OFF at boot) */
     const SAVER_CLIPS = [
       { title: "SHADI 01", stamp: "14/11/98 · 02:40", sources: ["gig1.mp4", "gig1.mov"] },
       { title: "SHADI 02", stamp: "14/11/98 · 03:05", sources: ["gig2.mov", "gig2.mp4"] },
@@ -1095,9 +1078,10 @@
     const saverMuteBtn = document.getElementById("saverMuteBtn");
     const saverResetBtn = document.getElementById("saverResetBtn");
 
-    let saverEnabled = true;
+    let saverEnabled = false;
     let saverPaused = false;
     let saverMuted = true;
+    let saverRaf = null;
 
     const saverBoxes = SAVER_CLIPS.map((clip, i) => {
       const el = document.createElement("div");
@@ -1108,7 +1092,7 @@
           <span>×</span>
         </div>
         <div class="saver-screen">
-          <video muted loop playsinline preload="metadata"></video>
+          <video muted loop playsinline preload="none"></video>
           <div class="saver-scanlines"></div>
           <div class="saver-stamp">${clip.stamp}</div>
         </div>
@@ -1117,20 +1101,31 @@
 
       const video = el.querySelector("video");
       let srcIdx = 0;
-      const loadSrc = () => {
+      let loaded = false;
+
+      const ensureLoaded = () => {
+        if (loaded) return;
+        loaded = true;
         video.src = clip.sources[srcIdx];
         video.load();
         video.play().catch(() => {});
       };
+
       video.addEventListener("error", () => {
         srcIdx += 1;
-        if (srcIdx < clip.sources.length) loadSrc();
+        if (srcIdx < clip.sources.length) {
+          video.src = clip.sources[srcIdx];
+          video.load();
+          video.play().catch(() => {});
+        }
       });
-      loadSrc();
+
+      el.addEventListener("pointerenter", ensureLoaded);
 
       const box = {
         el,
         video,
+        ensureLoaded,
         x: 130 + (i % 4) * 190,
         y: 40 + Math.floor(i / 4) * 210,
         vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18),
@@ -1175,11 +1170,14 @@
         const bh = b.el.offsetHeight || 160;
         b.x = Math.min(Math.max(120, ((i * 210) % Math.max(240, vw - bw - 20))), Math.max(0, vw - bw));
         b.y = Math.min(Math.max(16, ((i * 135) % Math.max(120, vh - bh - 20))), Math.max(0, vh - bh));
+        b.el.style.transform = `translate3d(${Math.round(b.x)}px, ${Math.round(b.y)}px, 0)`;
       });
     };
 
     const stepSaver = () => {
-      if (saverEnabled && !saverPaused) {
+      saverRaf = null;
+      if (!saverEnabled) return;
+      if (!document.hidden && !saverPaused) {
         const vw = window.innerWidth;
         const vh = window.innerHeight - 32;
         saverBoxes.forEach((b) => {
@@ -1195,17 +1193,27 @@
           b.el.style.transform = `translate3d(${Math.round(b.x)}px, ${Math.round(b.y)}px, 0)`;
         });
       }
-      requestAnimationFrame(stepSaver);
+      saverRaf = requestAnimationFrame(stepSaver);
     };
 
     const toggleSaver = () => {
       saverEnabled = !saverEnabled;
       saverLayer.classList.toggle("off", !saverEnabled);
       saverToggleBtn.textContent = `Screensaver: ${saverEnabled ? "ON" : "OFF"}`;
-      saverBoxes.forEach((b) => {
-        if (saverEnabled) b.video.play().catch(() => {});
-        else b.video.pause();
-      });
+      if (saverEnabled) {
+        resetSaverBoxes();
+        saverBoxes.forEach((b, idx) => {
+          if (idx < 2) b.ensureLoaded();
+          else b.video.play().catch(() => {});
+        });
+        if (!saverRaf) saverRaf = requestAnimationFrame(stepSaver);
+      } else {
+        saverBoxes.forEach((b) => b.video.pause());
+        if (saverRaf) {
+          cancelAnimationFrame(saverRaf);
+          saverRaf = null;
+        }
+      }
     };
 
     saverToggleBtn.addEventListener("click", toggleSaver);
@@ -1223,10 +1231,6 @@
       saverMuteBtn.textContent = saverMuted ? "Unmute All" : "Mute All";
     });
     saverResetBtn.addEventListener("click", resetSaverBoxes);
-
-    resetSaverBoxes();
-    requestAnimationFrame(stepSaver);
-    syncTaskbar();
   </script>
 </body>
 </html>
