@@ -7,7 +7,6 @@
   <style>
     :root {
       --taskbar-h: 32px;
-      --xp-blue: #0a246a;
       --xp-title-grad: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 92%, #003dd9 100%);
       --xp-gray: #ece9d8;
       --xp-border: #003c74;
@@ -24,17 +23,18 @@
       font-family: "Tahoma", "Segoe UI", sans-serif;
       font-size: 12px;
       user-select: none;
-      background: #245edb;
+      background: #1c58c9;
     }
 
-    /* Bliss-inspired XP desktop */
+    /* Normal Bliss-style sky + rolling green hill */
     .desktop {
       position: relative;
       width: 100%;
       height: calc(100% - var(--taskbar-h));
       background:
-        radial-gradient(ellipse at 70% 82%, #7cc63b 0%, #4e9a1e 42%, #2f6b12 75%, transparent 76%),
-        linear-gradient(180deg, #1d5fd6 0%, #4b94f2 52%, #9ed0ff 68%, #6cb333 68.5%, #3c7d18 100%);
+        radial-gradient(140% 55% at 22% 105%, #78c832 0%, #489919 52%, transparent 54%),
+        radial-gradient(130% 60% at 88% 112%, #62b824 0%, #2f6e11 58%, transparent 60%),
+        linear-gradient(180deg, #164ec4 0%, #3b82ec 45%, #8ec7ff 76%, #5aa926 76.5%, #2d6a12 100%);
       overflow: hidden;
     }
 
@@ -47,7 +47,7 @@
       display: flex;
       gap: 4px;
       padding: 3px 6px;
-      background: rgba(236, 233, 216, 0.92);
+      background: rgba(236, 233, 216, 0.94);
       border: 1px solid var(--xp-border);
       border-radius: 3px;
       box-shadow: 1px 1px 0 #fff inset;
@@ -56,7 +56,7 @@
     .lang-bar button {
       border: 1px solid #7f9db9;
       background: #fff;
-      padding: 2px 6px;
+      padding: 2px 7px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -71,11 +71,13 @@
     .icons {
       position: relative;
       z-index: 10;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, 88px);
-      gap: 12px;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 10px;
+      height: 100%;
       padding: 14px;
-      max-width: 520px;
     }
 
     .xp-icon {
@@ -83,12 +85,12 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      width: 84px;
+      width: 82px;
       padding: 6px 4px;
       background: transparent;
       border: 1px solid transparent;
       color: #fff;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.85);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
       cursor: pointer;
       text-align: center;
     }
@@ -96,21 +98,22 @@
     .xp-icon:hover,
     .xp-icon:focus-visible {
       background: rgba(49, 106, 197, 0.45);
-      border-color: rgba(255, 255, 255, 0.55);
+      border-color: rgba(255, 255, 255, 0.6);
       outline: none;
     }
 
     .xp-icon .glyph {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       display: grid;
       place-items: center;
-      background: linear-gradient(180deg, #fff 0%, #d4e3fb 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #d5e4fc 100%);
       border: 1px solid #003c74;
       border-radius: 4px;
       color: #003c74;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
     }
 
     /* Bottom-rising INKÂLAP sticker triggered by RA */
@@ -119,27 +122,27 @@
       inset: 0 0 var(--taskbar-h) 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 18;
+      z-index: 20;
     }
 
     .inkalap-sticker {
       position: absolute;
       left: 50%;
       bottom: 0;
-      width: clamp(320px, 64vw, 980px);
+      width: clamp(320px, 64vw, 960px);
       max-width: 96vw;
       max-height: 60dvh;
       object-fit: contain;
       object-position: bottom center;
-      transform: translate(-50%, 106%);
+      transform: translate(-50%, 108%);
       opacity: 0;
       transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out;
       will-change: transform, opacity;
-      filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, 0.32));
+      filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, 0.35));
     }
 
     .inkalap-layer.is-open .inkalap-sticker {
-      transform: translate(-50%, -6%);
+      transform: translate(-50%, -4%);
       opacity: 1;
     }
 
@@ -149,7 +152,7 @@
         max-height: 50dvh;
       }
       .inkalap-layer.is-open .inkalap-sticker {
-        transform: translate(-50%, -4%);
+        transform: translate(-50%, -2%);
       }
     }
 
@@ -159,7 +162,7 @@
       left: 50%;
       top: 50%;
       width: min(820px, 92vw);
-      height: min(560px, 78dvh);
+      height: min(560px, 76dvh);
       min-width: 280px;
       min-height: 200px;
       display: none;
@@ -259,7 +262,7 @@
       position: fixed;
       right: 14px;
       bottom: calc(var(--taskbar-h) + 12px);
-      width: 286px;
+      width: 288px;
       background: #14361e;
       border: 2px solid #48b865;
       border-radius: 4px;
@@ -281,19 +284,54 @@
 
     .winamp-top {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       padding: 8px;
+      align-items: center;
     }
 
+    /* Spinning vinyl record cover art */
     .winamp-art {
+      position: relative;
       width: 64px;
       height: 64px;
-      background: #0b1f11;
-      border: 1px solid #48b865;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle, #111 0%, #1d1d1d 48%, #0b1f11 100%);
+      border: 2px solid #48b865;
       display: grid;
       place-items: center;
-      font-size: 10px;
+      font-size: 9px;
+      text-align: center;
       flex-shrink: 0;
+      animation: vinylSpin 4s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .winamp-art::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #14361e;
+      border: 1px solid #48b865;
+      pointer-events: none;
+    }
+
+    .winamp-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .winamp.is-playing .winamp-art {
+      animation-play-state: running;
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
     }
 
     .winamp-controls {
@@ -683,16 +721,21 @@
         });
       }, 16);
 
-      // Winamp WEEKLY PICKS + cross-audio pausing
+      // Winamp WEEKLY PICKS + vinyl spin + cross-audio pausing
       const tracks = [
         { title: "01. Weekly Pick A", src: "audio/pick1.mp3", art: "PICK 01" },
         { title: "02. Weekly Pick B", src: "audio/pick2.mp3", art: "PICK 02" }
       ];
+      const winampEl = document.getElementById("winamp");
       const waAudio = document.getElementById("wa-audio");
       const waList = document.getElementById("wa-list");
       const waArt = document.getElementById("winamp-art");
       const waStatus = document.getElementById("winamp-status");
       let trackIdx = 0;
+
+      waAudio.addEventListener("play", () => winampEl.classList.add("is-playing"));
+      waAudio.addEventListener("pause", () => winampEl.classList.remove("is-playing"));
+      waAudio.addEventListener("ended", () => winampEl.classList.remove("is-playing"));
 
       function loadTrack(i, autoplay = false) {
         trackIdx = (i + tracks.length) % tracks.length;
@@ -730,21 +773,20 @@
       document.getElementById("wa-vol").addEventListener("input", (e) => { waAudio.volume = e.target.value; });
 
       // Drag Winamp deck
-      const winamp = document.getElementById("winamp");
       const waDrag = document.getElementById("winamp-drag");
       let waDragActive = false, waStartX = 0, waStartY = 0;
       waDrag.addEventListener("mousedown", (e) => {
         waDragActive = true;
-        const r = winamp.getBoundingClientRect();
+        const r = winampEl.getBoundingClientRect();
         waStartX = e.clientX - r.left;
         waStartY = e.clientY - r.top;
-        winamp.style.right = "auto";
-        winamp.style.bottom = "auto";
+        winampEl.style.right = "auto";
+        winampEl.style.bottom = "auto";
       });
       window.addEventListener("mousemove", (e) => {
         if (!waDragActive) return;
-        winamp.style.left = `${e.clientX - waStartX}px`;
-        winamp.style.top = `${e.clientY - waStartY}px`;
+        winampEl.style.left = `${e.clientX - waStartX}px`;
+        winampEl.style.top = `${e.clientY - waStartY}px`;
       });
       window.addEventListener("mouseup", () => { waDragActive = false; });
 
