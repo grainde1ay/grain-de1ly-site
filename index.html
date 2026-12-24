@@ -173,4 +173,136 @@
   <main class="desktop">
     <section class="window" data-win>
       <div class="titlebar">
-        <span>G
+        <span>GRAIN_DE1LY.exe</span>
+        <span class="win-controls">
+          <span class="ctrl">_</span>
+          <span class="ctrl">□</span>
+          <span class="ctrl close">×</span>
+        </span>
+      </div>
+      <div class="body">
+        <p><strong>Berlin</strong> · Techno / Sound / Event Production</p>
+        <p>Opening album cue: <em>Standing Eyes of the Stairs</em>.</p>
+        <div class="btn-row">
+          <button class="btn" id="musicBtn" type="button">Play track</button>
+          <a class="btn" href="#contact">XP Contact</a>
+          <a class="btn" href="resume.pdf">Resume.pdf</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" data-win>
+      <div class="titlebar">
+        <span>My Work</span>
+        <span class="win-controls">
+          <span class="ctrl">_</span>
+          <span class="ctrl">□</span>
+          <span class="ctrl close">×</span>
+        </span>
+      </div>
+      <div class="body">
+        <ul>
+          <li>Multi-night Berlin productions &amp; spatial audio ops</li>
+          <li>Gallery &amp; exhibition coordination</li>
+          <li>Peak-time vinyl / lossless sets (03:00–04:00)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="window" data-win>
+      <div class="titlebar">
+        <span>About Me</span>
+        <span class="win-controls">
+          <span class="ctrl">_</span>
+          <span class="ctrl">□</span>
+          <span class="ctrl close">×</span>
+        </span>
+      </div>
+      <div class="body">
+        <p>Production coordinator &amp; selector bridging underground club architecture, fine art logistics, and live rooms.</p>
+      </div>
+    </section>
+
+    <section class="window" id="contact" data-win>
+      <div class="titlebar">
+        <span>XP Contact</span>
+        <span class="win-controls">
+          <span class="ctrl">_</span>
+          <span class="ctrl">□</span>
+          <span class="ctrl close">×</span>
+        </span>
+      </div>
+      <div class="body">
+        <p>Bookings &amp; press: <a class="xp-link" href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></p>
+        <div class="btn-row">
+          <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="taskbar">
+    <button class="start" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">start</button>
+    <div class="tray">
+      <span id="audioState">AUDIO: OFF</span>
+      <span>BER</span>
+      <span id="clock">--:--</span>
+    </div>
+  </footer>
+
+  <audio id="bgAudio" preload="none" loop>
+    <source src="track.mp3" type="audio/mpeg">
+    <source src="track.m4a" type="audio/mp4">
+    <source src="track.wav" type="audio/wav">
+  </audio>
+
+  <script>
+    const clockEl = document.getElementById("clock");
+    const tick = () => {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    };
+    tick();
+    setInterval(tick, 15000);
+
+    const audio = document.getElementById("bgAudio");
+    const state = document.getElementById("audioState");
+    const musicBtn = document.getElementById("musicBtn");
+
+    musicBtn.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          state.textContent = "AUDIO: ON";
+          musicBtn.textContent = "Pause track";
+        } catch {
+          state.textContent = "AUDIO: ERR";
+        }
+      } else {
+        audio.pause();
+        state.textContent = "AUDIO: OFF";
+        musicBtn.textContent = "Play track";
+      }
+    });
+
+    document.querySelectorAll("[data-win]").forEach((win) => {
+      const bar = win.querySelector(".titlebar");
+      let startX, startY, origX = 0, origY = 0, drag = false;
+      bar.addEventListener("pointerdown", (e) => {
+        if (window.innerWidth < 700) return;
+        drag = true;
+        startX = e.clientX - origX;
+        startY = e.clientY - origY;
+        bar.setPointerCapture(e.pointerId);
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        origX = e.clientX - startX;
+        origY = e.clientY - startY;
+        win.style.transform = `translate(${origX}px, ${origY}px)`;
+      });
+      bar.addEventListener("pointerup", () => { drag = false; });
+    });
+  </script>
+</body>
+</html>
