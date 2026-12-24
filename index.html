@@ -340,6 +340,16 @@
     .status-note { font-size: 11px; color: #333; margin-top: 8px; min-height: 15px; }
 
     .story-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .story-box {
+      background: #fff; border: 1px solid #aca899; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .story-label {
+      font-size: 11px; font-weight: bold; color: #b84300; text-transform: uppercase;
+      letter-spacing: 0.8px; margin-bottom: 4px;
+    }
+    .story-preview {
+      font-size: 12px; color: #222; white-space: pre-wrap; line-height: 1.45;
+    }
     .story-input {
       width: 100%; padding: 6px 8px; margin-bottom: 8px;
       border: 1px solid #7f9db9; background: #fff; font-family: Tahoma, sans-serif; font-size: 12px;
@@ -470,6 +480,10 @@
             data-tracks-url="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/inkalap&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
             data-sets-url="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/inkalap/sets&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
           ></iframe>
+          <div class="story-box">
+            <div class="story-label">Story behind</div>
+            <div class="story-preview" id="storyBehindPreview"></div>
+          </div>
           <input class="story-input" id="storyTitleInput" type="text" placeholder="Track or set title..." />
           <textarea class="story-area" id="storyTextArea" placeholder="Write the story, room feeling, gear notes, or memory behind this track/set..."></textarea>
           <div class="btn-row">
@@ -483,12 +497,15 @@
       </section>
 
       <section class="window hidden" id="win-set" data-win data-title="YouTube Set" data-closed="true">
-        <div class="titlebar"><span>GRAIN DE1LY — Live Set (YouTube)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+        <div class="titlebar"><span>INKÂLAP — Live Set (Of Horse Berlin)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
-          <p><strong>Peak-Time Recording</strong> · Replace <code>VIDEO_ID</code> below with your YouTube set ID.</p>
-          <iframe class="yt-frame" id="ytSetFrame" data-yt-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="GRAIN DE1LY YouTube Set" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <p><strong>2h 17m · Hypnotic Techno Live Set</strong> (2026-03-21)</p>
+          <p>Deep, driving techno built on hypnotic rhythms, atmospheric depth, and intricate layering—no pre-written tracklists, one of one in the moment.</p>
+          <iframe class="yt-frame" id="ytSetFrame" data-yt-src="https://www.youtube-nocookie.com/embed/4BZVL-kzD3s" title="INKÂLAP — Live Set (Of Horse Berlin)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           <div class="btn-row">
-            <a class="btn" id="ytWatchLink" href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noreferrer">Watch on YouTube</a>
+            <a class="btn" id="ytWatchLink" href="https://www.youtube.com/watch?v=4BZVL-kzD3s" target="_blank" rel="noreferrer">Watch on YouTube</a>
+            <a class="btn" href="https://soundcloud.com/of-horse-berlin/inkalap" target="_blank" rel="noreferrer">SoundCloud Recording</a>
+            <a class="btn" href="https://www.instagram.com/inkalap.u/" target="_blank" rel="noreferrer">Instagram</a>
             <button class="btn" type="button" data-open="win-contact">Booking Inquiry</button>
           </div>
         </div>
@@ -862,16 +879,17 @@
       el.innerHTML = `<div class="saver-bar"><span>${clip.title}</span><button class="saver-close" type="button">×</button></div><div class="saver-screen"><video muted loop playsinline preload="none"></video><div class="saver-scanlines"></div><div class="saver-stamp">${clip.stamp}</div><div class="saver-status">IDLE</div></div>`;
       saverLayer.appendChild(el);
       const video = el.querySelector("video"), statusBadge = el.querySelector(".saver-status"), closeBtn = el.querySelector(".saver-close"), bar = el.querySelector(".saver-bar");
-      let srcIdx = 0, loaded = false, movedDuringDrag = false;
+      let srcIdx = 0, loaded = false, movedDuringDrag = false, dragStartX = 0, dragStartY = 0;
       const setSourceAndPlay = (idx) => { srcIdx = idx; video.preload = "auto"; video.src = clip.sources[srcIdx]; video.muted = saverMuted; statusBadge.textContent = `LOAD ${clip.sources[srcIdx]}`; video.load(); video.play().then(() => { statusBadge.textContent = video.muted ? "PLAY" : "PLAY (SND)"; }).catch(() => {}); };
       const ensureLoaded = () => { if (!loaded) { loaded = true; setSourceAndPlay(0); } else { video.muted = saverMuted; video.play().catch(() => {}); } };
       video.addEventListener("loadeddata", () => { statusBadge.textContent = video.muted ? "READY" : "PLAY (SND)"; });
       video.addEventListener("error", () => { if (srcIdx + 1 < clip.sources.length) setSourceAndPlay(srcIdx + 1); else { statusBadge.textContent = `ERR ${video.error ? video.error.code : "?"}`; const failed = saverBoxes.filter((x) => x.video.error).length; if (failed && saverStatus) saverStatus.textContent = `${failed}/${saverBoxes.length} clips missing or unsupported (check MP4 H.264 / Git LFS).`; } });
-      el.addEventListener("pointerenter", ensureLoaded);
+      el.addEventListener("pointerenter", () => { ensureLoaded(); });
       el.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
       el.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (e.target === closeBtn || movedDuringDrag) { movedDuringDrag = false; return; }
+        if (e.target === closeBtn) return;
+        if (movedDuringDrag) { movedDuringDrag = false; return; }
 
         saverEnabled = true;
         saverLayer.classList.remove("off");
@@ -913,9 +931,24 @@
       });
       const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
       closeBtn.addEventListener("click", (e) => { e.stopPropagation(); video.muted = true; el.classList.remove("is-audible"); el.style.display = "none"; });
-      bar.addEventListener("pointerdown", (e) => { if (e.target === closeBtn) return; e.stopPropagation(); topZ = Math.min(topZ + 1, 850); el.style.zIndex = topZ; box.dragging = true; movedDuringDrag = false; box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y; bar.setPointerCapture(e.pointerId); });
-      bar.addEventListener("pointermove", (e) => { if (box.dragging) { movedDuringDrag = true; box.x = e.clientX - box.offsetX; box.y = e.clientY - box.offsetY; } });
-      bar.addEventListener("pointerup", () => { box.dragging = false; });
+      bar.addEventListener("pointerdown", (e) => {
+        if (e.target === closeBtn) return;
+        e.stopPropagation();
+        topZ = Math.min(topZ + 1, 850); el.style.zIndex = topZ;
+        box.dragging = true; movedDuringDrag = false;
+        dragStartX = e.clientX; dragStartY = e.clientY;
+        box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y;
+        bar.setPointerCapture(e.pointerId);
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!box.dragging) return;
+        if (Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 5) movedDuringDrag = true;
+        box.x = e.clientX - box.offsetX; box.y = e.clientY - box.offsetY;
+      });
+      bar.addEventListener("pointerup", (e) => {
+        box.dragging = false;
+        try { bar.releasePointerCapture(e.pointerId); } catch {}
+      });
       return box;
     });
 
@@ -999,8 +1032,8 @@
         { title: "5. Marcel Dettmann — Dawning", src: "pick5.mp3", len: "06:04", cover: "cover-pick5.jpg" }
       ],
       scTracks: [
-        { title: "SC Track 1 — Standing Eyes of the Stairs", src: "track.mp3", len: "04:12", cover: "kid-sticker.png" },
-        { title: "SC Track 2 — Wiesenstraße Edit", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg" },
+        { title: "SC Track 1 — Don't waste your saliva on the soupbowl", src: "track.mp3", len: "04:12", cover: "kid-sticker.png" },
+        { title: "SC Track 2 — Standing Eyes of the Stairs", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg" },
         { title: "SC Track 3 — Wedding Dub", src: "pick3.mp3", len: "06:18", cover: "cover-pick3.jpg" }
       ],
       scSets: [
@@ -1090,12 +1123,40 @@
     syncDeckChrome();
     renderWaPlaylist();
 
-    /* Story Popup */
+    /* Story Popup + Story Behind Preview */
     const STORY_KEY = "grain_de1ly_sc_stories_v1";
+    const STORY_DEFAULTS = {
+      tracks: {
+        title: "Don't waste your saliva on the soupbowl",
+        text:
+`This is to the sacred dance floor, where there is no past and we don’t plan our future — all we have is now, and to be in “now” you have to lock in.
+
+To dissolve our boundaries until we are no longer a room full of individuals, but one living, breathing field of energy.
+
+When you lock in, you become one with the speakers and the collective bubble of energy. Opening a portal is a tough job, and sometimes we are not enough on our own. So we gather every weekend, when the thumping of our feet makes a unison with some big-ass speakers that ignite a certain frequency collectively.
+
+It’s a journey to go within — deeper and deeper, deeper, and I repeat, deeper. And when you go deeper, you find there is nothingness, and in that sea of nothingness you will find your real self: the real you without any filters.
+
+Then you’ll ask yourself: “Am I happy with who I am? Am I happy with the people around me? Do I have a life, or am I just living?” This one — don’t waste your saliva.`
+      },
+      sets: {
+        title: "03:00–04:00 Peak-Time Test",
+        text: "Paste your SoundCloud set description here, or use the Tracks Story tab for the dance-floor manifesto."
+      }
+    };
+
     let activeStoryTab = "tracks";
     const storyTitleInput = document.getElementById("storyTitleInput");
     const storyTextArea = document.getElementById("storyTextArea");
+    const storyBehindPreview = document.getElementById("storyBehindPreview");
     const storyStatus = document.getElementById("storyStatus");
+
+    const syncStoryBehind = () => {
+      if (!storyBehindPreview) return;
+      const heading = storyTitleInput.value.trim() || "Untitled";
+      const body = storyTextArea.value.trim() || "No description pasted yet.";
+      storyBehindPreview.textContent = `${heading}\n\n${body}`;
+    };
 
     const loadStories = () => {
       try { return JSON.parse(localStorage.getItem(STORY_KEY) || "{}") || {}; }
@@ -1108,18 +1169,18 @@
     const loadStoryTab = (tab) => {
       activeStoryTab = tab;
       const data = loadStories();
-      const defaults = tab === "sets"
-        ? { title: "03:00–04:00 Peak-Time Test", text: "Write how the room transitions here..." }
-        : { title: "Standing Eyes of the Stairs", text: "Write the story behind this track here..." };
-      const entry = data[tab] || defaults;
+      const entry = data[tab] || STORY_DEFAULTS[tab];
       storyTitleInput.value = entry.title || "";
       storyTextArea.value = entry.text || "";
       document.getElementById("storyTabTracks").style.fontWeight = tab === "tracks" ? "bold" : "normal";
       document.getElementById("storyTabSets").style.fontWeight = tab === "sets" ? "bold" : "normal";
+      syncStoryBehind();
       syncScWidget(tab);
       storyStatus.textContent = `Live SC: ${tab === "sets" ? "Sets" : "Tracks"} view · Drafts saved locally.`;
     };
 
+    storyTitleInput.addEventListener("input", syncStoryBehind);
+    storyTextArea.addEventListener("input", syncStoryBehind);
     document.getElementById("storyTabTracks").addEventListener("click", () => loadStoryTab("tracks"));
     document.getElementById("storyTabSets").addEventListener("click", () => loadStoryTab("sets"));
     document.getElementById("scRefreshWidgetBtn").addEventListener("click", () => {
