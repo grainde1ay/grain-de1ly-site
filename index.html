@@ -31,7 +31,7 @@
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       padding-top: 4px;
     }
     .icon-btn {
@@ -43,7 +43,7 @@
       background: transparent;
       border: 1px solid transparent;
       border-radius: 3px;
-      padding: 6px 4px;
+      padding: 5px 4px;
       color: #fff;
       font-family: Tahoma, sans-serif;
       font-size: 11px;
@@ -218,6 +218,80 @@
       transform: rotate(0deg) scale(1.03);
     }
 
+    /* Old Indian Wedding VHS Reel */
+    .vhs-deck { display: flex; flex-direction: column; gap: 8px; }
+    .vhs-screen {
+      position: relative;
+      background: #090706;
+      border: 2px solid #3a2b1c;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+    }
+    .vhs-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.28) contrast(1.12) saturate(1.22) brightness(0.95);
+    }
+    .vhs-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 1px,
+        transparent 2px,
+        transparent 4px
+      );
+      mix-blend-mode: overlay;
+    }
+    .vhs-hud {
+      position: absolute;
+      inset: 8px 10px auto;
+      display: flex;
+      justify-content: space-between;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: bold;
+      color: #ffd27d;
+      text-shadow: 1px 1px 2px #000;
+      pointer-events: none;
+    }
+    .vhs-rec { display: inline-flex; align-items: center; gap: 5px; color: #ff6b4a; }
+    .vhs-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #ff3b1f;
+      animation: vhsBlink 1s steps(2, start) infinite;
+    }
+    @keyframes vhsBlink { 50% { opacity: 0.15; } }
+
+    .vhs-wipe {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, #ff9900 0%, #b81d13 65%, #190808 100%);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.15) rotate(-2deg);
+      transition: opacity 0.25s ease, transform 0.45s ease;
+    }
+    .vhs-wipe.active { opacity: 1; transform: scale(1) rotate(0deg); }
+    .vhs-wipe-title {
+      padding: 6px 14px;
+      border: 2px solid #ffe680;
+      background: rgba(20, 6, 6, 0.85);
+      color: #ffe680;
+      font-family: "Trebuchet MS", Tahoma, sans-serif;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 #b81d13;
+    }
+    .vhs-controls, .vhs-slots { display: flex; flex-wrap: wrap; gap: 5px; }
+    .vhs-slot.active { border-color: #e68b2c; background: #ffe9b3; font-weight: bold; }
+
     .track-line {
       font-size: 11px;
       color: #333;
@@ -390,6 +464,16 @@
         <span>My Work</span>
       </button>
 
+      <button class="icon-btn" type="button" data-open="win-clips">
+        <span class="icon-glyph">
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <rect x="3" y="6" width="26" height="20" rx="3" fill="#222" stroke="#ff5500" stroke-width="1.5"/>
+            <polygon points="13,11 23,16 13,21" fill="#ff9800"/>
+          </svg>
+        </span>
+        <span>Gig Clips</span>
+      </button>
+
       <button class="icon-btn" type="button" data-open="win-about">
         <span class="icon-glyph">
           <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
@@ -423,6 +507,16 @@
           </svg>
         </span>
         <span>Resume.pdf</span>
+      </a>
+
+      <a class="icon-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">
+        <span class="icon-glyph">
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="4" fill="#111" stroke="#fff" stroke-width="1.5"/>
+            <text x="16" y="21" text-anchor="middle" fill="#fff" font-family="Arial Black, Tahoma, sans-serif" font-size="13" font-weight="900">RA</text>
+          </svg>
+        </span>
+        <span>Resident Advisor</span>
       </a>
 
       <a class="icon-btn" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer">
@@ -468,6 +562,7 @@
           <p class="track-line"><strong>Now playing:</strong> GRAIN DE1LY — Wiesenstraße</p>
           <div class="btn-row">
             <button class="btn" id="musicBtn" type="button">Play track</button>
+            <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
             <button class="btn" type="button" data-open="win-contact">XP Contact</button>
             <a class="btn" href="resume.pdf" target="_blank" rel="noreferrer">Resume.pdf</a>
           </div>
@@ -489,6 +584,41 @@
             <li>Gallery &amp; exhibition coordination</li>
             <li>Peak-time vinyl / lossless sets (03:00–04:00)</li>
           </ul>
+        </div>
+      </section>
+
+      <section class="window" id="win-clips" data-win data-title="Gig Clips">
+        <div class="titlebar">
+          <span>Gig Clips — VHS Reel</span>
+          <span class="win-controls">
+            <button class="ctrl" data-action="min" title="Minimize" type="button">_</button>
+            <button class="ctrl" data-action="max" title="Maximize" type="button">□</button>
+            <button class="ctrl close" data-action="close" title="Close" type="button">×</button>
+          </span>
+        </div>
+        <div class="body">
+          <div class="vhs-deck" id="vhsDeck">
+            <div class="vhs-screen">
+              <video id="vhsVideo" controls muted playsinline preload="metadata"></video>
+              <div class="vhs-scanlines" aria-hidden="true"></div>
+              <div class="vhs-hud">
+                <span class="vhs-rec"><i class="vhs-dot"></i> PLAY</span>
+                <span id="vhsStamp">14/11/1998 · 02:40 AM</span>
+              </div>
+              <div class="vhs-wipe" id="vhsWipe" aria-hidden="true">
+                <div class="vhs-wipe-title" id="vhsWipeTitle">SHADI TAPE 01</div>
+              </div>
+            </div>
+
+            <div class="vhs-controls">
+              <button class="btn" type="button" id="vhsPrev">Prev</button>
+              <button class="btn" type="button" id="vhsNext">Next</button>
+              <button class="btn" type="button" id="vhsAuto">Auto-Reel: ON</button>
+              <button class="btn" type="button" id="vhsMute">Unmute</button>
+            </div>
+
+            <div class="vhs-slots" id="vhsSlots"></div>
+          </div>
         </div>
       </section>
 
@@ -522,6 +652,7 @@
           <p>Bookings &amp; press: <a class="xp-link" href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></p>
           <div class="btn-row">
             <button class="btn" id="copyEmailBtn" type="button">Copy email</button>
+            <a class="btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">RA</a>
             <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
           <div class="status-note" id="copyStatus"></div>
@@ -535,8 +666,10 @@
     <div class="start-items">
       <button class="start-item" type="button" data-open="win-main">GRAIN_DE1LY.exe</button>
       <button class="start-item" type="button" data-open="win-work">My Work</button>
+      <button class="start-item" type="button" data-open="win-clips">Gig Clips</button>
       <button class="start-item" type="button" data-open="win-about">About Me</button>
       <button class="start-item" type="button" data-open="win-contact">XP Contact</button>
+      <a class="start-item" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">Resident Advisor</a>
       <a class="start-item" href="resume.pdf" target="_blank" rel="noreferrer">Resume.pdf</a>
     </div>
     <div class="start-footer">
@@ -562,6 +695,12 @@
     <source src="track.wav" type="audio/wav">
   </audio>
 
+  <audio id="aboutAudio" preload="none" loop>
+    <source src="about.mp3" type="audio/mpeg">
+    <source src="about.m4a" type="audio/mp4">
+    <source src="about.wav" type="audio/wav">
+  </audio>
+
   <script>
     const clockEl = document.getElementById("clock");
     const tick = () => {
@@ -572,12 +711,17 @@
     setInterval(tick, 15000);
 
     const audio = document.getElementById("bgAudio");
+    const aboutAudio = document.getElementById("aboutAudio");
     const state = document.getElementById("audioState");
     const musicBtn = document.getElementById("musicBtn");
 
     musicBtn.addEventListener("click", async () => {
       if (audio.paused) {
         try {
+          if (!aboutAudio.paused) {
+            aboutAudio.pause();
+            aboutAudio.currentTime = 0;
+          }
           await audio.play();
           state.textContent = "AUDIO: ON";
           musicBtn.textContent = "Pause track";
@@ -590,6 +734,25 @@
         musicBtn.textContent = "Play track";
       }
     });
+
+    const syncAboutAudio = () => {
+      const winAbout = document.getElementById("win-about");
+      const isOpen = winAbout && winAbout.dataset.closed !== "true" && !winAbout.classList.contains("hidden");
+
+      if (isOpen) {
+        if (!audio.paused) {
+          audio.pause();
+          musicBtn.textContent = "Play track";
+        }
+        aboutAudio.play().then(() => {
+          state.textContent = "AUDIO: ABOUT";
+        }).catch(() => {});
+      } else {
+        aboutAudio.pause();
+        aboutAudio.currentTime = 0;
+        if (audio.paused) state.textContent = "AUDIO: OFF";
+      }
+    };
 
     const copyEmailBtn = document.getElementById("copyEmailBtn");
     const copyStatus = document.getElementById("copyStatus");
@@ -630,6 +793,7 @@
           win.classList.remove("hidden");
           bringToFront(win);
           syncTaskbar();
+          if (win.id === "win-about") syncAboutAudio();
         });
         taskButtons.appendChild(btn);
       });
@@ -643,6 +807,7 @@
       bringToFront(win);
       startMenu.classList.remove("open");
       syncTaskbar();
+      if (id === "win-about") syncAboutAudio();
     };
 
     windows.forEach((win) => {
@@ -656,6 +821,7 @@
           else if (act === "max") { win.classList.toggle("maximized"); bringToFront(win); }
           else if (act === "close") { win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true"; }
           syncTaskbar();
+          if (win.id === "win-about" && (act === "min" || act === "close")) syncAboutAudio();
         });
       });
 
@@ -694,12 +860,91 @@
       });
       startMenu.classList.remove("open");
       syncTaskbar();
+      syncAboutAudio();
     });
 
     document.addEventListener("click", (e) => {
       if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open");
     });
 
+    /* VHS Wedding Reel — 8 slots (.mp4 & .mov fallback) */
+    const VHS_CLIPS = [
+      { label: "01", title: "SHADI TAPE 01", stamp: "14/11/1998 · 02:40 AM", sources: ["gig1.mp4", "gig1.mov"] },
+      { label: "02", title: "SHADI TAPE 02", stamp: "14/11/1998 · 03:05 AM", sources: ["gig2.mov", "gig2.mp4"] },
+      { label: "03", title: "SHADI TAPE 03", stamp: "15/11/1998 · 03:20 AM", sources: ["gig3.mp4", "gig3.mov"] },
+      { label: "04", title: "SHADI TAPE 04", stamp: "15/11/1998 · 03:35 AM", sources: ["gig4.mov", "gig4.mp4"] },
+      { label: "05", title: "SHADI TAPE 05", stamp: "16/11/1998 · 03:50 AM", sources: ["gig5.mp4", "gig5.mov"] },
+      { label: "06", title: "SHADI TAPE 06", stamp: "16/11/1998 · 04:05 AM", sources: ["gig6.mov", "gig6.mp4"] },
+      { label: "07", title: "SHADI TAPE 07", stamp: "17/11/1998 · 04:20 AM", sources: ["gig7.mp4", "gig7.mov"] },
+      { label: "08", title: "SHADI TAPE 08", stamp: "17/11/1998 · 04:40 AM", sources: ["gig8.mov", "gig8.mp4"] }
+    ];
+
+    const vhsVideo = document.getElementById("vhsVideo");
+    const vhsStamp = document.getElementById("vhsStamp");
+    const vhsWipe = document.getElementById("vhsWipe");
+    const vhsWipeTitle = document.getElementById("vhsWipeTitle");
+    const vhsSlots = document.getElementById("vhsSlots");
+    const vhsAutoBtn = document.getElementById("vhsAuto");
+    const vhsMuteBtn = document.getElementById("vhsMute");
+
+    let vhsIdx = 0;
+    let vhsAuto = true;
+    let sourceIdx = 0;
+
+    const setSlotActive = () => {
+      vhsSlots.querySelectorAll(".vhs-slot").forEach((b, i) => b.classList.toggle("active", i === vhsIdx));
+    };
+
+    const loadVhsClip = (idx, withWipe = true) => {
+      vhsIdx = (idx + VHS_CLIPS.length) % VHS_CLIPS.length;
+      sourceIdx = 0;
+      const clip = VHS_CLIPS[vhsIdx];
+      vhsStamp.textContent = clip.stamp;
+      vhsWipeTitle.textContent = clip.title;
+      setSlotActive();
+
+      if (withWipe) vhsWipe.classList.add("active");
+      vhsVideo.src = clip.sources[0];
+      vhsVideo.load();
+      vhsVideo.play().catch(() => {});
+      setTimeout(() => vhsWipe.classList.remove("active"), 650);
+    };
+
+    vhsVideo.addEventListener("error", () => {
+      const clip = VHS_CLIPS[vhsIdx];
+      sourceIdx += 1;
+      if (sourceIdx < clip.sources.length) {
+        vhsVideo.src = clip.sources[sourceIdx];
+        vhsVideo.load();
+        vhsVideo.play().catch(() => {});
+      }
+    });
+
+    vhsVideo.addEventListener("ended", () => {
+      if (vhsAuto) loadVhsClip(vhsIdx + 1, true);
+    });
+
+    VHS_CLIPS.forEach((clip, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn vhs-slot";
+      btn.textContent = clip.label;
+      btn.addEventListener("click", () => loadVhsClip(i, true));
+      vhsSlots.appendChild(btn);
+    });
+
+    document.getElementById("vhsPrev").addEventListener("click", () => loadVhsClip(vhsIdx - 1, true));
+    document.getElementById("vhsNext").addEventListener("click", () => loadVhsClip(vhsIdx + 1, true));
+    vhsAutoBtn.addEventListener("click", () => {
+      vhsAuto = !vhsAuto;
+      vhsAutoBtn.textContent = `Auto-Reel: ${vhsAuto ? "ON" : "OFF"}`;
+    });
+    vhsMuteBtn.addEventListener("click", () => {
+      vhsVideo.muted = !vhsVideo.muted;
+      vhsMuteBtn.textContent = vhsVideo.muted ? "Unmute" : "Mute";
+    });
+
+    loadVhsClip(0, false);
     syncTaskbar();
   </script>
 </body>
