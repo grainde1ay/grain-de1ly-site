@@ -45,31 +45,17 @@
       display: block;
     }
 
-    .burst-layer {
+    .burst-canvas {
       position: fixed;
       inset: 0 0 32px 0;
+      width: 100vw;
+      height: calc(100vh - 32px);
       pointer-events: none;
       z-index: 9990;
-      overflow: hidden;
+      display: none;
     }
-    .burst-piece {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 34px;
-      height: auto;
-      pointer-events: none;
-      will-change: transform, opacity;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      filter:
-        drop-shadow(0 0 0 #fff)
-        drop-shadow(2.5px 0 0 #fff)
-        drop-shadow(-2.5px 0 0 #fff)
-        drop-shadow(0 2.5px 0 #fff)
-        drop-shadow(0 -2.5px 0 #fff)
-        drop-shadow(1px 3px 4px rgba(0, 0, 0, 0.45));
+    .burst-canvas.active {
+      display: block;
     }
 
     .saver-layer {
@@ -821,7 +807,7 @@
     <source src="about.wav" type="audio/wav">
   </audio>
 
-  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+  <canvas class="burst-canvas" id="burstCanvas" aria-hidden="true"></canvas>
   <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
 
   <script>
@@ -844,7 +830,8 @@
 
     const kidCursor = document.getElementById("kidCursor");
     const winAboutEl = document.getElementById("win-about");
-    const burstLayer = document.getElementById("burstLayer");
+    const burstCanvas = document.getElementById("burstCanvas");
+    const burstCtx = burstCanvas.getContext("2d");
     const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
     const I18N = {
@@ -893,6 +880,19 @@
       document.body.classList.toggle("kid-cursor-active", Boolean(active && !isTouchDevice));
     };
 
+    const resizeBurstCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = Math.max(1, window.innerHeight - 32);
+      burstCanvas.width = Math.round(w * dpr);
+      burstCanvas.height = Math.round(h * dpr);
+      burstCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    window.addEventListener("resize", () => {
+      if (burstRaf) resizeBurstCanvas();
+    });
+
     const clearBurst = () => {
       if (burstTimer) {
         clearTimeout(burstTimer);
@@ -903,12 +903,19 @@
         burstRaf = null;
       }
       activeParticles = [];
-      burstLayer.innerHTML = "";
+      burstCanvas.classList.remove("active");
+      if (burstCtx) {
+        burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+      }
     };
+
+    const TRI_COLORS = ["#ffe680", "#ff9900", "#0997ff", "#ffffff", "#74b85e", "#f25022"];
 
     const triggerAboutBurst = (originEl) => {
       clearBurst();
       setKidCursor(true);
+      resizeBurstCanvas();
+      burstCanvas.classList.add("active");
 
       const anchor =
         originEl ||
@@ -916,81 +923,74 @@
         winAboutEl;
       const rect = anchor ? anchor.getBoundingClientRect() : null;
       const vw = window.innerWidth;
-      const vh = window.innerHeight - 32;
+      const vh = Math.max(1, window.innerHeight - 32);
       const originX = rect ? rect.left + rect.width / 2 : vw * 0.2;
       const originY = rect ? rect.top + rect.height / 2 : vh * 0.4;
 
-      const count = vw < 720 ? 36 : 68;
+      const count = vw < 720 ? 110 : 220;
       const now = performance.now();
       const duration = 10000;
 
-      const frag = document.createDocumentFragment();
       activeParticles = [];
-
       for (let i = 0; i < count; i += 1) {
-        const img = document.createElement("img");
-        img.src = "kid-sticker.png";
-        img.alt = "";
-        img.decoding = "async";
-        img.className = "burst-piece";
-
-        const size = 22 + Math.random() * 34;
         const angle = Math.random() * Math.PI * 2;
-        const speed = 2.2 + Math.random() * 9.5;
-        img.style.width = `${Math.round(size)}px`;
-
-        frag.appendChild(img);
+        const speed = 2.4 + Math.random() * 10.5;
         activeParticles.push({
-          el: img,
-          x: originX + (Math.random() - 0.5) * 18,
-          y: originY + (Math.random() - 0.5) * 18,
+          x: originX + (Math.random() - 0.5) * 16,
+          y: originY + (Math.random() - 0.5) * 16,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 1.4,
-          rot: (Math.random() - 0.5) * 60,
-          vRot: (Math.random() - 0.5) * 4.5,
-          delay: Math.random() * 240,
+          size: 10 + Math.random() * 20,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.14,
+          color: TRI_COLORS[i % TRI_COLORS.length],
+          delay: Math.random() * 220,
           life: duration * (0.7 + Math.random() * 0.3)
         });
       }
 
-      burstLayer.appendChild(frag);
-
-      const finishBurst = () => {
-        clearBurst();
-      };
+      const finishBurst = () => clearBurst();
 
       const stepBurst = (t) => {
         const elapsed = t - now;
+        burstCtx.clearRect(0, 0, vw, vh);
         let alive = 0;
 
         for (let i = 0; i < activeParticles.length; i += 1) {
           const p = activeParticles[i];
           const localT = elapsed - p.delay;
           if (localT < 0) {
-            p.el.style.opacity = "0";
             alive += 1;
             continue;
           }
-
           const progress = localT / p.life;
-          if (progress >= 1) {
-            p.el.style.opacity = "0";
-            continue;
-          }
+          if (progress >= 1) continue;
 
           alive += 1;
+          p.vx *= 0.988;
+          p.vy = p.vy * 0.988 + 0.04;
           p.x += p.vx;
           p.y += p.vy;
           p.rot += p.vRot;
 
-          if (p.x < -20) { p.x = -20; p.vx = Math.abs(p.vx); }
-          if (p.x > vw + 20) { p.x = vw + 20; p.vx = -Math.abs(p.vx); }
-          if (p.y < -20) { p.y = -20; p.vy = Math.abs(p.vy); }
-          if (p.y > vh + 20) { p.y = vh + 20; p.vy = -Math.abs(p.vy); }
+          if (p.x < 0) { p.x = 0; p.vx = Math.abs(p.vx) * 0.85; }
+          if (p.x > vw) { p.x = vw; p.vx = -Math.abs(p.vx) * 0.85; }
+          if (p.y < 0) { p.y = 0; p.vy = Math.abs(p.vy) * 0.85; }
+          if (p.y > vh) { p.y = vh; p.vy = -Math.abs(p.vy) * 0.85; }
 
-          const opacity = progress < 0.35 ? 0.95 : Math.max(0, (1 - progress) / 0.65);
-          p.el.style.opacity = opacity.toFixed(3);
-          p.el.style.transform = `translate3d(${Math.round(p.x)}px, ${Math.round(p.y)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
+          const alpha = progress < 0.35 ? 0.95 : Math.max(0, (1 - progress) / 0.65);
+          burstCtx.save();
+          burstCtx.globalAlpha = alpha;
+          burstCtx.translate(p.x, p.y);
+          burstCtx.rotate(p.rot);
+          burstCtx.beginPath();
+          burstCtx.moveTo(0, -p.size * 0.65);
+          burstCtx.lineTo(p.size * 0.6, p.size * 0.45);
+          burstCtx.lineTo(-p.size * 0.6, p.size * 0.45);
+          burstCtx.closePath();
+          burstCtx.fillStyle = p.color;
+          burstCtx.fill();
+          burstCtx.restore();
         }
 
         if (alive > 0 && elapsed < duration + 200) {
