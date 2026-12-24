@@ -138,7 +138,7 @@
     </div>
   </footer>
 
-  <audio id="bgAudio" src="track.mp3" preload="none" loop></audio>
+  <audio id="bgAudio" src="track.m4a" preload="none" loop></audio>
 
   <script>
     const clockEl = document.getElementById("clock");
@@ -185,8 +185,3 @@
         origY = e.clientY - startY;
         win.style.transform = `translate(${origX}px, ${origY}px)`;
       });
-      bar.addEventListener("pointerup", () => { drag = false; });
-    });
-  </script>
-</body>
-</html>
