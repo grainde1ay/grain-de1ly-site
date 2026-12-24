@@ -3,107 +3,203 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GRAIN DE1LY — OS</title>
+  <title>GRAIN DE1LY — Windows XP</title>
   <style>
-    :root {
-      --bg: #1c1e22;
-      --win: #d8d4c8;
-      --bar: #111317;
-      --accent: #2b4c7e;
-      --ink: #141414;
-      --border: #f4f1ea;
-      --shadow: #090a0c;
-    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(rgba(10, 12, 16, 0.35), rgba(10, 12, 16, 0.55)), url("wallpaper.jpg") center / cover no-repeat fixed;
-      font-family: "Courier New", Courier, monospace;
-      color: var(--ink);
-      padding: 20px 14px 64px;
+      background: linear-gradient(rgba(10, 12, 16, 0.3), rgba(10, 12, 16, 0.45)), url("wallpaper.jpg") center / cover no-repeat fixed;
+      font-family: Tahoma, "Trebuchet MS", Verdana, sans-serif;
+      font-size: 12px;
+      color: #000;
+      padding: 20px 16px 56px;
+      overflow-x: hidden;
     }
+
     .desktop {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
       align-items: start;
     }
+
+    /* Windows XP Luna Frame */
     .window {
-      background: var(--win);
-      border: 2px solid var(--border);
-      box-shadow: 5px 5px 0 var(--shadow);
+      background: #ece9d8;
+      border: 3px solid #0055ea;
+      border-top: 0;
+      border-radius: 8px 8px 0 0;
+      box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
     }
+
     .titlebar {
-      background: var(--accent);
+      background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #06f 93%, #005bff 95%, #003dd7 100%);
       color: #fff;
-      padding: 6px 10px;
+      padding: 4px 6px 5px 8px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: bold;
+      text-shadow: 1px 1px #0f1089;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: grab;
       user-select: none;
+      border-top: 1px solid #3c9bff;
+      border-radius: 6px 6px 0 0;
     }
     .titlebar:active { cursor: grabbing; }
-    .body { padding: 12px; font-size: 13px; line-height: 1.45; }
+
+    .win-controls {
+      display: flex;
+      gap: 2px;
+    }
+    .ctrl {
+      width: 21px;
+      height: 21px;
+      border: 1px solid #fff;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #74a9ff 0%, #245edb 50%, #1c4ebf 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      text-shadow: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .ctrl.close {
+      background: linear-gradient(180deg, #f3a18f 0%, #d9462a 45%, #b82c12 100%);
+    }
+
+    .body {
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      background: #ece9d8;
+      border-top: 1px solid #aca899;
+    }
+    .body p { margin: 0 0 8px; }
+    .body ul { margin: 4px 0 4px 18px; padding: 0; }
+    .body li { margin-bottom: 4px; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
     .btn {
       display: inline-block;
-      margin: 4px 6px 0 0;
-      padding: 6px 10px;
-      background: var(--win);
-      color: var(--ink);
+      padding: 4px 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1efe2 65%, #d6d0c4 100%);
+      color: #000;
       text-decoration: none;
-      border: 2px solid var(--shadow);
-      box-shadow: inset 1px 1px 0 var(--border);
-      font-weight: 700;
-      font-size: 12px;
+      border: 1px solid #003c74;
+      border-radius: 3px;
+      font-family: Tahoma, sans-serif;
+      font-size: 11px;
+      font-weight: normal;
       cursor: pointer;
+      box-shadow: inset 0 0 0 1px #fff;
     }
-    .btn:active { transform: translate(1px, 1px); }
-    ul { margin: 6px 0 0 18px; padding: 0; }
+    .btn:hover {
+      border-color: #e68b2c;
+      box-shadow: inset 0 0 0 1px #ffe08a;
+    }
+    .btn:active {
+      background: linear-gradient(180deg, #dcd8c8 0%, #ece9d8 100%);
+    }
+
+    a.xp-link {
+      color: #003399;
+      text-decoration: underline;
+    }
+
+    /* Windows XP Taskbar */
     .taskbar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      height: 42px;
-      background: var(--bar);
-      color: #e6e6e6;
-      border-top: 2px solid #3a3f4b;
+      height: 32px;
+      background: linear-gradient(180deg, #3168d5 0%, #4993e6 8%, #245edb 20%, #245edb 88%, #1941a5 100%);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 12px;
-      font-size: 12px;
+      z-index: 999;
+      box-shadow: 0 -1px 0 #1f3c8c;
     }
+
     .start {
-      background: var(--win);
-      color: var(--ink);
-      border: 2px solid var(--shadow);
-      padding: 4px 10px;
-      font-weight: 700;
+      height: 100%;
+      padding: 0 18px 0 14px;
+      background: linear-gradient(180deg, #74b85e 0%, #3d9a3d 15%, #378d37 82%, #296b29 100%);
+      color: #fff;
+      font-family: "Trebuchet MS", Tahoma, sans-serif;
+      font-size: 14px;
+      font-style: italic;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 1px 2px #1d421d;
+      border: 0;
+      border-right: 1px solid #1d421d;
+      border-radius: 0 12px 12px 0;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 2px 0 6px rgba(0,0,0,0.35);
       cursor: pointer;
     }
-    .tray { display: flex; gap: 12px; align-items: center; }
+    .start:hover {
+      background: linear-gradient(180deg, #86c970 0%, #46ab46 15%, #3c9b3c 82%, #2d752d 100%);
+    }
+
+    .tray {
+      height: 100%;
+      padding: 0 12px;
+      background: linear-gradient(180deg, #16adf0 0%, #1193e6 14%, #0f82da 88%, #0b6ab3 100%);
+      border-left: 1px solid #0c59b9;
+      box-shadow: inset 1px 0 0 #3cc1ff;
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
   </style>
 </head>
 <body>
   <main class="desktop">
     <section class="window" data-win>
-      <div class="titlebar"><span>GRAIN_DE1LY.exe</span><span>[—]</span></div>
+      <div class="titlebar">
+        <span>GRAIN_DE1LY.exe</span>
+        <span class="win-controls">
+          <span class="ctrl">_</span>
+          <span class="ctrl">□</span>
+          <span class="ctrl close">×</span>
+        </span>
+      </div>
       <div class="body">
         <p><strong>Berlin</strong> · Techno / Sound / Event Production</p>
         <p>Opening album cue: <em>Standing Eyes of the Stairs</em>.</p>
-        <button class="btn" id="musicBtn" type="button">Play track</button>
-        <a class="btn" href="#contact">XP Contact</a>
-        <a class="btn" href="resume.pdf">Resume.pdf</a>
+        <div class="btn-row">
+          <button class="btn" id="musicBtn" type="button">Play track</button>
+          <a class="btn" href="#contact">XP Contact</a>
+          <a class="btn" href="resume.pdf">Resume.pdf</a>
+        </div>
       </div>
     </section>
 
     <section class="window" data-win>
-      <div class="titlebar"><span>My Work</span><span>[—]</span></div>
+      <div class="titlebar">
+        <span>My Work</span>
+        <span class="win-controls">
+          <span class="ctrl">_</span>
+          <span class="ctrl">□</span>
+          <span class="ctrl close">×</span>
+        </span>
+      </div>
       <div class="body">
         <ul>
           <li>Multi-night Berlin productions &amp; spatial audio ops</li>
@@ -114,74 +210,36 @@
     </section>
 
     <section class="window" data-win>
-      <div class="titlebar"><span>About Me</span><span>[—]</span></div>
+      <div class="titlebar">
+        <span>About Me</span>
+        <span class="win-controls">
+          <span class="ctrl">_</span>
+          <span class="ctrl">□</span>
+          <span class="ctrl close">×</span>
+        </span>
+      </div>
       <div class="body">
         <p>Production coordinator &amp; selector bridging underground club architecture, fine art logistics, and live rooms.</p>
       </div>
     </section>
 
     <section class="window" id="contact" data-win>
-      <div class="titlebar"><span>XP Contact</span><span>[—]</span></div>
+      <div class="titlebar">
+        <span>XP Contact</span>
+        <span class="win-controls">
+          <span class="ctrl">_</span>
+          <span class="ctrl">□</span>
+          <span class="ctrl close">×</span>
+        </span>
+      </div>
       <div class="body">
-        <p>Bookings &amp; press: <a href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></p>
-        <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <p>Bookings &amp; press: <a class="xp-link" href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></p>
+        <div class="btn-row">
+          <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="taskbar">
-    <button class="start" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">start</button>
-    <div class="tray">
-      <span id="audioState">AUDIO: OFF</span>
-      <span>BER</span>
-      <span id="clock">--:--</span>
-    </div>
-  </footer>
-
-  <audio id="bgAudio" src="track.m4a" preload="none" loop></audio>
-
-  <script>
-    const clockEl = document.getElementById("clock");
-    const tick = () => {
-      const now = new Date();
-      clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    };
-    tick();
-    setInterval(tick, 15000);
-
-    const audio = document.getElementById("bgAudio");
-    const state = document.getElementById("audioState");
-    const musicBtn = document.getElementById("musicBtn");
-
-    musicBtn.addEventListener("click", async () => {
-      if (audio.paused) {
-        try {
-          await audio.play();
-          state.textContent = "AUDIO: ON";
-          musicBtn.textContent = "Pause track";
-        } catch {
-          state.textContent = "AUDIO: ERR";
-        }
-      } else {
-        audio.pause();
-        state.textContent = "AUDIO: OFF";
-        musicBtn.textContent = "Play track";
-      }
-    });
-
-    document.querySelectorAll("[data-win]").forEach((win) => {
-      const bar = win.querySelector(".titlebar");
-      let startX, startY, origX = 0, origY = 0, drag = false;
-      bar.addEventListener("pointerdown", (e) => {
-        if (window.innerWidth < 700) return;
-        drag = true;
-        startX = e.clientX - origX;
-        startY = e.clientY - origY;
-        bar.setPointerCapture(e.pointerId);
-      });
-      bar.addEventListener("pointermove", (e) => {
-        if (!drag) return;
-        origX = e.clientX - startX;
-        origY = e.clientY - startY;
-        win.style.transform = `translate(${origX}px, ${origY}px)`;
-      });
+    <button class="start" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">start
