@@ -138,11 +138,6 @@
       to { transform: rotate(360deg); }
     }
 
-    @keyframes tileFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
     .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; }
     .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
     .icon-btn {
@@ -164,50 +159,13 @@
     }
 
     .desktop { flex: 1; min-width: 0; position: relative; min-height: calc(100vh - 96px); }
-
-    /* Floating Archive Tiles (DANCÆ & ALÉYA) */
-    .archive-wall {
-      margin-top: 470px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 12px;
-      padding-bottom: 24px;
-    }
     @media (max-width: 720px) {
       body { padding-bottom: 84px; }
       .desktop-layout { flex-direction: column; gap: 16px; }
       .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 8px; }
       .icon-btn, .icon-btn.sticker-icon { width: 88px; }
       .sticker-icon-img { width: 64px; }
-      .archive-wall { margin-top: 12px; grid-template-columns: 1fr 1fr; }
     }
-    .archive-tile {
-      background: linear-gradient(180deg, rgba(28, 12, 14, 0.92) 0%, rgba(12, 7, 9, 0.95) 100%);
-      border: 1px solid rgba(224, 62, 45, 0.7);
-      border-radius: 6px;
-      padding: 10px 12px;
-      color: #fff1ef;
-      text-align: left;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-      animation: tileFloat 5.2s ease-in-out infinite;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .archive-tile:nth-child(2n) { animation-delay: -1.6s; border-color: rgba(255, 106, 0, 0.75); }
-    .archive-tile:nth-child(3n) { animation-delay: -3.1s; }
-    .archive-tile:hover { border-color: #ff7a66; transform: translateY(-4px) scale(1.015); }
-    .archive-tag {
-      display: inline-block;
-      font-family: "Courier New", monospace;
-      font-size: 9px;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: #ff7a66;
-      margin-bottom: 4px;
-    }
-    .archive-tile.aleya .archive-tag { color: #ff9838; }
-    .archive-title { font-size: 13px; font-weight: bold; margin-bottom: 3px; }
-    .archive-meta { font-family: "Courier New", monospace; font-size: 10px; color: #d4a8a2; }
 
     /* Winamp WEEKLY PICKS Deck (Crimson / Vermilion Red Default) */
     .fut-deck {
@@ -303,6 +261,7 @@
     .fut-row.active { background: #421317; color: #ff6952; }
     .fut-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+    /* SoundCloud Orange Skin Mode */
     .sc-bar {
       display: none; align-items: center; justify-content: space-between; gap: 6px;
       margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 136, 0, 0.35); flex-wrap: wrap;
@@ -380,7 +339,6 @@
     .status-note { font-size: 11px; color: #333; margin-top: 8px; min-height: 15px; }
     .story-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .desc-plain { font-size: 13px; color: #111; white-space: pre-wrap; line-height: 1.55; margin: 0 0 16px; }
-    .archive-video { width: 100%; aspect-ratio: 16 / 9; background: #09090b; border: 1px solid #444; display: block; margin-bottom: 12px; }
 
     .comment-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
     .comment-input, .comment-area { width: 100%; padding: 6px 8px; border: 1px solid #7f9db9; background: #fff; font-family: Tahoma, sans-serif; font-size: 12px; }
@@ -586,24 +544,6 @@
         <div class="xp-statusbar" id="resumeStatus">Ready</div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
-
-      <section class="window hidden" id="win-archive" data-win data-title="Archive_Detail.exe" data-closed="true">
-        <div class="titlebar"><span id="archiveWinTitle">Archive_Detail.exe</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="body">
-          <video class="archive-video" id="archiveVideo" controls playsinline preload="metadata"></video>
-          <div class="status-note" id="archiveVideoNote"></div>
-          <p class="track-line" id="archiveMetaLine"></p>
-          <div class="desc-plain" id="archiveDescText"></div>
-          <div class="btn-row">
-            <a class="btn" id="archiveSourceLink" href="https://www.dancaeberlin.com/" target="_blank" rel="noreferrer">Source Link ↗</a>
-            <a class="btn" id="archiveIgLink" href="https://www.instagram.com/dancaeberlin/" target="_blank" rel="noreferrer">Instagram ↗</a>
-          </div>
-        </div>
-        <div class="resize-handle" data-resize title="Resize window"></div>
-      </section>
-
-      <!-- Floating Tiles: DANCÆ Dance Shows + ARTCLUB × ALÉYA -->
-      <section class="archive-wall" id="archiveWall" aria-label="DANCÆ Dance Shows and ALÉYA Projects"></section>
     </main>
   </div>
 
@@ -682,56 +622,6 @@
 
   <script>
     const FORMSPREE_ENDPOINT = "";
-    const ARCHIVE_PROJECTS = [
-      {
-        group: "dancae", label: "DANCÆ · DANCE SHOW", title: "Körperfabrik",
-        meta: "Kant-Garagen · Mar 2025", video: "gig1.MP4",
-        desc: "Techno-ballet production featuring AUSGANG Studio kinetic sculpture, Sven Marquardt & 10-artist gallery exhibition, and dancers from Deutsche Oper Berlin.",
-        sourceUrl: "https://www.dancaeberlin.com/", igUrl: "https://www.instagram.com/dancaeberlin/"
-      },
-      {
-        group: "dancae", label: "DANCÆ · DANCE SHOW", title: "Chasing Nothing",
-        meta: "Haus der Visionäre · Jul 2025", video: "gig2.MP4",
-        desc: "Three-act live dance, electronic score by John Carlsson, d&b audiotechnik Soundscape spatial audio, and Dominic Kießling life-size kinetic foil installation.",
-        sourceUrl: "https://www.dancaeberlin.com/events/chasing-nothing-2025-07-10-20-30", igUrl: "https://www.instagram.com/dancaeberlin/"
-      },
-      {
-        group: "dancae", label: "DANCÆ · DANCE SHOW", title: "Modalities of Me",
-        meta: "Monopol / 2026 Run · Prod. Asst.", video: "gig3.MOV",
-        desc: "Choreography & works with Ballet Sur_real and Tess Voelker, monumental Encor Studio installation, and credited production assistance by Abhimanyu Singh.",
-        sourceUrl: "https://www.universe.com/events/modalities-of-me-tickets-QM4JFS", igUrl: "https://www.instagram.com/dancaeberlin/"
-      },
-      {
-        group: "dancae", label: "DANCÆ · DANCE SHOW", title: "DANCÆ × Chlär",
-        meta: "Tempelhof Airport · Dec 2025", video: "gig4.MOV",
-        desc: "Site-specific dance and accompanying fine art exhibition paired with a live electronic set by Chlär and Deutsche Oper Berlin ensemble care.",
-        sourceUrl: "https://www.dancaeberlin.com/", igUrl: "https://www.instagram.com/dancaeberlin/"
-      },
-      {
-        group: "dancae", label: "DANCÆ · DANCE SHOW", title: "DANCÆ × Quantum",
-        meta: "Kraftwerk Berlin · Nov 2024", video: "ninja-slash.mp4",
-        desc: "Full-scale techno-ballet staging in Kraftwerk with live score by Marko Nastić and multi-zone spatial audience flow.",
-        sourceUrl: "https://www.dancaeberlin.com/", igUrl: "https://www.instagram.com/dancaeberlin/"
-      },
-      {
-        group: "aleya", label: "ARTCLUB × ALÉYA", title: "ARTCLUB × ALÉYA × SOS",
-        meta: "Marmorbar · Nov 6, 2025", video: "gig1.MP4",
-        desc: "Hybrid art and nightlife activation for ~400 guests featuring works by Frederik Anhalt, JONAH, Livia Krüger, Joline Sommer & Noël-David LeGrant Jr. with SOS Kollektiv.",
-        sourceUrl: "https://artclub.wtf/events/artclub-x-aleya-x-sos", igUrl: "https://artclub.wtf/events"
-      },
-      {
-        group: "aleya", label: "ARTCLUB × ALÉYA", title: "Control Is an Illusion Afterparty",
-        meta: "Le Jardin · Mar 7, 2026", video: "gig2.MP4",
-        desc: "Official afterparty for ~200 guests following the KÖNIG Telegraphenamt exhibition, built around ALÉYA community and communications formats.",
-        sourceUrl: "https://artclub.wtf/events/artclub-x-aleya-control-is-an-illusion-afterparty", igUrl: "https://artclub.wtf/events"
-      },
-      {
-        group: "aleya", label: "ARTCLUB × ALÉYA", title: "After the Show",
-        meta: "Studio IIII · Jul 17, 2026", video: "gig3.MOV",
-        desc: "Exhibition-linked late session and partner programming supporting Berlin Art Week / summer curatorial calendars.",
-        sourceUrl: "https://artclub.wtf/events", igUrl: "https://artclub.wtf/events"
-      }
-    ];
 
     const clockEl = document.getElementById("clock");
     const tick = () => { clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
@@ -927,30 +817,6 @@
       if (id === "win-sc-story") syncScWidget(activeScTab);
     };
 
-    const archiveVideoEl = document.getElementById("archiveVideo");
-    const openArchiveTile = (item) => {
-      const win = document.getElementById("win-archive");
-      document.getElementById("archiveWinTitle").textContent = `${item.label} · ${item.title}`;
-      document.getElementById("archiveMetaLine").textContent = item.meta;
-      document.getElementById("archiveDescText").textContent = item.desc;
-      document.getElementById("archiveSourceLink").href = item.sourceUrl;
-      document.getElementById("archiveIgLink").href = item.igUrl;
-      document.getElementById("archiveVideoNote").textContent = `Clip source: ${item.video} (local repo fallback if external stream unavailable)`;
-      archiveVideoEl.src = item.video;
-      archiveVideoEl.load();
-      openWindow("win-archive");
-    };
-
-    const archiveWallEl = document.getElementById("archiveWall");
-    ARCHIVE_PROJECTS.forEach((item) => {
-      const tile = document.createElement("button");
-      tile.type = "button";
-      tile.className = `archive-tile ${item.group}`;
-      tile.innerHTML = `<span class="archive-tag">${item.label}</span><div class="archive-title">${item.title}</div><div class="archive-meta">${item.meta}</div>`;
-      tile.addEventListener("click", () => openArchiveTile(item));
-      archiveWallEl.appendChild(tile);
-    });
-
     windows.forEach((win) => {
       const bar = win.querySelector(".titlebar");
       win.addEventListener("pointerdown", () => bringToFront(win));
@@ -960,7 +826,6 @@
         else if (act === "max") { win.classList.toggle("maximized"); win.style.width = win.style.height = ""; bringToFront(win); }
         else if (act === "close") {
           if (win.id === "win-resume") { playResumeTearClose(win); return; }
-          if (win.id === "win-archive") { archiveVideoEl.pause(); archiveVideoEl.removeAttribute("src"); archiveVideoEl.load(); }
           win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true";
         }
         syncTaskbar();
@@ -1124,7 +989,15 @@
 
     const COMMENTS_KEY = "grain_de1ay_sc_comments_v1";
     const SC_DESCRIPTIONS = {
-      tracks: "Sacred dance floor notes, collective energy, and lossless test cuts.",
+      tracks: `This is to the sacred dance floor, where there is no past and we don’t plan our future all we have is now and to be in ‘now’ you have to lock in!!
+
+To dissolve our boundaries until we are no longer a room full of individuals, but one living, breathing field of energy.
+
+When you lock in you become one with the speakers and the collective bubble of energy. Opening a portal is a tough job and sometimes we are not enough do it with our energies. So we gather every weekend, when thumping of our foot makes a unison with some big ass speakers that ignite a certain frequency collectively.
+
+Its a journey to go within deeper and more deeper, deeper and I repeat deeper!!! and when you go deeper you find there is nothingness and in that sea of nothingness you will find your real self, the real you without any filters.
+
+Then you’ll ask yourself “am i happy with who i am ? am i happy with the people around me ? do i have a life or am i just living ?`,
       sets: "Deep, driving techno built on hypnotic rhythms, atmospheric depth, and intricate layering."
     };
     let activeScTab = "tracks";
