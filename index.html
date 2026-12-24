@@ -45,7 +45,83 @@
       display: block;
     }
 
+    /* Bouncing DVD / XP Screensaver Gig Boxes */
+    .saver-layer {
+      position: fixed;
+      inset: 0 0 32px 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .saver-layer.off { display: none; }
+
+    .saver-box {
+      position: fixed;
+      width: 224px;
+      background: #140b07;
+      border: 2px solid #ff9900;
+      box-shadow: 0 0 0 2px #0055ea, 4px 6px 16px rgba(0, 0, 0, 0.72);
+      pointer-events: auto;
+      user-select: none;
+      overflow: hidden;
+      transform: translate3d(0, 0, 0);
+    }
+    .saver-bar {
+      background: linear-gradient(90deg, #b81d13 0%, #e66a00 55%, #0053ee 100%);
+      color: #ffe680;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: grab;
+    }
+    .saver-bar:active { cursor: grabbing; }
+    .saver-screen {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #070504;
+      overflow: hidden;
+    }
+    .saver-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.26) contrast(1.14) saturate(1.22);
+    }
+    .saver-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.05) 0px,
+        rgba(255, 255, 255, 0.05) 1px,
+        transparent 2px,
+        transparent 4px
+      );
+    }
+    .saver-stamp {
+      position: absolute;
+      left: 6px;
+      bottom: 4px;
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      color: #ffd27d;
+      text-shadow: 1px 1px 2px #000;
+      pointer-events: none;
+    }
+
+    @media (max-width: 720px) {
+      .saver-box { width: 156px; }
+    }
+
     .desktop-layout {
+      position: relative;
+      z-index: 5;
       max-width: 1180px;
       margin: 0 auto;
       display: flex;
@@ -152,7 +228,7 @@
       box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.65);
       overflow: hidden;
       position: relative;
-      z-index: 1;
+      z-index: 10;
     }
     .window.hidden { display: none; }
     .window.maximized {
@@ -244,80 +320,6 @@
     .kid-sticker:hover {
       transform: rotate(0deg) scale(1.03);
     }
-
-    /* Old Indian Wedding VHS Reel */
-    .vhs-deck { display: flex; flex-direction: column; gap: 8px; }
-    .vhs-screen {
-      position: relative;
-      background: #090706;
-      border: 2px solid #3a2b1c;
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-    }
-    .vhs-screen video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: sepia(0.28) contrast(1.12) saturate(1.22) brightness(0.95);
-    }
-    .vhs-scanlines {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.04) 0px,
-        rgba(255, 255, 255, 0.04) 1px,
-        transparent 2px,
-        transparent 4px
-      );
-      mix-blend-mode: overlay;
-    }
-    .vhs-hud {
-      position: absolute;
-      inset: 8px 10px auto;
-      display: flex;
-      justify-content: space-between;
-      font-family: "Courier New", monospace;
-      font-size: 11px;
-      font-weight: bold;
-      color: #ffd27d;
-      text-shadow: 1px 1px 2px #000;
-      pointer-events: none;
-    }
-    .vhs-rec { display: inline-flex; align-items: center; gap: 5px; color: #ff6b4a; }
-    .vhs-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #ff3b1f;
-      animation: vhsBlink 1s steps(2, start) infinite;
-    }
-    @keyframes vhsBlink { 50% { opacity: 0.15; } }
-
-    .vhs-wipe {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle, #ff9900 0%, #b81d13 65%, #190808 100%);
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(1.15) rotate(-2deg);
-      transition: opacity 0.25s ease, transform 0.45s ease;
-    }
-    .vhs-wipe.active { opacity: 1; transform: scale(1) rotate(0deg); }
-    .vhs-wipe-title {
-      padding: 6px 14px;
-      border: 2px solid #ffe680;
-      background: rgba(20, 6, 6, 0.85);
-      color: #ffe680;
-      font-family: "Trebuchet MS", Tahoma, sans-serif;
-      font-size: 15px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-shadow: 2px 2px 0 #b81d13;
-    }
-    .vhs-controls, .vhs-slots { display: flex; flex-wrap: wrap; gap: 5px; }
-    .vhs-slot.active { border-color: #e68b2c; background: #ffe9b3; font-weight: bold; }
 
     .track-line {
       font-size: 11px;
@@ -467,6 +469,8 @@
   </style>
 </head>
 <body>
+  <div class="saver-layer" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
+
   <div class="desktop-layout">
     <nav class="desktop-icons" aria-label="Desktop Shortcuts">
       <button class="icon-btn" type="button" data-open="win-main">
@@ -616,7 +620,7 @@
 
       <section class="window" id="win-clips" data-win data-title="Gig Clips">
         <div class="titlebar">
-          <span>Gig Clips — VHS Reel</span>
+          <span>Gig Clips — Screensaver</span>
           <span class="win-controls">
             <button class="ctrl" data-action="min" title="Minimize" type="button">_</button>
             <button class="ctrl" data-action="max" title="Maximize" type="button">□</button>
@@ -624,27 +628,12 @@
           </span>
         </div>
         <div class="body">
-          <div class="vhs-deck" id="vhsDeck">
-            <div class="vhs-screen">
-              <video id="vhsVideo" controls muted playsinline preload="metadata"></video>
-              <div class="vhs-scanlines" aria-hidden="true"></div>
-              <div class="vhs-hud">
-                <span class="vhs-rec"><i class="vhs-dot"></i> PLAY</span>
-                <span id="vhsStamp">14/11/1998 · 02:40 AM</span>
-              </div>
-              <div class="vhs-wipe" id="vhsWipe" aria-hidden="true">
-                <div class="vhs-wipe-title" id="vhsWipeTitle">SHADI TAPE 01</div>
-              </div>
-            </div>
-
-            <div class="vhs-controls">
-              <button class="btn" type="button" id="vhsPrev">Prev</button>
-              <button class="btn" type="button" id="vhsNext">Next</button>
-              <button class="btn" type="button" id="vhsAuto">Auto-Reel: ON</button>
-              <button class="btn" type="button" id="vhsMute">Unmute</button>
-            </div>
-
-            <div class="vhs-slots" id="vhsSlots"></div>
+          <p>Floating VHS boxes bounce across the desktop in DVD-screensaver style (<code>.mp4</code> + <code>.mov</code> fallback).</p>
+          <div class="btn-row">
+            <button class="btn" type="button" id="saverToggleBtn">Screensaver: ON</button>
+            <button class="btn" type="button" id="saverPauseBtn">Pause Bounce</button>
+            <button class="btn" type="button" id="saverMuteBtn">Unmute All</button>
+            <button class="btn" type="button" id="saverResetBtn">Reset Boxes</button>
           </div>
         </div>
       </section>
@@ -696,6 +685,7 @@
       <button class="start-item" type="button" data-open="win-clips">Gig Clips</button>
       <button class="start-item" type="button" data-open="win-about">About Me</button>
       <button class="start-item" type="button" data-open="win-contact">XP Contact</button>
+      <button class="start-item" type="button" id="menuToggleSaver">Toggle Screensaver</button>
       <a class="start-item" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">Resident Advisor</a>
       <a class="start-item" href="resume.pdf" target="_blank" rel="noreferrer">Resume.pdf</a>
     </div>
@@ -764,10 +754,7 @@
     });
 
     document.addEventListener("pointerdown", (e) => {
-      if (
-        !winAboutEl.contains(e.target) &&
-        !e.target.closest('[data-open="win-about"]')
-      ) {
+      if (!winAboutEl.contains(e.target) && !e.target.closest('[data-open="win-about"]')) {
         setKidCursor(false);
       }
     });
@@ -929,84 +916,155 @@
       if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open");
     });
 
-    /* VHS Wedding Reel — 8 slots (.mp4 & .mov fallback) */
-    const VHS_CLIPS = [
-      { label: "01", title: "SHADI TAPE 01", stamp: "14/11/1998 · 02:40 AM", sources: ["gig1.mp4", "gig1.mov"] },
-      { label: "02", title: "SHADI TAPE 02", stamp: "14/11/1998 · 03:05 AM", sources: ["gig2.mov", "gig2.mp4"] },
-      { label: "03", title: "SHADI TAPE 03", stamp: "15/11/1998 · 03:20 AM", sources: ["gig3.mp4", "gig3.mov"] },
-      { label: "04", title: "SHADI TAPE 04", stamp: "15/11/1998 · 03:35 AM", sources: ["gig4.mov", "gig4.mp4"] },
-      { label: "05", title: "SHADI TAPE 05", stamp: "16/11/1998 · 03:50 AM", sources: ["gig5.mp4", "gig5.mov"] },
-      { label: "06", title: "SHADI TAPE 06", stamp: "16/11/1998 · 04:05 AM", sources: ["gig6.mov", "gig6.mp4"] },
-      { label: "07", title: "SHADI TAPE 07", stamp: "17/11/1998 · 04:20 AM", sources: ["gig7.mp4", "gig7.mov"] },
-      { label: "08", title: "SHADI TAPE 08", stamp: "17/11/1998 · 04:40 AM", sources: ["gig8.mov", "gig8.mp4"] }
+    /* DVD / Windows Screensaver Bouncing Gig Boxes (.mp4 & .mov fallback) */
+    const SAVER_CLIPS = [
+      { title: "SHADI 01", stamp: "14/11/98 · 02:40", sources: ["gig1.mp4", "gig1.mov"] },
+      { title: "SHADI 02", stamp: "14/11/98 · 03:05", sources: ["gig2.mov", "gig2.mp4"] },
+      { title: "SHADI 03", stamp: "15/11/98 · 03:20", sources: ["gig3.mp4", "gig3.mov"] },
+      { title: "SHADI 04", stamp: "15/11/98 · 03:35", sources: ["gig4.mov", "gig4.mp4"] },
+      { title: "SHADI 05", stamp: "16/11/98 · 03:50", sources: ["gig5.mp4", "gig5.mov"] },
+      { title: "SHADI 06", stamp: "16/11/98 · 04:05", sources: ["gig6.mov", "gig6.mp4"] },
+      { title: "SHADI 07", stamp: "17/11/98 · 04:20", sources: ["gig7.mp4", "gig7.mov"] },
+      { title: "SHADI 08", stamp: "17/11/98 · 04:40", sources: ["gig8.mov", "gig8.mp4"] }
     ];
 
-    const vhsVideo = document.getElementById("vhsVideo");
-    const vhsStamp = document.getElementById("vhsStamp");
-    const vhsWipe = document.getElementById("vhsWipe");
-    const vhsWipeTitle = document.getElementById("vhsWipeTitle");
-    const vhsSlots = document.getElementById("vhsSlots");
-    const vhsAutoBtn = document.getElementById("vhsAuto");
-    const vhsMuteBtn = document.getElementById("vhsMute");
+    const saverLayer = document.getElementById("saverLayer");
+    const saverToggleBtn = document.getElementById("saverToggleBtn");
+    const saverPauseBtn = document.getElementById("saverPauseBtn");
+    const saverMuteBtn = document.getElementById("saverMuteBtn");
+    const saverResetBtn = document.getElementById("saverResetBtn");
 
-    let vhsIdx = 0;
-    let vhsAuto = true;
-    let sourceIdx = 0;
+    let saverEnabled = true;
+    let saverPaused = false;
+    let saverMuted = true;
 
-    const setSlotActive = () => {
-      vhsSlots.querySelectorAll(".vhs-slot").forEach((b, i) => b.classList.toggle("active", i === vhsIdx));
+    const saverBoxes = SAVER_CLIPS.map((clip, i) => {
+      const el = document.createElement("div");
+      el.className = "saver-box";
+      el.innerHTML = `
+        <div class="saver-bar">
+          <span>${clip.title}</span>
+          <span>×</span>
+        </div>
+        <div class="saver-screen">
+          <video muted loop playsinline preload="metadata"></video>
+          <div class="saver-scanlines"></div>
+          <div class="saver-stamp">${clip.stamp}</div>
+        </div>
+      `;
+      saverLayer.appendChild(el);
+
+      const video = el.querySelector("video");
+      let srcIdx = 0;
+      const loadSrc = () => {
+        video.src = clip.sources[srcIdx];
+        video.load();
+        video.play().catch(() => {});
+      };
+      video.addEventListener("error", () => {
+        srcIdx += 1;
+        if (srcIdx < clip.sources.length) loadSrc();
+      });
+      loadSrc();
+
+      const box = {
+        el,
+        video,
+        x: 130 + (i % 4) * 190,
+        y: 40 + Math.floor(i / 4) * 210,
+        vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18),
+        vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2),
+        dragging: false,
+        offsetX: 0,
+        offsetY: 0
+      };
+
+      const bar = el.querySelector(".saver-bar");
+      const closeBtn = bar.lastElementChild;
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        el.style.display = "none";
+      });
+
+      bar.addEventListener("pointerdown", (e) => {
+        if (e.target === closeBtn) return;
+        topZ += 1;
+        el.style.zIndex = topZ;
+        box.dragging = true;
+        box.offsetX = e.clientX - box.x;
+        box.offsetY = e.clientY - box.y;
+        bar.setPointerCapture(e.pointerId);
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!box.dragging) return;
+        box.x = e.clientX - box.offsetX;
+        box.y = e.clientY - box.offsetY;
+      });
+      bar.addEventListener("pointerup", () => { box.dragging = false; });
+
+      return box;
+    });
+
+    const resetSaverBoxes = () => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight - 32;
+      saverBoxes.forEach((b, i) => {
+        b.el.style.display = "";
+        const bw = b.el.offsetWidth || 224;
+        const bh = b.el.offsetHeight || 160;
+        b.x = Math.min(Math.max(120, ((i * 210) % Math.max(240, vw - bw - 20))), Math.max(0, vw - bw));
+        b.y = Math.min(Math.max(16, ((i * 135) % Math.max(120, vh - bh - 20))), Math.max(0, vh - bh));
+      });
     };
 
-    const loadVhsClip = (idx, withWipe = true) => {
-      vhsIdx = (idx + VHS_CLIPS.length) % VHS_CLIPS.length;
-      sourceIdx = 0;
-      const clip = VHS_CLIPS[vhsIdx];
-      vhsStamp.textContent = clip.stamp;
-      vhsWipeTitle.textContent = clip.title;
-      setSlotActive();
-
-      if (withWipe) vhsWipe.classList.add("active");
-      vhsVideo.src = clip.sources[0];
-      vhsVideo.load();
-      vhsVideo.play().catch(() => {});
-      setTimeout(() => vhsWipe.classList.remove("active"), 650);
-    };
-
-    vhsVideo.addEventListener("error", () => {
-      const clip = VHS_CLIPS[vhsIdx];
-      sourceIdx += 1;
-      if (sourceIdx < clip.sources.length) {
-        vhsVideo.src = clip.sources[sourceIdx];
-        vhsVideo.load();
-        vhsVideo.play().catch(() => {});
+    const stepSaver = () => {
+      if (saverEnabled && !saverPaused) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight - 32;
+        saverBoxes.forEach((b) => {
+          if (b.el.style.display === "none" || b.dragging) return;
+          const bw = b.el.offsetWidth || 224;
+          const bh = b.el.offsetHeight || 160;
+          b.x += b.vx;
+          b.y += b.vy;
+          if (b.x <= 0) { b.x = 0; b.vx = Math.abs(b.vx); }
+          if (b.x + bw >= vw) { b.x = Math.max(0, vw - bw); b.vx = -Math.abs(b.vx); }
+          if (b.y <= 0) { b.y = 0; b.vy = Math.abs(b.vy); }
+          if (b.y + bh >= vh) { b.y = Math.max(0, vh - bh); b.vy = -Math.abs(b.vy); }
+          b.el.style.transform = `translate3d(${Math.round(b.x)}px, ${Math.round(b.y)}px, 0)`;
+        });
       }
-    });
+      requestAnimationFrame(stepSaver);
+    };
 
-    vhsVideo.addEventListener("ended", () => {
-      if (vhsAuto) loadVhsClip(vhsIdx + 1, true);
-    });
+    const toggleSaver = () => {
+      saverEnabled = !saverEnabled;
+      saverLayer.classList.toggle("off", !saverEnabled);
+      saverToggleBtn.textContent = `Screensaver: ${saverEnabled ? "ON" : "OFF"}`;
+      saverBoxes.forEach((b) => {
+        if (saverEnabled) b.video.play().catch(() => {});
+        else b.video.pause();
+      });
+    };
 
-    VHS_CLIPS.forEach((clip, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn vhs-slot";
-      btn.textContent = clip.label;
-      btn.addEventListener("click", () => loadVhsClip(i, true));
-      vhsSlots.appendChild(btn);
+    saverToggleBtn.addEventListener("click", toggleSaver);
+    document.getElementById("menuToggleSaver").addEventListener("click", () => {
+      toggleSaver();
+      startMenu.classList.remove("open");
     });
+    saverPauseBtn.addEventListener("click", () => {
+      saverPaused = !saverPaused;
+      saverPauseBtn.textContent = saverPaused ? "Resume Bounce" : "Pause Bounce";
+    });
+    saverMuteBtn.addEventListener("click", () => {
+      saverMuted = !saverMuted;
+      saverBoxes.forEach((b) => { b.video.muted = saverMuted; });
+      saverMuteBtn.textContent = saverMuted ? "Unmute All" : "Mute All";
+    });
+    saverResetBtn.addEventListener("click", resetSaverBoxes);
 
-    document.getElementById("vhsPrev").addEventListener("click", () => loadVhsClip(vhsIdx - 1, true));
-    document.getElementById("vhsNext").addEventListener("click", () => loadVhsClip(vhsIdx + 1, true));
-    vhsAutoBtn.addEventListener("click", () => {
-      vhsAuto = !vhsAuto;
-      vhsAutoBtn.textContent = `Auto-Reel: ${vhsAuto ? "ON" : "OFF"}`;
-    });
-    vhsMuteBtn.addEventListener("click", () => {
-      vhsVideo.muted = !vhsVideo.muted;
-      vhsMuteBtn.textContent = vhsVideo.muted ? "Unmute" : "Mute";
-    });
-
-    loadVhsClip(0, false);
+    resetSaverBoxes();
+    requestAnimationFrame(stepSaver);
     syncTaskbar();
   </script>
 </body>
