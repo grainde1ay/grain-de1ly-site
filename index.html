@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GRAIN DE1LY — OS</title>
+  <style>
+    :root {
+      --bg: #1c1e22;
+      --win: #d8d4c8;
+      --bar: #111317;
+      --accent: #2b4c7e;
+      --ink: #141414;
+      --border: #f4f1ea;
+      --shadow: #090a0c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, #2a303c, var(--bg) 65%);
+      font-family: "Courier New", Courier, monospace;
+      color: var(--ink);
+      padding: 20px 14px 64px;
+    }
+    .desktop {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .window {
+      background: var(--win);
+      border: 2px solid var(--border);
+      box-shadow: 5px 5px 0 var(--shadow);
+    }
+    .titlebar {
+      background: var(--accent);
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: grab;
+      user-select: none;
+    }
+    .titlebar:active { cursor: grabbing; }
+    .body { padding: 12px; font-size: 13px; line-height: 1.45; }
+    .btn {
+      display: inline-block;
+      margin: 4px 6px 0 0;
+      padding: 6px 10px;
+      background: var(--win);
+      color: var(--ink);
+      text-decoration: none;
+      border: 2px solid var(--shadow);
+      box-shadow: inset 1px 1px 0 var(--border);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn:active { transform: translate(1px, 1px); }
+    ul { margin: 6px 0 0 18px; padding: 0; }
+    .taskbar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 42px;
+      background: var(--bar);
+      color: #e6e6e6;
+      border-top: 2px solid #3a3f4b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+    .start {
+      background: var(--win);
+      color: var(--ink);
+      border: 2px solid var(--shadow);
+      padding: 4px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tray { display: flex; gap: 12px; align-items: center; }
+  </style>
+</head>
+<body>
+  <main class="desktop">
+    <section class="window" data-win>
+      <div class="titlebar"><span>GRAIN_DE1LY.exe</span><span>[—]</span></div>
+      <div class="body">
+        <p><strong>Berlin</strong> · Techno / Sound / Event Production</p>
+        <p>Opening album cue: <em>Standing Eyes of the Stairs</em>.</p>
+        <button class="btn" id="musicBtn" type="button">Click for music</button>
+        <a class="btn" href="#contact">XP Contact</a>
+        <a class="btn" href="resume.pdf">Resume.pdf</a>
+      </div>
+    </section>
+
+    <section class="window" data-win>
+      <div class="titlebar"><span>My Work</span><span>[—]</span></div>
+      <div class="body">
+        <ul>
+          <li>Multi-night Berlin productions &amp; spatial audio ops</li>
+          <li>Gallery &amp; exhibition coordination</li>
+          <li>Peak-time vinyl / lossless sets (03:00–04:00)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="window" data-win>
+      <div class="titlebar"><span>About Me</span><span>[—]</span></div>
+      <div class="body">
+        <p>Production coordinator &amp; selector bridging underground club architecture, fine art logistics, and live rooms.</p>
+      </div>
+    </section>
+
+    <section class="window" id="contact" data-win>
+      <div class="titlebar"><span>XP Contact</span><span>[—]</span></div>
+      <div class="body">
+        <p>Bookings &amp; press: <a href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></p>
+        <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="taskbar">
+    <button class="start" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">start</button>
+    <div class="tray">
+      <span id="audioState">AUDIO: OFF</span>
+      <span>BER</span>
+      <span id="clock">--:--</span>
+    </div>
+  </footer>
+
+  <script>
+    const clockEl = document.getElementById("clock");
+    const tick = () => {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    };
+    tick();
+    setInterval(tick, 15000);
+
+    let ctx, osc, playing = false;
+    document.getElementById("musicBtn").addEventListener("click", () => {
+      const state = document.getElementById("audioState");
+      if (!playing) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = 55;
+        gain.gain.value = 0.04;
+        osc.connect(gain).connect(ctx.destination);
+        osc.start();
+        playing = true;
+        state.textContent = "AUDIO: ON";
+      } else {
+        osc.stop();
+        ctx.close();
+        playing = false;
+        state.textContent = "AUDIO: OFF";
+      }
+    });
+
+    document.querySelectorAll("[data-win]").forEach((win) => {
+      const bar = win.querySelector(".titlebar");
+      let startX, startY, origX = 0, origY = 0, drag = false;
+      bar.addEventListener("pointerdown", (e) => {
+        if (window.innerWidth < 700) return;
+        drag = true;
+        startX = e.clientX - origX;
+        startY = e.clientY - origY;
+        bar.setPointerCapture(e.pointerId);
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        origX = e.clientX - startX;
+        origY = e.clientY - startY;
+        win.style.transform = `translate(${origX}px, ${origY}px)`;
+      });
+      bar.addEventListener("pointerup", () => { drag = false; });
+    });
+  </script>
+</body>
+</html
