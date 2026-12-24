@@ -116,6 +116,46 @@
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
     }
 
+    /* Bottom-rising INKÂLAP sticker triggered by RA */
+    .inkalap-layer {
+      position: fixed;
+      inset: 0 0 var(--taskbar-h) 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .inkalap-sticker {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: clamp(320px, 64vw, 960px);
+      max-width: 96vw;
+      max-height: 60dvh;
+      object-fit: contain;
+      object-position: bottom center;
+      transform: translate(-50%, 108%);
+      opacity: 0;
+      transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    .inkalap-layer.is-open .inkalap-sticker {
+      transform: translate(-50%, -4%);
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .inkalap-sticker {
+        width: 96vw;
+        max-height: 50dvh;
+      }
+      .inkalap-layer.is-open .inkalap-sticker {
+        transform: translate(-50%, -2%);
+      }
+    }
+
     /* XP popup windows */
     .xp-window {
       position: fixed;
@@ -411,8 +451,18 @@
         <span class="glyph">RIDER</span>
         <span data-i18n="rider">Tech Rider</span>
       </button>
+
+      <button type="button" class="xp-icon" id="ra-trigger" aria-pressed="false">
+        <span class="glyph">RA</span>
+        <span>Resident Advisor</span>
+      </button>
     </div>
   </main>
+
+  <!-- Bottom-rising INKÂLAP sticker overlay -->
+  <div id="inkalap-sticker-layer" class="inkalap-layer" aria-hidden="true">
+    <img src="inkalap-sticker.png" alt="INKÂLAP sticker" class="inkalap-sticker" />
+  </div>
 
   <!-- Bouncing screensaver (toggled OFF at boot) -->
   <section class="screensaver" id="screensaver" aria-hidden="true">
@@ -573,6 +623,25 @@
           win.style.top = `${e.clientY - offsetY}px`;
         });
         window.addEventListener("mouseup", () => { dragging = false; });
+      });
+
+      // RA trigger -> bottom-rising INKÂLAP sticker
+      const raTrigger = document.getElementById("ra-trigger");
+      const stickerLayer = document.getElementById("inkalap-sticker-layer");
+      let stickerTimer = null;
+
+      raTrigger.addEventListener("click", () => {
+        clearTimeout(stickerTimer);
+        const isOpen = stickerLayer.classList.toggle("is-open");
+        stickerLayer.setAttribute("aria-hidden", String(!isOpen));
+        raTrigger.setAttribute("aria-pressed", String(isOpen));
+        if (isOpen) {
+          stickerTimer = setTimeout(() => {
+            stickerLayer.classList.remove("is-open");
+            stickerLayer.setAttribute("aria-hidden", "true");
+            raTrigger.setAttribute("aria-pressed", "false");
+          }, 4500);
+        }
       });
 
       // kid-sticker.png burst on desktop click
