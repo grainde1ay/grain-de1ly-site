@@ -45,6 +45,30 @@
       display: block;
     }
 
+    /* 10-Second Sticker Burst Layer */
+    .burst-layer {
+      position: fixed;
+      inset: 0 0 32px 0;
+      pointer-events: none;
+      z-index: 9990;
+      overflow: hidden;
+    }
+    .burst-piece {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: auto;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter:
+        drop-shadow(0 0 0 #fff)
+        drop-shadow(1.5px 0 0 #fff)
+        drop-shadow(-1.5px 0 0 #fff)
+        drop-shadow(0 1.5px 0 #fff)
+        drop-shadow(0 -1.5px 0 #fff);
+    }
+
     /* Bouncing DVD / XP Screensaver Gig Boxes */
     .saver-layer {
       position: fixed;
@@ -718,6 +742,7 @@
     <source src="about.wav" type="audio/wav">
   </audio>
 
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
   <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
 
   <script>
@@ -736,9 +761,126 @@
 
     const kidCursor = document.getElementById("kidCursor");
     const winAboutEl = document.getElementById("win-about");
+    const burstLayer = document.getElementById("burstLayer");
+
+    let burstTimer = null;
+    let burstRaf = null;
+    let activeParticles = [];
 
     const setKidCursor = (active) => {
       document.body.classList.toggle("kid-cursor-active", active);
+    };
+
+    const clearBurst = () => {
+      if (burstTimer) {
+        clearTimeout(burstTimer);
+        burstTimer = null;
+      }
+      if (burstRaf) {
+        cancelAnimationFrame(burstRaf);
+        burstRaf = null;
+      }
+      activeParticles = [];
+      burstLayer.innerHTML = "";
+    };
+
+    const triggerAboutBurst = (originEl) => {
+      clearBurst();
+      setKidCursor(false);
+
+      const rect = originEl
+        ? originEl.getBoundingClientRect()
+        : winAboutEl.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight - 32;
+      const count = vw < 720 ? 85 : 180;
+      const now = performance.now();
+      const duration = 10000;
+
+      const frag = document.createDocumentFragment();
+      activeParticles = [];
+
+      for (let i = 0; i < count; i += 1) {
+        const img = document.createElement("img");
+        img.src = "kid-sticker.png";
+        img.alt = "";
+        img.className = "burst-piece";
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.6 + Math.random() * 8.5;
+        const size = 20 + Math.random() * 34;
+        img.style.width = `${Math.round(size)}px`;
+
+        frag.appendChild(img);
+        activeParticles.push({
+          el: img,
+          x: originX + (Math.random() - 0.5) * 28,
+          y: originY + (Math.random() - 0.5) * 28,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          rot: (Math.random() - 0.5) * 60,
+          vRot: (Math.random() - 0.5) * 5.5,
+          delay: Math.random() * 700,
+          life: duration * (0.65 + Math.random() * 0.35)
+        });
+      }
+
+      burstLayer.appendChild(frag);
+
+      const finishBurst = () => {
+        clearBurst();
+        const isOpen = winAboutEl && winAboutEl.dataset.closed !== "true" && !winAboutEl.classList.contains("hidden");
+        if (isOpen) setKidCursor(true);
+      };
+
+      const stepBurst = (t) => {
+        const elapsed = t - now;
+        let alive = 0;
+
+        for (let i = 0; i < activeParticles.length; i += 1) {
+          const p = activeParticles[i];
+          const localT = elapsed - p.delay;
+          if (localT < 0) {
+            p.el.style.opacity = "0";
+            alive += 1;
+            continue;
+          }
+
+          const progress = localT / p.life;
+          if (progress >= 1) {
+            p.el.style.opacity = "0";
+            continue;
+          }
+
+          alive += 1;
+          p.vx *= 0.986;
+          p.vy = p.vy * 0.986 + 0.045;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (p.x < -20) { p.x = -20; p.vx = Math.abs(p.vx) * 0.8; }
+          if (p.x > vw + 20) { p.x = vw + 20; p.vx = -Math.abs(p.vx) * 0.8; }
+          if (p.y < -20) { p.y = -20; p.vy = Math.abs(p.vy) * 0.8; }
+          if (p.y > vh + 20) { p.y = vh + 20; p.vy = -Math.abs(p.vy) * 0.8; }
+
+          const opacity = progress < 0.35 ? 0.95 : Math.max(0, (1 - progress) / 0.65);
+          p.el.style.opacity = opacity.toFixed(3);
+          p.el.style.transform = `translate3d(${Math.round(p.x)}px, ${Math.round(p.y)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
+        }
+
+        if (alive > 0 && elapsed < duration + 800) {
+          burstRaf = requestAnimationFrame(stepBurst);
+        } else {
+          finishBurst();
+        }
+      };
+
+      burstRaf = requestAnimationFrame(stepBurst);
+      burstTimer = setTimeout(finishBurst, duration);
     };
 
     document.addEventListener("pointermove", (e) => {
@@ -748,7 +890,7 @@
     });
 
     winAboutEl.addEventListener("pointerdown", () => {
-      if (!winAboutEl.classList.contains("hidden") && winAboutEl.dataset.closed !== "true") {
+      if (!winAboutEl.classList.contains("hidden") && winAboutEl.dataset.closed !== "true" && !burstRaf) {
         setKidCursor(true);
       }
     });
@@ -760,9 +902,15 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setKidCursor(false);
+      if (e.key === "Escape") {
+        clearBurst();
+        setKidCursor(false);
+      }
     });
-    window.addEventListener("blur", () => setKidCursor(false));
+    window.addEventListener("blur", () => {
+      clearBurst();
+      setKidCursor(false);
+    });
 
     musicBtn.addEventListener("click", async () => {
       if (audio.paused) {
@@ -786,7 +934,12 @@
 
     const syncAboutAudio = () => {
       const isOpen = winAboutEl && winAboutEl.dataset.closed !== "true" && !winAboutEl.classList.contains("hidden");
-      setKidCursor(isOpen);
+      if (!isOpen) {
+        clearBurst();
+        setKidCursor(false);
+      } else if (!burstRaf) {
+        setKidCursor(true);
+      }
 
       if (isOpen) {
         if (!audio.paused) {
@@ -839,10 +992,14 @@
         btn.dataset.target = win.id;
         btn.textContent = win.dataset.title;
         btn.addEventListener("click", () => {
+          const wasHidden = win.classList.contains("hidden");
           win.classList.remove("hidden");
           bringToFront(win);
           syncTaskbar();
-          if (win.id === "win-about") syncAboutAudio();
+          if (win.id === "win-about") {
+            if (wasHidden) triggerAboutBurst(btn);
+            syncAboutAudio();
+          }
         });
         taskButtons.appendChild(btn);
       });
@@ -893,7 +1050,11 @@
     });
 
     document.querySelectorAll("[data-open]").forEach((el) => {
-      el.addEventListener("click", () => openWindow(el.dataset.open));
+      el.addEventListener("click", () => {
+        const target = el.dataset.open;
+        openWindow(target);
+        if (target === "win-about") triggerAboutBurst(el);
+      });
     });
 
     startBtn.addEventListener("click", (e) => {
