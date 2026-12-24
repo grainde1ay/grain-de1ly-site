@@ -4,7 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GRAIN DE1LY — Windows XP</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230055ea'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23f25022'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%237fba00'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%2300a4ef'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23ffb900'/%3E%3C/svg%3E" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -18,6 +17,7 @@
       overflow-x: hidden;
     }
 
+    /* Desktop Layout: Icon Rail + Windows */
     .desktop-layout {
       max-width: 1180px;
       margin: 0 auto;
@@ -26,8 +26,9 @@
       align-items: flex-start;
     }
 
+    /* Classic XP Desktop Icons */
     .desktop-icons {
-      width: 96px;
+      width: 92px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
@@ -35,7 +36,7 @@
       padding-top: 4px;
     }
     .icon-btn {
-      width: 92px;
+      width: 88px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -85,11 +86,23 @@
     }
 
     @media (max-width: 720px) {
-      .desktop-layout { flex-direction: column; gap: 16px; }
-      .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
-      .icon-btn { width: 78px; }
+      .desktop-layout {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .desktop-icons {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .icon-btn {
+        width: 74px;
+      }
     }
 
+    /* Windows XP Luna Frame */
     .window {
       background: #ece9d8;
       border: 3px solid #0055ea;
@@ -100,7 +113,9 @@
       position: relative;
       z-index: 1;
     }
-    .window.hidden { display: none; }
+    .window.hidden {
+      display: none;
+    }
     .window.maximized {
       position: fixed !important;
       top: 10px !important;
@@ -114,7 +129,10 @@
       display: flex;
       flex-direction: column;
     }
-    .window.maximized .body { flex: 1; overflow-y: auto; }
+    .window.maximized .body {
+      flex: 1;
+      overflow-y: auto;
+    }
 
     .titlebar {
       background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #06f 93%, #005bff 95%, #003dd7 100%);
@@ -133,7 +151,10 @@
     }
     .titlebar:active { cursor: grabbing; }
 
-    .win-controls { display: flex; gap: 2px; }
+    .win-controls {
+      display: flex;
+      gap: 2px;
+    }
     .ctrl {
       width: 21px;
       height: 21px;
@@ -154,7 +175,9 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
     }
     .ctrl:hover { filter: brightness(1.12); }
-    .ctrl.close { background: linear-gradient(180deg, #f3a18f 0%, #d9462a 45%, #b82c12 100%); }
+    .ctrl.close {
+      background: linear-gradient(180deg, #f3a18f 0%, #d9462a 45%, #b82c12 100%);
+    }
 
     .body {
       padding: 12px;
@@ -167,7 +190,12 @@
     .body ul { margin: 4px 0 4px 18px; padding: 0; }
     .body li { margin-bottom: 4px; }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
     .btn {
       display: inline-block;
       padding: 4px 12px;
@@ -178,15 +206,24 @@
       border-radius: 3px;
       font-family: Tahoma, sans-serif;
       font-size: 11px;
+      font-weight: normal;
       cursor: pointer;
       box-shadow: inset 0 0 0 1px #fff;
     }
-    .btn:hover { border-color: #e68b2c; box-shadow: inset 0 0 0 1px #ffe08a; }
-    .btn:active { background: linear-gradient(180deg, #dcd8c8 0%, #ece9d8 100%); }
+    .btn:hover {
+      border-color: #e68b2c;
+      box-shadow: inset 0 0 0 1px #ffe08a;
+    }
+    .btn:active {
+      background: linear-gradient(180deg, #dcd8c8 0%, #ece9d8 100%);
+    }
 
-    a.xp-link { color: #003399; text-decoration: underline; }
-    .status-note { font-size: 11px; color: #333; margin-top: 6px; min-height: 15px; }
+    a.xp-link {
+      color: #003399;
+      text-decoration: underline;
+    }
 
+    /* Start Menu */
     .start-menu {
       position: fixed;
       left: 0;
@@ -211,7 +248,11 @@
       text-shadow: 1px 1px #0d2b6b;
       border-bottom: 2px solid #e68b2c;
     }
-    .start-items { background: #fff; padding: 6px 0; border-bottom: 1px solid #aca899; }
+    .start-items {
+      background: #fff;
+      padding: 6px 0;
+      border-bottom: 1px solid #aca899;
+    }
     .start-item {
       display: block;
       width: 100%;
@@ -225,7 +266,10 @@
       cursor: pointer;
       text-decoration: none;
     }
-    .start-item:hover { background: #2f71cd; color: #fff; }
+    .start-item:hover {
+      background: #2f71cd;
+      color: #fff;
+    }
     .start-footer {
       padding: 6px 10px;
       background: linear-gradient(180deg, #3c8cf0 0%, #245edb 100%);
@@ -241,8 +285,11 @@
       cursor: pointer;
       font-family: Tahoma, sans-serif;
     }
-    .start-footer button:hover { background: rgba(255,255,255,0.18); }
+    .start-footer button:hover {
+      background: rgba(255,255,255,0.18);
+    }
 
+    /* Windows XP Taskbar */
     .taskbar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
@@ -254,7 +301,16 @@
       z-index: 999;
       box-shadow: 0 -1px 0 #1f3c8c;
     }
-    .taskbar-left { display: flex; align-items: center; height: 100%; min-width: 0; flex: 1; overflow: hidden; }
+
+    .taskbar-left {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
     .start {
       height: 100%;
       padding: 0 18px 0 14px;
@@ -273,9 +329,18 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .start:hover { background: linear-gradient(180deg, #86c970 0%, #46ab46 15%, #3c9b3c 82%, #2d752d 100%); }
+    .start:hover {
+      background: linear-gradient(180deg, #86c970 0%, #46ab46 15%, #3c9b3c 82%, #2d752d 100%);
+    }
 
-    .task-buttons { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
+    .task-buttons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
     .task-btn {
       height: 24px;
       padding: 0 10px;
@@ -289,7 +354,10 @@
       white-space: nowrap;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
     }
-    .task-btn.active { background: linear-gradient(180deg, #1b4fb8 0%, #153e96 100%); box-shadow: inset 1px 1px 3px rgba(0,0,0,0.45); }
+    .task-btn.active {
+      background: linear-gradient(180deg, #1b4fb8 0%, #153e96 100%);
+      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.45);
+    }
 
     .tray {
       height: 100%;
@@ -301,24 +369,14 @@
       font-size: 11px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
     }
-    .tray-btn {
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 2px;
-      color: #fff;
-      font-family: Tahoma, sans-serif;
-      font-size: 10px;
-      padding: 2px 6px;
-      cursor: pointer;
-    }
-    .tray-btn:hover { background: rgba(255,255,255,0.18); }
   </style>
 </head>
 <body>
   <div class="desktop-layout">
+    <!-- Desktop Shortcuts -->
     <nav class="desktop-icons" aria-label="Desktop Shortcuts">
       <button class="icon-btn" type="button" data-open="win-main">
         <span class="icon-glyph">💻</span>
@@ -336,16 +394,13 @@
         <span class="icon-glyph">✉️</span>
         <span>XP Contact</span>
       </button>
-      <button class="icon-btn" type="button" data-open="win-sysinfo">
-        <span class="icon-glyph">⚙️</span>
-        <span>SYSINFO.exe</span>
-      </button>
       <a class="icon-btn" href="resume.pdf" target="_blank" rel="noreferrer">
         <span class="icon-glyph">📄</span>
         <span>Resume.pdf</span>
       </a>
     </nav>
 
+    <!-- Windows Grid -->
     <main class="desktop">
       <section class="window" id="win-main" data-win data-title="GRAIN_DE1LY.exe">
         <div class="titlebar">
@@ -404,3 +459,194 @@
           <span>XP Contact</span>
           <span class="win-controls">
             <button class="ctrl" data-action="min" title="Minimize" type="button">_</button>
+            <button class="ctrl" data-action="max" title="Maximize" type="button">□</button>
+            <button class="ctrl close" data-action="close" title="Close" type="button">×</button>
+          </span>
+        </div>
+        <div class="body">
+          <p>Bookings &amp; press: <a class="xp-link" href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></p>
+          <div class="btn-row">
+            <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Start Menu -->
+  <nav class="start-menu" id="startMenu" aria-label="Start Menu">
+    <div class="start-header">GRAIN DE1LY</div>
+    <div class="start-items">
+      <button class="start-item" type="button" data-open="win-main">GRAIN_DE1LY.exe</button>
+      <button class="start-item" type="button" data-open="win-work">My Work</button>
+      <button class="start-item" type="button" data-open="win-about">About Me</button>
+      <button class="start-item" type="button" data-open="win-contact">XP Contact</button>
+      <a class="start-item" href="resume.pdf" target="_blank" rel="noreferrer">Resume.pdf</a>
+    </div>
+    <div class="start-footer">
+      <button type="button" id="restoreAllBtn">Restore All Windows</button>
+    </div>
+  </nav>
+
+  <footer class="taskbar">
+    <div class="taskbar-left">
+      <button class="start" id="startBtn" type="button">start</button>
+      <div class="task-buttons" id="taskButtons"></div>
+    </div>
+    <div class="tray">
+      <span id="audioState">AUDIO: OFF</span>
+      <span>BER</span>
+      <span id="clock">--:--</span>
+    </div>
+  </footer>
+
+  <audio id="bgAudio" preload="none" loop>
+    <source src="track.mp3" type="audio/mpeg">
+    <source src="track.m4a" type="audio/mp4">
+    <source src="track.wav" type="audio/wav">
+  </audio>
+
+  <script>
+    // Clock
+    const clockEl = document.getElementById("clock");
+    const tick = () => {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    };
+    tick();
+    setInterval(tick, 15000);
+
+    // Audio
+    const audio = document.getElementById("bgAudio");
+    const state = document.getElementById("audioState");
+    const musicBtn = document.getElementById("musicBtn");
+
+    musicBtn.addEventListener("click", async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          state.textContent = "AUDIO: ON";
+          musicBtn.textContent = "Pause track";
+        } catch {
+          state.textContent = "AUDIO: ERR";
+        }
+      } else {
+        audio.pause();
+        state.textContent = "AUDIO: OFF";
+        musicBtn.textContent = "Play track";
+      }
+    });
+
+    // Window Management (Drag, Minimize, Maximize, Close, Taskbar, Start Menu)
+    let topZ = 10;
+    const windows = Array.from(document.querySelectorAll("[data-win]"));
+    const taskButtons = document.getElementById("taskButtons");
+    const startBtn = document.getElementById("startBtn");
+    const startMenu = document.getElementById("startMenu");
+
+    const bringToFront = (win) => {
+      topZ += 1;
+      win.style.zIndex = topZ;
+      document.querySelectorAll(".task-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden"));
+      });
+    };
+
+    const syncTaskbar = () => {
+      taskButtons.innerHTML = "";
+      windows.forEach((win) => {
+        if (win.dataset.closed === "true") return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "task-btn" + (!win.classList.contains("hidden") ? " active" : "");
+        btn.dataset.target = win.id;
+        btn.textContent = win.dataset.title;
+        btn.addEventListener("click", () => {
+          win.classList.remove("hidden");
+          bringToFront(win);
+          syncTaskbar();
+        });
+        taskButtons.appendChild(btn);
+      });
+    };
+
+    const openWindow = (id) => {
+      const win = document.getElementById(id);
+      if (!win) return;
+      win.dataset.closed = "false";
+      win.classList.remove("hidden");
+      bringToFront(win);
+      startMenu.classList.remove("open");
+      syncTaskbar();
+    };
+
+    windows.forEach((win) => {
+      const bar = win.querySelector(".titlebar");
+
+      win.addEventListener("pointerdown", () => bringToFront(win));
+
+      win.querySelectorAll("[data-action]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const act = btn.dataset.action;
+          if (act === "min") {
+            win.classList.add("hidden");
+          } else if (act === "max") {
+            win.classList.toggle("maximized");
+            bringToFront(win);
+          } else if (act === "close") {
+            win.classList.add("hidden");
+            win.classList.remove("maximized");
+            win.dataset.closed = "true";
+          }
+          syncTaskbar();
+        });
+      });
+
+      let startX, startY, origX = 0, origY = 0, drag = false;
+      bar.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth < 700) return;
+        drag = true;
+        startX = e.clientX - origX;
+        startY = e.clientY - origY;
+        bar.setPointerCapture(e.pointerId);
+        bringToFront(win);
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        origX = e.clientX - startX;
+        origY = e.clientY - startY;
+        win.style.transform = `translate(${origX}px, ${origY}px)`;
+      });
+      bar.addEventListener("pointerup", () => { drag = false; });
+    });
+
+    document.querySelectorAll("[data-open]").forEach((el) => {
+      el.addEventListener("click", () => openWindow(el.dataset.open));
+    });
+
+    startBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startMenu.classList.toggle("open");
+    });
+
+    document.getElementById("restoreAllBtn").addEventListener("click", () => {
+      windows.forEach((win) => {
+        win.dataset.closed = "false";
+        win.classList.remove("hidden", "maximized");
+        win.style.transform = "";
+      });
+      startMenu.classList.remove("open");
+      syncTaskbar();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!startMenu.contains(e.target) && e.target !== startBtn) {
+        startMenu.classList.remove("open");
+      }
+    });
+
+    syncTaskbar();
+  </script>
+</body>
+</html>
