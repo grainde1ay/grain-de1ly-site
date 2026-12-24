@@ -37,7 +37,29 @@
     }
     .burst-canvas.active { display: block; }
 
-    /* Samurai Jack / Ninja Video Flash & Resume Tear */
+    /* Samurai Jack / Ninja Video Flash, Callout & Resume Tear */
+    .jack-callout {
+      position: fixed;
+      padding: 6px 12px;
+      background: #0b0b0b;
+      color: #fff;
+      border: 2px solid #ff3b1f;
+      box-shadow: 4px 4px 0 #000;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      pointer-events: none;
+      z-index: 9996;
+      animation: jackCalloutPop 0.95s ease-out forwards;
+    }
+    @keyframes jackCalloutPop {
+      0%   { opacity: 0; transform: translate(-50%, 8px) scale(0.85) rotate(-3deg); }
+      18%  { opacity: 1; transform: translate(-50%, -6px) scale(1.06) rotate(-2deg); }
+      75%  { opacity: 1; transform: translate(-50%, -14px) scale(1) rotate(-1deg); }
+      100% { opacity: 0; transform: translate(-50%, -26px) scale(0.95) rotate(0deg); }
+    }
     .resume-tear-half {
       position: fixed;
       background: #ece9d8;
@@ -329,41 +351,6 @@
       border-top: 1px solid #3c9bff; border-radius: 6px 6px 0 0; flex-shrink: 0;
     }
 
-    .window.imac-float {
-      top: 64px;
-      left: auto;
-      right: 24px;
-      transform: none;
-      width: min(520px, calc(100vw - 160px));
-      height: auto;
-      background: linear-gradient(180deg, #f2f4f7 0%, #cfd6de 62%, #aeb8c4 100%);
-      border: 3px solid #6b7b8c;
-      border-radius: 26px 26px 34px 34px;
-      box-shadow:
-        inset 0 2px 3px rgba(255,255,255,0.85),
-        inset 0 -10px 18px rgba(35,48,66,0.28),
-        0 16px 36px rgba(0,0,0,0.65);
-      z-index: 840;
-    }
-    .window.imac-float .titlebar {
-      border-radius: 22px 22px 0 0;
-      background: linear-gradient(180deg, #6b8fb8 0%, #3d5f85 100%);
-    }
-    .imac-bezel { padding: 14px 16px 10px; background: #dfe5ec; border-bottom: 2px solid #9aa6b5; }
-    .crt-screen {
-      position: relative; border-radius: 16px; overflow: hidden;
-      border: 4px solid #2b323b; box-shadow: inset 0 0 24px rgba(0,0,0,0.75); background: #050709;
-    }
-    .crt-screen::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 2px, transparent 4px);
-    }
-    .imac-chin {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 18px 12px; font-family: "Courier New", monospace; font-size: 10px; color: #2b3642; letter-spacing: 1.5px;
-    }
-    .imac-led { width: 8px; height: 8px; border-radius: 50%; background: #48d64c; box-shadow: 0 0 6px #48d64c; }
-
     .win-controls { display: flex; gap: 2px; }
     .ctrl {
       width: 21px; height: 21px; border: 1px solid #fff; border-radius: 3px;
@@ -376,11 +363,10 @@
     .xp-doc-path { flex: 1; min-width: 0; padding: 3px 6px; background: #fff; border: 1px solid #7f9db9; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .xp-doc-viewer { background: #808080; padding: 8px; flex: 1; min-height: 0; }
     .resume-frame { width: 100%; height: 100%; min-height: 360px; border: 1px solid #444; background: #fff; display: block; }
-    .yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; display: block; }
+    .yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #d91e2a; background: #000; display: block; margin-bottom: 12px; }
     .sc-widget-frame { width: 100%; height: 220px; border: 1px solid #ff6a00; background: #140803; display: block; margin-bottom: 12px; }
     .xp-statusbar { padding: 2px 8px; background: #ece9d8; border-top: 1px solid #aca899; font-size: 11px; flex-shrink: 0; }
     .body { padding: 18px; font-size: 13px; line-height: 1.5; background: #ece9d8; border-top: 1px solid #aca899; flex: 1; overflow-y: auto; }
-    .window.imac-float .body { background: transparent; border-top: 0; padding: 4px 16px 16px; }
     .body p { margin: 0 0 10px; }
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
     .kid-sticker-wrap { display: flex; justify-content: center; margin: 14px 0 18px; }
@@ -593,39 +579,35 @@
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
-      <section class="window hidden imac-float" id="win-set" data-win data-title="YouTube Set" data-closed="true">
+      <section class="window hidden" id="win-set" data-win data-title="YouTube Set" data-closed="true">
         <div class="titlebar">
-          <span>iMac G3 · Grain De1ay Live Set</span>
+          <span>YouTube Set</span>
           <span class="win-controls">
             <button class="ctrl" data-action="min" type="button">_</button>
             <button class="ctrl" data-action="max" type="button">□</button>
             <button class="ctrl close" data-action="close" type="button">×</button>
           </span>
         </div>
-        <div class="imac-bezel">
-          <div class="crt-screen">
-            <iframe
-              class="yt-frame"
-              id="ytSetFrame"
-              data-yt-src="https://www.youtube.com/embed/4BZVL-kzD3s"
-              title="Grain De1ay — Live Set (Of Horse Berlin)"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
-        <div class="imac-chin">
-          <span>G3 / CRT · OF HORSE BERLIN</span>
-          <span class="imac-led" aria-hidden="true"></span>
-        </div>
         <div class="body">
-          <p><strong>2h 17m · Hypnotic Techno Live Set</strong> (2026-03-21)</p>
+          <iframe
+            class="yt-frame"
+            id="ytSetFrame"
+            src="https://www.youtube.com/embed/4BZVL-kzD3s?rel=0"
+            data-yt-src="https://www.youtube.com/embed/4BZVL-kzD3s?rel=0"
+            title="Grain De1ay — Live Set (Of Horse Berlin)"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <p class="track-line"><strong>2h 17m · Hypnotic Techno Live Set</strong> (2026-03-21)</p>
+          <div class="desc-plain">Grain De1ay live set recorded at Of Horse Berlin. Deep, driving hypnotic techno built on locked-in grooves, spatial depth, and room-focused pacing.</div>
           <div class="btn-row">
             <a class="btn" id="ytWatchLink" href="https://www.youtube.com/watch?v=4BZVL-kzD3s" target="_blank" rel="noreferrer">Watch on YouTube</a>
             <a class="btn" href="https://soundcloud.com/of-horse-berlin/inkalap" target="_blank" rel="noreferrer">SoundCloud Recording</a>
             <button class="btn" type="button" data-open="win-contact">Booking Inquiry</button>
           </div>
         </div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
       <section class="window hidden" id="win-work" data-win data-title="My Work" data-closed="true">
@@ -737,7 +719,7 @@
       <button class="start-item" type="button" data-open="win-main">Grain_De1ay.exe</button>
       <button class="start-item" type="button" data-sc-trigger="true">SoundCloud (Orange Deck)</button>
       <button class="start-item" type="button" data-open="win-sc-story">SoundCloud_Stories.txt</button>
-      <button class="start-item" type="button" data-open="win-set">YouTube Set (iMac CRT)</button>
+      <button class="start-item" type="button" data-open="win-set">YouTube Set</button>
       <button class="start-item" type="button" data-open="win-work">My Work</button>
       <button class="start-item" type="button" data-open-clips="true">Gig Clips (Floating)</button>
       <button class="start-item" type="button" data-open="win-about">About Me</button>
@@ -881,7 +863,6 @@
         }
         if (!ytSetFrame.src && ytSetFrame.dataset.ytSrc) ytSetFrame.src = ytSetFrame.dataset.ytSrc;
       } else {
-        ytSetFrame.src = "";
         if (audio.paused && waAudio.paused && aboutAudio.paused) state.textContent = I18N[currentLang].audioOff;
       }
     };
@@ -1022,6 +1003,15 @@
       if (!rect.width || !rect.height) return;
 
       playSwordSliceSfx();
+
+      const callout = document.createElement("div");
+      callout.className = "jack-callout";
+      callout.textContent = "WHO THE FUCK WANTS A 9 TO 5?";
+      callout.style.left = `${rect.left + rect.width * 0.5}px`;
+      callout.style.top = `${Math.max(24, rect.top + 28)}px`;
+      document.body.appendChild(callout);
+      setTimeout(() => { callout.remove(); }, 1000);
+
       await playNinjaVideoOverlay(rect);
 
       const cvs = document.createElement("canvas");
@@ -1090,7 +1080,6 @@
 
     windows.forEach((win) => {
       const bar = win.querySelector(".titlebar");
-      const isImac = win.classList.contains("imac-float");
       win.addEventListener("pointerdown", () => bringToFront(win));
       win.querySelectorAll("[data-action]").forEach((btn) => btn.addEventListener("click", (e) => {
         e.stopPropagation(); const act = btn.dataset.action;
@@ -1109,17 +1098,13 @@
       bar.addEventListener("pointerdown", (e) => {
         if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth < 700) return;
         drag = true;
-        if (isImac) {
-          const r = win.getBoundingClientRect();
-          win.style.left = `${r.left}px`; win.style.top = `${r.top}px`; win.style.right = "auto";
-          sx = e.clientX - r.left; sy = e.clientY - r.top;
-        } else { sx = e.clientX - ox; sy = e.clientY - oy; }
+        sx = e.clientX - ox; sy = e.clientY - oy;
         bar.setPointerCapture(e.pointerId); bringToFront(win);
       });
       bar.addEventListener("pointermove", (e) => {
         if (!drag) return;
-        if (isImac) { win.style.left = `${e.clientX - sx}px`; win.style.top = `${e.clientY - sy}px`; }
-        else { ox = e.clientX - sx; oy = e.clientY - sy; win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`; }
+        ox = e.clientX - sx; oy = e.clientY - sy;
+        win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`;
       });
       bar.addEventListener("pointerup", () => { drag = false; });
       const handle = win.querySelector("[data-resize]");
@@ -1167,7 +1152,6 @@
         saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); const b = o.el.querySelector(".saver-status"); if (b && b.textContent.endsWith(" (SND)")) b.textContent = "PLAY"; });
         if (shouldUnmute) {
           pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); aboutAudio.currentTime = 0;
-          if (ytSetFrame && winSetEl && winSetEl.dataset.closed === "true") ytSetFrame.src = "";
           saverMuted = false; video.muted = false; video.volume = 1; ensureLoaded();
           video.play().catch(() => { statusBadge.textContent = "ERR PLAY"; });
           el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; saverMuteBtn.textContent = "Mute All"; state.textContent = `AUDIO: ${clip.title}`;
@@ -1292,7 +1276,6 @@
       const list = currentDeckList(); const t = list[waIdx]; if (!t) return;
       if (force || !waAudio.src.endsWith(t.src)) waAudio.src = t.src;
       audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause();
-      if (ytSetFrame && winSetEl && winSetEl.dataset.closed === "true") ytSetFrame.src = "";
       saverMuted = true; saverMuteBtn.textContent = "Unmute All"; saverBoxes.forEach((b) => { b.video.muted = true; b.el.classList.remove("is-audible"); });
       waNowTitle.textContent = t.title; syncCover(); renderWaPlaylist();
       waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; state.textContent = deckMode === "picks" ? "AUDIO: PICKS" : "AUDIO: SC"; }).catch(() => { waState.textContent = `ERR ${t.src}`; futDeck.classList.remove("playing"); });
