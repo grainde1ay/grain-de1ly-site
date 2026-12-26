@@ -9,7 +9,6 @@
 <body class="mode-artist">
   <div id="wallpaper"></div>
 
-  <!-- Top Mode Switcher Pill (#artist vs #work) -->
   <div id="mode-bar">
     <button id="mode-pill" type="button" aria-pressed="false">
       <span class="mode-dot"></span>
@@ -19,7 +18,6 @@
     <button id="copy-work-url" type="button" title="Copy #work link">Copy #work</button>
   </div>
 
-  <!-- Desktop Icons -->
   <main id="desktop" aria-label="Desktop">
     <button class="desk-icon" type="button" data-open="win-main">
       <span class="ico">💿</span>
@@ -51,22 +49,18 @@
     </button>
   </main>
 
-  <!-- Floating Clippings Layers -->
   <div id="clip-layer" aria-hidden="true"></div>
   <div id="work-clip-layer" aria-hidden="true"></div>
   <button id="work-clips-close" type="button">Close Floating Clips</button>
 
-  <!-- Main Artist Window + 3-Mode Winamp Deck -->
   <section class="xp-win" id="win-main" style="left: 90px; top: 76px; width: 470px;">
     <div class="xp-titlebar">
       <span data-i18n-win="win-main">Grain_De1ay.exe</span>
-      <div class="xp-win-btns">
-        <button type="button" data-close="win-main">×</button>
-      </div>
+      <div class="xp-win-btns"><button type="button" data-close="win-main">×</button></div>
     </div>
     <div class="xp-body">
       <div class="artist-hero">
-        <img id="gig-sticker" src="gig-sticker.png" alt="Grain De1ay sticker" />
+        <img id="gig-sticker" src="stickers/gig-sticker.png" alt="Grain De1ay sticker" />
         <div>
           <div class="artist-name">GRAIN DE1AY</div>
           <div class="artist-sub">Hypnotic &amp; driving techno · Berlin · AIFF / WAV / Vinyl</div>
@@ -77,7 +71,6 @@
         </div>
       </div>
 
-      <!-- 3-Mode Winamp Deck -->
       <div class="wa-deck">
         <div class="wa-modes">
           <button class="wa-mode-tab is-active" type="button" data-deck-tab="picks">WEEKLY PICKS</button>
@@ -86,7 +79,7 @@
           <button class="wa-mode-tab" type="button" data-deck-tab="vault">VAULT SETS</button>
         </div>
         <div class="wa-now">
-          <img id="wa-cover" src="kid-sticker.png" alt="Cover art" />
+          <img id="wa-cover" src="stickers/kid-sticker.png" alt="Cover art" />
           <div class="wa-now-meta">
             <div id="wa-title">1. Grain De1ay — Wiesenstraße</div>
             <div id="wa-meta">128 BPM · AIFF</div>
@@ -106,13 +99,10 @@
     </div>
   </section>
 
-  <!-- Work Dossier Window (#work) -->
   <section class="xp-win" id="win-work" style="left: 140px; top: 72px; width: 700px; max-width: 94vw;">
     <div class="xp-titlebar">
       <span data-i18n-win="win-work">My Work</span>
-      <div class="xp-win-btns">
-        <button type="button" data-close="win-work">×</button>
-      </div>
+      <div class="xp-win-btns"><button type="button" data-close="win-work">×</button></div>
     </div>
     <div class="xp-body work-body">
       <div class="work-top">
@@ -161,7 +151,6 @@
     </div>
   </section>
 
-  <!-- YouTube Set Window -->
   <section class="xp-win" id="win-set" style="left: 580px; top: 96px; width: 420px; display: none;">
     <div class="xp-titlebar">
       <span data-i18n-win="win-set">YouTube Set</span>
@@ -179,7 +168,6 @@
     </div>
   </section>
 
-  <!-- About Me Window -->
   <section class="xp-win" id="win-about" style="left: 220px; top: 150px; width: 380px; display: none;">
     <div class="xp-titlebar">
       <span data-i18n-win="win-about">About Me</span>
@@ -187,14 +175,13 @@
     </div>
     <div class="xp-body about-body">
       <div class="about-sticker-wrap">
-        <img id="about-sticker" src="kid-sticker.png" alt="About sticker" />
+        <img id="about-sticker" src="stickers/kid-sticker.png" alt="About sticker" />
         <div id="about-burst" class="about-burst">LOCK IN · 03:00–04:00</div>
       </div>
       <p>Berlin-based event producer &amp; underground techno selector. Vinyl-first, lossless-only, built on tension and release.</p>
     </div>
   </section>
 
-  <!-- Contact Window -->
   <section class="xp-win" id="win-contact" style="left: 310px; top: 190px; width: 360px; display: none;">
     <div class="xp-titlebar">
       <span data-i18n-win="win-contact">XP Contact</span>
@@ -206,7 +193,6 @@
     </div>
   </section>
 
-  <!-- Resume PDF Window -->
   <section class="xp-win" id="win-resume" style="left: 250px; top: 100px; width: 560px; display: none;">
     <div class="xp-titlebar">
       <span data-i18n-win="win-resume">Resume.pdf</span>
@@ -220,7 +206,6 @@
     </div>
   </section>
 
-  <!-- SoundCloud Stories Modal -->
   <div id="sc-story-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="xp-win modal-card">
       <div class="xp-titlebar">
@@ -242,13 +227,11 @@
     </div>
   </div>
 
-  <!-- Samurai Jack Slash Overlay -->
   <div id="slash-overlay" aria-hidden="true">
     <div class="slash-line"></div>
     <div class="slash-quote">WHO THE FUCK WANTS A 9 TO 5?</div>
   </div>
 
-  <!-- Taskbar -->
   <footer id="taskbar">
     <button id="start-btn" type="button">start</button>
     <button id="mode-task-btn" type="button">WORK</button>
@@ -262,7 +245,6 @@
     </div>
   </footer>
 
-  <!-- Start Menu -->
   <nav id="start-menu" aria-label="Start Menu">
     <button type="button" data-open="win-main">Grain_De1ay.exe</button>
     <button type="button" data-open="win-work">My Work (#work)</button>
@@ -272,7 +254,6 @@
     <button type="button" data-open="win-resume">Resume.pdf</button>
   </nav>
 
-  <!-- Zoom Popover -->
   <div id="zoom-pop">
     <button type="button" data-zoom="out">−</button>
     <span id="zoom-readout">100%</span>
@@ -280,7 +261,6 @@
     <button type="button" data-zoom="reset">Reset</button>
   </div>
 
-  <!-- Hidden Audio Elements -->
   <audio id="bg-audio" src="track.mp3" preload="none" loop></audio>
   <audio id="about-audio" src="about.mp3" preload="none"></audio>
   <audio id="wa-audio" preload="none"></audio>
