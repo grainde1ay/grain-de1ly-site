@@ -5,501 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Grain De1ay — Windows XP</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230055ea'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23f25022'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%237fba00'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%2300a4ef'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23ffb900'/%3E%3C/svg%3E" />
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        linear-gradient(rgba(10, 12, 16, 0.32), rgba(10, 12, 16, 0.5)),
-        url("wallpaper.jpg") center / cover no-repeat fixed,
-        radial-gradient(circle at 50% 28%, #5b1d0c 0%, #140806 55%, #070607 100%);
-      font-family: Tahoma, "Trebuchet MS", Verdana, sans-serif;
-      font-size: 12px;
-      color: #000;
-      padding: 20px 16px 64px;
-      overflow-x: hidden;
-    }
-
-    /* Dual-Half Mode Accenting (Work vs. Artist) */
-    body.mode-work .desktop-icons .icon-btn[data-side="artist"] {
-      opacity: 0.62;
-      transition: opacity 0.18s ease;
-    }
-    body.mode-work .desktop-icons .icon-btn[data-side="artist"]:hover { opacity: 1; }
-    body.mode-work .desktop-icons .icon-btn[data-side="work"] {
-      background: rgba(49, 106, 197, 0.22);
-      border-color: rgba(160, 200, 255, 0.45);
-    }
-    body.mode-artist .desktop-icons .icon-btn[data-side="work"] { opacity: 0.92; }
-
-    /* Custom Kid Sticker Cursor */
-    body.kid-cursor-active,
-    body.kid-cursor-active * { cursor: none !important; }
-    .kid-cursor {
-      position: fixed;
-      top: 0; left: 0;
-      width: 76px; max-width: none; height: auto;
-      pointer-events: none; z-index: 9999; display: none;
-      transform: translate(-50%, -50%) rotate(-4deg);
-      filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
-    }
-    body.kid-cursor-active .kid-cursor { display: block; }
-
-    /* Sticker Burst Canvas */
-    .burst-canvas {
-      position: fixed; inset: 0 0 32px 0;
-      width: 100vw; height: calc(100vh - 32px);
-      pointer-events: none; z-index: 9990; display: none;
-    }
-    .burst-canvas.active { display: block; }
-
-    /* Samurai Jack / Ninja Video Flash, Callout & Resume Tear (Artist Mode) */
-    .jack-callout {
-      position: fixed;
-      padding: 6px 12px;
-      background: #0b0b0b; color: #fff;
-      border: 2px solid #ff3b1f;
-      box-shadow: 4px 4px 0 #000;
-      font-family: "Courier New", monospace;
-      font-size: 13px; font-weight: bold;
-      letter-spacing: 1px; text-transform: uppercase;
-      pointer-events: none; z-index: 9996;
-      animation: jackCalloutPop 0.95s ease-out forwards;
-    }
-    @keyframes jackCalloutPop {
-      0%   { opacity: 0; transform: translate(-50%, 8px) scale(0.85) rotate(-3deg); }
-      18%  { opacity: 1; transform: translate(-50%, -6px) scale(1.06) rotate(-2deg); }
-      75%  { opacity: 1; transform: translate(-50%, -14px) scale(1) rotate(-1deg); }
-      100% { opacity: 0; transform: translate(-50%, -26px) scale(0.95) rotate(0deg); }
-    }
-    .resume-tear-half {
-      position: fixed;
-      background: #ece9d8; border: 3px solid #0055ea;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-      pointer-events: none; z-index: 9975; overflow: hidden;
-      display: flex; flex-direction: column;
-    }
-    .resume-tear-half.left {
-      clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%);
-      animation: tearLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .resume-tear-half.right {
-      clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
-      animation: tearRight 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes tearLeft {
-      0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
-      100% { transform: translate3d(-140px, -70px, 0) rotate(-18deg); opacity: 0; }
-    }
-    @keyframes tearRight {
-      0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
-      100% { transform: translate3d(150px, 85px, 0) rotate(19deg); opacity: 0; }
-    }
-
-    /* Bouncing Gig Clips Screensaver */
-    .saver-layer { position: fixed; inset: 0 0 32px 0; pointer-events: none; z-index: 2; overflow: hidden; }
-    .saver-layer.off { display: none; }
-    .saver-box {
-      position: fixed; width: 224px;
-      background: #ece9d8; border: 3px solid #0055ea; border-top: 0;
-      border-radius: 7px 7px 0 0;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 3px 5px 16px rgba(0, 0, 0, 0.72);
-      pointer-events: auto; user-select: none; overflow: hidden;
-      transform: translate3d(0, 0, 0); cursor: pointer;
-    }
-    .saver-box.is-audible {
-      box-shadow: 0 0 0 2px #74b85e, inset 0 0 0 1px #ffe680, 3px 5px 18px rgba(0, 0, 0, 0.85);
-    }
-    .saver-bar {
-      background: linear-gradient(180deg, #3b9eff 0%, #0997ff 9%, #0053ee 44%, #0050ee 86%, #003dd7 100%);
-      color: #fff; font-size: 11px; font-weight: bold; text-shadow: 1px 1px #0f1089;
-      padding: 3px 6px 4px 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      cursor: grab; touch-action: none; border-top: 1px solid #8ecaff; border-radius: 6px 6px 0 0;
-    }
-    .saver-bar span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .saver-bar:active { cursor: grabbing; }
-    .saver-close {
-      width: 17px; height: 17px; flex-shrink: 0;
-      border: 1px solid #fff; border-radius: 2px;
-      background: linear-gradient(180deg, #f5a695 0%, #d9462a 48%, #b3260d 100%);
-      color: #fff; font-size: 11px; font-weight: bold; line-height: 1; padding: 0;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .saver-screen { position: relative; aspect-ratio: 16 / 10; background: #070504; overflow: hidden; border-top: 1px solid #00349e; }
-    .saver-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .saver-scanlines {
-      position: absolute; inset: 0; pointer-events: none;
-      background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 2px, transparent 4px);
-    }
-    .saver-stamp {
-      position: absolute; left: 6px; bottom: 4px;
-      font-family: "Courier New", monospace; font-size: 9px; color: #ffd27d;
-      text-shadow: 1px 1px 2px #000; pointer-events: none;
-    }
-    .saver-status {
-      position: absolute; right: 6px; bottom: 4px;
-      font-family: "Courier New", monospace; font-size: 8px; color: #ffe680;
-      background: rgba(0, 61, 215, 0.82); border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 1px 4px; pointer-events: none;
-    }
-
-    @keyframes vinylSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    /* Desktop Layout & Shortcut Icons */
-    .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; }
-    .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
-    .icon-btn {
-      width: 108px; display: flex; flex-direction: column; align-items: center; gap: 5px;
-      background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 5px 4px;
-      color: #fff; font-family: Tahoma, sans-serif; font-size: 11px; line-height: 1.25;
-      text-align: center; text-decoration: none;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.8);
-      cursor: pointer;
-    }
-    .icon-btn:hover { background: rgba(49, 106, 197, 0.35); border-color: rgba(160, 200, 255, 0.65); }
-    .icon-glyph { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.75)); }
-    .icon-btn.sticker-icon,
-    .icon-btn.gig-sticker-icon { width: 108px; margin-top: 4px; padding-top: 6px; }
-    .icon-btn.sticker-icon .sticker-icon-img,
-    .sticker-icon-img,
-    .icon-btn.gig-sticker-icon .gig-sticker-img {
-      width: 78px; height: auto; display: block;
-      border-radius: 0 !important; animation: none !important; transform: rotate(-2.5deg) !important;
-      filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(2px 5px 6px rgba(0, 0, 0, 0.55));
-    }
-    .desktop { flex: 1; min-width: 0; position: relative; min-height: calc(100vh - 96px); }
-
-    /* Dual-Half Top Pill Switcher */
-    .mode-pill {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 880; display: inline-flex; align-items: center; gap: 4px; padding: 4px;
-      background: rgba(16, 20, 32, 0.82); border: 2px solid #2b6be6; border-radius: 6px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px);
-    }
-    .mode-pill-btn {
-      border: 1px solid transparent; border-radius: 4px; padding: 5px 12px;
-      background: transparent; color: #dbe8ff;
-      font-family: Tahoma, sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 0.4px;
-      cursor: pointer; white-space: nowrap;
-    }
-    .mode-pill-btn:hover { background: rgba(255, 255, 255, 0.12); }
-    .mode-pill-btn.active {
-      background: linear-gradient(180deg, #3b9eff 0%, #0053ee 55%, #003dd7 100%);
-      color: #fff; border-color: #8ecaff; text-shadow: 1px 1px #0f1089;
-    }
-    .mode-pill-btn.active.artist-pill {
-      background: linear-gradient(180deg, #ff5b42 0%, #c92616 55%, #8f160b 100%);
-      border-color: #ff9c8f; text-shadow: 1px 1px #470a05;
-    }
-
-    /* Winamp WEEKLY PICKS Deck (Crimson / Vermilion Red Default) */
-    .fut-deck {
-      position: fixed; top: 16px; right: 16px; bottom: auto;
-      width: 446px; max-width: calc(100vw - 156px);
-      background: linear-gradient(180deg, #2b1012 0%, #160809 58%, #0b0405 100%);
-      border: 1px solid #e03e2d; outline: 1px solid rgba(255, 88, 66, 0.28);
-      border-radius: 10px 2px 10px 2px;
-      box-shadow: inset 0 1px 0 rgba(255, 165, 152, 0.22), 4px 7px 20px rgba(0, 0, 0, 0.85);
-      padding: 7px 9px 8px; color: #ffd7d2;
-      font-family: "Courier New", monospace; z-index: 900; cursor: default; user-select: none;
-    }
-    .fut-deck.collapsed { width: 264px; padding: 6px 9px; }
-    .fut-deck.collapsed .fut-shell,
-    .fut-deck.collapsed .fut-list,
-    .fut-deck.collapsed .sc-bar { display: none !important; }
-    .fut-deck.collapsed .fut-top { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-    .fut-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      padding: 0 2px 5px; border-bottom: 1px solid rgba(224, 62, 45, 0.32); margin-bottom: 6px;
-    }
-    .fut-top-right { display: flex; align-items: center; gap: 6px; }
-    .fut-collapse-btn {
-      background: #3d1417; border: 1px solid #c93424; border-radius: 2px;
-      color: #ffd7d2; font-family: "Courier New", monospace; font-size: 9px; padding: 1px 5px; cursor: pointer;
-    }
-    .fut-collapse-btn:hover { background: #6b1d16; color: #fff; }
-    .fut-brand { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: 2px; color: #fff1ef; font-weight: bold; }
-    .fut-led { width: 6px; height: 6px; border-radius: 50%; background: #6b1d16; }
-    .fut-deck.playing .fut-led { background: #ff472e; box-shadow: 0 0 8px #ff472e; }
-    .fut-status { font-size: 9px; letter-spacing: 1.4px; color: #d4867c; }
-    .fut-deck.playing .fut-status { color: #ff5b42; }
-    .fut-shell { display: grid; grid-template-columns: 50px 1fr 104px; gap: 7px; align-items: stretch; }
-    .fut-cover { width: 50px; height: 50px; background: #0c0405; border: 1px solid #c93424; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
-    .fut-cover img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; animation: vinylSpin 4.5s linear infinite; animation-play-state: paused; }
-    .fut-deck.playing .fut-cover img { animation-play-state: running; }
-    .fut-screen {
-      background: linear-gradient(180deg, #100506 0%, #1f0a0c 100%);
-      border: 1px solid #8f2419; border-radius: 5px 1px 5px 1px;
-      padding: 5px 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 3px; min-width: 0;
-    }
-    .fut-readout { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .fut-track { font-size: 10px; color: #fff1ef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fut-time { font-size: 10px; color: #ff5b42; flex-shrink: 0; }
-    .fut-meta { font-size: 9px; color: #c77b72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fut-scope { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
-    .fut-scope i { flex: 1; display: block; height: 3px; background: linear-gradient(to top, #8c1d13 0%, #ff472e 100%); opacity: 0.55; transition: height 0.14s ease; }
-    .fut-deck.playing .fut-scope i { opacity: 1; animation: futScope 0.58s infinite alternate ease-in-out; }
-    .fut-deck.playing .fut-scope i:nth-child(2n) { animation-delay: 0.14s; }
-    .fut-deck.playing .fut-scope i:nth-child(3n) { animation-delay: 0.28s; }
-    @keyframes futScope { 0% { height: 2px; } 50% { height: 14px; } 100% { height: 5px; } }
-    .fut-pod {
-      background: linear-gradient(180deg, #3d1417 0%, #1d090b 100%);
-      border: 1px solid #c93424; border-radius: 2px 8px 2px 8px;
-      padding: 5px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
-    }
-    .fut-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
-    .fut-btn {
-      background: linear-gradient(180deg, #541b20 0%, #240c0e 100%);
-      border: 1px solid #d93c2b; border-radius: 2px; color: #ffe5e2;
-      font-family: "Courier New", monospace; font-size: 9px; padding: 2px 0; cursor: pointer;
-    }
-    .fut-btn:hover { border-color: #ff7a66; color: #fff; }
-    .fut-vol { width: 100%; accent-color: #ff472e; height: 3px; cursor: pointer; }
-    .fut-list {
-      margin-top: 6px; background: #0c0405; border: 1px solid #6b1d16; border-radius: 4px;
-      padding: 3px; max-height: 76px; overflow-y: auto; display: flex; flex-direction: column; gap: 1px;
-    }
-    .fut-row { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #c77b72; padding: 2px 5px; cursor: pointer; }
-    .fut-row:hover { background: #260d10; color: #fff1ef; }
-    .fut-row.active { background: #421317; color: #ff6952; }
-    .fut-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* SoundCloud Orange Skin Mode */
-    .sc-bar {
-      display: none; align-items: center; justify-content: space-between; gap: 6px;
-      margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 136, 0, 0.35); flex-wrap: wrap;
-    }
-    .fut-deck.sc-mode .sc-bar { display: flex; }
-    .sc-tabs { display: inline-flex; gap: 4px; }
-    .sc-chip {
-      background: #221105; border: 1px solid #ff7700; border-radius: 2px; color: #ffd7b0;
-      font-family: "Courier New", monospace; font-size: 9px; padding: 2px 6px; cursor: pointer; text-decoration: none;
-    }
-    .sc-chip.active, .sc-chip:hover { background: #ff5500; color: #fff; }
-    .fut-deck.sc-mode { background: linear-gradient(180deg, #331606 0%, #190b04 58%, #0d0602 100%); border-color: #ff6a00; color: #ffe7cf; }
-
-    /* Windows XP Pop-up Windows */
-    .window {
-      position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
-      width: min(820px, calc(100vw - 156px)); height: min(650px, calc(100vh - 116px));
-      background: #ece9d8; border: 3px solid #0055ea; border-top: 0; border-radius: 8px 8px 0 0;
-      box-shadow: 4px 8px 24px rgba(0, 0, 0, 0.72); overflow: hidden; z-index: 20;
-      min-width: 280px; min-height: 180px; display: flex; flex-direction: column; transform-origin: top center;
-    }
-    .window.hidden { display: none; }
-    .window.maximized {
-      top: 8px !important; left: 8px !important; right: 8px !important; bottom: 40px !important;
-      width: auto !important; height: auto !important; transform: none !important; zoom: 1 !important; z-index: 860 !important;
-    }
-    .window.maximized .resume-frame { height: calc(100vh - 205px); }
-    .resize-handle {
-      position: absolute; right: 2px; bottom: 2px; width: 14px; height: 14px; cursor: nwse-resize;
-      background: linear-gradient(135deg, transparent 55%, #808080 55%, #808080 65%, transparent 65%), linear-gradient(135deg, transparent 72%, #fff 72%, #fff 82%, transparent 82%);
-      z-index: 20;
-    }
-    .window.maximized .resize-handle { display: none; }
-    .titlebar {
-      background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #003dd7 100%);
-      color: #fff; padding: 4px 6px 5px 8px; font-size: 13px; font-weight: bold; text-shadow: 1px 1px #0f1089;
-      display: flex; justify-content: space-between; align-items: center; cursor: grab; touch-action: none; user-select: none;
-      border-top: 1px solid #3c9bff; border-radius: 6px 6px 0 0; flex-shrink: 0;
-    }
-    .win-controls { display: flex; gap: 2px; }
-    .ctrl {
-      width: 21px; height: 21px; border: 1px solid #fff; border-radius: 3px;
-      background: linear-gradient(180deg, #74a9ff 0%, #245edb 50%, #1c4ebf 100%);
-      color: #fff; font-size: 11px; font-weight: bold; padding: 0; cursor: pointer;
-    }
-    .ctrl.close { background: linear-gradient(180deg, #f3a18f 0%, #d9462a 45%, #b82c12 100%); }
-    .xp-menubar { display: flex; gap: 14px; padding: 3px 10px; background: #ece9d8; border-bottom: 1px solid #aca899; font-size: 11px; flex-shrink: 0; }
-    .xp-addressbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; background: #ece9d8; border-bottom: 1px solid #aca899; flex-shrink: 0; }
-    .xp-doc-path { flex: 1; min-width: 0; padding: 3px 6px; background: #fff; border: 1px solid #7f9db9; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .xp-doc-viewer { background: #808080; padding: 8px; flex: 1; min-height: 0; }
-    .resume-frame { width: 100%; height: 100%; min-height: 360px; border: 1px solid #444; background: #fff; display: block; }
-    .yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #d91e2a; background: #000; display: block; margin-bottom: 12px; }
-    .sc-widget-frame { width: 100%; height: 220px; border: 1px solid #ff6a00; background: #140803; display: block; margin-bottom: 12px; }
-    .xp-statusbar {
-      padding: 2px 8px; background: #ece9d8; border-top: 1px solid #aca899; font-size: 11px; flex-shrink: 0;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
-    .body { padding: 18px; font-size: 13px; line-height: 1.5; background: #ece9d8; border-top: 1px solid #aca899; flex: 1; overflow-y: auto; }
-    .body p { margin: 0 0 10px; }
-    .body ul { margin: 6px 0 6px 20px; padding: 0; }
-
-    /* My Work — Berlin Production Dossier */
-    .work-body { padding: 14px 16px 18px; background: #f3f1e7; }
-    .work-hero { background: #fff; border: 1px solid #7f9db9; padding: 14px 16px; margin-bottom: 12px; }
-    .work-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-    .work-kicker { font-family: "Courier New", monospace; font-size: 10px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #003c74; margin-bottom: 4px; }
-    .work-headline { margin: 0 0 6px; font-size: 17px; line-height: 1.25; color: #111; }
-    .work-sub { margin: 0; font-size: 12px; color: #333; max-width: 560px; }
-    .work-avail {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
-      background: #eef7ec; border: 1px solid #63a35c; border-radius: 3px;
-      font-size: 10px; font-weight: bold; color: #1d5b1d; white-space: nowrap;
-    }
-    .work-avail-dot { width: 7px; height: 7px; border-radius: 50%; background: #2f9e44; }
-    .work-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #dcd8c8; }
-    .work-metric-card { background: #f8f7f1; border: 1px solid #c9c4b3; padding: 8px 10px; }
-    .work-metric-val { font-family: "Courier New", monospace; font-size: 15px; font-weight: bold; color: #003c74; margin-bottom: 2px; }
-    .work-metric-label { font-size: 10px; color: #444; line-height: 1.3; }
-    .work-tabs { display: flex; gap: 4px; margin-bottom: 10px; border-bottom: 1px solid #aca899; flex-wrap: wrap; }
-    .work-tab {
-      padding: 6px 12px; background: #e1ded0; border: 1px solid #aca899; border-bottom: 0; border-radius: 4px 4px 0 0;
-      font-family: Tahoma, sans-serif; font-size: 11px; font-weight: bold; color: #333; cursor: pointer;
-    }
-    .work-tab.active { background: #fff; color: #003c74; border-color: #7f9db9; position: relative; top: 1px; padding-bottom: 7px; }
-    .work-panel { display: none; }
-    .work-panel.active { display: block; }
-    .case-list { display: flex; flex-direction: column; gap: 8px; }
-    .case-card { background: #fff; border: 1px solid #7f9db9; }
-    .case-summary { list-style: none; padding: 10px 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .case-summary::-webkit-details-marker { display: none; }
-    .case-summary:hover { background: #f5f9ff; }
-    .case-num { font-family: "Courier New", monospace; font-size: 10px; font-weight: bold; color: #0053ee; margin-bottom: 2px; }
-    .case-title { font-size: 13px; font-weight: bold; color: #111; margin-bottom: 3px; }
-    .case-venue { font-size: 11px; color: #444; }
-    .case-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-    .case-tag { font-size: 10px; padding: 2px 6px; background: #eef3fb; border: 1px solid #b5cbe9; border-radius: 2px; color: #003c74; }
-    .case-toggle-hint {
-      font-family: "Courier New", monospace; font-size: 10px; font-weight: bold; color: #0053ee;
-      background: #eef3fb; border: 1px solid #b5cbe9; padding: 2px 6px; border-radius: 2px; flex-shrink: 0;
-    }
-    .case-card[open] .case-toggle-hint { background: #0053ee; color: #fff; border-color: #003c74; }
-    .case-details { padding: 10px 12px 12px; border-top: 1px solid #dcd8c8; background: #faf9f5; font-size: 12px; line-height: 1.5; }
-    .case-details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .case-detail-box { background: #fff; border: 1px solid #d6d0c4; padding: 8px 10px; }
-    .case-detail-label { font-family: "Courier New", monospace; font-size: 10px; font-weight: bold; text-transform: uppercase; color: #003c74; margin-bottom: 4px; }
-    .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .cap-col { background: #fff; border: 1px solid #7f9db9; padding: 12px; }
-    .cap-col h4 { margin: 0 0 8px; font-size: 12px; color: #003c74; border-bottom: 1px solid #dcd8c8; padding-bottom: 5px; }
-    .cap-col ul { margin: 0 0 0 16px; padding: 0; font-size: 12px; }
-    .cap-col li { margin-bottom: 5px; }
-    .process-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .process-step { background: #fff; border: 1px solid #7f9db9; padding: 12px; }
-    .process-num { font-family: "Courier New", monospace; font-size: 11px; font-weight: bold; color: #0053ee; margin-bottom: 4px; }
-    .process-step h4 { margin: 0 0 6px; font-size: 13px; color: #111; }
-    .process-step p { margin: 0; font-size: 12px; color: #333; }
-    .work-cta-bar {
-      margin-top: 12px; padding: 10px 12px; background: #e7e4d5; border: 1px solid #aca899;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
-
-    /* Buttons, Links & Comments */
-    .kid-sticker-wrap { display: flex; justify-content: center; margin: 14px 0 18px; }
-    .kid-sticker, .kid-sticker-wrap img {
-      width: 100%; max-width: 240px; height: auto; display: block;
-      border-radius: 0 !important; animation: none !important; transform: rotate(-3.5deg) !important;
-      filter: drop-shadow(0 0 0 #fff) drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(3px 6px 8px rgba(0, 0, 0, 0.35));
-    }
-    .track-line { font-size: 12px; color: #333; margin-top: 10px; padding-top: 8px; border-top: 1px solid #aca899; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .btn {
-      display: inline-block; padding: 5px 13px;
-      background: linear-gradient(180deg, #fff 0%, #f1efe2 65%, #d6d0c4 100%);
-      color: #000; text-decoration: none; border: 1px solid #003c74; border-radius: 3px;
-      font-family: Tahoma, sans-serif; font-size: 11px; cursor: pointer;
-    }
-    .btn.btn-primary {
-      background: linear-gradient(180deg, #3b9eff 0%, #0053ee 55%, #003dd7 100%);
-      color: #fff; border-color: #00349e; font-weight: bold;
-    }
-    .btn.btn-artist {
-      background: linear-gradient(180deg, #541b20 0%, #240c0e 100%);
-      color: #ffe5e2; border-color: #d93c2b; font-weight: bold;
-    }
-    a.xp-link { color: #003399; text-decoration: underline; }
-    .status-note { font-size: 11px; color: #333; margin-top: 8px; min-height: 15px; }
-    .story-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .desc-plain { font-size: 13px; color: #111; white-space: pre-wrap; line-height: 1.55; margin: 0 0 16px; }
-    .comment-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .comment-input, .comment-area { width: 100%; padding: 6px 8px; border: 1px solid #7f9db9; background: #fff; font-family: Tahoma, sans-serif; font-size: 12px; }
-    .comment-area { min-height: 90px; resize: vertical; line-height: 1.45; }
-    .comment-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .comment-item { background: #fff; border: 1px solid #aca899; padding: 8px 10px; }
-    .comment-meta { font-size: 11px; font-weight: bold; color: #003c74; margin-bottom: 3px; }
-    .comment-body { font-size: 12px; color: #222; white-space: pre-wrap; }
-
-    /* Start Menu & Taskbar */
-    .start-menu {
-      position: fixed; left: 0; bottom: 32px; width: 248px; background: #ece9d8;
-      border: 2px solid #0055ea; border-bottom: 0; border-radius: 8px 8px 0 0;
-      box-shadow: 4px -2px 14px rgba(0, 0, 0, 0.55); z-index: 1000; display: none; overflow: hidden;
-    }
-    .start-menu.open { display: block; }
-    .start-header { background: linear-gradient(180deg, #1b65d6 0%, #3d8ef5 50%, #1659c7 100%); color: #fff; font-weight: bold; font-size: 13px; padding: 10px 12px; border-bottom: 2px solid #e68b2c; }
-    .start-items { background: #fff; padding: 6px 0; border-bottom: 1px solid #aca899; }
-    .start-item { display: block; width: 100%; text-align: left; padding: 7px 14px; background: transparent; border: 0; font-family: Tahoma, sans-serif; font-size: 12px; color: #000; cursor: pointer; text-decoration: none; }
-    .start-item:hover { background: #2f71cd; color: #fff; }
-    .start-footer { padding: 6px 10px; background: linear-gradient(180deg, #3c8cf0 0%, #245edb 100%); text-align: right; }
-    .start-footer button { background: transparent; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 3px; color: #fff; font-size: 11px; padding: 3px 8px; cursor: pointer; }
-    .taskbar {
-      position: fixed; left: 0; right: 0; bottom: 0; height: 32px;
-      background: linear-gradient(180deg, #3168d5 0%, #4993e6 8%, #245edb 20%, #245edb 88%, #1941a5 100%);
-      display: flex; align-items: center; justify-content: space-between; z-index: 999;
-    }
-    .taskbar-left { display: flex; align-items: center; height: 100%; min-width: 0; flex: 1; overflow: hidden; }
-    .start {
-      height: 100%; padding: 0 18px 0 14px;
-      background: linear-gradient(180deg, #74b85e 0%, #3d9a3d 15%, #378d37 82%, #296b29 100%);
-      color: #fff; font-family: "Trebuchet MS", Tahoma, sans-serif; font-size: 14px; font-style: italic; font-weight: bold;
-      border: 0; border-right: 1px solid #1d421d; border-radius: 0 12px 12px 0; cursor: pointer; flex-shrink: 0;
-    }
-    .task-buttons { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
-    .task-btn {
-      height: 24px; padding: 0 10px; background: linear-gradient(180deg, #3c81f3 0%, #2b6be6 100%);
-      color: #fff; border: 1px solid #1644a8; border-radius: 3px; font-size: 11px; cursor: pointer; white-space: nowrap;
-    }
-    .task-btn.active { background: linear-gradient(180deg, #1b4fb8 0%, #153e96 100%); }
-    .tray {
-      height: 100%; padding: 0 12px;
-      background: linear-gradient(180deg, #16adf0 0%, #1193e6 14%, #0f82da 88%, #0b6ab3 100%);
-      border-left: 1px solid #0c59b9; color: #fff; font-size: 11px;
-      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
-    }
-    .scale-controls { display: inline-flex; align-items: center; gap: 2px; }
-    .scale-btn, .lang-toggle, .mode-toggle {
-      height: 20px; padding: 0 6px; background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 3px; color: #fff;
-      font-family: Tahoma, sans-serif; font-size: 10px; font-weight: bold; cursor: pointer;
-    }
-    .mode-toggle.is-work { background: #fff; color: #003c74; }
-    .scale-readout { font-size: 10px; min-width: 30px; text-align: center; }
-
-    /* Mobile Responsiveness */
-    @media (max-width: 720px) {
-      body { min-height: 100dvh; padding: 12px 10px 56px; }
-      .mode-pill { position: static; transform: none; width: 100%; justify-content: center; margin-bottom: 12px; }
-      .mode-pill-btn { flex: 1; text-align: center; }
-      .desktop-layout { flex-direction: column; gap: 16px; }
-      .desktop-icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
-      .icon-btn, .icon-btn.sticker-icon, .icon-btn.gig-sticker-icon { width: 100%; }
-      .sticker-icon-img, .gig-sticker-img { width: 64px; }
-      .saver-box { width: 156px; }
-      .fut-deck, .fut-deck.collapsed { position: static; width: 100%; max-width: 100%; margin-bottom: 14px; }
-      .fut-btn { min-height: 30px; font-size: 11px; }
-      .fut-list { max-height: 120px; }
-      .fut-row { padding: 6px 8px; font-size: 11px; }
-      .window {
-        top: 10px !important; left: 10px !important; right: 10px !important; bottom: 42px !important;
-        width: auto !important; height: auto !important; transform: none !important; zoom: 1 !important;
-      }
-      .work-metrics, .case-details-grid, .cap-grid, .process-grid { grid-template-columns: 1fr; }
-      .resize-handle, .scale-controls, .tray-city, .mode-toggle { display: none !important; }
-      .ctrl { width: 28px; height: 28px; font-size: 13px; }
-      .tray { padding: 0 8px; gap: 6px; }
-      .resume-frame { min-height: 280px; }
-    }
-    @media (max-width: 520px) {
-      .fut-shell { grid-template-columns: 46px 1fr; }
-      .fut-pod { grid-column: 1 / -1; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="mode-artist">
-  <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
+  <!-- Unified Floating Media Layer (Channel 1: Artist Gig Clips | Channel 2: Work Clippings) -->
+  <div class="saver-layer off" id="saverLayer" aria-label="Floating Media Clippings"></div>
 
   <!-- Top Dual-Half Switcher -->
   <div class="mode-pill" role="tablist" aria-label="Switch Persona">
@@ -508,43 +18,58 @@
   </div>
 
   <div class="desktop-layout">
+    <!-- Desktop Shortcuts Rail -->
     <nav class="desktop-icons" aria-label="Desktop Shortcuts">
       <button class="icon-btn" type="button" data-open="win-work" data-side="work">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h8l2 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z" fill="#ffc928" stroke="#b37400" stroke-width="1.5"/><path d="M3 12h26v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12z" fill="#ffe066" stroke="#b37400" stroke-width="1.2"/></svg></span>
         <span>My Work</span>
       </button>
+
       <button class="icon-btn" type="button" data-open="win-resume" data-side="work">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 3h13l6 6v20H7V3z" fill="#fff" stroke="#555" stroke-width="1.5"/><path d="M20 3v6h6" fill="#d9d9d9" stroke="#555" stroke-width="1.2"/><rect x="10" y="13" width="12" height="2" fill="#245edb"/><rect x="10" y="17" width="12" height="2" fill="#888"/></svg></span>
         <span>Resume.pdf</span>
       </button>
+
       <a class="icon-btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer" data-side="work">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="5" fill="#0a66c2" stroke="#004182" stroke-width="1.5"/><circle cx="9.5" cy="10" r="2.2" fill="#fff"/><rect x="7.5" y="13.5" width="4" height="11" fill="#fff"/><path d="M14.5 13.5h3.8v1.6c.8-1.1 2-1.9 3.8-1.9 3.1 0 4.4 2 4.4 5.2v6.1h-4v-5.4c0-1.5-.5-2.5-1.9-2.5-1.4 0-2.1 1-2.1 2.5v5.4h-4v-11z" fill="#fff"/></svg></span>
         <span>LinkedIn</span>
       </a>
+
       <button class="icon-btn" type="button" data-open="win-contact" data-side="work">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="2" fill="#fff9c4" stroke="#c78b00" stroke-width="1.5"/><path d="M4 8l12 10L28 8" fill="none" stroke="#e6a100" stroke-width="2" stroke-linejoin="round"/></svg></span>
         <span>XP Contact</span>
       </button>
+
       <button class="icon-btn" type="button" data-open="win-main" data-side="artist">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="4" width="26" height="19" rx="2" fill="#d4d0c8" stroke="#003c74" stroke-width="1.5"/><rect x="5" y="6" width="22" height="15" fill="#1e88e5"/><rect x="11" y="24" width="10" height="3" fill="#b0b0b0" stroke="#444"/><rect x="7" y="27" width="18" height="2" rx="1" fill="#888"/></svg></span>
         <span>Grain_De1ay.exe</span>
       </button>
+
       <button class="icon-btn" type="button" data-open="win-set" data-side="artist">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="4" fill="#d91e2a" stroke="#7a0b12" stroke-width="1.5"/><polygon points="13,11 23,16 13,21" fill="#fff"/></svg></span>
         <span>YouTube Set</span>
       </button>
+
+      <button class="icon-btn" type="button" data-vault-trigger="true" data-side="artist">
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#14171c" stroke="#22c7b8" stroke-width="1.8"/><circle cx="16" cy="16" r="8" fill="none" stroke="#2b3340" stroke-width="1.2"/><circle cx="16" cy="16" r="4" fill="#22c7b8"/><circle cx="16" cy="16" r="1.4" fill="#0b0e12"/></svg></span>
+        <span>Vault Sets</span>
+      </button>
+
       <button class="icon-btn gig-sticker-icon" id="gigClipsBtn" type="button" data-open-clips="true" data-side="artist" aria-label="Open Gig Clips">
         <img class="gig-sticker-img" src="gig-sticker.png" alt="Gig Clips sticker" />
         <span>Gig Clips</span>
       </button>
+
       <button class="icon-btn sticker-icon" type="button" data-open="win-about" data-side="artist" aria-label="Open About Me">
         <img class="sticker-icon-img" src="kid-sticker.png" alt="About Me sticker" />
         <span>About Me</span>
       </button>
+
       <a class="icon-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer" data-side="artist">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="4" fill="#d91e2a" stroke="#7a0b12" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" fill="#fff" font-family="Arial Black, Tahoma, sans-serif" font-size="13" font-weight="900">RA</text></svg></span>
         <span>Resident Advisor</span>
       </a>
+
       <button class="icon-btn" id="scIconBtn" type="button" data-sc-trigger="true" data-side="artist">
         <span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#ff5500" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span>
         <span>SoundCloud</span>
@@ -562,37 +87,43 @@
             <button class="ctrl close" data-action="close" type="button">×</button>
           </span>
         </div>
+
         <div class="xp-addressbar">
           <span class="xp-doc-path">C:\Berlin\Abhimanyu_Singh\Production_Dossier\#work</span>
+          <button class="btn" id="closeWorkClipsBtn" type="button">Close Floating Clips</button>
           <button class="btn" id="copyWorkLinkBtn" type="button">Copy #work URL</button>
         </div>
+
         <div class="body work-body">
           <div class="work-hero">
             <div class="work-hero-top">
               <div>
-                <div class="work-kicker">BERLIN · CULTURAL PRODUCTION · SPATIAL AUDIO · LIVE OPS</div>
+                <div class="work-kicker">BERLIN · CULTURAL PRODUCTION · ART LOGISTICS · LIVE OPS</div>
                 <h2 class="work-headline">Abhimanyu Singh — Events &amp; Production Coordinator</h2>
                 <p class="work-sub">
-                  End-to-end live production across Berlin club architecture, spatial audio rigs, fine art installations,
-                  international artist advancing, and cultural comms.
+                  End-to-end live production across Berlin club architecture, stage &amp; lighting setups, fine art
+                  installations, international artist advancing, and cultural comms.
                 </p>
               </div>
               <span class="work-avail"><span class="work-avail-dot"></span><span>Berlin / EU · Open for Briefs</span></span>
             </div>
+
             <div class="work-metrics">
               <div class="work-metric-card">
                 <div class="work-metric-val">6+ Multi-Night Runs</div>
-                <div class="work-metric-label">Kraftwerk, Tempelhof Airport, Monopol &amp; Kant-Garagen</div>
+                <div class="work-metric-label">Monopol, Kant-Garagen &amp; Berlin cultural venues</div>
               </div>
               <div class="work-metric-card">
                 <div class="work-metric-val">220+ Guests / Night</div>
-                <div class="work-metric-label">Spatial sound, fine art placement &amp; ticketing operations</div>
+                <div class="work-metric-label">Stage &amp; lighting ops, fine art placement &amp; ticketing</div>
               </div>
               <div class="work-metric-card">
                 <div class="work-metric-val">15+ Int'l Performers</div>
                 <div class="work-metric-label">Techno headliners &amp; national ballet dancers advanced</div>
               </div>
             </div>
+
+            <div class="partner-strip" id="partnerStrip"></div>
           </div>
 
           <div class="work-tabs" role="tablist">
@@ -602,142 +133,18 @@
           </div>
 
           <div class="work-panel active" id="workPanelCases">
-            <div class="case-list">
-              <details class="case-card" open>
-                <summary class="case-summary">
-                  <div>
-                    <div class="case-num">CASE 01 · JAN 2025 – PRESENT · BERLIN</div>
-                    <div class="case-title">DANCÆ — Multi-Night Spatial Audio &amp; Techno-Ballet Productions</div>
-                    <div class="case-venue">Kraftwerk · Tempelhof Airport · Monopol · Kant-Garagen</div>
-                    <div class="case-tags">
-                      <span class="case-tag">d&amp;b Soundscape</span>
-                      <span class="case-tag">Fine Art Logistics</span>
-                      <span class="case-tag">Artist Advancing</span>
-                      <span class="case-tag">Ticketing Ops</span>
-                    </div>
-                  </div>
-                  <span class="case-toggle-hint">RECEIPTS</span>
-                </summary>
-                <div class="case-details">
-                  <div class="case-details-grid">
-                    <div class="case-detail-box">
-                      <div class="case-detail-label">What I Owned</div>
-                      Managed end-to-end production for 6 multi-night events (220+ guests/night), coordinating spatial audio
-                      installations (d&amp;b audiotechnik Soundscape), lighting rigs, ticketing (Universe.com &amp; Ticket Tailor),
-                      and on-site artist care.
-                    </div>
-                    <div class="case-detail-box">
-                      <div class="case-detail-label">Collaborators &amp; Talent</div>
-                      Art placement with Encor Studio, AUSGANG Studio, Dominic Kießling, BBA Gallery, Sven Marquardt &amp;
-                      Florian Hetz. Advanced 15+ performers incl. Chlär, Norman Nodge, Marlon Ferry, Kasia Kucharska, and
-                      dancers from NDT, Stuttgart Ballet, Staatsballett Berlin, Semperoper Dresden &amp; Deutsche Oper Berlin.
-                    </div>
-                  </div>
-                </div>
-              </details>
-
-              <details class="case-card">
-                <summary class="case-summary">
-                  <div>
-                    <div class="case-num">CASE 02 · JUL 2025 – PRESENT · BERLIN</div>
-                    <div class="case-title">ARTCLUB × ALÉYA — Cultural Activations, Galleries &amp; Nightlife</div>
-                    <div class="case-venue">Berlin Fashion Week · Berlin Art Week · Gallery &amp; Club Formats</div>
-                    <div class="case-tags">
-                      <span class="case-tag">Comms &amp; Social Strategy</span>
-                      <span class="case-tag">Guestlist Architecture</span>
-                      <span class="case-tag">Collaborator Ops</span>
-                      <span class="case-tag">Floor Management</span>
-                    </div>
-                  </div>
-                  <span class="case-toggle-hint">RECEIPTS</span>
-                </summary>
-                <div class="case-details">
-                  <div class="case-details-grid">
-                    <div class="case-detail-box">
-                      <div class="case-detail-label">What I Owned</div>
-                      Project-based Events &amp; Production Coordinator leading social media &amp; communications strategy
-                      for ALÉYA, directing artist/collaborator logistics, building promotional channels and curated guest lists.
-                    </div>
-                    <div class="case-detail-box">
-                      <div class="case-detail-label">Execution Scope</div>
-                      Bridged digital rollout with on-site floor operations across Berlin Fashion Week, Berlin Art Week,
-                      gallery exhibitions, and underground nightlife formats.
-                    </div>
-                  </div>
-                </div>
-              </details>
-
-              <details class="case-card">
-                <summary class="case-summary">
-                  <div>
-                    <div class="case-num">CASE 03 · 2024 – 2025 · BERLIN</div>
-                    <div class="case-title">High-Volume Club &amp; Hotel Operations — RSO · ELSE · Catalonia Hotels</div>
-                    <div class="case-venue">Berlin Nightlife &amp; Hospitality Operations</div>
-                    <div class="case-tags">
-                      <span class="case-tag">Live Venue Ops</span>
-                      <span class="case-tag">HACCP F&amp;B</span>
-                      <span class="case-tag">Peak-Pressure Logistics</span>
-                    </div>
-                  </div>
-                  <span class="case-toggle-hint">RECEIPTS</span>
-                </summary>
-                <div class="case-details">
-                  <div class="case-details-grid">
-                    <div class="case-detail-box">
-                      <div class="case-detail-label">Venue Track Record</div>
-                      Hospitality &amp; Event Operations Assistant Intern at Catalonia Hotels &amp; Resorts (02/2024–09/2024),
-                      Bar Back at ELSE Event GmbH (03/2024–09/2025), and Bar Runner at RSO (09/2024–03/2025).
-                    </div>
-                    <div class="case-detail-box">
-                      <div class="case-detail-label">Operational Value</div>
-                      Ground-level fluency in how Berlin clubs and hotels actually run under peak capacity—crowd flow,
-                      back-of-house supply chains, HACCP compliance, and calm troubleshooting at 04:00 AM.
-                    </div>
-                  </div>
-                </div>
-              </details>
-
-              <details class="case-card">
-                <summary class="case-summary">
-                  <div>
-                    <div class="case-num">CASE 04 · SEP 2020 – JAN 2022 · DEHRADUN</div>
-                    <div class="case-title">Mascot Model Management — Fashion Week &amp; Multi-Day Music Festivals</div>
-                    <div class="case-venue">Dehradun Fashion Week · 100+ Participants</div>
-                    <div class="case-tags">
-                      <span class="case-tag">Stage &amp; Backstage Flow</span>
-                      <span class="case-tag">Festival Scheduling</span>
-                      <span class="case-tag">Talent Coordination</span>
-                    </div>
-                  </div>
-                  <span class="case-toggle-hint">RECEIPTS</span>
-                </summary>
-                <div class="case-details">
-                  <div class="case-details-grid">
-                    <div class="case-detail-box">
-                      <div class="case-detail-label">What I Owned</div>
-                      Full-time Junior Production Assistant coordinating Dehradun Fashion Week and multi-day music festivals
-                      for 100+ participants, managing stage cueing, schedules, and talent call sheets.
-                    </div>
-                    <div class="case-detail-box">
-                      <div class="case-detail-label">Foundation</div>
-                      Built early multi-day festival production discipline before relocating to Berlin for graduate studies
-                      in International Tourism, Hospitality &amp; Event Management.
-                    </div>
-                  </div>
-                </div>
-              </details>
-            </div>
+            <div class="case-list" id="workCaseList"></div>
           </div>
 
           <div class="work-panel" id="workPanelCapabilities">
             <div class="cap-grid">
               <div class="cap-col">
-                <h4>01 · Technical &amp; Spatial</h4>
+                <h4>01 · Technical &amp; Stage</h4>
                 <ul>
-                  <li>d&amp;b audiotechnik Soundscape spatial audio coordination</li>
-                  <li>Stage design, lighting rigs &amp; soundcheck runs</li>
+                  <li>Stage design, lighting rigs &amp; soundcheck coordination</li>
                   <li>Fine art handling &amp; sculpture placement</li>
-                  <li>Lossless club audio &amp; booth setup (CDJ-3000 / vinyl)</li>
+                  <li>Club booth &amp; lossless playback setup (CDJ-3000 / vinyl)</li>
+                  <li>Load-in schedules &amp; on-site technical floor ops</li>
                 </ul>
               </div>
               <div class="cap-col">
@@ -766,7 +173,7 @@
               <div class="process-step">
                 <div class="process-num">STEP 01</div>
                 <h4>Advance &amp; Lock Specs</h4>
-                <p>Tech riders, spatial audio plots, fine art handling notes, venue clearances, call sheets, and ticketing tiers locked before load-in week.</p>
+                <p>Tech riders, stage &amp; lighting plots, fine art handling notes, venue clearances, call sheets, and ticketing tiers locked before load-in week.</p>
               </div>
               <div class="process-step">
                 <div class="process-num">STEP 02</div>
@@ -796,6 +203,7 @@
           </div>
           <div class="status-note" id="workStatusNote"></div>
         </div>
+
         <div class="xp-statusbar">
           <span id="workFooterMode">Mode: Production Dossier (#work)</span>
           <span>Berlin · CET</span>
@@ -815,7 +223,7 @@
         </div>
         <div class="body">
           <p><strong>Berlin</strong> · Hypnotic Techno / Selector / Sound</p>
-          <p>Peak-time vinyl &amp; club-ready lossless sets (03:00–04:00) shaped around Golden Ratio pacing and spatial room depth.</p>
+          <p>Peak-time vinyl &amp; club-ready lossless sets (03:00–04:00) shaped around Golden Ratio pacing and locked-in room energy.</p>
           <p class="track-line"><strong>Now playing:</strong> Grain De1ay — Wiesenstraße</p>
           <p class="track-line">
             <strong>GRAIN DE1AY</strong> ·
@@ -825,6 +233,7 @@
           </p>
           <div class="btn-row">
             <button class="btn" id="musicBtn" type="button">Play track</button>
+            <button class="btn" type="button" data-vault-trigger="true">Vault DJ Sets</button>
             <button class="btn" type="button" data-sc-trigger="true">SoundCloud Deck</button>
             <button class="btn" type="button" data-open="win-set">YouTube Set</button>
             <button class="btn" type="button" data-open-clips="true">Gig Clips</button>
@@ -895,7 +304,7 @@
             allowfullscreen
           ></iframe>
           <p class="track-line"><strong>2h 17m · Hypnotic Techno Live Set</strong> (2026-03-21)</p>
-          <div class="desc-plain">Grain De1ay live set recorded at Of Horse Berlin. Deep, driving hypnotic techno built on locked-in grooves, spatial depth, and room-focused pacing.</div>
+          <div class="desc-plain">Grain De1ay live set recorded at Of Horse Berlin. Deep, driving hypnotic techno built on locked-in grooves, atmospheric depth, and room-focused pacing.</div>
           <div class="btn-row">
             <a class="btn" href="https://www.youtube.com/watch?v=4BZVL-kzD3s" target="_blank" rel="noreferrer">Watch on YouTube</a>
             <a class="btn" href="https://soundcloud.com/of-horse-berlin/inkalap" target="_blank" rel="noreferrer">SoundCloud Recording</a>
@@ -916,7 +325,7 @@
           </span>
         </div>
         <div class="body">
-          <p>Floating XP blue-frame VHS boxes bounce across the desktop (<code>.MP4</code> + <code>.MOV</code> fallback). Click any box to toggle sound.</p>
+          <p>Floating XP blue-frame VHS boxes bounce across the desktop (<code>.MP4</code> + <code>.MOV</code> fallback). Click any video box to toggle sound.</p>
           <div class="btn-row">
             <button class="btn" type="button" id="saverToggleBtn">Screensaver: OFF</button>
             <button class="btn" type="button" id="saverPauseBtn">Pause Bounce</button>
@@ -995,8 +404,8 @@
     </main>
   </div>
 
-  <!-- WINAMP WEEKLY PICKS DECK -->
-  <section class="fut-deck" id="futDeck" aria-label="Weekly Picks">
+  <!-- WINAMP DECK (PICKS | SOUNDCLOUD | VAULT) -->
+  <section class="fut-deck" id="futDeck" aria-label="Weekly Picks & Vault Sets">
     <div class="fut-top">
       <div class="fut-brand"><span class="fut-led"></span><span id="deckBrandLabel">WEEKLY PICKS</span></div>
       <div class="fut-top-right">
@@ -1004,6 +413,13 @@
         <button class="fut-collapse-btn" id="deckCollapseBtn" type="button" title="Collapse or expand deck">_</button>
       </div>
     </div>
+
+    <div class="deck-mode-strip">
+      <button class="deck-tab active" id="deckTabPicks" type="button">PICKS</button>
+      <button class="deck-tab" id="deckTabSc" type="button">SOUNDCLOUD</button>
+      <button class="deck-tab" id="deckTabVault" type="button">VAULT SETS</button>
+    </div>
+
     <div class="fut-shell">
       <div class="fut-cover" title="Track cover"><img id="waCover" src="kid-sticker.png" alt="Track cover" /></div>
       <div class="fut-screen">
@@ -1012,6 +428,7 @@
           <span class="fut-time" id="waTime">00:00</span>
         </div>
         <div class="fut-meta" id="waMeta">128 BPM · AIFF · BERLIN</div>
+        <input class="fut-seek" id="waSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek track position" />
         <div class="fut-scope" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="fut-pod">
@@ -1025,7 +442,10 @@
         <input class="fut-vol" id="waVol" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
       </div>
     </div>
+
     <div class="fut-list" id="waPlaylist"></div>
+
+    <!-- SoundCloud Sub-Bar -->
     <div class="sc-bar" id="scBar">
       <div class="sc-tabs">
         <button class="sc-chip active" id="scModeTracks" type="button">My Tracks</button>
@@ -1036,6 +456,12 @@
         <a class="sc-chip" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer">SC Link ↗</a>
         <button class="sc-chip" id="scBackGreenBtn" type="button">XP Deck</button>
       </div>
+    </div>
+
+    <!-- Vault Sets Sub-Bar (Non-SoundCloud Unreleased Sets) -->
+    <div class="vault-bar" id="vaultBar">
+      <span class="vault-note" id="vaultNote">UNRELEASED / ARCHIVE SETS · STREAM DIRECT</span>
+      <a class="vault-chip hidden" id="vaultExtLink" href="#" target="_blank" rel="noreferrer">Open Source ↗</a>
     </div>
   </section>
 
@@ -1048,13 +474,14 @@
       <button class="start-item" type="button" data-open="win-work">My Work (Production Dossier)</button>
       <button class="start-item" type="button" data-open="win-resume">Resume.pdf</button>
       <button class="start-item" type="button" data-open="win-main">Grain_De1ay.exe</button>
+      <button class="start-item" type="button" data-vault-trigger="true">Vault DJ Sets (Off-SoundCloud)</button>
       <button class="start-item" type="button" data-sc-trigger="true">SoundCloud (Orange Deck)</button>
       <button class="start-item" type="button" data-open="win-sc-story">SoundCloud_Stories.txt</button>
       <button class="start-item" type="button" data-open="win-set">YouTube Set</button>
       <button class="start-item" type="button" data-open-clips="true">Gig Clips (Floating)</button>
       <button class="start-item" type="button" data-open="win-about">About Me</button>
       <button class="start-item" type="button" data-open="win-contact">XP Contact</button>
-      <button class="start-item" type="button" id="menuToggleSaver">Toggle Screensaver</button>
+      <button class="start-item" type="button" id="menuToggleSaver">Toggle Gig Clips</button>
       <a class="start-item" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">Resident Advisor</a>
     </div>
     <div class="start-footer"><button type="button" id="restoreAllBtn">Restore All Windows</button></div>
@@ -1080,720 +507,13 @@
     </div>
   </footer>
 
+  <!-- Hidden Audio & FX -->
   <audio id="bgAudio" preload="none" loop><source src="track.mp3" type="audio/mpeg" /></audio>
   <audio id="aboutAudio" preload="none" loop><source src="about.mp3" type="audio/mpeg" /></audio>
   <canvas class="burst-canvas" id="burstCanvas" aria-hidden="true"></canvas>
   <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
 
-  <script>
-    const FORMSPREE_ENDPOINT = "";
-    const byId = (id) => document.getElementById(id);
-
-    // Live Clock
-    const clockEl = byId("clock");
-    const updateClock = () => {
-      clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    };
-    updateClock();
-    setInterval(updateClock, 15000);
-
-    // Preload Sticker Image
-    const stickerImg = new Image();
-    stickerImg.src = "kid-sticker.png";
-    let stickerReady = false;
-    stickerImg.addEventListener("load", () => { stickerReady = true; });
-
-    // Core Elements
-    const audio = byId("bgAudio");
-    const aboutAudio = byId("aboutAudio");
-    const state = byId("audioState");
-    const musicBtn = byId("musicBtn");
-    const kidCursor = byId("kidCursor");
-    const winAboutEl = byId("win-about");
-    const winSetEl = byId("win-set");
-    const winScStoryEl = byId("win-sc-story");
-    const ytSetFrame = byId("ytSetFrame");
-    const scWidgetFrame = byId("scWidgetFrame");
-    const burstCanvas = byId("burstCanvas");
-    const burstCtx = burstCanvas.getContext("2d");
-    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-
-    let currentMode = "artist";
-    const pillWorkBtn = byId("pillWorkBtn");
-    const pillArtistBtn = byId("pillArtistBtn");
-    const trayModeToggle = byId("trayModeToggle");
-    const startHeader = byId("startHeader");
-    const resumeModeHint = byId("resumeModeHint");
-    const deckCollapseBtn = byId("deckCollapseBtn");
-
-    const I18N = {
-      en: {
-        toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT",
-        download: "Download PDF", ready: "Ready",
-        labels: {
-          "win-main": "Grain_De1ay.exe", "win-sc-story": "SoundCloud_Stories.txt", "win-set": "YouTube Set",
-          "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me",
-          "win-contact": "XP Contact", "win-resume": "Resume.pdf"
-        }
-      },
-      de: {
-        toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER",
-        download: "PDF herunterladen", ready: "Bereit",
-        labels: {
-          "win-main": "Grain_De1ay.exe", "win-sc-story": "SoundCloud_Storys.txt", "win-set": "YouTube-Set",
-          "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich",
-          "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf"
-        }
-      }
-    };
-    let currentLang = "en";
-
-    const waAudio = new Audio();
-    waAudio.preload = "none";
-    const futDeck = byId("futDeck");
-    const pauseWinamp = () => {
-      if (!waAudio.paused) {
-        waAudio.pause();
-        futDeck.classList.remove("playing");
-        byId("waState").textContent = "PAUSED";
-      }
-    };
-    const setDeckCollapsed = (collapsed) => {
-      futDeck.classList.toggle("collapsed", collapsed);
-      deckCollapseBtn.textContent = collapsed ? "+" : "_";
-    };
-    deckCollapseBtn.addEventListener("click", () => setDeckCollapsed(!futDeck.classList.contains("collapsed")));
-
-    // Sticker Burst
-    let burstTimer = null, burstRaf = null, activeParticles = [];
-    const setKidCursor = (active) => document.body.classList.toggle("kid-cursor-active", Boolean(active && !isTouchDevice));
-    const resizeBurstCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      burstCanvas.width = Math.round(window.innerWidth * dpr);
-      burstCanvas.height = Math.round(Math.max(1, window.innerHeight - 32) * dpr);
-      burstCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    const clearBurst = () => {
-      clearTimeout(burstTimer); cancelAnimationFrame(burstRaf);
-      burstTimer = burstRaf = null; activeParticles = [];
-      burstCanvas.classList.remove("active");
-      burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
-    };
-    const triggerAboutBurst = (originEl) => {
-      clearBurst(); setKidCursor(true); resizeBurstCanvas(); burstCanvas.classList.add("active");
-      const anchor = originEl || document.querySelector('[data-open="win-about"]') || winAboutEl;
-      const rect = anchor ? anchor.getBoundingClientRect() : null;
-      const vw = window.innerWidth, vh = Math.max(1, window.innerHeight - 32);
-      const ox = rect ? rect.left + rect.width / 2 : vw * 0.2;
-      const oy = rect ? rect.top + rect.height / 2 : vh * 0.4;
-      const now = performance.now(), duration = 10000;
-      activeParticles = Array.from({ length: vw < 720 ? 36 : 72 }, () => {
-        const a = Math.random() * Math.PI * 2, s = 2.2 + Math.random() * 9.5;
-        return {
-          x: ox, y: oy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1.4,
-          size: 28 + Math.random() * 34, rot: (Math.random() - 0.5) * 0.9,
-          vRot: (Math.random() - 0.5) * 0.08, delay: Math.random() * 240,
-          life: duration * (0.7 + Math.random() * 0.3)
-        };
-      });
-      const stepBurst = (t) => {
-        const elapsed = t - now;
-        burstCtx.clearRect(0, 0, vw, vh);
-        let alive = 0;
-        for (const p of activeParticles) {
-          const lt = elapsed - p.delay;
-          if (lt < 0) { alive++; continue; }
-          const pr = lt / p.life;
-          if (pr >= 1) continue;
-          alive++;
-          p.vx *= 0.986; p.vy = p.vy * 0.986 + 0.045; p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
-          if (stickerReady || stickerImg.complete) {
-            const aspect = (stickerImg.naturalHeight || 1) / (stickerImg.naturalWidth || 1);
-            burstCtx.save();
-            burstCtx.globalAlpha = pr < 0.35 ? 0.95 : Math.max(0, (1 - pr) / 0.65);
-            burstCtx.translate(p.x, p.y); burstCtx.rotate(p.rot);
-            burstCtx.drawImage(stickerImg, -p.size / 2, -(p.size * aspect) / 2, p.size, p.size * aspect);
-            burstCtx.restore();
-          }
-        }
-        if (alive > 0 && elapsed < duration + 200) burstRaf = requestAnimationFrame(stepBurst);
-        else clearBurst();
-      };
-      burstRaf = requestAnimationFrame(stepBurst);
-      burstTimer = setTimeout(clearBurst, duration);
-    };
-
-    document.addEventListener("pointermove", (e) => {
-      if (document.body.classList.contains("kid-cursor-active")) {
-        kidCursor.style.left = `${e.clientX}px`; kidCursor.style.top = `${e.clientY}px`;
-      }
-    });
-    document.addEventListener("pointerdown", (e) => {
-      if (!winAboutEl.contains(e.target) && !e.target.closest('[data-open="win-about"]')) setKidCursor(false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { clearBurst(); setKidCursor(false); }
-    });
-
-    // Audio Sync
-    musicBtn.addEventListener("click", async () => {
-      if (audio.paused) {
-        pauseWinamp(); aboutAudio.pause(); aboutAudio.currentTime = 0;
-        try { await audio.play(); state.textContent = I18N[currentLang].audioOn; musicBtn.textContent = "Pause track"; }
-        catch { state.textContent = "AUDIO: ERR"; }
-      } else {
-        audio.pause(); state.textContent = I18N[currentLang].audioOff; musicBtn.textContent = "Play track";
-      }
-    });
-
-    const syncAboutAudio = () => {
-      const isOpen = winAboutEl.dataset.closed !== "true" && !winAboutEl.classList.contains("hidden");
-      setKidCursor(isOpen);
-      if (!isOpen) clearBurst();
-      if (isOpen) {
-        pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track";
-        aboutAudio.play().then(() => { state.textContent = I18N[currentLang].audioAbout; }).catch(() => {});
-      } else {
-        aboutAudio.pause(); aboutAudio.currentTime = 0;
-        if (audio.paused && waAudio.paused) state.textContent = I18N[currentLang].audioOff;
-      }
-    };
-
-    const syncYoutubeSet = () => {
-      if (!ytSetFrame || !winSetEl) return;
-      const isClosed = winSetEl.dataset.closed === "true", isHidden = winSetEl.classList.contains("hidden");
-      if (!isClosed) {
-        if (!isHidden) {
-          pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track";
-          aboutAudio.pause(); aboutAudio.currentTime = 0; state.textContent = "AUDIO: YT";
-        }
-        if (!ytSetFrame.src && ytSetFrame.dataset.ytSrc) ytSetFrame.src = ytSetFrame.dataset.ytSrc;
-      } else if (audio.paused && waAudio.paused && aboutAudio.paused) {
-        state.textContent = I18N[currentLang].audioOff;
-      }
-    };
-
-    const syncScWidget = (tab = "tracks", forceReload = false) => {
-      if (!scWidgetFrame) return;
-      const targetUrl = tab === "sets" ? scWidgetFrame.dataset.setsUrl : scWidgetFrame.dataset.tracksUrl;
-      const isOpen = winScStoryEl.dataset.closed !== "true" && !winScStoryEl.classList.contains("hidden");
-      if (isOpen) { if (forceReload || scWidgetFrame.src !== targetUrl) scWidgetFrame.src = targetUrl; }
-      else scWidgetFrame.src = "";
-    };
-
-    // Copy Helpers
-    byId("copyEmailBtn").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText("manyuabhi1625@gmail.com"); byId("copyStatus").textContent = "Copied to clipboard."; }
-      catch { byId("copyStatus").textContent = "manyuabhi1625@gmail.com"; }
-    });
-    byId("copyWorkLinkBtn").addEventListener("click", async () => {
-      const workUrl = `${window.location.origin}${window.location.pathname}#work`;
-      try { await navigator.clipboard.writeText(workUrl); byId("workStatusNote").textContent = `Copied direct Work link: ${workUrl}`; }
-      catch { byId("workStatusNote").textContent = `Direct Work link: ${workUrl}`; }
-    });
-
-    // Work Dossier Tabs
-    const workTabs = Array.from(document.querySelectorAll("[data-work-tab]"));
-    const workPanels = { cases: byId("workPanelCases"), capabilities: byId("workPanelCapabilities"), process: byId("workPanelProcess") };
-    workTabs.forEach((tabBtn) => {
-      tabBtn.addEventListener("click", () => {
-        const key = tabBtn.dataset.workTab;
-        workTabs.forEach((b) => b.classList.toggle("active", b === tabBtn));
-        Object.entries(workPanels).forEach(([k, p]) => { if (p) p.classList.toggle("active", k === key); });
-      });
-    });
-
-    // Window Manager
-    let topZ = 20;
-    const windows = Array.from(document.querySelectorAll("[data-win]"));
-    const taskButtons = byId("taskButtons"), startBtn = byId("startBtn"), startMenu = byId("startMenu");
-
-    const bringToFront = (win) => {
-      topZ = Math.min(topZ + 1, 850);
-      win.style.zIndex = topZ;
-      document.querySelectorAll(".task-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.target === win.id && !win.classList.contains("hidden"));
-      });
-    };
-
-    const syncTaskbar = () => {
-      taskButtons.innerHTML = "";
-      windows.forEach((win) => {
-        if (win.dataset.closed === "true") return;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "task-btn" + (!win.classList.contains("hidden") ? " active" : "");
-        btn.dataset.target = win.id;
-        btn.textContent = win.dataset.title;
-        btn.addEventListener("click", () => {
-          const wasHidden = win.classList.contains("hidden");
-          win.classList.remove("hidden");
-          bringToFront(win);
-          syncTaskbar();
-          if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); }
-          if (win.id === "win-set") syncYoutubeSet();
-          if (win.id === "win-sc-story") syncScWidget(activeScTab);
-        });
-        taskButtons.appendChild(btn);
-      });
-    };
-
-    byId("langToggle").addEventListener("click", () => {
-      currentLang = currentLang === "en" ? "de" : "en";
-      const t = I18N[currentLang];
-      byId("langToggle").textContent = t.toggle;
-      byId("resumeDownloadBtn").textContent = t.download;
-      byId("resumeStatus").textContent = t.ready;
-      Object.entries(t.labels).forEach(([id, text]) => {
-        const win = byId(id);
-        if (win) {
-          win.dataset.title = text;
-          const s = win.querySelector(".titlebar span");
-          if (s && id !== "win-work") s.textContent = text;
-        }
-        document.querySelectorAll(`[data-open="${id}"]`).forEach((btn) => {
-          const s = btn.querySelector("span:last-child");
-          if (s) s.textContent = text;
-          else if (btn.classList.contains("start-item")) btn.textContent = text;
-        });
-      });
-      syncTaskbar();
-    });
-
-    // Resume Tear Sequence (Artist Mode)
-    const playSwordSliceSfx = () => {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx(), now = ctx.currentTime, bufferSize = Math.floor(ctx.sampleRate * 0.22);
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate), data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.055));
-        const noise = ctx.createBufferSource(); noise.buffer = buffer;
-        const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.setValueAtTime(3400, now);
-        filter.frequency.exponentialRampToValueAtTime(420, now + 0.2); filter.Q.value = 1.8;
-        const gain = ctx.createGain(); gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.45, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-        noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-        noise.start(now); noise.stop(now + 0.23);
-        setTimeout(() => ctx.close().catch(() => {}), 400);
-      } catch {}
-    };
-
-    const playNinjaVideoOverlay = (rect) => new Promise((resolve) => {
-      const vid = document.createElement("video");
-      vid.src = "ninja-slash.mp4"; vid.muted = true; vid.playsInline = true; vid.preload = "auto";
-      Object.assign(vid.style, {
-        position: "fixed", left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`,
-        objectFit: "cover", pointerEvents: "none", zIndex: "9999", border: "3px solid #0b0b0b", boxShadow: "0 0 28px rgba(255, 59, 31, 0.85)"
-      });
-      let finished = false;
-      const done = () => { if (finished) return; finished = true; vid.remove(); resolve(); };
-      vid.addEventListener("ended", done, { once: true });
-      vid.addEventListener("error", done, { once: true });
-      document.body.appendChild(vid); vid.play().catch(done); setTimeout(done, 2400);
-    });
-
-    const playResumeTearClose = async (win) => {
-      const rect = win.getBoundingClientRect();
-      win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true"; syncTaskbar();
-      if (!rect.width || !rect.height) return;
-      playSwordSliceSfx();
-      const callout = document.createElement("div");
-      callout.className = "jack-callout"; callout.textContent = "WHO THE FUCK WANTS A 9 TO 5?";
-      callout.style.left = `${rect.left + rect.width * 0.5}px`; callout.style.top = `${Math.max(24, rect.top + 28)}px`;
-      document.body.appendChild(callout); setTimeout(() => callout.remove(), 1000);
-      await playNinjaVideoOverlay(rect);
-      const makeHalf = (side) => {
-        const half = document.createElement("div");
-        half.className = `resume-tear-half ${side}`;
-        half.style.left = `${rect.left}px`; half.style.top = `${rect.top}px`;
-        half.style.width = `${rect.width}px`; half.style.height = `${rect.height}px`;
-        half.innerHTML = '<div class="titlebar"><span>Resume.pdf</span></div><div style="flex:1;background:#f7f5eb;padding:24px;font:12px monospace;color:#222;"><strong>ABHIMANYU SINGH</strong><br/>CV / RESUME — SLICED</div>';
-        return half;
-      };
-      const leftHalf = makeHalf("left"), rightHalf = makeHalf("right");
-      document.body.append(leftHalf, rightHalf);
-      setTimeout(() => { leftHalf.remove(); rightHalf.remove(); }, 720);
-    };
-
-    const openWindow = (id) => {
-      const win = byId(id); if (!win) return;
-      win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win);
-      startMenu.classList.remove("open"); syncTaskbar();
-      if (id === "win-about") syncAboutAudio();
-      if (id === "win-set") syncYoutubeSet();
-      if (id === "win-sc-story") syncScWidget(activeScTab);
-    };
-
-    windows.forEach((win) => {
-      const bar = win.querySelector(".titlebar");
-      win.addEventListener("pointerdown", () => bringToFront(win));
-      win.querySelectorAll("[data-action]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const act = btn.dataset.action;
-          if (act === "min") win.classList.add("hidden");
-          else if (act === "max") { win.classList.toggle("maximized"); win.style.width = win.style.height = ""; bringToFront(win); }
-          else if (act === "close") {
-            if (win.id === "win-resume" && currentMode === "artist") { playResumeTearClose(win); return; }
-            win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true";
-          }
-          syncTaskbar();
-          if (win.id === "win-about") syncAboutAudio();
-          if (win.id === "win-set") syncYoutubeSet();
-          if (win.id === "win-sc-story") syncScWidget(activeScTab);
-        });
-      });
-
-      let sx, sy, ox = 0, oy = 0, drag = false;
-      bar.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth < 700) return;
-        drag = true; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); bringToFront(win);
-      });
-      bar.addEventListener("pointermove", (e) => {
-        if (!drag) return;
-        ox = e.clientX - sx; oy = e.clientY - sy;
-        win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`;
-      });
-      bar.addEventListener("pointerup", () => { drag = false; });
-
-      const handle = win.querySelector("[data-resize]");
-      if (handle) {
-        let rx, ry, sw, sh, resizing = false;
-        handle.addEventListener("pointerdown", (e) => {
-          if (win.classList.contains("maximized") || window.innerWidth < 700) return;
-          e.stopPropagation(); resizing = true;
-          const r = win.getBoundingClientRect(); sw = r.width; sh = r.height; rx = e.clientX; ry = e.clientY;
-          handle.setPointerCapture(e.pointerId);
-        });
-        handle.addEventListener("pointermove", (e) => {
-          if (!resizing) return;
-          win.style.width = `${Math.max(280, sw + (e.clientX - rx))}px`;
-          win.style.height = `${Math.max(180, sh + (e.clientY - ry))}px`;
-        });
-        handle.addEventListener("pointerup", () => { resizing = false; });
-      }
-    });
-
-    document.querySelectorAll("[data-open]").forEach((el) => {
-      el.addEventListener("click", () => {
-        openWindow(el.dataset.open);
-        if (el.dataset.open === "win-about") triggerAboutBurst(el);
-      });
-    });
-    startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
-    byId("restoreAllBtn").addEventListener("click", () => {
-      windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; });
-      startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); syncYoutubeSet(); syncScWidget(activeScTab);
-    });
-    document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
-
-    // Bouncing Gig Clips Screensaver
-    const SAVER_CLIPS = [
-      { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 02:40", sources: ["gig1.MP4", "gig1.mp4"] },
-      { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 03:05", sources: ["gig2.MP4", "gig2.mp4"] },
-      { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:20", sources: ["gig3.MOV", "gig3.mp4"] },
-      { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:35", sources: ["gig4.MOV", "gig4.mp4"] }
-    ];
-    const saverLayer = byId("saverLayer"), saverToggleBtn = byId("saverToggleBtn"), saverPauseBtn = byId("saverPauseBtn"),
-          saverMuteBtn = byId("saverMuteBtn"), saverResetBtn = byId("saverResetBtn"), saverStatus = byId("saverStatus");
-    let saverEnabled = false, saverPaused = false, saverMuted = true, saverRaf = null, popupScale = 1;
-
-    const saverBoxes = SAVER_CLIPS.map((clip, i) => {
-      const el = document.createElement("div");
-      el.className = "saver-box";
-      el.innerHTML = `<div class="saver-bar"><span>${clip.title}</span><button class="saver-close" type="button">×</button></div><div class="saver-screen"><video muted loop playsinline preload="none"></video><div class="saver-scanlines"></div><div class="saver-stamp">${clip.stamp}</div><div class="saver-status">IDLE</div></div>`;
-      saverLayer.appendChild(el);
-      const video = el.querySelector("video"), badge = el.querySelector(".saver-status"),
-            closeBtn = el.querySelector(".saver-close"), bar = el.querySelector(".saver-bar");
-      let srcIdx = 0, loaded = false, movedDuringDrag = false, dragStartX = 0, dragStartY = 0;
-      const setSourceAndPlay = (idx) => {
-        srcIdx = idx; video.preload = "auto"; video.src = clip.sources[srcIdx]; video.muted = saverMuted;
-        badge.textContent = `LOAD ${clip.sources[srcIdx]}`; video.load();
-        video.play().then(() => { badge.textContent = video.muted ? "PLAY" : "PLAY (SND)"; }).catch(() => {});
-      };
-      const ensureLoaded = () => { if (!loaded) { loaded = true; setSourceAndPlay(0); } else { video.muted = saverMuted; video.play().catch(() => {}); } };
-      video.addEventListener("loadeddata", () => { badge.textContent = video.muted ? "READY" : "PLAY (SND)"; });
-      video.addEventListener("error", () => { if (srcIdx + 1 < clip.sources.length) setSourceAndPlay(srcIdx + 1); else badge.textContent = "ERR"; });
-      el.addEventListener("pointerenter", ensureLoaded);
-      el.addEventListener("pointerdown", (e) => e.stopPropagation());
-      el.addEventListener("click", (e) => {
-        e.stopPropagation(); if (e.target === closeBtn) return; if (movedDuringDrag) { movedDuringDrag = false; return; }
-        saverEnabled = true; saverLayer.classList.remove("off"); saverToggleBtn.textContent = "Screensaver: ON";
-        if (!saverRaf) saverRaf = requestAnimationFrame(stepSaver);
-        const shouldUnmute = video.muted;
-        saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); });
-        if (shouldUnmute) {
-          pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); aboutAudio.currentTime = 0;
-          saverMuted = false; video.muted = false; video.volume = 1; ensureLoaded(); video.play().catch(() => {});
-          el.classList.add("is-audible"); saverMuteBtn.textContent = "Mute All"; state.textContent = `AUDIO: ${clip.title}`;
-        } else {
-          saverMuted = true; video.muted = true; saverMuteBtn.textContent = "Unmute All"; state.textContent = I18N[currentLang].audioOff;
-        }
-      });
-      const box = {
-        el, video, ensureLoaded,
-        x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210,
-        vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18),
-        vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2),
-        dragging: false, offsetX: 0, offsetY: 0
-      };
-      closeBtn.addEventListener("click", (e) => { e.stopPropagation(); video.muted = true; el.classList.remove("is-audible"); el.style.display = "none"; });
-      bar.addEventListener("pointerdown", (e) => {
-        if (e.target === closeBtn) return;
-        e.stopPropagation(); topZ = Math.min(topZ + 1, 850); el.style.zIndex = topZ;
-        box.dragging = true; movedDuringDrag = false; dragStartX = e.clientX; dragStartY = e.clientY;
-        box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y; bar.setPointerCapture(e.pointerId);
-      });
-      bar.addEventListener("pointermove", (e) => {
-        if (!box.dragging) return;
-        if (Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 5) movedDuringDrag = true;
-        box.x = e.clientX - box.offsetX; box.y = e.clientY - box.offsetY;
-      });
-      bar.addEventListener("pointerup", (e) => { box.dragging = false; try { bar.releasePointerCapture(e.pointerId); } catch {} });
-      return box;
-    });
-
-    const resetSaverBoxes = () => {
-      const vw = window.innerWidth, vh = window.innerHeight - 32;
-      saverBoxes.forEach((b, i) => {
-        b.el.style.display = "";
-        const bw = b.el.offsetWidth || 224, bh = b.el.offsetHeight || 160;
-        b.x = Math.min(Math.max(120, (i * 210) % Math.max(240, vw - bw - 20)), Math.max(0, vw - bw));
-        b.y = Math.min(Math.max(16, (i * 135) % Math.max(120, vh - bh - 20)), Math.max(0, vh - bh));
-        b.el.style.transform = `translate3d(${Math.round(b.x)}px, ${Math.round(b.y)}px, 0)`;
-      });
-    };
-    const stepSaver = () => {
-      saverRaf = null; if (!saverEnabled) return;
-      if (!document.hidden && !saverPaused) {
-        const vw = window.innerWidth, vh = window.innerHeight - 32;
-        saverBoxes.forEach((b) => {
-          if (b.el.style.display === "none" || b.dragging) return;
-          const bw = b.el.offsetWidth || 224, bh = b.el.offsetHeight || 160;
-          b.x += b.vx; b.y += b.vy;
-          if (b.x <= 0) { b.x = 0; b.vx = Math.abs(b.vx); }
-          if (b.x + bw >= vw) { b.x = Math.max(0, vw - bw); b.vx = -Math.abs(b.vx); }
-          if (b.y <= 0) { b.y = 0; b.vy = Math.abs(b.vy); }
-          if (b.y + bh >= vh) { b.y = Math.max(0, vh - bh); b.vy = -Math.abs(b.vy); }
-          b.el.style.transform = `translate3d(${Math.round(b.x)}px, ${Math.round(b.y)}px, 0)`;
-        });
-      }
-      saverRaf = requestAnimationFrame(stepSaver);
-    };
-    const stopSaver = () => {
-      if (!saverEnabled) return;
-      saverEnabled = false; saverLayer.classList.add("off"); saverToggleBtn.textContent = "Screensaver: OFF";
-      saverBoxes.forEach((b) => { b.video.muted = true; b.video.pause(); b.el.classList.remove("is-audible"); });
-      cancelAnimationFrame(saverRaf); saverRaf = null;
-    };
-    const toggleSaver = () => {
-      if (saverEnabled) { stopSaver(); return; }
-      saverEnabled = true; saverLayer.classList.remove("off"); saverToggleBtn.textContent = "Screensaver: ON";
-      saverStatus.textContent = "Loading clips... click any box for sound.";
-      resetSaverBoxes(); saverBoxes.forEach((b) => b.ensureLoaded());
-      if (!saverRaf) saverRaf = requestAnimationFrame(stepSaver);
-    };
-    saverToggleBtn.addEventListener("click", toggleSaver);
-    byId("menuToggleSaver").addEventListener("click", () => { toggleSaver(); startMenu.classList.remove("open"); });
-    saverPauseBtn.addEventListener("click", () => { saverPaused = !saverPaused; saverPauseBtn.textContent = saverPaused ? "Resume Bounce" : "Pause Bounce"; });
-    saverMuteBtn.addEventListener("click", () => {
-      saverMuted = !saverMuted;
-      saverBoxes.forEach((b, i) => { const on = !saverMuted && i === 0; b.video.muted = !on; b.el.classList.toggle("is-audible", on); });
-      saverMuteBtn.textContent = saverMuted ? "Unmute All" : "Mute All";
-    });
-    saverResetBtn.addEventListener("click", resetSaverBoxes);
-    document.querySelectorAll('[data-open-clips="true"]').forEach((btn) => {
-      btn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.remove("open"); if (!saverEnabled) toggleSaver(); });
-    });
-
-    // Scale Controls
-    const scaleReadout = byId("scaleReadout");
-    const applyPopupScale = () => {
-      scaleReadout.textContent = `${Math.round(popupScale * 100)}%`;
-      windows.forEach((win) => { if (!win.classList.contains("maximized")) win.style.zoom = popupScale; });
-      const baseW = window.innerWidth <= 720 ? 156 : 224;
-      saverBoxes.forEach((b) => { b.el.style.width = `${Math.round(baseW * popupScale)}px`; });
-    };
-    byId("scaleDownBtn").addEventListener("click", () => { popupScale = Math.max(0.6, +(popupScale - 0.1).toFixed(2)); applyPopupScale(); });
-    byId("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); applyPopupScale(); });
-    scaleReadout.addEventListener("dblclick", () => { popupScale = 1; applyPopupScale(); });
-
-    // Dual-Half Mode Switcher (#work vs. #artist)
-    const setMode = (mode, updateHash = true) => {
-      const target = mode === "work" ? "work" : "artist";
-      currentMode = target;
-      const isWork = target === "work";
-      document.body.classList.toggle("mode-work", isWork);
-      document.body.classList.toggle("mode-artist", !isWork);
-      pillWorkBtn.classList.toggle("active", isWork);
-      pillWorkBtn.setAttribute("aria-selected", String(isWork));
-      pillArtistBtn.classList.toggle("active", !isWork);
-      pillArtistBtn.setAttribute("aria-selected", String(!isWork));
-      trayModeToggle.textContent = isWork ? "MODE: WORK" : "MODE: ARTIST";
-      trayModeToggle.classList.toggle("is-work", isWork);
-      document.title = isWork ? "Abhimanyu Singh — Production & Event Ops (Berlin)" : "Grain De1ay — Windows XP";
-      startHeader.textContent = isWork ? "Abhimanyu Singh (Work)" : "Grain De1ay";
-      resumeModeHint.textContent = isWork ? "Close behavior: Clean (Work Mode)" : "Close behavior: Artist Easter Egg";
-
-      if (isWork) {
-        stopSaver();
-        setDeckCollapsed(true);
-        openWindow("win-work");
-      } else {
-        setDeckCollapsed(false);
-        const workWin = byId("win-work");
-        if (workWin) { workWin.classList.add("hidden"); workWin.dataset.closed = "true"; }
-        syncTaskbar();
-      }
-      if (updateHash && window.location.hash !== `#${target}`) {
-        history.replaceState(null, "", `#${target}`);
-      }
-    };
-
-    pillWorkBtn.addEventListener("click", () => setMode("work"));
-    pillArtistBtn.addEventListener("click", () => setMode("artist"));
-    trayModeToggle.addEventListener("click", () => setMode(currentMode === "work" ? "artist" : "work"));
-    byId("startSwitchWork").addEventListener("click", () => { startMenu.classList.remove("open"); setMode("work"); });
-    byId("startSwitchArtist").addEventListener("click", () => { startMenu.classList.remove("open"); setMode("artist"); });
-    byId("workToArtistBtn").addEventListener("click", () => setMode("artist"));
-    byId("artistToWorkBtn").addEventListener("click", () => setMode("work"));
-    window.addEventListener("hashchange", () => {
-      const h = window.location.hash.toLowerCase();
-      if (h === "#work") setMode("work", false);
-      else if (h === "#artist") setMode("artist", false);
-    });
-
-    // Winamp Deck
-    const DECK_SETS = {
-      picks: [
-        { title: "1. Grain De1ay — Wiesenstraße", src: "track.mp3", len: "04:12", cover: "kid-sticker.png", meta: "128 BPM · AIFF · BERLIN" },
-        { title: "2. Quelza — Cloud Cream", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg", meta: "132 BPM · WAV · DEEP" },
-        { title: "3. Claudio PRC — Ebony Feathers", src: "pick3.mp3", len: "06:18", cover: "cover-pick3.jpg", meta: "134 BPM · AIFF · HYPNOSIS" },
-        { title: "4. Peryl — Specular Echoes", src: "pick4.mp3", len: "05:25", cover: "cover-pick4.jpg", meta: "135 BPM · WAV · PEAK" },
-        { title: "5. Marcel Dettmann — Dawning", src: "pick5.mp3", len: "06:04", cover: "cover-pick5.jpg", meta: "136 BPM · AIFF · 03:30 AM" }
-      ],
-      scTracks: [
-        { title: "SC Track 1 — Don't waste your saliva on the soupbowl", src: "track.mp3", len: "04:12", cover: "kid-sticker.png", meta: "SC · MASTER · AIFF" },
-        { title: "SC Track 2 — Standing Eyes of the Stairs", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg", meta: "SC · ALBUM OPENER" }
-      ],
-      scSets: [
-        { title: "SC Set 1 — 03:00–04:00 Peak-Time Test", src: "pick4.mp3", len: "58:00", cover: "cover-pick4.jpg", meta: "FIBONACCI PACING · CDJ-3000" }
-      ]
-    };
-
-    const waPlaylistEl = byId("waPlaylist"), waNowTitle = byId("waNowTitle"), waMeta = byId("waMeta"),
-          waTime = byId("waTime"), waVol = byId("waVol"), waState = byId("waState"),
-          waCover = byId("waCover"), deckBrandLabel = byId("deckBrandLabel");
-    waAudio.volume = parseFloat(waVol.value);
-    let deckMode = "picks", waIdx = 0;
-
-    const currentDeckList = () => DECK_SETS[deckMode] || DECK_SETS.picks;
-    const formatTime = (s) => Number.isFinite(s) ? `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "00:00";
-    const syncDeckChrome = () => {
-      const isSc = deckMode !== "picks";
-      futDeck.classList.toggle("sc-mode", isSc);
-      deckBrandLabel.textContent = !isSc ? "WEEKLY PICKS" : (deckMode === "scSets" ? "SOUNDCLOUD · SETS" : "SOUNDCLOUD · TRACKS");
-      byId("scModeTracks").classList.toggle("active", deckMode === "scTracks");
-      byId("scModeSets").classList.toggle("active", deckMode === "scSets");
-      const t = currentDeckList()[waIdx];
-      if (t) { waNowTitle.textContent = t.title; waMeta.textContent = t.meta || "LOSSLESS · BERLIN"; waCover.src = t.cover || "kid-sticker.png"; }
-    };
-    const renderWaPlaylist = () => {
-      waPlaylistEl.innerHTML = "";
-      currentDeckList().forEach((item, i) => {
-        const row = document.createElement("div");
-        row.className = "fut-row" + (i === waIdx ? " active" : "");
-        row.innerHTML = `<span>${item.title}</span><span>${item.len || ""}</span>`;
-        row.addEventListener("click", () => { waIdx = i; playWaTrack(true); });
-        waPlaylistEl.appendChild(row);
-      });
-    };
-    const playWaTrack = (force = false) => {
-      const t = currentDeckList()[waIdx]; if (!t) return;
-      if (force || !waAudio.src.endsWith(t.src)) waAudio.src = t.src;
-      audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause();
-      syncDeckChrome(); renderWaPlaylist();
-      waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; state.textContent = "AUDIO: PICKS"; })
-        .catch(() => { waState.textContent = `ERR ${t.src}`; });
-    };
-    const activateSoundCloudMode = (subMode = "scTracks", openStory = true) => {
-      deckMode = subMode; waIdx = 0; pauseWinamp(); setDeckCollapsed(false);
-      syncDeckChrome(); renderWaPlaylist(); startMenu.classList.remove("open");
-      if (openStory) openWindow("win-sc-story");
-      loadScTab(subMode === "scSets" ? "sets" : "tracks");
-    };
-    document.querySelectorAll("[data-sc-trigger]").forEach((el) => el.addEventListener("click", () => activateSoundCloudMode("scTracks", true)));
-    byId("scModeTracks").addEventListener("click", () => activateSoundCloudMode("scTracks", false));
-    byId("scModeSets").addEventListener("click", () => activateSoundCloudMode("scSets", false));
-    byId("scStoryBtn").addEventListener("click", () => { openWindow("win-sc-story"); loadScTab(deckMode === "scSets" ? "sets" : "tracks"); });
-    byId("scBackGreenBtn").addEventListener("click", () => { deckMode = "picks"; waIdx = 0; pauseWinamp(); syncDeckChrome(); renderWaPlaylist(); });
-    byId("waPlay").addEventListener("click", () => playWaTrack(false));
-    byId("waPause").addEventListener("click", pauseWinamp);
-    byId("waStop").addEventListener("click", () => { waAudio.pause(); waAudio.currentTime = 0; waTime.textContent = "00:00"; futDeck.classList.remove("playing"); waState.textContent = "STOP"; });
-    byId("waPrev").addEventListener("click", () => { const l = currentDeckList(); waIdx = (waIdx - 1 + l.length) % l.length; playWaTrack(true); });
-    byId("waNext").addEventListener("click", () => { const l = currentDeckList(); waIdx = (waIdx + 1) % l.length; playWaTrack(true); });
-    waVol.addEventListener("input", () => { waAudio.volume = parseFloat(waVol.value); });
-    waAudio.addEventListener("timeupdate", () => { waTime.textContent = formatTime(waAudio.currentTime); });
-    waAudio.addEventListener("ended", () => { const l = currentDeckList(); waIdx = (waIdx + 1) % l.length; playWaTrack(true); });
-    syncDeckChrome(); renderWaPlaylist();
-
-    // SoundCloud Manifesto & Visitor Comments
-    const COMMENTS_KEY = "grain_de1ay_sc_comments_v1";
-    const SC_DESCRIPTIONS = {
-      tracks: `This is to the sacred dance floor, where there is no past and we don’t plan our future all we have is now and to be in ‘now’ you have to lock in!!
-
-To dissolve our boundaries until we are no longer a room full of individuals, but one living, breathing field of energy.
-
-When you lock in you become one with the speakers and the collective bubble of energy. Opening a portal is a tough job and sometimes we are not enough do it with our energies. So we gather every weekend, when thumping of our foot makes a unison with some big ass speakers that ignite a certain frequency collectively.
-
-Its a journey to go within deeper and more deeper, deeper and I repeat deeper!!! and when you go deeper you find there is nothingness and in that sea of nothingness you will find your real self, the real you without any filters.
-
-Then you’ll ask yourself “am i happy with who i am ? am i happy with the people around me ? do i have a life or am i just living ?`,
-      sets: "Deep, driving techno built on hypnotic rhythms, atmospheric depth, and intricate layering."
-    };
-    let activeScTab = "tracks";
-    const loadComments = () => { try { return JSON.parse(localStorage.getItem(COMMENTS_KEY) || "{}") || {}; } catch { return {}; } };
-    const saveComments = (d) => { try { localStorage.setItem(COMMENTS_KEY, JSON.stringify(d)); return true; } catch { return false; } };
-    const renderComments = (tab) => {
-      const items = Array.isArray(loadComments()[tab]) ? loadComments()[tab] : [];
-      const listEl = byId("commentList"); listEl.innerHTML = "";
-      if (!items.length) { listEl.innerHTML = '<div class="status-note">No comments yet.</div>'; return; }
-      items.forEach((c) => {
-        const card = document.createElement("div"); card.className = "comment-item";
-        card.innerHTML = `<div class="comment-meta">${c.name || "Anon"} · ${c.time || ""}</div><div class="comment-body">${c.text}</div>`;
-        listEl.appendChild(card);
-      });
-    };
-    const loadScTab = (tab) => { activeScTab = tab; byId("scDescriptionText").textContent = SC_DESCRIPTIONS[tab] || SC_DESCRIPTIONS.tracks; renderComments(tab); syncScWidget(tab); };
-    byId("storyTabTracks").addEventListener("click", () => loadScTab("tracks"));
-    byId("storyTabSets").addEventListener("click", () => loadScTab("sets"));
-    byId("scRefreshWidgetBtn").addEventListener("click", () => { syncScWidget(activeScTab, true); byId("commentStatus").textContent = "Reloaded live SoundCloud widget."; });
-    byId("commentForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = byId("commentTextInput").value.trim();
-      if (!text) { byId("commentStatus").textContent = "Write a comment first."; return; }
-      const name = byId("commentNameInput").value.trim() || "Anon";
-      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      const data = loadComments(); const list = Array.isArray(data[activeScTab]) ? data[activeScTab] : [];
-      list.unshift({ name, text, time }); data[activeScTab] = list; const saved = saveComments(data);
-      byId("commentTextInput").value = ""; renderComments(activeScTab);
-      if (FORMSPREE_ENDPOINT) {
-        try {
-          await fetch(FORMSPREE_ENDPOINT, {
-            method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ name, text, tab: activeScTab, time })
-          });
-          byId("commentStatus").textContent = "Comment posted & sent."; return;
-        } catch {}
-      }
-      byId("commentStatus").textContent = saved ? "Comment posted (saved in this browser)." : "Posted for this session.";
-    });
-    loadScTab("tracks");
-
-    // Boot into #work if linked directly, otherwise default to Artist desktop
-    if (window.location.hash.toLowerCase() === "#work") setMode("work", false);
-    else setMode("artist", false);
-  </script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
