@@ -88,13 +88,15 @@ window.SITE_DATA = {
   // 2-Channel Floating Media Clippings
   // - "artist": bounces across the desktop (Gig Clips)
   // - "dancae" & "aleya": edge-cascade draggable XP frames around My Work
-  //   Drop 720p .mp4 loops (under 5 MB) or .webp/.jpg stills into your repo root!
   floatingClips: {
     artist: [
       { type: "video", title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 02:40", sources: ["gig1.MP4", "gig1.mp4"] },
       { type: "video", title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 03:05", sources: ["gig2.MP4", "gig2.mp4"] },
       { type: "video", title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:20", sources: ["gig3.MOV", "gig3.mp4"] },
-      { type: "video", title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:35", sources: ["gig4.MOV", "gig4.mp4"] }
+      { type: "video", title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:35", sources: ["gig4.MOV", "gig4.mp4"] },
+      { type: "video", title: "Berlin Gig - 2026", stamp: "26/12/26 · 03:10", sources: ["gig5.mp4"] },
+      { type: "video", title: "Berlin Gig - 2026", stamp: "26/12/26 · 03:30", sources: ["gig6.mp4"] },
+      { type: "video", title: "Berlin Gig - 2026", stamp: "26/12/26 · 03:50", sources: ["gig7.mp4"] }
     ],
     dancae: [
       {
@@ -165,7 +167,6 @@ window.SITE_DATA = {
     vault: [
       {
         title: "Vault 01 — AVA Club Unreleased (03:00–04:00)",
-        // Replace with your Archive.org or Cloudflare R2 direct .mp3 URL:
         src: "track.mp3",
         len: "60:00",
         cover: "gig-sticker.png",
