@@ -3,270 +3,299 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grain De1ay — XP Desktop &amp; Production Dossier</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Grain De1ay — XP Desktop</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Tahoma", "Segoe UI", sans-serif;
+      background: #0b0e14 url("wallpaper.jpg") center / cover no-repeat;
+      color: #111622;
+    }
+    #desktop {
+      position: fixed;
+      inset: 0 0 36px 0;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 96px);
+      grid-auto-rows: 96px;
+      gap: 8px;
+      align-content: start;
+      z-index: 10;
+    }
+    .desk-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .desk-icon:hover { background: rgba(58, 122, 254, 0.35); border-color: rgba(255, 255, 255, 0.35); }
+    .desk-icon .ico { font-size: 28px; line-height: 1; }
+    .xp-win {
+      position: fixed;
+      left: 120px;
+      top: 72px;
+      width: 460px;
+      max-width: 94vw;
+      display: flex;
+      flex-direction: column;
+      background: #ece9d8;
+      border: 2px solid #0054e3;
+      border-radius: 6px 6px 3px 3px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      z-index: 30;
+    }
+    .xp-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: linear-gradient(90deg, #1f5bd6 0%, #3a7afe 48%, #1a4bb8 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: grab;
+      user-select: none;
+    }
+    .xp-titlebar button {
+      width: 22px;
+      height: 20px;
+      border: 1px solid #fff;
+      border-radius: 3px;
+      background: #d94125;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .xp-body { padding: 12px; overflow: auto; font-size: 12px; }
+    .hero { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .hero img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
+    .hero-meta { min-width: 0; flex: 1; }
+    .title { font-size: 18px; font-weight: 800; }
+    .sub { font-size: 11px; color: #475569; margin: 2px 0 8px; }
+    button { cursor: pointer; }
+    .deck {
+      background: #14171f;
+      color: #eef2f7;
+      border-radius: 4px;
+      padding: 8px;
+      border: 1px solid #2b3140;
+    }
+    .now { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .now img { width: 44px; height: 44px; object-fit: cover; border-radius: 3px; }
+    .controls { display: flex; gap: 4px; margin: 6px 0; }
+    .list { display: flex; flex-direction: column; gap: 3px; max-height: 140px; overflow: auto; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 6px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+    }
+    .row.is-active { background: rgba(255, 71, 46, 0.35); }
+    #clip-layer { position: fixed; inset: 0; pointer-events: none; z-index: 25; }
+    .clip-box {
+      position: fixed;
+      width: 224px;
+      pointer-events: auto;
+      background: #0d1322;
+      border: 2px solid #3a7afe;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .clip-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 6px;
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .clip-box video { display: block; width: 100%; height: 132px; object-fit: cover; background: #000; }
+    #taskbar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 36px;
+      background: linear-gradient(90deg, #1f5bd6 0%, #3a7afe 48%, #1a4bb8 100%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 8px;
+      z-index: 300;
+      color: #fff;
+      font-size: 11px;
+    }
+    #start-btn {
+      background: #2e8b3c;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-style: italic;
+    }
+    .tray { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  </style>
 </head>
-<body class="mode-artist">
-  <div id="wallpaper"></div>
-
-  <div id="mode-bar">
-    <button id="mode-pill" type="button" aria-pressed="false">
-      <span class="mode-dot"></span>
-      <span id="mode-pill-label">MODE: ARTIST</span>
-    </button>
-    <span id="mode-subtext">Grain De1ay · Underground Techno</span>
-    <button id="copy-work-url" type="button" title="Copy #work link">Copy #work</button>
-  </div>
-
-  <main id="desktop" aria-label="Desktop">
-    <button class="desk-icon" type="button" data-open="win-main">
-      <span class="ico">💿</span>
-      <span data-i18n-win="win-main">Grain_De1ay.exe</span>
-    </button>
-    <button class="desk-icon" type="button" data-open="win-work">
-      <span class="ico">📁</span>
-      <span data-i18n-win="win-work">My Work</span>
-    </button>
-    <button class="desk-icon" type="button" id="open-saver">
-      <span class="ico">🎞️</span>
-      <span data-i18n-win="win-clips">Gig Clips</span>
-    </button>
-    <button class="desk-icon" type="button" data-open="win-set">
-      <span class="ico">📺</span>
-      <span data-i18n-win="win-set">YouTube Set</span>
-    </button>
-    <button class="desk-icon" type="button" data-open="win-about">
-      <span class="ico">🪪</span>
-      <span data-i18n-win="win-about">About Me</span>
-    </button>
-    <button class="desk-icon" type="button" data-open="win-contact">
-      <span class="ico">✉️</span>
-      <span data-i18n-win="win-contact">XP Contact</span>
-    </button>
-    <button class="desk-icon" type="button" data-open="win-resume">
-      <span class="ico">📄</span>
-      <span data-i18n-win="win-resume">Resume.pdf</span>
-    </button>
+<body>
+  <main id="desktop">
+    <button class="desk-icon" type="button" id="open-main"><span class="ico">💿</span><span>Grain_De1ay.exe</span></button>
+    <button class="desk-icon" type="button" id="open-clips"><span class="ico">🎞️</span><span>Gig Clips</span></button>
+    <button class="desk-icon" type="button" id="open-resume"><span class="ico">📄</span><span>Resume.pdf</span></button>
   </main>
 
-  <div id="clip-layer" aria-hidden="true"></div>
-  <div id="work-clip-layer" aria-hidden="true"></div>
-  <button id="work-clips-close" type="button">Close Floating Clips</button>
+  <div id="clip-layer"></div>
 
-  <section class="xp-win" id="win-main" style="left: 90px; top: 76px; width: 470px;">
+  <section class="xp-win" id="win-main">
     <div class="xp-titlebar">
-      <span data-i18n-win="win-main">Grain_De1ay.exe</span>
-      <div class="xp-win-btns"><button type="button" data-close="win-main">×</button></div>
+      <span>Grain_De1ay.exe</span>
+      <button type="button" id="close-main">×</button>
     </div>
     <div class="xp-body">
-      <div class="artist-hero">
-        <img id="gig-sticker" src="stickers/gig-sticker.png" alt="Grain De1ay sticker" />
-        <div>
-          <div class="artist-name">GRAIN DE1AY</div>
-          <div class="artist-sub">Hypnotic &amp; driving techno · Berlin · AIFF / WAV / Vinyl</div>
-          <div class="artist-actions">
-            <button id="music-toggle" type="button">Play track</button>
-            <button id="open-sc-story" type="button" data-i18n-win="win-sc-story">SoundCloud_Stories.txt</button>
-          </div>
+      <div class="hero">
+        <img src="gig-sticker.png" alt="Sticker" onerror="this.style.display='none'" />
+        <div class="hero-meta">
+          <div class="title">GRAIN DE1AY</div>
+          <div class="sub">Berlin · Underground Techno</div>
+          <button type="button" id="toggle-clips">Launch Gig Clips</button>
         </div>
       </div>
-
-      <div class="wa-deck">
-        <div class="wa-modes">
-          <button class="wa-mode-tab is-active" type="button" data-deck-tab="picks">WEEKLY PICKS</button>
-          <button class="wa-mode-tab" type="button" data-deck-tab="scTracks">SC TRACKS</button>
-          <button class="wa-mode-tab" type="button" data-deck-tab="scSets">SC SETS</button>
-          <button class="wa-mode-tab" type="button" data-deck-tab="vault">VAULT SETS</button>
-        </div>
-        <div class="wa-now">
-          <img id="wa-cover" src="stickers/kid-sticker.png" alt="Cover art" />
-          <div class="wa-now-meta">
-            <div id="wa-title">1. Grain De1ay — Wiesenstraße</div>
-            <div id="wa-meta">128 BPM · AIFF</div>
-            <div id="wa-time">00:00 / 00:00</div>
+      <div class="deck">
+        <div class="now">
+          <img id="cover" src="kid-sticker.png" alt="Cover" onerror="this.style.display='none'" />
+          <div>
+            <div id="track-title">1. Grain De1ay — Wiesenstraße</div>
+            <div id="track-meta" style="font-size:10px;color:#9aa7bd;">128 BPM · AIFF</div>
           </div>
         </div>
-        <input id="wa-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek track" />
-        <div class="wa-controls">
-          <button id="wa-prev" type="button">⏮</button>
-          <button id="wa-play" type="button">▶</button>
-          <button id="wa-pause" type="button">❚❚</button>
-          <button id="wa-stop" type="button">■</button>
-          <button id="wa-next" type="button">⏭</button>
+        <div class="controls">
+          <button type="button" id="prev">⏮</button>
+          <button type="button" id="play">▶</button>
+          <button type="button" id="pause">❚❚</button>
+          <button type="button" id="next">⏭</button>
         </div>
-        <div id="wa-playlist" class="wa-list"></div>
+        <div class="list" id="playlist"></div>
       </div>
     </div>
   </section>
 
-  <section class="xp-win" id="win-work" style="left: 140px; top: 72px; width: 700px; max-width: 94vw;">
+  <section class="xp-win" id="win-resume" style="display:none;left:220px;top:100px;width:540px;">
     <div class="xp-titlebar">
-      <span data-i18n-win="win-work">My Work</span>
-      <div class="xp-win-btns"><button type="button" data-close="win-work">×</button></div>
-    </div>
-    <div class="xp-body work-body">
-      <div class="work-top">
-        <div>
-          <h1 class="work-title">Abhimanyu Singh — Events &amp; Production Dossier</h1>
-          <p class="work-lead">Multi-night cultural productions, artist advancing, gallery activations &amp; Berlin venue ops.</p>
-        </div>
-        <div class="work-tabs">
-          <button class="work-tab is-active" type="button" data-work-tab="receipts">RECEIPTS</button>
-          <button class="work-tab" type="button" data-work-tab="caps">CAPABILITIES</button>
-          <button class="work-tab" type="button" data-work-tab="ops">HOW I RUN A NIGHT</button>
-        </div>
-      </div>
-
-      <div id="work-partner-strip" class="work-partners"></div>
-
-      <div class="work-panel is-active" data-work-panel="receipts">
-        <div id="work-cases" class="work-cases"></div>
-      </div>
-
-      <div class="work-panel" data-work-panel="caps">
-        <div class="work-grid">
-          <div class="work-card">
-            <h3>Production &amp; Ops</h3>
-            <p>End-to-end advancing, stage/lighting coordination, fine art handling, ticketing (Universe &amp; Ticket Tailor), HACCP F&amp;B.</p>
-          </div>
-          <div class="work-card">
-            <h3>Comms &amp; Curation</h3>
-            <p>Social/comms rollouts, guestlist architecture, collaborator management, press/artist care.</p>
-          </div>
-          <div class="work-card">
-            <h3>Education</h3>
-            <p>M.A. International Tourism, Hospitality &amp; Event Management (BSBI / UNINETTUNO) · Arts &amp; Heritage Mgmt (Bocconi).</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="work-panel" data-work-panel="ops">
-        <ol class="work-steps">
-          <li><strong>Advance &amp; Lock:</strong> Riders, arrival windows, cue sheets, and contingency contacts confirmed 72h out.</li>
-          <li><strong>Install &amp; Soundcheck:</strong> Art placement, sightlines, lighting states, and bar/door float ready before doors.</li>
-          <li><strong>Live Floor Control:</strong> Single-channel radio discipline, pacing checks, and calm 04:00 AM problem-solving.</li>
-          <li><strong>Strike &amp; Receipt:</strong> Clean load-out, asset sign-off, and post-event wrap notes.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="xp-win" id="win-set" style="left: 580px; top: 96px; width: 420px; display: none;">
-    <div class="xp-titlebar">
-      <span data-i18n-win="win-set">YouTube Set</span>
-      <div class="xp-win-btns"><button type="button" data-close="win-set">×</button></div>
+      <span>Resume.pdf</span>
+      <button type="button" id="close-resume">×</button>
     </div>
     <div class="xp-body">
-      <div class="embed-wrap">
-        <iframe
-          src="https://www.youtube.com/embed?listType=search&list=Grain+De1ay+Berlin"
-          title="YouTube Live Set"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
-      </div>
+      <iframe src="resume.pdf" style="width:100%;height:340px;border:1px solid #94a3b8;"></iframe>
     </div>
   </section>
-
-  <section class="xp-win" id="win-about" style="left: 220px; top: 150px; width: 380px; display: none;">
-    <div class="xp-titlebar">
-      <span data-i18n-win="win-about">About Me</span>
-      <div class="xp-win-btns"><button type="button" data-close="win-about">×</button></div>
-    </div>
-    <div class="xp-body about-body">
-      <div class="about-sticker-wrap">
-        <img id="about-sticker" src="stickers/kid-sticker.png" alt="About sticker" />
-        <div id="about-burst" class="about-burst">LOCK IN · 03:00–04:00</div>
-      </div>
-      <p>Berlin-based event producer &amp; underground techno selector. Vinyl-first, lossless-only, built on tension and release.</p>
-    </div>
-  </section>
-
-  <section class="xp-win" id="win-contact" style="left: 310px; top: 190px; width: 360px; display: none;">
-    <div class="xp-titlebar">
-      <span data-i18n-win="win-contact">XP Contact</span>
-      <div class="xp-win-btns"><button type="button" data-close="win-contact">×</button></div>
-    </div>
-    <div class="xp-body">
-      <p><strong>Bookings &amp; Production:</strong> manyuabhi1625@gmail.com</p>
-      <p><a href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
-    </div>
-  </section>
-
-  <section class="xp-win" id="win-resume" style="left: 250px; top: 100px; width: 560px; display: none;">
-    <div class="xp-titlebar">
-      <span data-i18n-win="win-resume">Resume.pdf</span>
-      <div class="xp-win-btns"><button type="button" data-close="win-resume">×</button></div>
-    </div>
-    <div class="xp-body">
-      <div class="resume-toolbar">
-        <a id="resume-download" href="resume.pdf" download>Download PDF</a>
-      </div>
-      <iframe class="resume-frame" src="resume.pdf" title="Resume PDF"></iframe>
-    </div>
-  </section>
-
-  <div id="sc-story-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="xp-win modal-card">
-      <div class="xp-titlebar">
-        <span>SoundCloud_Stories.txt</span>
-        <div class="xp-win-btns"><button id="close-sc-story" type="button">×</button></div>
-      </div>
-      <div class="xp-body">
-        <div class="sc-tabs">
-          <button class="wa-mode-tab is-active" type="button" data-sc-tab="tracks">Tracks</button>
-          <button class="wa-mode-tab" type="button" data-sc-tab="sets">Sets</button>
-        </div>
-        <pre id="sc-story-body" class="sc-pre"></pre>
-        <form id="sc-comment-form" class="sc-form">
-          <input id="sc-comment-input" type="text" placeholder="Leave a dancefloor note..." />
-          <button type="submit">Post</button>
-        </form>
-        <div id="sc-comment-list" class="sc-comments"></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="slash-overlay" aria-hidden="true">
-    <div class="slash-line"></div>
-    <div class="slash-quote">WHO THE FUCK WANTS A 9 TO 5?</div>
-  </div>
 
   <footer id="taskbar">
-    <button id="start-btn" type="button">start</button>
-    <button id="mode-task-btn" type="button">WORK</button>
+    <button type="button" id="start-btn">start</button>
     <div class="tray">
-      <button id="saver-mute" type="button">Unmute All</button>
-      <button id="saver-close" type="button">Stop Clips</button>
-      <span id="audio-state">AUDIO: OFF</span>
-      <button id="lang-toggle" type="button">EN | DE</button>
-      <button id="zoom-btn" type="button">100%</button>
+      <button type="button" id="stop-clips">Stop Clips</button>
       <span id="clock">00:00 BER</span>
     </div>
   </footer>
 
-  <nav id="start-menu" aria-label="Start Menu">
-    <button type="button" data-open="win-main">Grain_De1ay.exe</button>
-    <button type="button" data-open="win-work">My Work (#work)</button>
-    <button type="button" data-open="win-set">YouTube Set</button>
-    <button type="button" data-open="win-about">About Me</button>
-    <button type="button" data-open="win-contact">XP Contact</button>
-    <button type="button" data-open="win-resume">Resume.pdf</button>
-  </nav>
+  <audio id="audio" preload="none"></audio>
 
-  <div id="zoom-pop">
-    <button type="button" data-zoom="out">−</button>
-    <span id="zoom-readout">100%</span>
-    <button type="button" data-zoom="in">+</button>
-    <button type="button" data-zoom="reset">Reset</button>
-  </div>
+  <script>
+    const tracks = [
+      { title: "1. Grain De1ay — Wiesenstraße", src: "track.mp3", len: "04:12", meta: "128 BPM · AIFF" },
+      { title: "2. Quelza — Cloud Cream", src: "pick2.mp3", len: "05:40", meta: "132 BPM · WAV" },
+      { title: "3. Claudio PRC — Ebony Feathers", src: "pick3.mp3", len: "06:18", meta: "134 BPM · AIFF" }
+    ];
+    const clips = ["gig5.mp4", "gig6.mp4", "gig7.mp4"];
+    const audio = document.getElementById("audio");
+    const listEl = document.getElementById("playlist");
+    let idx = 0;
 
-  <audio id="bg-audio" src="track.mp3" preload="none" loop></audio>
-  <audio id="about-audio" src="about.mp3" preload="none"></audio>
-  <audio id="wa-audio" preload="none"></audio>
-  <audio id="slash-sfx" src="slash.mp3" preload="none"></audio>
+    function renderList() {
+      listEl.innerHTML = "";
+      tracks.forEach((t, i) => {
+        const row = document.createElement("div");
+        row.className = "row" + (i === idx ? " is-active" : "");
+        row.innerHTML = `<span>${t.title}</span><span>${t.len}</span>`;
+        row.onclick = () => playTrack(i);
+        listEl.appendChild(row);
+      });
+    }
+    function playTrack(i) {
+      idx = (i + tracks.length) % tracks.length;
+      const t = tracks[idx];
+      document.getElementById("track-title").textContent = t.title;
+      document.getElementById("track-meta").textContent = t.meta;
+      audio.src = t.src;
+      audio.play().catch(() => {});
+      renderList();
+    }
+    document.getElementById("play").onclick = () => playTrack(idx);
+    document.getElementById("pause").onclick = () => audio.pause();
+    document.getElementById("prev").onclick = () => playTrack(idx - 1);
+    document.getElementById("next").onclick = () => playTrack(idx + 1);
+    renderList();
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+    const clipLayer = document.getElementById("clip-layer");
+    function launchClips() {
+      clipLayer.innerHTML = "";
+      clips.forEach((src, i) => {
+        const box = document.createElement("div");
+        box.className = "clip-box";
+        box.style.left = (60 + i * 245) + "px";
+        box.style.top = "90px";
+        box.innerHTML = `<div class="clip-bar"><span>${src}</span><button type="button" onclick="this.closest('.clip-box').remove()">×</button></div><video src="${src}" muted loop playsinline autoplay preload="metadata"></video>`;
+        box.addEventListener("mouseenter", () => { const v = box.querySelector("video"); if (v) v.muted = false; });
+        box.addEventListener("mouseleave", () => { const v = box.querySelector("video"); if (v) v.muted = true; });
+        clipLayer.appendChild(box);
+      });
+    }
+    document.getElementById("open-clips").onclick = launchClips;
+    document.getElementById("toggle-clips").onclick = launchClips;
+    document.getElementById("stop-clips").onclick = () => { clipLayer.innerHTML = ""; };
+
+    const winMain = document.getElementById("win-main");
+    const winResume = document.getElementById("win-resume");
+    document.getElementById("open-main").onclick = () => { winMain.style.display = "flex"; };
+    document.getElementById("close-main").onclick = () => { winMain.style.display = "none"; };
+    document.getElementById("open-resume").onclick = () => { winResume.style.display = "flex"; };
+    document.getElementById("close-resume").onclick = () => { winResume.style.display = "none"; };
+
+    document.querySelectorAll(".xp-win").forEach((win) => {
+      const bar = win.querySelector(".xp-titlebar");
+      let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      bar.addEventListener("mousedown", (e) => {
+        if (e.target.tagName === "BUTTON") return;
+        drag = true;
+        const r = win.getBoundingClientRect();
+        sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+        e.preventDefault();
+      });
+      document.addEventListener("mousemove", (e) => {
+        if (!drag) return;
+        win.style.left = (ox + e.clientX - sx) + "px";
+        win.style.top = (oy + e.clientY - sy) + "px";
+      });
+      document.addEventListener("mouseup", () => { drag = false; });
+    });
+
+    function tick() {
+      const berlin = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(new Date());
+      document.getElementById("clock").textContent = berlin + " BER";
+    }
+    tick();
+    setInterval(tick, 15000);
+  </script>
 </body>
 </html>
