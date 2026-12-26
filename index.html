@@ -148,9 +148,11 @@
     }
     .icon-btn:hover { background: rgba(49,106,197,0.35); border-color: rgba(160,200,255,0.65); }
     .icon-glyph { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.75)); }
-    .icon-btn.sticker-icon { width: 108px; margin-top: 4px; padding-top: 6px; }
+    .icon-btn.sticker-icon,
+    .icon-btn.gig-sticker-icon { width: 108px; margin-top: 4px; padding-top: 6px; }
     .icon-btn.sticker-icon .sticker-icon-img,
-    .sticker-icon-img {
+    .sticker-icon-img,
+    .icon-btn.gig-sticker-icon .gig-sticker-img {
       width: 78px; height: auto; display: block;
       border-radius: 0 !important;
       animation: none !important;
@@ -163,8 +165,8 @@
       body { padding-bottom: 84px; }
       .desktop-layout { flex-direction: column; gap: 16px; }
       .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 8px; }
-      .icon-btn, .icon-btn.sticker-icon { width: 88px; }
-      .sticker-icon-img { width: 64px; }
+      .icon-btn, .icon-btn.sticker-icon, .icon-btn.gig-sticker-icon { width: 88px; }
+      .sticker-icon-img, .gig-sticker-img { width: 64px; }
     }
 
     /* Winamp WEEKLY PICKS Deck (Crimson / Vermilion Red Default) */
@@ -410,8 +412,8 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="4" fill="#d91e2a" stroke="#7a0b12" stroke-width="1.5"/><polygon points="13,11 23,16 13,21" fill="#fff"/></svg></span>
         <span>YouTube Set</span>
       </button>
-      <button class="icon-btn" id="gigClipsBtn" type="button" data-open-clips="true">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="#222" stroke="#ff5500" stroke-width="1.5"/><polygon points="13,11 23,16 13,21" fill="#ff9800"/></svg></span>
+      <button class="icon-btn gig-sticker-icon" id="gigClipsBtn" type="button" data-open-clips="true" aria-label="Open Gig Clips">
+        <img class="gig-sticker-img" src="gig-sticker.png" alt="Gig Clips sticker" />
         <span>Gig Clips</span>
       </button>
       <button class="icon-btn sticker-icon" type="button" data-open="win-about" aria-label="Open About Me">
