@@ -121,6 +121,11 @@ html, body {
 }
 .xp-win.is-focused { border-color: #3a7afe; }
 
+body.mode-artist #win-work { display: none !important; }
+body.mode-work #win-main,
+body.mode-work #win-set,
+body.mode-work #win-about { display: none !important; }
+
 .xp-titlebar {
   display: flex;
   align-items: center;
@@ -152,6 +157,8 @@ html, body {
 
 /* Artist Window & 3-Mode Winamp Deck */
 .artist-hero { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.artist-hero > div,
+.wa-now-meta { min-width: 0; flex: 1; }
 #gig-sticker { width: 68px; height: 68px; max-width: 68px; object-fit: contain; flex-shrink: 0; }
 .artist-name { font-size: 18px; font-weight: 800; letter-spacing: 0.04em; }
 .artist-sub { color: #434c5e; font-size: 11px; margin: 2px 0 8px; }
@@ -201,7 +208,7 @@ html, body {
 .work-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .work-title { margin: 0; font-size: 16px; }
 .work-lead { margin: 2px 0 0; color: #475569; font-size: 11px; }
-.work-tabs { display: flex; gap: 4px; }
+.work-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
 .work-tab {
   border: 1px solid #94a3b8;
   background: #fff;
