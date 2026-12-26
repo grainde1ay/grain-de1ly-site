@@ -47,6 +47,8 @@
     }
     if (currentMode === "work") {
       stopArtistClips();
+      const winMain = document.getElementById("win-main");
+      if (winMain) winMain.style.display = "none";
       openWin("win-work");
       renderWorkDossier();
     } else {
@@ -126,6 +128,9 @@
     if (id === "win-work" && currentMode !== "work") {
       setMode("work");
       return;
+    }
+    if (id !== "win-work" && currentMode === "work") {
+      setMode("artist");
     }
     win.style.display = "flex";
     bringToFront(win);
@@ -541,6 +546,7 @@
       }
       video.src = sources[i++];
       video.load();
+      video.play().catch(() => {});
     };
     video.addEventListener("error", tryNext);
     tryNext();
@@ -590,9 +596,8 @@
       video.muted = true;
       video.loop = true;
       video.playsInline = true;
-      video.preload = "none";
+      video.preload = "metadata";
       attachSourceFallback(video, clip.sources || [], clip.fallbackNote, el);
-      video.play().catch(() => {});
       el.appendChild(video);
     }
 
@@ -618,4 +623,267 @@
       const ny = oy + (e.clientY - sy);
       el.style.left = `${nx}px`;
       el.style.top = `${ny}px`;
-      const rec = [...artistBoxes, ...workBoxes].find((b) => b.el
+      const rec = [...artistBoxes, ...workBoxes].find((b) => b.el === el);
+      if (rec) { rec.x = nx; rec.y = ny; }
+    });
+    document.addEventListener("mouseup", () => { dragging = false; });
+
+    // Desktop-only hover-to-unmute (no auto-audio on touch/mobile)
+    const isDesktopHover =
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches && window.innerWidth > 720;
+
+    if (video && isDesktopHover) {
+      el.addEventListener("mouseenter", () => {
+        if (el.style.display === "none") return;
+        [...artistBoxes, ...workBoxes].forEach((o) => {
+          if (o.video && o.video !== video) o.video.muted = true;
+          o.el.classList.remove("is-audible");
+        });
+        pauseWinamp();
+        if (audio) { audio.pause(); if (musicBtn) musicBtn.textContent = "Play track"; }
+        stopAboutAudio(false);
+
+        saverMuted = false;
+        video.muted = false;
+        video.volume = 1;
+        video.play().catch(() => {});
+        el.classList.add("is-audible");
+        if (saverMuteBtn) saverMuteBtn.textContent = "Mute All";
+        if (state) state.textContent = `AUDIO: ${clip.title}`;
+      });
+
+      el.addEventListener("mouseleave", () => {
+        video.muted = true;
+        el.classList.remove("is-audible");
+        if (
+          (!audio || audio.paused) &&
+          (!waAudio || waAudio.paused) &&
+          (!aboutAudio || aboutAudio.paused)
+        ) {
+          saverMuted = true;
+          if (saverMuteBtn) saverMuteBtn.textContent = "Unmute All";
+          setAudioStateLabel("off");
+        }
+      });
+    }
+
+    // Click to toggle audio lock (primary on mobile, optional lock on desktop)
+    if (video) {
+      el.addEventListener("click", (e) => {
+        if (e.target === closeBtn) return;
+        const willUnmute = video.muted;
+        muteAllClipVideos();
+        if (willUnmute) {
+          pauseWinamp();
+          if (audio) { audio.pause(); if (musicBtn) musicBtn.textContent = "Play track"; }
+          stopAboutAudio(false);
+          video.muted = false;
+          video.volume = 1;
+          video.play().catch(() => {});
+          el.classList.add("is-audible");
+          saverMuted = false;
+          if (saverMuteBtn) saverMuteBtn.textContent = "Mute All";
+          if (state) state.textContent = `AUDIO: ${clip.title}`;
+        } else {
+          video.muted = true;
+          el.classList.remove("is-audible");
+          setAudioStateLabel("off");
+        }
+      });
+    }
+
+    return { el, video, x: 0, y: 0, vx: (Math.random() > 0.5 ? 1 : -1) * 0.65, vy: (Math.random() > 0.5 ? 1 : -1) * 0.5 };
+  }
+
+  function stepArtistClips() {
+    const w = window.innerWidth;
+    const h = window.innerHeight - 36;
+    artistBoxes.forEach((b) => {
+      if (b.el.style.display === "none") return;
+      const bw = b.el.offsetWidth || 224;
+      const bh = b.el.offsetHeight || 165;
+      b.x += b.vx;
+      b.y += b.vy;
+      if (b.x <= 8) { b.x = 8; b.vx = Math.abs(b.vx); }
+      if (b.x + bw >= w - 8) { b.x = w - bw - 8; b.vx = -Math.abs(b.vx); }
+      if (b.y <= 42) { b.y = 42; b.vy = Math.abs(b.vy); }
+      if (b.y + bh >= h - 8) { b.y = h - bh - 8; b.vy = -Math.abs(b.vy); }
+      b.el.style.left = `${b.x}px`;
+      b.el.style.top = `${b.y}px`;
+    });
+    artistRaf = requestAnimationFrame(stepArtistClips);
+  }
+
+  function launchArtistClips() {
+    if (!clipLayer) return;
+    stopArtistClips();
+    const clips = (DATA.floatingClips && DATA.floatingClips.artist) || [];
+    clipLayer.innerHTML = "";
+    clipLayer.classList.add("active");
+    saverMuted = true;
+    if (saverMuteBtn) saverMuteBtn.textContent = "Unmute All";
+
+    artistBoxes = clips.map((clip, idx) => {
+      const rec = buildClipBox(clip, { isWork: false });
+      rec.x = 40 + (idx % 3) * 255;
+      rec.y = 64 + Math.floor(idx / 3) * 195;
+      rec.el.style.left = `${rec.x}px`;
+      rec.el.style.top = `${rec.y}px`;
+      clipLayer.appendChild(rec.el);
+      return rec;
+    });
+    artistRaf = requestAnimationFrame(stepArtistClips);
+  }
+
+  function stopArtistClips() {
+    if (artistRaf) { cancelAnimationFrame(artistRaf); artistRaf = null; }
+    artistBoxes.forEach((b) => { if (b.video) b.video.muted = true; });
+    artistBoxes = [];
+    if (clipLayer) { clipLayer.innerHTML = ""; clipLayer.classList.remove("active"); }
+    setAudioStateLabel("off");
+  }
+
+  function launchWorkClips(group) {
+    if (!workClipLayer) return;
+    closeWorkClips();
+    activeWorkGroup = group;
+    const clips = (DATA.floatingClips && DATA.floatingClips[group]) || [];
+    workClipLayer.classList.add("active");
+    if (workClipsCloseBtn) workClipsCloseBtn.classList.add("show");
+
+    const anchors = [
+      { left: 18, top: 84 },
+      { left: Math.max(18, window.innerWidth - 262), top: 140 },
+      { left: 36, top: Math.max(120, window.innerHeight - 275) }
+    ];
+
+    workBoxes = clips.map((clip, idx) => {
+      const rec = buildClipBox(clip, { isWork: true });
+      const a = anchors[idx % anchors.length];
+      rec.x = a.left;
+      rec.y = a.top;
+      rec.el.style.left = `${rec.x}px`;
+      rec.el.style.top = `${rec.y}px`;
+      workClipLayer.appendChild(rec.el);
+      return rec;
+    });
+  }
+
+  function closeWorkClips() {
+    activeWorkGroup = null;
+    workBoxes.forEach((b) => { if (b.video) b.video.muted = true; });
+    workBoxes = [];
+    if (workClipLayer) { workClipLayer.innerHTML = ""; workClipLayer.classList.remove("active"); }
+    if (workClipsCloseBtn) workClipsCloseBtn.classList.remove("show");
+  }
+
+  const openSaverBtn = document.getElementById("open-saver");
+  if (openSaverBtn) openSaverBtn.addEventListener("click", launchArtistClips);
+  if (saverCloseBtn) saverCloseBtn.addEventListener("click", stopArtistClips);
+  if (workClipsCloseBtn) workClipsCloseBtn.addEventListener("click", closeWorkClips);
+
+  if (saverMuteBtn) {
+    saverMuteBtn.addEventListener("click", () => {
+      saverMuted = !saverMuted;
+      artistBoxes.forEach((b) => {
+        if (b.video) {
+          b.video.muted = saverMuted;
+          if (!saverMuted) b.video.play().catch(() => {});
+        }
+        b.el.classList.toggle("is-audible", !saverMuted);
+      });
+      saverMuteBtn.textContent = saverMuted ? "Unmute All" : "Mute All";
+      setAudioStateLabel(saverMuted ? "off" : "on");
+    });
+  }
+
+  // --- WORK DOSSIER RENDERER (#win-work) ---
+  let activeWorkTab = "receipts";
+
+  function renderWorkDossier() {
+    const partnerStrip = document.getElementById("work-partner-strip");
+    const casesWrap = document.getElementById("work-cases");
+    if (partnerStrip && Array.isArray(DATA.partners)) {
+      partnerStrip.innerHTML = DATA.partners
+        .map((p) => `<a class="work-partner-chip" href="${p.url}" target="_blank" rel="noopener">${p.label} ↗</a>`)
+        .join("");
+    }
+    if (casesWrap && Array.isArray(DATA.workCases)) {
+      casesWrap.innerHTML = DATA.workCases
+        .map((c, i) => {
+          const openCls = c.openByDefault ? " is-open" : "";
+          const tagsHtml = (c.tags || []).map((t) => `<span class="work-tag">${t}</span>`).join("");
+          const linksHtml = (c.links || [])
+            .map((l) => `<a class="work-link-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`)
+            .join("");
+          const clipBtnHtml = c.clipGroup
+            ? `<button class="work-clip-btn" type="button" data-launch-group="${c.clipGroup}">${c.clipBtnLabel || "Launch Clippings"}</button>`
+            : "";
+          return `
+            <article class="work-case${openCls}" data-case-idx="${i}">
+              <button class="work-case-head" type="button">
+                <div>
+                  <div class="work-case-num">${c.num || ""}</div>
+                  <div class="work-case-title">${c.title || ""}</div>
+                  <div class="work-case-venue">${c.venue || ""}</div>
+                </div>
+                <span class="work-case-toggle">${c.openByDefault ? "−" : "+"}</span>
+              </button>
+              <div class="work-case-body">
+                <div class="work-tags">${tagsHtml}</div>
+                <div class="work-cols">
+                  <div class="work-col"><strong>${c.ownedLabel || "Owned"}:</strong> ${c.ownedText || ""}</div>
+                  <div class="work-col"><strong>${c.collabLabel || "Scope"}:</strong> ${c.collabText || ""}</div>
+                </div>
+                <div class="work-case-actions">${clipBtnHtml}${linksHtml}</div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      casesWrap.querySelectorAll(".work-case-head").forEach((head) => {
+        head.addEventListener("click", () => {
+          const card = head.closest(".work-case");
+          if (!card) return;
+          card.classList.toggle("is-open");
+          const tog = card.querySelector(".work-case-toggle");
+          if (tog) tog.textContent = card.classList.contains("is-open") ? "−" : "+";
+        });
+      });
+
+      casesWrap.querySelectorAll("[data-launch-group]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const grp = btn.getAttribute("data-launch-group");
+          if (grp) launchWorkClips(grp);
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll("[data-work-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeWorkTab = tab.getAttribute("data-work-tab") || "receipts";
+      document.querySelectorAll("[data-work-tab]").forEach((t) => t.classList.toggle("is-active", t === tab));
+      document.querySelectorAll("[data-work-panel]").forEach((p) => {
+        p.classList.toggle("is-active", p.getAttribute("data-work-panel") === activeWorkTab);
+      });
+    });
+  });
+
+  const copyWorkBtn = document.getElementById("copy-work-url");
+  if (copyWorkBtn) {
+    copyWorkBtn.addEventListener("click", async () => {
+      const workUrl = `${location.origin}${location.pathname}#work`;
+      try { await navigator.clipboard.writeText(workUrl); } catch (_) {}
+      const prev = copyWorkBtn.textContent;
+      copyWorkBtn.textContent = "Copied #work ✓";
+      setTimeout(() => { copyWorkBtn.textContent = prev; }, 1600);
+    });
+  }
+
+  // --- INITIAL BOOT ---
+  applyLang("en");
+  setMode(currentMode, { skipHash: true });
+})();
