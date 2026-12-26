@@ -1,12 +1,3 @@
-const STICKERS_DIR = "stickers/";
-const GIGS_DIR = "gigs/";
-const SETS_DIR = "dj-sets/";
-
-const sticker = (name) => `${STICKERS_DIR}${name}`;
-const gig = (name) => `${GIGS_DIR}${name}`;
-const setAsset = (name) =>
-  /^https?:\/\//i.test(name) || name === "track.mp3" ? name : `${SETS_DIR}${name}`;
-
 window.SITE_DATA = {
   formspreeEndpoint: "",
 
@@ -75,11 +66,11 @@ window.SITE_DATA = {
 
   floatingClips: {
     artist: [
-      { type: "video", title: "Sensorium", stamp: "15/11/98 · 03:20", sources: [gig("gig3.mp4"), gig("gig3.MOV")] },
-      { type: "video", title: "Sensorium", stamp: "15/11/98 · 03:35", sources: [gig("gig4.mp4"), gig("gig4.MOV")] },
-      { type: "video", title: "Berlin Gig", stamp: "26/12/26 · 03:10", sources: [gig("gig5.mp4")] },
-      { type: "video", title: "Berlin Gig", stamp: "26/12/26 · 03:30", sources: [gig("gig6.mp4")] },
-      { type: "video", title: "Berlin Gig", stamp: "26/12/26 · 03:50", sources: [gig("gig7.mp4")] }
+      { type: "video", title: "Sensorium", stamp: "15/11/98 · 03:20", sources: ["gig3.mp4", "gig3.MOV"] },
+      { type: "video", title: "Sensorium", stamp: "15/11/98 · 03:35", sources: ["gig4.mp4", "gig4.MOV"] },
+      { type: "video", title: "Berlin Gig", stamp: "26/12/26 · 03:10", sources: ["gig5.mp4"] },
+      { type: "video", title: "Berlin Gig", stamp: "26/12/26 · 03:30", sources: ["gig6.mp4"] },
+      { type: "video", title: "Berlin Gig", stamp: "26/12/26 · 03:50", sources: ["gig7.mp4"] }
     ],
     dancae: [
       { type: "video", title: "DANCÆ · Monopol", stamp: "STAGE OPS", sources: ["dancae-clip1.mp4", "dancae-clip1.MOV"] },
@@ -95,23 +86,23 @@ window.SITE_DATA = {
 
   deckSets: {
     picks: [
-      { title: "1. Grain De1ay — Wiesenstraße", src: setAsset("track.mp3"), len: "04:12", cover: sticker("kid-sticker.png"), meta: "128 BPM · AIFF" },
-      { title: "2. Quelza — Cloud Cream", src: setAsset("pick2.mp3"), len: "05:40", cover: setAsset("cover-pick2.jpg"), meta: "132 BPM · WAV" },
-      { title: "3. Claudio PRC — Ebony Feathers", src: setAsset("pick3.mp3"), len: "06:18", cover: setAsset("cover-pick3.jpg"), meta: "134 BPM · AIFF" },
-      { title: "4. Peryl — Specular Echoes", src: setAsset("pick4.mp3"), len: "05:25", cover: setAsset("cover-pick4.jpg"), meta: "135 BPM · WAV" },
-      { title: "5. Marcel Dettmann — Dawning", src: setAsset("pick5.mp3"), len: "06:04", cover: setAsset("cover-pick5.jpg"), meta: "136 BPM · AIFF" }
+      { title: "1. Grain De1ay — Wiesenstraße", src: "track.mp3", len: "04:12", cover: "kid-sticker.png", meta: "128 BPM · AIFF" },
+      { title: "2. Quelza — Cloud Cream", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg", meta: "132 BPM · WAV" },
+      { title: "3. Claudio PRC — Ebony Feathers", src: "pick3.mp3", len: "06:18", cover: "cover-pick3.jpg", meta: "134 BPM · AIFF" },
+      { title: "4. Peryl — Specular Echoes", src: "pick4.mp3", len: "05:25", cover: "cover-pick4.jpg", meta: "135 BPM · WAV" },
+      { title: "5. Marcel Dettmann — Dawning", src: "pick5.mp3", len: "06:04", cover: "cover-pick5.jpg", meta: "136 BPM · AIFF" }
     ],
     scTracks: [
-      { title: "SC 1 — Soupbowl", src: setAsset("track.mp3"), len: "04:12", cover: sticker("kid-sticker.png"), meta: "SC · AIFF" },
-      { title: "SC 2 — Standing Eyes of the Stairs", src: setAsset("pick2.mp3"), len: "05:40", cover: setAsset("cover-pick2.jpg"), meta: "SC · OPENER" }
+      { title: "SC 1 — Soupbowl", src: "track.mp3", len: "04:12", cover: "kid-sticker.png", meta: "SC · AIFF" },
+      { title: "SC 2 — Standing Eyes of the Stairs", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg", meta: "SC · OPENER" }
     ],
     scSets: [
-      { title: "SC Set — 03:00–04:00 Peak", src: setAsset("pick4.mp3"), len: "58:00", cover: setAsset("cover-pick4.jpg"), meta: "CDJ-3000" }
+      { title: "SC Set — 03:00–04:00 Peak", src: "pick4.mp3", len: "58:00", cover: "cover-pick4.jpg", meta: "CDJ-3000" }
     ],
     vault: [
-      { title: "Vault 01 — AVA Unreleased", src: setAsset("track.mp3"), len: "60:00", cover: sticker("gig-sticker.png"), meta: "134–138 BPM" },
-      { title: "Vault 02 — Sensorium Late", src: setAsset("pick4.mp3"), len: "72:00", cover: sticker("gig-sticker.png"), meta: "132–136 BPM" },
-      { title: "Vault 03 — Wedding Tape", src: setAsset("pick5.mp3"), len: "54:00", cover: sticker("kid-sticker.png"), meta: "GOLDEN RATIO" }
+      { title: "Vault 01 — AVA Unreleased", src: "track.mp3", len: "60:00", cover: "gig-sticker.png", meta: "134–138 BPM" },
+      { title: "Vault 02 — Sensorium Late", src: "pick4.mp3", len: "72:00", cover: "gig-sticker.png", meta: "132–136 BPM" },
+      { title: "Vault 03 — Wedding Tape", src: "pick5.mp3", len: "54:00", cover: "kid-sticker.png", meta: "GOLDEN RATIO" }
     ]
   },
 
