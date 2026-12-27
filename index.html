@@ -326,6 +326,7 @@
     .dossier-tab.active { background: #faf8f2; position: relative; top: 1px; }
     .dossier-panel { display: none; background: #faf8f2; border: 1px solid #aca899; border-top: 0; padding: 12px 14px; font-size: 12px; }
     .dossier-panel.active { display: block; }
+    .dossier-panel li { margin-bottom: 8px; }
     .dossier-actions {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       background: #e5e1d3; border: 1px solid #c9c3b2; padding: 9px 12px; margin-top: 12px;
@@ -337,6 +338,16 @@
       display: flex; justify-content: space-between; padding: 3px 8px;
       background: #ece9d8; border-top: 1px solid #aca899; font-size: 11px; color: #333; flex-shrink: 0;
     }
+
+    .yt-embed-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b0b0b;
+      border: 1px solid #aca899;
+      margin-bottom: 10px;
+    }
+    .yt-embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
 
     .start-menu {
       position: fixed; left: 0; bottom: 32px; width: 240px; background: #ece9d8;
@@ -400,6 +411,10 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="#222" stroke="#ff5500" stroke-width="1.5"/><polygon points="13,11 23,16 13,21" fill="#ff9800"/></svg></span>
         <span>Gig Clips</span>
       </button>
+      <button class="icon-btn" type="button" data-open="win-yt">
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="5" fill="#ff0000" stroke="#7f0000" stroke-width="1.5"/><polygon points="13,11 22,16 13,21" fill="#fff"/></svg></span>
+        <span>YouTube Set</span>
+      </button>
       <button class="icon-btn sticker-icon" type="button" data-open="win-about" aria-label="Open About Me">
         <img class="sticker-icon-img" src="kid-sticker.png" alt="About Me sticker" />
         <span>About Me</span>
@@ -426,6 +441,7 @@
           <div class="btn-row">
             <button class="btn" id="musicBtn" type="button">Play track</button>
             <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
+            <button class="btn" type="button" data-open="win-yt">YouTube Set</button>
             <button class="btn" type="button" data-open="win-contact">XP Contact</button>
             <button class="btn" type="button" data-open="win-resume">Resume.pdf</button>
           </div>
@@ -451,7 +467,7 @@
               <span class="dossier-pill">● Berlin / EU · Open for Briefs</span>
             </div>
             <div class="dossier-kpis">
-              <div class="dossier-kpi"><strong>6+ Multi-Night Runs</strong><span>Kraftwerk, Tempelhof, Monopol &amp; Kant-Garagen</span></div>
+              <div class="dossier-kpi"><strong>6+ Multi-Night Runs</strong><span>Monopol &amp; Kant-Garagen</span></div>
               <div class="dossier-kpi"><strong>220+ Guests / Night</strong><span>Stage &amp; lighting ops, fine art placement &amp; ticketing</span></div>
               <div class="dossier-kpi"><strong>15+ Int'l Performers</strong><span>Techno headliners &amp; national ballet dancers advanced</span></div>
             </div>
@@ -464,10 +480,10 @@
           </div>
           <div class="dossier-panel active" id="work-tab-productions">
             <ul>
-              <li><strong>DANCÆ (Berlin):</strong> Multi-night productions across Kraftwerk, Tempelhof Airport, Monopol &amp; Kant-Garagen; d&amp;b Soundscape spatial audio, fine art installations &amp; artist advancing.</li>
-              <li><strong>ARTCLUB &amp; ALÉYA (Berlin):</strong> Production coordination, guest lists, on-site operations &amp; community comms across Fashion Week and Art Week.</li>
-              <li><strong>Club &amp; Hospitality Ops:</strong> Floor &amp; bar operations at RSO, ELSE, and Burgermeister.</li>
-              <li><strong>Fashion &amp; Festival Production:</strong> Multi-day live coordination and talent logistics.</li>
+              <li><strong>DANCÆ (Berlin — since Jan 2025):</strong> End-to-end production for six multi-night events (220+ guests each) across Monopol &amp; Kant-Garagen. Coordinated d&amp;b audiotechnik Soundscape spatial audio installations, fine art exhibitions (featuring Sven Marquardt &amp; Florian Hetz), studio collaborations (Encor Studio, AUSGANG Studio, Dominic Kießling, BBA Gallery), artist care for 15+ international performers (dancers from NDT, Stuttgart Ballet, Staatsballett Berlin, Semperoper Dresden, Staatstheater Hannover &amp; Deutsche Oper Berlin; electronic artists Chlär &amp; Norman Nodge; designers Marlon Ferry &amp; Kasia Kucharska), and ticketing via Universe.com &amp; Ticket Tailor.</li>
+              <li><strong>ARTCLUB &amp; ALÉYA (Berlin — since Jul 2025):</strong> Project-based Events &amp; Production Coordinator managing Instagram &amp; community communications for ALÉYA while handling production, guest lists, and on-site operations across Berlin Fashion Week, Berlin Art Week, gallery exhibitions, and nightlife events.</li>
+              <li><strong>Club &amp; Hospitality Ops (Berlin — 2024–2025):</strong> Floor &amp; bar operations including Bar Back at ELSE Event GmbH (Mar 2024 – Sep 2025), Bar Runner at RSO (Sep 2024 – Mar 2025), Kitchen Assistant at Burgermeister GmbH (Nov 2024 – Mar 2025), and part-time Hospitality &amp; Event Operations Assistant intern at Catalonia Hotels &amp; Resorts (Feb 2024 – Sep 2024).</li>
+              <li><strong>Fashion &amp; Festival Production (Dehradun — Sep 2020 – Jan 2022):</strong> Full-time Junior Production Assistant at Mascot Model Management, coordinating Dehradun Fashion Week and multi-day music festivals for 100+ participants.</li>
             </ul>
           </div>
           <div class="dossier-panel" id="work-tab-capabilities">
@@ -525,6 +541,23 @@
             <button class="btn" type="button" id="saverResetBtn">Reset Boxes</button>
           </div>
           <div class="status-note" id="saverStatus"></div>
+        </div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
+      </section>
+
+      <section class="window hidden" id="win-yt" data-win data-title="YouTube Set" data-closed="true">
+        <div class="titlebar"><span>YouTube Set — Grain Delay</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+        <div class="body">
+          <div class="yt-embed-wrap">
+            <iframe id="ytFrame" src="" title="Grain Delay YouTube Set" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p>Paste a YouTube video ID or URL below to load a live set in this popup (or open YouTube directly).</p>
+          <div class="btn-row">
+            <input id="ytInput" type="text" placeholder="YouTube URL or video ID" style="flex:1;min-width:180px;padding:5px 7px;border:1px solid #7f9db9;font-family:Tahoma,sans-serif;font-size:11px;" />
+            <button class="btn" type="button" id="ytLoadBtn">Load Set</button>
+            <a class="btn" id="ytExtLink" href="https://www.youtube.com/" target="_blank" rel="noreferrer">Open on YouTube ↗</a>
+          </div>
+          <div class="status-note" id="ytStatus">Ready — no video loaded yet.</div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
@@ -610,6 +643,7 @@
       <button class="start-item" type="button" data-open="win-main">Grain_Delay.exe</button>
       <button class="start-item" type="button" data-open="win-work">My Work</button>
       <button class="start-item" type="button" data-open="win-clips">Gig Clips</button>
+      <button class="start-item" type="button" data-open="win-yt">YouTube Set</button>
       <button class="start-item" type="button" data-open="win-about">About Me</button>
       <button class="start-item" type="button" data-open="win-contact">XP Contact</button>
       <button class="start-item" type="button" data-open="win-resume">Resume.pdf</button>
@@ -670,7 +704,7 @@
         download: "Download PDF",
         ready: "Ready",
         aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Hailing from the serene landscapes of Dehradun, India, and now a fixture in the industrial heart of Berlin, Abhimanyu Singh is an artist who masterfully bridges two worlds. His sound is a sophisticated evolution of deep, driving techno - a sonic identity defined by hypnotic rhythms and an unparalleled atmospheric depth that has become a hallmark of his residency in the German capital.</p><p>Abhimanyu’s artistry lies in the details; he is a master of the “long game,” utilizing intricate looping structures and subtle modulation to create a sense of constant, fluid motion. His performances are more than just sets; they are immersive, introspective journeys that explore the delicate balance between contrast and cohesion. By weaving together seamless transitions with meticulously layered textures, he creates a space on the dancefloor where energy and meditation coexist.</p>`,
-        labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" }
+        labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work", "win-clips": "Gig Clips", "win-yt": "YouTube Set", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" }
       },
       de: {
         toggle: "DE | EN",
@@ -680,7 +714,7 @@
         download: "PDF herunterladen",
         ready: "Bereit",
         aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Ursprünglich aus der ruhigen Landschaft von Dehradun, Indien, und heute fest im industriellen Herzen Berlins verankert, verbindet Abhimanyu Singh meisterhaft zwei Welten. Sein Sound ist eine raffinierte Weiterentwicklung von tiefem, treibendem Techno – eine klangliche Identität, geprägt von hypnotischen Rhythmen und einer unvergleichlichen atmosphärischen Tiefe, die zum Markenzeichen seiner Arbeit in der deutschen Hauptstadt geworden ist.</p><p>Abhimanyus Kunst liegt im Detail: Er beherrscht das „lange Spiel“ und nutzt komplexe Looping-Strukturen sowie subtile Modulationen, um ein Gefühl konstanter, fließender Bewegung zu erzeugen. Seine Auftritte sind mehr als nur Sets; es sind immersive, introspektive Reisen, die das feine Gleichgewicht zwischen Kontrast und Kohärenz ausloten. Durch nahtlose Übergänge und präzise geschichtete Texturen schafft er einen Raum auf dem Dancefloor, in dem Energie und Meditation koexistieren.</p>`,
-        labels: { "win-main": "Grain_Delay.exe", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" }
+        labels: { "win-main": "Grain_Delay.exe", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-yt": "YouTube-Set", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" }
       }
     };
     let currentLang = "en";
@@ -857,6 +891,22 @@
     startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
     document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
+
+    /* YouTube Set popup loader */
+    const ytInput = document.getElementById("ytInput"), ytFrame = document.getElementById("ytFrame"), ytExtLink = document.getElementById("ytExtLink"), ytStatus = document.getElementById("ytStatus");
+    const parseYtId = (raw) => {
+      const s = (raw || "").trim();
+      if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    };
+    document.getElementById("ytLoadBtn").addEventListener("click", () => {
+      const id = parseYtId(ytInput.value);
+      if (!id) { ytStatus.textContent = "Enter a valid YouTube URL or 11-character ID."; return; }
+      ytFrame.src = `https://www.youtube.com/embed/${id}`;
+      ytExtLink.href = `https://www.youtube.com/watch?v=${id}`;
+      ytStatus.textContent = `Loaded video ${id}.`;
+    });
 
     /* Production Dossier (#win-work) controls */
     document.querySelectorAll("[data-work-tab]").forEach((tab) => {
