@@ -787,15 +787,15 @@
         <div class="titlebar"><span>YouTube Set — Grain Delay</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
           <div class="yt-embed-wrap">
-            <iframe id="ytFrame" src="" title="Grain Delay YouTube Set" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe id="ytFrame" src="https://www.youtube.com/embed/SYrZD2USpu4" title="Grain Delay YouTube Set" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <p>Paste a YouTube video ID or URL below to load a live set in this popup (or open YouTube directly).</p>
           <div class="btn-row">
             <input id="ytInput" type="text" placeholder="YouTube URL or video ID" style="flex:1;min-width:180px;padding:5px 7px;border:2px solid var(--px-border);background:var(--px-bg);color:var(--px-text);font-family:Tahoma,sans-serif;font-size:11px;" />
             <button class="btn" type="button" id="ytLoadBtn">Load Set</button>
-            <a class="btn" id="ytExtLink" href="https://www.youtube.com/" target="_blank" rel="noreferrer">Open on YouTube ↗</a>
+            <a class="btn" id="ytExtLink" href="https://www.youtube.com/watch?v=SYrZD2USpu4" target="_blank" rel="noreferrer">Open on YouTube ↗</a>
           </div>
-          <div class="status-note" id="ytStatus">Ready — no video loaded yet.</div>
+          <div class="status-note" id="ytStatus">Loaded default set (SYrZD2USpu4).</div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
@@ -1293,11 +1293,12 @@
     const sideReelLayer = document.getElementById("sideReelLayer");
     let sideReelsEnabled = true;
 
+    const DEFAULT_YT_ID = "SYrZD2USpu4";
     const ytInput = document.getElementById("ytInput"), ytFrame = document.getElementById("ytFrame"), ytExtLink = document.getElementById("ytExtLink"), ytStatus = document.getElementById("ytStatus");
     const parseYtId = (raw) => {
       const s = (raw || "").trim();
       if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
-      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
       return m ? m[1] : "";
     };
 
@@ -1374,7 +1375,7 @@
             <div class="side-reel-brand">${item.brand}</div>
             <div class="side-reel-title">${item.title}</div>
             <div class="side-reel-note">${item.note}</div>
-            <div class="yt-embed-wrap"><iframe src="https://www.youtube.com/embed/${item.ytId}" title="${item.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+            <div class="yt-embed-wrap"><iframe src="https://www.youtube.com/embed/${item.ytId}" title="${item.title}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
           </div>
         `;
 
@@ -1619,12 +1620,18 @@
     document.getElementById("restoreAllBtn").addEventListener("click", () => { hideGigClips(true); windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility(); syncAboutAudio(); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
 
-    document.getElementById("ytLoadBtn").addEventListener("click", () => {
-      const id = parseYtId(ytInput.value);
-      if (!id) { ytStatus.textContent = "Enter a valid YouTube URL or 11-character ID."; return; }
+    const loadYtSet = (rawValue) => {
+      const id = parseYtId(rawValue) || DEFAULT_YT_ID;
       ytFrame.src = `https://www.youtube.com/embed/${id}`;
       ytExtLink.href = `https://www.youtube.com/watch?v=${id}`;
       ytStatus.textContent = `Loaded video ${id}.`;
+    };
+    document.getElementById("ytLoadBtn").addEventListener("click", () => loadYtSet(ytInput.value));
+    ytInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        loadYtSet(ytInput.value);
+      }
     });
 
     /* Production Dossier (#win-work) controls */
