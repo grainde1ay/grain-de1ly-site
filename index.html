@@ -89,23 +89,23 @@
     .saver-box {
       position: fixed;
       width: 224px;
-      background: var(--px-panel);
-      border: 3px solid var(--px-border);
+      background: var(--ramp-amber);
+      border: 3px solid #071827;
       border-radius: 0;
       box-shadow: 5px 5px 0 var(--px-shadow);
       pointer-events: auto; user-select: none; overflow: hidden;
       transform: translate3d(0,0,0); cursor: pointer;
     }
     .saver-box.is-audible {
-      border-color: var(--px-accent-2);
-      box-shadow: 5px 5px 0 var(--px-shadow);
+      border-color: var(--px-border);
+      box-shadow: 0 0 0 2px var(--ramp-amber), 5px 5px 0 var(--px-shadow);
     }
     .saver-bar {
       position: relative;
       z-index: 15;
-      background: var(--ramp-cyan);
-      color: var(--px-shadow); font-size: 11px; font-weight: bold;
-      text-shadow: none;
+      background: linear-gradient(180deg, #b82914 0%, #6b1206 100%);
+      color: var(--px-text); font-size: 11px; font-weight: bold;
+      text-shadow: 1px 1px 0 var(--px-shadow);
       padding: 3px 6px 4px 8px;
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
       cursor: grab; border-bottom: 3px solid var(--px-border); border-radius: 0;
@@ -126,7 +126,12 @@
     .saver-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .saver-scanlines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, transparent 2px, transparent 4px); }
     .saver-stamp { position: absolute; left: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 9px; color: var(--ramp-gold); text-shadow: 1px 1px 0 var(--px-shadow); pointer-events: none; }
-    .saver-status { position: absolute; right: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 8px; color: var(--px-accent-2); background: var(--px-bg); border: 1px solid var(--px-border); padding: 1px 4px; pointer-events: none; }
+    .saver-status {
+      position: absolute; right: 6px; bottom: 4px;
+      font-family: "Courier New", monospace; font-size: 8px; font-weight: bold;
+      color: #071827; background: var(--ramp-amber);
+      border: 1px solid #071827; padding: 1px 4px; pointer-events: none;
+    }
 
     @media (max-width: 720px) { .saver-box { width: 156px; } }
 
@@ -154,6 +159,12 @@
     }
     .icon-btn.sticker-icon:hover .sticker-icon-img { animation-play-state: paused; }
 
+    .dj-sticker-img {
+      width: 72px; height: 66px; display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 0 0 var(--px-border)) drop-shadow(2px 0 0 var(--px-border)) drop-shadow(-2px 0 0 var(--px-border)) drop-shadow(0 2px 0 var(--px-border)) drop-shadow(0 -2px 0 var(--px-border)) drop-shadow(3px 3px 0 var(--px-shadow));
+    }
+
     .desktop { flex: 1; min-width: 0; position: relative; height: calc(100vh - 70px); }
     @media (max-width: 720px) {
       body { height: 100dvh; min-height: 100dvh; overflow: hidden; padding: 10px 10px 238px; }
@@ -163,10 +174,11 @@
       .icon-glyph { width: 26px; height: 26px; }
       .icon-glyph svg { width: 24px; height: 24px; }
       .sticker-icon-img { width: 42px; height: 42px; }
+      .dj-sticker-img { width: 48px; height: 44px; }
       .desktop { height: auto; min-height: 0; flex: 0 0 auto; }
     }
 
-    /* Pixel WEEKLY PICKS Deck pinned at bottom-right */
+    /* Pixel WEEKLY PICKS Deck (parked / hidden while DJ Sets is active) */
     .fut-deck {
       position: fixed;
       right: 16px;
@@ -184,6 +196,7 @@
       cursor: grab;
       user-select: none;
       touch-action: none;
+      display: none !important;
     }
     .fut-deck.hidden-for-reels { display: none !important; }
     .fut-deck:active { cursor: grabbing; }
@@ -320,15 +333,11 @@
     }
     .window.maximized .resize-handle { display: none; }
     .titlebar {
-      background: var(--ramp-cyan);
-      color: var(--px-shadow); padding: 4px 6px 5px 8px; font-size: 13px; font-weight: bold; text-shadow: none;
+      background: linear-gradient(180deg, #b82914 0%, #6b1206 100%);
+      color: var(--px-text); padding: 4px 6px 5px 8px; font-size: 13px; font-weight: bold;
+      text-shadow: 1px 1px 0 var(--px-shadow);
       display: flex; justify-content: space-between; align-items: center; cursor: grab; user-select: none;
       border-bottom: 3px solid var(--px-border); border-radius: 0; flex-shrink: 0;
-    }
-    #win-contact .titlebar {
-      background: linear-gradient(180deg, #b82914 0%, #6b1206 100%);
-      color: var(--px-text);
-      text-shadow: 1px 1px 0 var(--px-shadow);
     }
     .win-controls { display: flex; gap: 3px; }
     .ctrl {
@@ -368,6 +377,101 @@
     #win-contact a.xp-link {
       color: #071827;
     }
+
+    /* DJ Sets (#win-sets) ember-red & amber deck */
+    #win-sets .body {
+      background: var(--ramp-amber);
+      color: #071827;
+      padding: 12px;
+    }
+    .winamp-viz-shell {
+      background: #1a1d26;
+      border: 2px solid #071827;
+      box-shadow: 3px 3px 0 #071827;
+      padding: 8px;
+      margin-bottom: 10px;
+      color: #e6f2ff;
+      font-family: "Courier New", monospace;
+    }
+    .winamp-viz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      margin-bottom: 6px;
+      color: var(--px-accent);
+      flex-wrap: wrap;
+    }
+    .winamp-canvas {
+      width: 100%;
+      height: 112px;
+      display: block;
+      background: #090b10;
+      border: 2px solid #5a7bc4;
+      image-rendering: pixelated;
+    }
+    .winamp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 10px;
+      color: #b5daf2;
+      flex-wrap: wrap;
+    }
+    .winamp-controls {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .sets-track-list {
+      display: grid;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .set-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #071827;
+      border: 2px solid #071827;
+      font-family: Tahoma, sans-serif;
+      font-size: 11.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .set-row:hover { background: rgba(255, 255, 255, 0.42); }
+    .set-row.active {
+      background: #6b1206;
+      color: #ffffff;
+    }
+    .set-badge {
+      font-family: "Courier New", monospace;
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+    }
+    .set-player-box {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid #071827;
+      padding: 10px;
+    }
+    .set-link-fallback {
+      background: #1a121b;
+      color: #ffffff;
+      border: 2px solid #071827;
+      padding: 14px;
+    }
+
     .about-copy { max-width: 560px; margin: 0 auto; text-align: left; }
     .kid-sticker-wrap { position: relative; display: flex; justify-content: center; margin: 14px 0 18px; }
     .kid-sticker-wrap::after {
@@ -473,6 +577,8 @@
     .dossier-actions-left { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn-primary { background: var(--px-accent); color: var(--px-shadow); border-color: var(--px-border); font-weight: bold; }
     .btn-artist { background: var(--ramp-crimson); color: var(--px-text); border-color: var(--px-border); font-weight: bold; }
+    .btn-gmail { background: #ea4335; color: #ffffff; border-color: var(--px-border); font-weight: bold; }
+    .btn-gmail:hover { background: #c5221f; color: #ffffff; }
     .btn-linkedin { background: #0a66c2; color: #ffffff; border-color: var(--px-border); font-weight: bold; }
     .btn-linkedin:hover { background: #004182; color: #ffffff; }
     .dossier-foot {
@@ -551,8 +657,8 @@
       height: 288px;
       min-width: 210px;
       min-height: 165px;
-      background: var(--px-panel);
-      border: 3px solid var(--px-border);
+      background: var(--ramp-amber);
+      border: 3px solid #071827;
       border-radius: 0;
       box-shadow: 5px 5px 0 var(--px-shadow);
       pointer-events: auto;
@@ -561,11 +667,11 @@
       flex-direction: column;
     }
     .side-reel-bar {
-      background: var(--ramp-cyan);
-      color: var(--px-shadow);
+      background: linear-gradient(180deg, #b82914 0%, #6b1206 100%);
+      color: var(--px-text);
       font-size: 11px;
       font-weight: bold;
-      text-shadow: none;
+      text-shadow: 1px 1px 0 var(--px-shadow);
       padding: 3px 6px 4px 8px;
       display: flex;
       justify-content: space-between;
@@ -585,20 +691,22 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: var(--px-panel);
-      color: var(--px-text);
+      background: var(--ramp-amber);
+      color: #071827;
     }
+    .side-reel-brand,
+    .side-reel-title,
+    .side-reel-note { color: #071827; }
     .side-reel-brand {
       font-family: "Courier New", monospace;
       font-size: 9px;
       letter-spacing: 1px;
-      color: var(--px-accent);
       text-transform: uppercase;
       margin-bottom: 2px;
       flex-shrink: 0;
     }
-    .side-reel-title { font-weight: bold; font-size: 12px; color: var(--px-text); margin-bottom: 2px; flex-shrink: 0; }
-    .side-reel-note { color: var(--px-muted); margin-bottom: 6px; line-height: 1.3; flex-shrink: 0; }
+    .side-reel-title { font-weight: bold; font-size: 12px; margin-bottom: 2px; flex-shrink: 0; }
+    .side-reel-note { margin-bottom: 6px; line-height: 1.3; flex-shrink: 0; }
 
     /* All-side stretch/resize handles for side-reel windows */
     .reel-handle { position: absolute; z-index: 30; }
@@ -747,8 +855,12 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="4" width="26" height="19" fill="#ffffff" stroke="#071827" stroke-width="2"/><rect x="6" y="7" width="20" height="13" fill="#2cbcf3"/><rect x="11" y="23" width="10" height="3" fill="#5a7bc4" stroke="#071827" stroke-width="1.5"/><rect x="7" y="26" width="18" height="3" fill="#ffffff" stroke="#071827" stroke-width="1.5"/></svg></span>
         <span>Grain_Delay.exe</span>
       </button>
+      <button class="icon-btn" type="button" data-open="win-sets" aria-label="Open DJ Sets">
+        <img class="dj-sticker-img" src="dj-sets-sticker.png" alt="DJ Sets sticker" />
+        <span>DJ Sets</span>
+      </button>
       <button class="icon-btn" type="button" data-open="win-work">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8h10l2 3h14v15H3V8z" fill="#71eaff" stroke="#071827" stroke-width="2"/><path d="M3 13h26v13H3V13z" fill="#ffffff" stroke="#071827" stroke-width="1.5"/></svg></span>
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" fill="#f1c449" stroke="#071827" stroke-width="2"/><path d="M4 8l12 10L28 8" fill="none" stroke="#071827" stroke-width="2"/></svg></span>
         <span>My Work exp.</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-clips">
@@ -779,10 +891,38 @@
           <p class="track-line"><strong>Now playing:</strong> Grain Delay — Wiesenstraße</p>
           <div class="btn-row">
             <button class="btn" id="musicBtn" type="button">Play track</button>
+            <button class="btn" type="button" data-open="win-sets">DJ Sets</button>
             <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
             <button class="btn" type="button" data-open="win-yt">YouTube Set</button>
             <button class="btn" type="button" data-open="win-contact">Booking/Contact</button>
           </div>
+        </div>
+        <div class="resize-handle" data-resize title="Resize window"></div>
+      </section>
+
+      <section class="window hidden" id="win-sets" data-win data-title="DJ Sets" data-closed="true">
+        <div class="titlebar"><span>DJ Sets — Crash Downfall Tests Anger (Private Secret Links)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+        <div class="body">
+          <div class="winamp-viz-shell">
+            <div class="winamp-viz-top">
+              <span id="vizTrackTitle">1. Grain de1ay RENATE - 18th December 2029</span>
+              <span id="vizStatus">SIMULATED VIZ · STANDBY</span>
+            </div>
+            <canvas class="winamp-canvas" id="winampCanvas" width="480" height="112" aria-label="Simulated Winamp spectrum visualizer"></canvas>
+            <div class="winamp-meta">
+              <span>Cross-origin SoundCloud iframe cannot expose real FFT bars</span>
+              <span>SYNC: SC.Widget + Manual</span>
+            </div>
+            <div class="winamp-controls">
+              <button class="btn" id="vizToggleBtn" type="button">Toggle Viz</button>
+              <button class="btn" id="setPrevBtn" type="button">|&lt; Prev</button>
+              <button class="btn" id="setNextBtn" type="button">Next &gt;|</button>
+            </div>
+          </div>
+
+          <div class="sets-track-list" id="setsPlaylist"></div>
+
+          <div class="set-player-box" id="setPlayerMount"></div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
@@ -902,7 +1042,7 @@
               <div><strong>Base:</strong> Berlin / EU (CET)</div>
             </div>
             <div class="btn-row">
-              <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com" target="_blank" rel="noreferrer">Gmail</a>
+              <a class="btn btn-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com" target="_blank" rel="noreferrer">Gmail</a>
               <a class="btn btn-linkedin" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
           </div>
@@ -932,7 +1072,7 @@
     </ul>
   </div>
 
-  <!-- Pixel WEEKLY PICKS Deck pinned at bottom-right -->
+  <!-- Pixel WEEKLY PICKS Deck (parked / hidden while DJ Sets is active) -->
   <section class="fut-deck" id="futDeck" aria-label="Weekly Picks">
     <div class="fut-top">
       <div class="fut-brand"><span class="fut-led"></span><span>WEEKLY PICKS</span></div>
@@ -980,6 +1120,10 @@
     </div>
     <div class="start-section-label">Open Window</div>
     <div class="start-items">
+      <button class="start-item" type="button" data-open="win-sets">
+        <span class="start-item-icon">🎛️</span>
+        <span><span class="start-item-title">DJ Sets</span><span class="start-item-sub">Private SoundCloud secret sets</span></span>
+      </button>
       <button class="start-item" type="button" data-open="win-work">
         <span class="start-item-icon">📁</span>
         <span><span class="start-item-title">My Work exp.</span><span class="start-item-sub">Production &amp; live ops portfolio</span></span>
@@ -1037,6 +1181,7 @@
   <audio id="aboutAudio" preload="none" loop><source src="about.mp3" type="audio/mpeg"></audio>
   <canvas class="burst-canvas" id="burstCanvas" aria-hidden="true"></canvas>
   <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
+  <script src="https://w.soundcloud.com/player/api.js"></script>
 
   <script>
     /* Native pixelated wallpaper shimmer — animates the actual wallpaper pixels in place */
@@ -1366,14 +1511,14 @@
         download: "Download PDF",
         ready: "Ready",
         aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Hailing from the serene landscapes of Dehradun, India, and now a fixture in the industrial heart of Berlin, Abhimanyu Singh is an artist who masterfully bridges two worlds. His sound is a sophisticated evolution of deep, driving techno - a sonic identity defined by hypnotic rhythms and an unparalleled atmospheric depth that has become a hallmark of his residency in the German capital.</p><p>Abhimanyu’s artistry lies in the details; he is a master of the “long game,” utilizing intricate looping structures and subtle modulation to create a sense of constant, fluid motion. His performances are more than just sets; they are immersive, introspective journeys that explore the delicate balance between contrast and cohesion. By weaving together seamless transitions with meticulously layered textures, he creates a space on the dancefloor where energy and meditation coexist.</p>`,
-        labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work exp.", "win-yt": "YouTube Set", "win-about": "About Me", "win-contact": "Booking/Contact", "win-resume": "Resume.pdf" }
+        labels: { "win-main": "Grain_Delay.exe", "win-sets": "DJ Sets", "win-work": "My Work exp.", "win-yt": "YouTube Set", "win-about": "About Me", "win-contact": "Booking/Contact", "win-resume": "Resume.pdf" }
       },
       de: {
         toggle: "DE|EN",
         download: "PDF herunterladen",
         ready: "Bereit",
         aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Ursprünglich aus der ruhigen Landschaft von Dehradun, Indien, und heute fest im industriellen Herzen Berlins verankert, verbindet Abhimanyu Singh meisterhaft zwei Welten. Sein Sound ist eine raffinierte Weiterentwicklung von tiefem, treibendem Techno – eine klangliche Identität, geprägt von hypnotischen Rhythmen und einer unvergleichlichen atmosphärischen Tiefe, die zum Markenzeichen seiner Arbeit in der deutschen Hauptstadt geworden ist.</p><p>Abhimanyus Kunst liegt im Detail: Er beherrscht das „lange Spiel“ und nutzt komplexe Looping-Strukturen sowie subtile Modulationen, um ein Gefühl konstanter, fließender Bewegung zu erzeugen. Seine Auftritte sind mehr als nur Sets; es sind immersive, introspektive Reisen, die das feine Gleichgewicht zwischen Kontrast und Kohärenz ausloten. Durch nahtlose Übergänge und präzise geschichtete Texturen schafft er einen Raum auf dem Dancefloor, in dem Energie und Meditation koexistieren.</p>`,
-        labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work exp.", "win-yt": "YouTube-Set", "win-about": "Über mich", "win-contact": "Booking/Kontakt", "win-resume": "Lebenslauf.pdf" }
+        labels: { "win-main": "Grain_Delay.exe", "win-sets": "DJ Sets", "win-work": "My Work exp.", "win-yt": "YouTube-Set", "win-about": "Über mich", "win-contact": "Booking/Kontakt", "win-resume": "Lebenslauf.pdf" }
       }
     };
     let currentLang = "en";
@@ -1912,7 +2057,171 @@
     document.getElementById("scaleDownBtn").addEventListener("click", () => { popupScale = Math.max(0.6, +(popupScale - 0.1).toFixed(2)); applyPopupScale(); });
     document.getElementById("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); applyPopupScale(); });
 
-    /* WEEKLY PICKS */
+    /* DJ Sets (#win-sets) — Private SoundCloud secret embeds + simulated Winamp spectrum canvas */
+    const DJ_SETS = [
+      {
+        title: "1. Grain de1ay RENATE - 18th December 2029",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035974%3Fsecret_token%3Ds-lmCaNE9di9Q&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        url: "https://soundcloud.com/inkalap/grain-de1ay-renate-18th/s-lmCaNE9di9Q"
+      },
+      {
+        title: "2. ancitent roots, dreamy, deep , upper",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035377%3Fsecret_token%3Ds-Lyk491gs2a6&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        url: "https://soundcloud.com/inkalap/ancitent-roots-dreamy-deep/s-Lyk491gs2a6"
+      },
+      {
+        title: "3. tantra, jungle raw, rough end... love apex",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465034570%3Fsecret_token%3Ds-nMdwotEQD1g&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        url: "https://soundcloud.com/inkalap/tantra-jungle-raw-rough-end/s-nMdwotEQD1g"
+      },
+      {
+        title: "4. sookk sook skoookkkk rumbaaaaa",
+        mode: "LINK",
+        url: "https://soundcloud.com/inkalap/sookk-sook-skoookkkk-rumbaaaaa/s-2ZzUPXKSF78?in=inkalap/sets/crash-downfall-tests-anger/s-xye32hWyirE&si=e05a0a20117f43ffa7eb091a9f5ad91b&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+      },
+      {
+        title: "5. dr martins, 22, bills, rent , weed",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2450375049%3Fsecret_token%3Ds-BpfmmrVS531&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        url: "https://soundcloud.com/inkalap/dr-martins-22-bills-rent-weed/s-BpfmmrVS531"
+      },
+      {
+        title: "6. story-of-dance-and-techno",
+        mode: "LINK",
+        url: "https://soundcloud.com/inkalap/story-of-dance-and-techno/s-9vuS1T5EqDM?in=inkalap/sets/crash-downfall-tests-anger/s-xye32hWyirE&si=73d2212a8b2b4fe296a32731efbb892c&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+      }
+    ];
+
+    const setsPlaylistEl = document.getElementById("setsPlaylist");
+    const setPlayerMount = document.getElementById("setPlayerMount");
+    const vizTrackTitle = document.getElementById("vizTrackTitle");
+    const vizStatus = document.getElementById("vizStatus");
+    const winampCanvas = document.getElementById("winampCanvas");
+    const winampCtx = winampCanvas.getContext("2d");
+
+    let setIdx = 0;
+    let vizAnimating = false;
+    let vizRaf = null;
+    const barCount = 32;
+    const barLevels = new Array(barCount).fill(0.08);
+    const barPeaks = new Array(barCount).fill(0.1);
+
+    const drawWinampBars = () => {
+      const w = winampCanvas.width;
+      const h = winampCanvas.height;
+      winampCtx.clearRect(0, 0, w, h);
+      winampCtx.fillStyle = "#090b10";
+      winampCtx.fillRect(0, 0, w, h);
+
+      const gap = 3;
+      const barW = Math.max(4, Math.floor((w - gap * (barCount + 1)) / barCount));
+      const segH = 4;
+
+      for (let i = 0; i < barCount; i++) {
+        const target = vizAnimating
+          ? Math.max(0.12, Math.min(1, 0.25 + 0.7 * Math.abs(Math.sin(performance.now() * 0.004 + i * 0.45)) * (0.5 + 0.5 * Math.cos(performance.now() * 0.0021 - i * 0.22))))
+          : 0.04;
+        barLevels[i] += (target - barLevels[i]) * (vizAnimating ? 0.28 : 0.14);
+        if (barLevels[i] > barPeaks[i]) barPeaks[i] = barLevels[i];
+        else barPeaks[i] = Math.max(barLevels[i], barPeaks[i] - 0.012);
+
+        const x = gap + i * (barW + gap);
+        const litHeight = Math.round(barLevels[i] * (h - 10));
+        const segments = Math.max(1, Math.floor(litHeight / segH));
+
+        for (let s = 0; s < segments; s++) {
+          const y = h - 4 - s * segH;
+          const ratio = s / Math.max(1, Math.floor((h - 10) / segH));
+          if (ratio > 0.78) winampCtx.fillStyle = "#ee2d53";
+          else if (ratio > 0.52) winampCtx.fillStyle = "#f1c449";
+          else winampCtx.fillStyle = "#50eea7";
+          winampCtx.fillRect(x, y - (segH - 1), barW, segH - 1);
+        }
+
+        const peakY = h - 4 - Math.round(barPeaks[i] * (h - 10));
+        winampCtx.fillStyle = "#ffffff";
+        winampCtx.fillRect(x, peakY - 2, barW, 2);
+      }
+
+      if (vizAnimating || barLevels.some((v) => v > 0.06)) {
+        vizRaf = requestAnimationFrame(drawWinampBars);
+      } else {
+        vizRaf = null;
+      }
+    };
+
+    const setVizActive = (active, label) => {
+      vizAnimating = Boolean(active);
+      vizStatus.textContent = label || (vizAnimating ? "SIMULATED VIZ · PLAYING" : "SIMULATED VIZ · STANDBY");
+      if (vizAnimating && !vizRaf) vizRaf = requestAnimationFrame(drawWinampBars);
+    };
+
+    const renderSetsPlaylist = () => {
+      setsPlaylistEl.innerHTML = "";
+      DJ_SETS.forEach((item, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "set-row" + (i === setIdx ? " active" : "");
+        btn.innerHTML = `<span>${item.title}</span><span class="set-badge">${item.mode}</span>`;
+        btn.addEventListener("click", () => { setIdx = i; renderSetPlayer(); });
+        setsPlaylistEl.appendChild(btn);
+      });
+    };
+
+    const renderSetPlayer = () => {
+      const item = DJ_SETS[setIdx];
+      if (!item) return;
+      vizTrackTitle.textContent = item.title;
+      renderSetsPlaylist();
+
+      if (item.mode === "EMBED" && item.embedSrc) {
+        setPlayerMount.innerHTML = `
+          <iframe id="scSetFrame" width="100%" height="260" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="${item.embedSrc}"></iframe>
+          <div class="btn-row">
+            <a class="btn" href="${item.url}" target="_blank" rel="noreferrer">Open Secret Link on SoundCloud ↗</a>
+          </div>
+        `;
+        const iframe = document.getElementById("scSetFrame");
+        if (window.SC && window.SC.Widget && iframe) {
+          try {
+            const widget = window.SC.Widget(iframe);
+            widget.bind(window.SC.Widget.Events.PLAY, () => setVizActive(true, "SIMULATED VIZ · SC PLAY"));
+            widget.bind(window.SC.Widget.Events.PAUSE, () => setVizActive(false, "SIMULATED VIZ · SC PAUSED"));
+            widget.bind(window.SC.Widget.Events.FINISH, () => setVizActive(false, "SIMULATED VIZ · FINISHED"));
+          } catch {}
+        }
+      } else {
+        setPlayerMount.innerHTML = `
+          <div class="set-link-fallback">
+            <p><strong>Secret Link Only (no iframe embed provided yet):</strong></p>
+            <p>${item.title}</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="${item.url}" target="_blank" rel="noreferrer">Open Private Set on SoundCloud ↗</a>
+            </div>
+          </div>
+        `;
+      }
+    };
+
+    document.getElementById("vizToggleBtn").addEventListener("click", () => {
+      setVizActive(!vizAnimating, !vizAnimating ? "SIMULATED VIZ · MANUAL ON" : "SIMULATED VIZ · MANUAL OFF");
+    });
+    document.getElementById("setPrevBtn").addEventListener("click", () => {
+      setIdx = (setIdx - 1 + DJ_SETS.length) % DJ_SETS.length;
+      renderSetPlayer();
+    });
+    document.getElementById("setNextBtn").addEventListener("click", () => {
+      setIdx = (setIdx + 1) % DJ_SETS.length;
+      renderSetPlayer();
+    });
+
+    renderSetPlayer();
+    drawWinampBars();
+
+    /* WEEKLY PICKS (parked data & handlers) */
     const WEEKLY_PICKS = [
       { title: "1. Grain Delay — Wiesenstraße", src: "track.mp3", len: "04:12", cover: "kid-sticker.png" },
       { title: "2. Quelza — Cloud Cream", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg" },
