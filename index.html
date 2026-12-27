@@ -289,6 +289,53 @@
     a.xp-link { color: #003399; text-decoration: underline; }
     .status-note { font-size: 11px; color: #333; margin-top: 8px; min-height: 15px; }
 
+    /* Production Dossier (#win-work) */
+    .dossier-bar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 8px; background: #ece9d8; border-bottom: 1px solid #aca899; flex-shrink: 0;
+    }
+    .dossier-path {
+      flex: 1; min-width: 0; padding: 4px 7px;
+      background: #fff; border: 1px solid #7f9db9;
+      font-family: "Courier New", monospace; font-size: 11px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dossier-card {
+      background: #faf8f2; border: 1px solid #c9c3b2; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .dossier-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .dossier-kicker { font-family: "Courier New", monospace; font-size: 10px; letter-spacing: 1.2px; color: #1b4f9c; text-transform: uppercase; margin-bottom: 4px; }
+    .dossier-title { margin: 0 0 4px; font-size: 18px; color: #111; }
+    .dossier-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; background: #eef9f0; border: 1px solid #52a362; color: #166534;
+      font-size: 11px; font-weight: bold; border-radius: 3px;
+    }
+    .dossier-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    @media (max-width: 640px) { .dossier-kpis { grid-template-columns: 1fr; } }
+    .dossier-kpi { background: #f4f1e8; border: 1px solid #d5cfc0; padding: 9px 10px; }
+    .dossier-kpi strong { display: block; font-family: "Courier New", monospace; font-size: 12px; color: #0b3d91; margin-bottom: 3px; }
+    .dossier-kpi span { font-size: 11px; color: #444; }
+    .dossier-tabs { display: flex; gap: 2px; border-bottom: 1px solid #aca899; margin-top: 12px; flex-wrap: wrap; }
+    .dossier-tab {
+      padding: 6px 12px; background: #dfdbd0; border: 1px solid #aca899; border-bottom: 0;
+      border-radius: 4px 4px 0 0; font-family: Tahoma, sans-serif; font-size: 11px; font-weight: bold; cursor: pointer;
+    }
+    .dossier-tab.active { background: #faf8f2; position: relative; top: 1px; }
+    .dossier-panel { display: none; background: #faf8f2; border: 1px solid #aca899; border-top: 0; padding: 12px 14px; font-size: 12px; }
+    .dossier-panel.active { display: block; }
+    .dossier-actions {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: #e5e1d3; border: 1px solid #c9c3b2; padding: 9px 12px; margin-top: 12px;
+    }
+    .dossier-actions-left { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn-primary { background: linear-gradient(180deg, #3b9eff 0%, #0053ee 100%); color: #fff; border-color: #003399; font-weight: bold; }
+    .btn-artist { background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%); color: #ffe4e6; border-color: #2b0606; font-weight: bold; }
+    .dossier-foot {
+      display: flex; justify-content: space-between; padding: 3px 8px;
+      background: #ece9d8; border-top: 1px solid #aca899; font-size: 11px; color: #333; flex-shrink: 0;
+    }
+
     .start-menu {
       position: fixed; left: 0; bottom: 32px; width: 240px; background: #ece9d8;
       border: 2px solid #0055ea; border-bottom: 0; border-radius: 8px 8px 0 0;
@@ -344,7 +391,7 @@
         <span>Grain_Delay.exe</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-work">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h8l2 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z" fill="#ffc928" stroke="#b37400" stroke-width="1.5"/><path d="M3 12h26v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12z" fill="#ffe066" stroke="#b37400" stroke-width="1.2"/></svg></span>
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h8l2 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><path d="M3 12h26v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12z" fill="#bae6fd" stroke="#0369a1" stroke-width="1.2"/></svg></span>
         <span>My Work</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-clips">
@@ -386,8 +433,71 @@
       </section>
 
       <section class="window hidden" id="win-work" data-win data-title="My Work" data-closed="true">
-        <div class="titlebar"><span>My Work</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="body"><ul><li>Multi-night Berlin productions &amp; spatial audio ops</li><li>Gallery &amp; exhibition coordination</li><li>Peak-time vinyl / lossless sets (03:00–04:00)</li></ul></div>
+        <div class="titlebar"><span>My Work — Abhimanyu Singh (Production &amp; Ops)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+        <div class="dossier-bar">
+          <div class="dossier-path">C:\Berlin\Abhimanyu_Singh\Production_Dossier\#work</div>
+          <button class="btn" type="button" id="closeFloatingClipsBtn">Close Floating Clips</button>
+          <button class="btn" type="button" id="copyWorkUrlBtn">Copy #work URL</button>
+        </div>
+        <div class="body">
+          <div class="dossier-card">
+            <div class="dossier-head">
+              <div>
+                <div class="dossier-kicker">Berlin · Cultural Production · Art Logistics · Live Ops</div>
+                <h2 class="dossier-title">Abhimanyu Singh — Events &amp; Production Coordinator</h2>
+                <p>End-to-end live production across Berlin club architecture, stage &amp; lighting setups, fine art installations, international artist advancing, and cultural comms.</p>
+              </div>
+              <span class="dossier-pill">● Berlin / EU · Open for Briefs</span>
+            </div>
+            <div class="dossier-kpis">
+              <div class="dossier-kpi"><strong>6+ Multi-Night Runs</strong><span>Kraftwerk, Tempelhof, Monopol &amp; Kant-Garagen</span></div>
+              <div class="dossier-kpi"><strong>220+ Guests / Night</strong><span>Stage &amp; lighting ops, fine art placement &amp; ticketing</span></div>
+              <div class="dossier-kpi"><strong>15+ Int'l Performers</strong><span>Techno headliners &amp; national ballet dancers advanced</span></div>
+            </div>
+          </div>
+
+          <div class="dossier-tabs" role="tablist">
+            <button class="dossier-tab active" type="button" data-work-tab="productions">Selected Productions (04)</button>
+            <button class="dossier-tab" type="button" data-work-tab="capabilities">Capabilities &amp; Credentials</button>
+            <button class="dossier-tab" type="button" data-work-tab="runbook">How I Run a Night</button>
+          </div>
+          <div class="dossier-panel active" id="work-tab-productions">
+            <ul>
+              <li><strong>DANCÆ (Berlin):</strong> Multi-night productions across Kraftwerk, Tempelhof Airport, Monopol &amp; Kant-Garagen; d&amp;b Soundscape spatial audio, fine art installations &amp; artist advancing.</li>
+              <li><strong>ARTCLUB &amp; ALÉYA (Berlin):</strong> Production coordination, guest lists, on-site operations &amp; community comms across Fashion Week and Art Week.</li>
+              <li><strong>Club &amp; Hospitality Ops:</strong> Floor &amp; bar operations at RSO, ELSE, and Burgermeister.</li>
+              <li><strong>Fashion &amp; Festival Production:</strong> Multi-day live coordination and talent logistics.</li>
+            </ul>
+          </div>
+          <div class="dossier-panel" id="work-tab-capabilities">
+            <ul>
+              <li><strong>Credentials:</strong> MA International Tourism, Hospitality &amp; Event Management (BSBI / UNINETTUNO); Arts &amp; Heritage Management (Università Bocconi).</li>
+              <li><strong>Operations:</strong> Stage/venue advancing, art handling, ticketing workflows (Universe / Ticket Tailor), HACCP compliance.</li>
+              <li><strong>Languages:</strong> English, Hindi, German (A2 in progress).</li>
+            </ul>
+          </div>
+          <div class="dossier-panel" id="work-tab-runbook">
+            <ul>
+              <li><strong>Pre-Show:</strong> Lock tech riders, arrival windows, load-in maps, and guest/press lists.</li>
+              <li><strong>Showtime:</strong> Own stage/room transitions, spatial audio cues, artist care, and incident escalation.</li>
+              <li><strong>Wrap:</strong> Strike verification, asset/artwork sign-off, invoice logs, and post-mortem notes.</li>
+            </ul>
+          </div>
+
+          <div class="dossier-actions">
+            <div class="dossier-actions-left">
+              <a class="btn btn-primary" href="mailto:manyuabhi1625@gmail.com?subject=Production%20Brief%20%E2%80%94%20Berlin%20%2F%20EU">Email Production Brief</a>
+              <button class="btn" type="button" data-open="win-resume">View / Download CV</button>
+              <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            </div>
+            <button class="btn btn-artist" type="button" data-open="win-main">Switch to Artist Side (Grain Delay) →</button>
+          </div>
+          <div class="status-note" id="workStatus"></div>
+        </div>
+        <div class="dossier-foot">
+          <span>Mode: Production Dossier (#work)</span>
+          <span>Berlin · CET</span>
+        </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
@@ -695,6 +805,15 @@
     document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
 
+    /* Production Dossier (#win-work) controls */
+    document.querySelectorAll("[data-work-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.workTab;
+        document.querySelectorAll("[data-work-tab]").forEach((t) => t.classList.toggle("active", t === tab));
+        document.querySelectorAll(".dossier-panel").forEach((p) => p.classList.toggle("active", p.id === `work-tab-${key}`));
+      });
+    });
+
     /* Bouncing Gig Clips Screensaver */
     const SAVER_CLIPS = [
       { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 02:40", sources: ["gig1.MP4", "gig1.mp4"] },
@@ -754,6 +873,25 @@
     saverPauseBtn.addEventListener("click", () => { saverPaused = !saverPaused; saverPauseBtn.textContent = saverPaused ? "Resume Bounce" : "Pause Bounce"; });
     saverMuteBtn.addEventListener("click", () => { saverMuted = !saverMuted; saverBoxes.forEach((b, i) => { const on = !saverMuted && i === 0; b.video.muted = !on; b.el.classList.toggle("is-audible", on); }); saverMuteBtn.textContent = saverMuted ? "Unmute All" : "Mute All"; });
     saverResetBtn.addEventListener("click", resetSaverBoxes);
+
+    document.getElementById("closeFloatingClipsBtn").addEventListener("click", () => {
+      saverEnabled = false;
+      saverLayer.classList.add("off");
+      saverToggleBtn.textContent = "Screensaver: OFF";
+      saverBoxes.forEach((b) => { b.video.muted = true; b.video.pause(); b.el.classList.remove("is-audible"); b.el.style.display = "none"; });
+      cancelAnimationFrame(saverRaf);
+      saverRaf = null;
+      document.getElementById("workStatus").textContent = "Floating clips closed.";
+    });
+
+    document.getElementById("copyWorkUrlBtn").addEventListener("click", async () => {
+      const workUrl = `${location.origin}${location.pathname}#work`;
+      try { await navigator.clipboard.writeText(workUrl); } catch {}
+      history.replaceState(null, "", "#work");
+      document.getElementById("workStatus").textContent = `Copied ${workUrl}`;
+    });
+
+    if (location.hash === "#work") openWindow("win-work");
 
     /* Global Pop-Up Size System */
     const scaleReadout = document.getElementById("scaleReadout");
