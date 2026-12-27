@@ -35,7 +35,7 @@
       margin: 0;
       min-height: 100vh;
       background-color: var(--px-bg);
-      background-image: linear-gradient(rgba(15, 3, 51, 0.48), rgba(7, 24, 39, 0.68)), url("wallpaper.jpg");
+      background-image: linear-gradient(rgba(15, 3, 51, 0.42), rgba(7, 24, 39, 0.62)), url("wallpaper.jpg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -47,31 +47,15 @@
       overflow-x: hidden;
     }
 
-    body::before {
-      content: "";
+    /* Native pixelated wallpaper canvas that gently breathes in place */
+    #bgCanvas {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 6px 6px;
-    }
-
-    .jugnu-canvas {
-      position: fixed;
-      inset: 0 0 32px 0;
       width: 100vw;
-      height: calc(100vh - 32px);
+      height: 100vh;
       pointer-events: none;
-      z-index: 1;
+      z-index: 0;
       image-rendering: pixelated;
-    }
-    .jugnu-canvas.off { display: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .jugnu-canvas { display: none; }
     }
 
     img { image-rendering: pixelated; }
@@ -112,7 +96,8 @@
       transform: translate3d(0,0,0); cursor: pointer;
     }
     .saver-box.is-audible {
-      box-shadow: 0 0 0 2px var(--px-accent-2), 5px 5px 0 var(--px-shadow);
+      border-color: var(--px-accent-2);
+      box-shadow: 5px 5px 0 var(--px-shadow);
     }
     .saver-bar {
       background: var(--ramp-cyan);
@@ -153,7 +138,7 @@
       color: var(--px-text); font-family: Tahoma, sans-serif; font-size: 11px; line-height: 1.25; text-align: center; text-decoration: none;
       text-shadow: 2px 2px 0 var(--px-shadow), 0 0 6px var(--px-shadow); cursor: pointer;
     }
-    .icon-btn:hover { background: var(--px-panel-alt); border-color: var(--px-accent); }
+    .icon-btn:hover { background: rgba(32, 61, 60, 0.72); border-color: var(--px-accent); }
     .icon-glyph { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(2px 2px 0 var(--px-shadow)); }
     .icon-btn.sticker-icon { width: 108px; margin-top: 4px; padding-top: 6px; }
     .sticker-icon-img {
@@ -200,7 +185,7 @@
     }
     .fut-brand { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: 2px; color: var(--px-text); font-weight: bold; }
     .fut-led { width: 8px; height: 8px; background: var(--px-panel-alt); border: 1px solid var(--px-border); }
-    .fut-deck.playing .fut-led { background: var(--px-accent-2); box-shadow: 0 0 0 2px var(--px-shadow); }
+    .fut-deck.playing .fut-led { background: var(--px-accent-2); box-shadow: none; }
     .fut-status { font-size: 9px; letter-spacing: 1.4px; color: var(--px-muted); }
     .fut-deck.playing .fut-status { color: var(--px-accent-2); }
 
@@ -726,7 +711,7 @@
   </style>
 </head>
 <body>
-  <canvas class="jugnu-canvas" id="jugnuCanvas" aria-hidden="true"></canvas>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
   <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
   <div class="side-reel-layer" id="sideReelLayer" aria-label="DANCÆ Side Reels"></div>
 
@@ -868,21 +853,6 @@
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
-      <section class="window hidden" id="win-clips" data-win data-title="Gig Clips" data-closed="true">
-        <div class="titlebar"><span>Gig Clips — Screensaver</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="body">
-          <p>Floating pixel-framed VHS boxes bounce across the desktop (<code>.MP4</code> + <code>.MOV</code> fallback). Click any box to toggle sound.</p>
-          <div class="btn-row">
-            <button class="btn" type="button" id="saverToggleBtn">Screensaver: OFF</button>
-            <button class="btn" type="button" id="saverPauseBtn">Pause Bounce</button>
-            <button class="btn" type="button" id="saverMuteBtn">Unmute All</button>
-            <button class="btn" type="button" id="saverResetBtn">Reset Boxes</button>
-          </div>
-          <div class="status-note" id="saverStatus"></div>
-        </div>
-        <div class="resize-handle" data-resize title="Resize window"></div>
-      </section>
-
       <section class="window hidden" id="win-yt" data-win data-title="YouTube Set" data-closed="true">
         <div class="titlebar"><span>YouTube Set — Grain Delay</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
@@ -1013,7 +983,6 @@
         <span class="scale-readout" id="scaleReadout">100%</span>
         <button class="scale-btn" id="scaleUpBtn" type="button" aria-label="Increase pop-up size">+</button>
       </span>
-      <button class="lang-toggle" id="jugnuToggle" type="button" title="Toggle firefly pixel glow">JUGNU: ON</button>
       <button class="lang-toggle" id="langToggle" type="button">EN | DE</button>
       <span id="audioState">AUDIO: OFF</span>
       <span>BER</span>
@@ -1027,157 +996,116 @@
   <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
 
   <script>
-    /* Pixelate wallpaper.jpg via offscreen canvas (cached & debounced to stay light) */
-    let wallpaperSourceImg = null;
-    let wallpaperResizeTimer = null;
-    let lastWallpaperBucket = "";
-
-    const renderPixelWallpaper = (img, pixelSize = 8) => {
-      try {
-        const vw = Math.max(320, Math.min(window.innerWidth || 1280, 1280));
-        const vh = Math.max(240, Math.min(window.innerHeight || 800, 800));
-        const bucket = `${Math.round(vw / 160)}x${Math.round(vh / 160)}`;
-        if (bucket === lastWallpaperBucket && document.body.dataset.pxWallpaperReady === "1") return;
-
-        const smallW = Math.max(16, Math.round(vw / pixelSize));
-        const smallH = Math.max(12, Math.round(vh / pixelSize));
-
-        const smallCanvas = document.createElement("canvas");
-        smallCanvas.width = smallW;
-        smallCanvas.height = smallH;
-        const sCtx = smallCanvas.getContext("2d");
-        sCtx.imageSmoothingEnabled = true;
-
-        const scale = Math.max(smallW / img.width, smallH / img.height);
-        const drawW = img.width * scale;
-        const drawH = img.height * scale;
-        sCtx.drawImage(img, (smallW - drawW) / 2, (smallH - drawH) / 2, drawW, drawH);
-
-        const outCanvas = document.createElement("canvas");
-        outCanvas.width = vw;
-        outCanvas.height = vh;
-        const oCtx = outCanvas.getContext("2d");
-        oCtx.imageSmoothingEnabled = false;
-        oCtx.drawImage(smallCanvas, 0, 0, smallW, smallH, 0, 0, vw, vh);
-
-        const dataUrl = outCanvas.toDataURL("image/png");
-        document.body.style.backgroundImage = `linear-gradient(rgba(15, 3, 51, 0.42), rgba(7, 24, 39, 0.62)), url("${dataUrl}")`;
-        document.body.style.backgroundSize = "cover";
-        document.body.style.backgroundPosition = "center";
-        document.body.style.backgroundAttachment = "fixed";
-        document.body.dataset.pxWallpaperReady = "1";
-        lastWallpaperBucket = bucket;
-      } catch {}
-    };
-
-    const pixelateWallpaper = (src = "wallpaper.jpg", pixelSize = 8) => {
-      if (wallpaperSourceImg && wallpaperSourceImg.complete && wallpaperSourceImg.naturalWidth) {
-        renderPixelWallpaper(wallpaperSourceImg, pixelSize);
-        return;
-      }
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => {
-        wallpaperSourceImg = img;
-        renderPixelWallpaper(img, pixelSize);
-      };
-      img.src = src;
-    };
-    pixelateWallpaper("wallpaper.jpg", 8);
-
-    /* Automated Jugnu (firefly) pixel glow across the wallpaper */
-    const jugnuCanvas = document.getElementById("jugnuCanvas");
-    const jugnuToggle = document.getElementById("jugnuToggle");
-    const jugnuCtx = jugnuCanvas ? jugnuCanvas.getContext("2d") : null;
+    /* Native pixelated wallpaper shimmer — animates the actual wallpaper pixels in place */
+    const bgCanvas = document.getElementById("bgCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let jugnuEnabled = !prefersReducedMotion;
-    let jugnuRaf = null;
-    let jugnuFireflies = [];
-    const JUGNU_COLORS = ["#71eaff", "#50eea7", "#f1c449", "#8c57fb", "#2cbcf3"];
 
-    const resizeJugnuCanvas = () => {
-      if (!jugnuCanvas || !jugnuCtx) return;
-      jugnuCanvas.width = window.innerWidth;
-      jugnuCanvas.height = Math.max(1, window.innerHeight - 32);
-      jugnuCtx.imageSmoothingEnabled = false;
-    };
+    let bgRaf = null;
+    let bgGridW = 0, bgGridH = 0, bgCell = 10;
+    let basePixels = [];
+    let shimmerCells = [];
 
-    const seedJugnuFireflies = () => {
-      const w = window.innerWidth;
-      const h = Math.max(1, window.innerHeight - 32);
-      const count = w < 720 ? 18 : 36;
-      jugnuFireflies = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: (Math.random() - 0.5) * 0.22,
-        px: Math.random() * 14 + 8,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.0012 + Math.random() * 0.0022,
-        color: JUGNU_COLORS[Math.floor(Math.random() * JUGNU_COLORS.length)]
-      }));
-    };
+    const buildWallpaperGrid = (img) => {
+      const vw = Math.max(320, window.innerWidth || 1280);
+      const vh = Math.max(240, window.innerHeight || 800);
+      bgCell = vw < 720 ? 8 : 10;
+      bgGridW = Math.ceil(vw / bgCell);
+      bgGridH = Math.ceil(vh / bgCell);
 
-    const stepJugnu = (now) => {
-      jugnuRaf = null;
-      if (!jugnuEnabled || !jugnuCtx || document.hidden) return;
-      const w = jugnuCanvas.width;
-      const h = jugnuCanvas.height;
-      jugnuCtx.clearRect(0, 0, w, h);
+      bgCanvas.width = vw;
+      bgCanvas.height = vh;
+      bgCtx.imageSmoothingEnabled = false;
 
-      for (const f of jugnuFireflies) {
-        f.x += f.vx;
-        f.y += f.vy;
-        if (f.x < -24) f.x = w + 24;
-        if (f.x > w + 24) f.x = -24;
-        if (f.y < -24) f.y = h + 24;
-        if (f.y > h + 24) f.y = -24;
+      const sample = document.createElement("canvas");
+      sample.width = bgGridW;
+      sample.height = bgGridH;
+      const sCtx = sample.getContext("2d");
+      sCtx.imageSmoothingEnabled = true;
 
-        const wave = 0.5 + 0.5 * Math.sin(now * f.speed + f.phase);
-        const alpha = Math.pow(wave, 1.8) * 0.55;
-        if (alpha < 0.03) continue;
+      const scale = Math.max(bgGridW / img.width, bgGridH / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      sCtx.drawImage(img, (bgGridW - dw) / 2, (bgGridH - dh) / 2, dw, dh);
 
-        const gx = Math.round(f.x / 6) * 6;
-        const gy = Math.round(f.y / 6) * 6;
+      const data = sCtx.getImageData(0, 0, bgGridW, bgGridH).data;
+      basePixels = new Array(bgGridW * bgGridH);
 
-        jugnuCtx.globalAlpha = alpha * 0.35;
-        jugnuCtx.fillStyle = f.color;
-        jugnuCtx.fillRect(gx - f.px, gy - f.px, f.px * 3, f.px * 3);
-
-        jugnuCtx.globalAlpha = alpha * 0.72;
-        jugnuCtx.fillRect(gx - 6, gy - 6, 18, 18);
-
-        jugnuCtx.globalAlpha = Math.min(0.95, alpha * 1.35);
-        jugnuCtx.fillStyle = "#ffffff";
-        jugnuCtx.fillRect(gx, gy, 6, 6);
+      for (let y = 0; y < bgGridH; y++) {
+        for (let x = 0; x < bgGridW; x++) {
+          const i = (y * bgGridW + x) * 4;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          basePixels[y * bgGridW + x] = { r, g, b };
+          bgCtx.fillStyle = `rgb(${r},${g},${b})`;
+          bgCtx.fillRect(x * bgCell, y * bgCell, bgCell, bgCell);
+        }
       }
 
-      jugnuCtx.globalAlpha = 1;
-      jugnuRaf = requestAnimationFrame(stepJugnu);
-    };
-
-    const syncJugnuState = () => {
-      if (!jugnuCanvas || !jugnuToggle) return;
-      jugnuCanvas.classList.toggle("off", !jugnuEnabled);
-      jugnuToggle.textContent = jugnuEnabled ? "JUGNU: ON" : "JUGNU: OFF";
-      if (jugnuEnabled && !document.hidden && !jugnuRaf) {
-        jugnuRaf = requestAnimationFrame(stepJugnu);
-      } else if ((!jugnuEnabled || document.hidden) && jugnuRaf) {
-        cancelAnimationFrame(jugnuRaf);
-        jugnuRaf = null;
+      shimmerCells = [];
+      const total = bgGridW * bgGridH;
+      const count = Math.floor(total * 0.06);
+      for (let n = 0; n < count; n++) {
+        const idx = Math.floor(Math.random() * total);
+        const x = idx % bgGridW;
+        const y = Math.floor(idx / bgGridW);
+        const c = basePixels[idx];
+        if (c.r + c.g + c.b < 35) continue;
+        shimmerCells.push({
+          x, y,
+          r: c.r, g: c.g, b: c.b,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.0007 + Math.random() * 0.0014,
+          lift: 22 + Math.random() * 34
+        });
       }
     };
 
-    if (jugnuToggle) {
-      jugnuToggle.addEventListener("click", () => {
-        jugnuEnabled = !jugnuEnabled;
-        syncJugnuState();
-      });
-    }
-    document.addEventListener("visibilitychange", syncJugnuState);
-    resizeJugnuCanvas();
-    seedJugnuFireflies();
-    syncJugnuState();
+    const stepWallpaperShimmer = (now) => {
+      bgRaf = null;
+      if (prefersReducedMotion || document.hidden || !shimmerCells.length) return;
+
+      for (const p of shimmerCells) {
+        const wave = 0.5 + 0.5 * Math.sin(now * p.speed + p.phase);
+        const boost = Math.pow(wave, 2.2) * p.lift;
+        const r = Math.min(255, Math.round(p.r + boost));
+        const g = Math.min(255, Math.round(p.g + boost));
+        const b = Math.min(255, Math.round(p.b + boost));
+        bgCtx.fillStyle = `rgb(${r},${g},${b})`;
+        bgCtx.fillRect(p.x * bgCell, p.y * bgCell, bgCell, bgCell);
+      }
+
+      bgRaf = requestAnimationFrame(stepWallpaperShimmer);
+    };
+
+    const bgImg = new Image();
+    bgImg.crossOrigin = "anonymous";
+    bgImg.onload = () => {
+      buildWallpaperGrid(bgImg);
+      if (!prefersReducedMotion && !document.hidden) {
+        bgRaf = requestAnimationFrame(stepWallpaperShimmer);
+      }
+    };
+    bgImg.src = "wallpaper.jpg";
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && bgRaf) {
+        cancelAnimationFrame(bgRaf);
+        bgRaf = null;
+      } else if (!document.hidden && !prefersReducedMotion && shimmerCells.length && !bgRaf) {
+        bgRaf = requestAnimationFrame(stepWallpaperShimmer);
+      }
+    });
+
+    let bgResizeTimer = null;
+    window.addEventListener("resize", () => {
+      syncSideReelsVisibility();
+      clearTimeout(bgResizeTimer);
+      bgResizeTimer = setTimeout(() => {
+        if (bgImg.complete && bgImg.naturalWidth) {
+          buildWallpaperGrid(bgImg);
+        }
+      }, 220);
+    });
 
     const clockEl = document.getElementById("clock");
     const tick = () => { clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
@@ -1207,7 +1135,7 @@
         download: "Download PDF",
         ready: "Ready",
         aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Hailing from the serene landscapes of Dehradun, India, and now a fixture in the industrial heart of Berlin, Abhimanyu Singh is an artist who masterfully bridges two worlds. His sound is a sophisticated evolution of deep, driving techno - a sonic identity defined by hypnotic rhythms and an unparalleled atmospheric depth that has become a hallmark of his residency in the German capital.</p><p>Abhimanyu’s artistry lies in the details; he is a master of the “long game,” utilizing intricate looping structures and subtle modulation to create a sense of constant, fluid motion. His performances are more than just sets; they are immersive, introspective journeys that explore the delicate balance between contrast and cohesion. By weaving together seamless transitions with meticulously layered textures, he creates a space on the dancefloor where energy and meditation coexist.</p>`,
-        labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work", "win-clips": "Gig Clips", "win-yt": "YouTube Set", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" }
+        labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work", "win-yt": "YouTube Set", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" }
       },
       de: {
         toggle: "DE | EN",
@@ -1217,7 +1145,7 @@
         download: "PDF herunterladen",
         ready: "Bereit",
         aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Ursprünglich aus der ruhigen Landschaft von Dehradun, Indien, und heute fest im industriellen Herzen Berlins verankert, verbindet Abhimanyu Singh meisterhaft zwei Welten. Sein Sound ist eine raffinierte Weiterentwicklung von tiefem, treibendem Techno – eine klangliche Identität, geprägt von hypnotischen Rhythmen und einer unvergleichlichen atmosphärischen Tiefe, die zum Markenzeichen seiner Arbeit in der deutschen Hauptstadt geworden ist.</p><p>Abhimanyus Kunst liegt im Detail: Er beherrscht das „lange Spiel“ und nutzt komplexe Looping-Strukturen sowie subtile Modulationen, um ein Gefühl konstanter, fließender Bewegung zu erzeugen. Seine Auftritte sind mehr als nur Sets; es sind immersive, introspektive Reisen, die das feine Gleichgewicht zwischen Kontrast und Kohärenz ausloten. Durch nahtlose Übergänge und präzise geschichtete Texturen schafft er einen Raum auf dem Dancefloor, in dem Energie und Meditation koexistieren.</p>`,
-        labels: { "win-main": "Grain_Delay.exe", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-yt": "YouTube-Set", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" }
+        labels: { "win-main": "Grain_Delay.exe", "win-work": "Meine Arbeit", "win-yt": "YouTube-Set", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" }
       }
     };
     let currentLang = "en";
@@ -1655,14 +1583,6 @@
       syncSideReelsVisibility();
       document.getElementById("workStatus").textContent = sideReelsEnabled ? "Side reels shown (WEEKLY PICKS hidden)." : "Side reels hidden (WEEKLY PICKS restored).";
     });
-    window.addEventListener("resize", () => {
-      syncSideReelsVisibility();
-      resizeJugnuCanvas();
-      seedJugnuFireflies();
-      syncJugnuState();
-      clearTimeout(wallpaperResizeTimer);
-      wallpaperResizeTimer = setTimeout(() => pixelateWallpaper("wallpaper.jpg", 8), 250);
-    });
 
     const bringToFront = (win) => { topZ += 1; win.style.zIndex = topZ; document.querySelectorAll(".task-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden"))); };
     const syncTaskbar = () => {
@@ -1712,36 +1632,15 @@
         handle.addEventListener("pointerup", () => { resizing = false; });
       }
     });
-    document.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { openWindow(el.dataset.open); if (el.dataset.open === "win-about") triggerAboutBurst(el); }));
-    startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
-    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility(); syncAboutAudio(); });
-    document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
 
-    document.getElementById("ytLoadBtn").addEventListener("click", () => {
-      const id = parseYtId(ytInput.value);
-      if (!id) { ytStatus.textContent = "Enter a valid YouTube URL or 11-character ID."; return; }
-      ytFrame.src = `https://www.youtube.com/embed/${id}`;
-      ytExtLink.href = `https://www.youtube.com/watch?v=${id}`;
-      ytStatus.textContent = `Loaded video ${id}.`;
-    });
-
-    /* Production Dossier (#win-work) controls */
-    document.querySelectorAll("[data-work-tab]").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const key = tab.dataset.workTab;
-        document.querySelectorAll("[data-work-tab]").forEach((t) => t.classList.toggle("active", t === tab));
-        document.querySelectorAll(".dossier-panel").forEach((p) => p.classList.toggle("active", p.id === `work-tab-${key}`));
-      });
-    });
-
-    /* Bouncing Gig Clips Screensaver */
+    /* Bouncing Gig Clips Screensaver (launches directly on click, no middle dialog) */
     const SAVER_CLIPS = [
       { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 02:40", sources: ["gig1.MP4", "gig1.mp4"] },
       { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 03:05", sources: ["gig2.MP4", "gig2.mp4"] },
       { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:20", sources: ["gig3.MOV", "gig3.mp4"] },
       { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:35", sources: ["gig4.MOV", "gig4.mp4"] }
     ];
-    const saverLayer = document.getElementById("saverLayer"), saverToggleBtn = document.getElementById("saverToggleBtn"), saverPauseBtn = document.getElementById("saverPauseBtn"), saverMuteBtn = document.getElementById("saverMuteBtn"), saverResetBtn = document.getElementById("saverResetBtn"), saverStatus = document.getElementById("saverStatus");
+    const saverLayer = document.getElementById("saverLayer");
     let saverEnabled = false, saverPaused = false, saverMuted = true, saverRaf = null, popupScale = 1;
 
     const saverBoxes = SAVER_CLIPS.map((clip, i) => {
@@ -1753,15 +1652,15 @@
       const setSourceAndPlay = (idx) => { srcIdx = idx; video.preload = "auto"; video.src = clip.sources[srcIdx]; video.muted = saverMuted; statusBadge.textContent = `LOAD ${clip.sources[srcIdx]}`; video.load(); video.play().then(() => { statusBadge.textContent = video.muted ? "PLAY" : "PLAY (SND)"; }).catch(() => {}); };
       const ensureLoaded = () => { if (!loaded) { loaded = true; setSourceAndPlay(0); } else { video.muted = saverMuted; video.play().catch(() => {}); } };
       video.addEventListener("loadeddata", () => { statusBadge.textContent = video.muted ? "READY" : "PLAY (SND)"; });
-      video.addEventListener("error", () => { if (srcIdx + 1 < clip.sources.length) setSourceAndPlay(srcIdx + 1); else { statusBadge.textContent = `ERR ${video.error ? video.error.code : "?"}`; const failed = saverBoxes.filter((x) => x.video.error).length; if (failed && saverStatus) saverStatus.textContent = `${failed}/${saverBoxes.length} clips missing or unsupported (check MP4 H.264 / Git LFS).`; } });
+      video.addEventListener("error", () => { if (srcIdx + 1 < clip.sources.length) setSourceAndPlay(srcIdx + 1); else { statusBadge.textContent = `ERR ${video.error ? video.error.code : "?"}`; } });
       el.addEventListener("pointerenter", ensureLoaded);
       el.addEventListener("click", (e) => {
         if (e.target === closeBtn || movedDuringDrag) { movedDuringDrag = false; return; }
         ensureLoaded();
         const shouldUnmute = video.muted;
         saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); });
-        if (shouldUnmute) { pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); saverMuted = false; video.muted = false; video.volume = 1; video.play().catch(() => {}); el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; saverMuteBtn.textContent = "Mute All"; state.textContent = `AUDIO: ${clip.title}`; }
-        else { saverMuted = true; video.muted = true; statusBadge.textContent = "PLAY"; saverMuteBtn.textContent = "Unmute All"; state.textContent = I18N[currentLang].audioOff; }
+        if (shouldUnmute) { pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); saverMuted = false; video.muted = false; video.volume = 1; video.play().catch(() => {}); el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; state.textContent = `AUDIO: ${clip.title}`; }
+        else { saverMuted = true; video.muted = true; statusBadge.textContent = "PLAY"; state.textContent = I18N[currentLang].audioOff; }
       });
       const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
       closeBtn.addEventListener("click", (e) => { e.stopPropagation(); video.muted = true; el.classList.remove("is-audible"); el.style.display = "none"; });
@@ -1784,20 +1683,65 @@
       saverRaf = requestAnimationFrame(stepSaver);
     };
     const toggleSaver = () => {
-      saverEnabled = !saverEnabled; saverLayer.classList.toggle("off", !saverEnabled); saverToggleBtn.textContent = `Screensaver: ${saverEnabled ? "ON" : "OFF"}`;
-      if (saverEnabled) { if (saverStatus) saverStatus.textContent = "Loading clips... click any box for sound."; resetSaverBoxes(); saverBoxes.forEach((b) => b.ensureLoaded()); if (!saverRaf) saverRaf = requestAnimationFrame(stepSaver); }
-      else { saverBoxes.forEach((b) => { b.video.muted = true; b.video.pause(); b.el.classList.remove("is-audible"); }); cancelAnimationFrame(saverRaf); saverRaf = null; }
+      saverEnabled = !saverEnabled;
+      saverLayer.classList.toggle("off", !saverEnabled);
+      if (saverEnabled) {
+        resetSaverBoxes();
+        saverBoxes.forEach((b) => b.ensureLoaded());
+        if (!saverRaf) saverRaf = requestAnimationFrame(stepSaver);
+      } else {
+        saverBoxes.forEach((b) => { b.video.muted = true; b.video.pause(); b.el.classList.remove("is-audible"); });
+        cancelAnimationFrame(saverRaf);
+        saverRaf = null;
+      }
     };
-    saverToggleBtn.addEventListener("click", toggleSaver);
+
+    const launchGigClips = () => {
+      startMenu.classList.remove("open");
+      if (!saverEnabled) {
+        toggleSaver();
+      } else {
+        resetSaverBoxes();
+        saverBoxes.forEach((b) => b.ensureLoaded());
+      }
+    };
+
+    document.querySelectorAll("[data-open]").forEach((el) => {
+      el.addEventListener("click", () => {
+        if (el.dataset.open === "win-clips") {
+          launchGigClips();
+          return;
+        }
+        openWindow(el.dataset.open);
+        if (el.dataset.open === "win-about") triggerAboutBurst(el);
+      });
+    });
+
+    startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
     document.getElementById("menuToggleSaver").addEventListener("click", () => { toggleSaver(); startMenu.classList.remove("open"); });
-    saverPauseBtn.addEventListener("click", () => { saverPaused = !saverPaused; saverPauseBtn.textContent = saverPaused ? "Resume Bounce" : "Pause Bounce"; });
-    saverMuteBtn.addEventListener("click", () => { saverMuted = !saverMuted; saverBoxes.forEach((b, i) => { const on = !saverMuted && i === 0; b.video.muted = !on; b.el.classList.toggle("is-audible", on); }); saverMuteBtn.textContent = saverMuted ? "Unmute All" : "Mute All"; });
-    saverResetBtn.addEventListener("click", resetSaverBoxes);
+    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility(); syncAboutAudio(); });
+    document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
+
+    document.getElementById("ytLoadBtn").addEventListener("click", () => {
+      const id = parseYtId(ytInput.value);
+      if (!id) { ytStatus.textContent = "Enter a valid YouTube URL or 11-character ID."; return; }
+      ytFrame.src = `https://www.youtube.com/embed/${id}`;
+      ytExtLink.href = `https://www.youtube.com/watch?v=${id}`;
+      ytStatus.textContent = `Loaded video ${id}.`;
+    });
+
+    /* Production Dossier (#win-work) controls */
+    document.querySelectorAll("[data-work-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.workTab;
+        document.querySelectorAll("[data-work-tab]").forEach((t) => t.classList.toggle("active", t === tab));
+        document.querySelectorAll(".dossier-panel").forEach((p) => p.classList.toggle("active", p.id === `work-tab-${key}`));
+      });
+    });
 
     document.getElementById("closeFloatingClipsBtn").addEventListener("click", () => {
       saverEnabled = false;
       saverLayer.classList.add("off");
-      saverToggleBtn.textContent = "Screensaver: OFF";
       saverBoxes.forEach((b) => { b.video.muted = true; b.video.pause(); b.el.classList.remove("is-audible"); b.el.style.display = "none"; });
       cancelAnimationFrame(saverRaf);
       saverRaf = null;
@@ -1853,7 +1797,7 @@
       const t = WEEKLY_PICKS[waIdx]; if (!t) return;
       if (force || !waAudio.src.endsWith(t.src)) waAudio.src = t.src;
       audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause();
-      saverMuted = true; saverMuteBtn.textContent = "Unmute All"; saverBoxes.forEach((b) => { b.video.muted = true; b.el.classList.remove("is-audible"); });
+      saverMuted = true; saverBoxes.forEach((b) => { b.video.muted = true; b.el.classList.remove("is-audible"); });
       waNowTitle.textContent = t.title; syncCover(); renderWaPlaylist();
       waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; state.textContent = "AUDIO: PICKS"; }).catch(() => { waState.textContent = `ERR ${t.src}`; futDeck.classList.remove("playing"); });
     };
