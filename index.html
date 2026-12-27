@@ -256,6 +256,7 @@
     .body { padding: 18px; font-size: 13px; line-height: 1.5; background: #ece9d8; border-top: 1px solid #aca899; flex: 1; overflow-y: auto; }
     .body p { margin: 0 0 10px; }
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
+    .about-copy { max-width: 560px; margin: 0 auto; text-align: left; }
     .kid-sticker-wrap { position: relative; display: flex; justify-content: center; margin: 14px 0 18px; }
     .kid-sticker-wrap::after {
       content: "";
@@ -409,7 +410,11 @@
         <div class="titlebar"><span>About Me</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
           <div class="kid-sticker-wrap"><img class="kid-sticker" src="kid-sticker.png" alt="Childhood photo sticker of Abhimanyu" /></div>
-          <p>Production coordinator &amp; selector bridging underground club architecture, fine art logistics, and live rooms.</p>
+          <div class="about-copy" id="aboutCopy">
+            <p><strong>Grain Delay</strong> · Berlin</p>
+            <p>Hailing from the serene landscapes of Dehradun, India, and now a fixture in the industrial heart of Berlin, Abhimanyu Singh is an artist who masterfully bridges two worlds. His sound is a sophisticated evolution of deep, driving techno - a sonic identity defined by hypnotic rhythms and an unparalleled atmospheric depth that has become a hallmark of his residency in the German capital.</p>
+            <p>Abhimanyu’s artistry lies in the details; he is a master of the “long game,” utilizing intricate looping structures and subtle modulation to create a sense of constant, fluid motion. His performances are more than just sets; they are immersive, introspective journeys that explore the delicate balance between contrast and cohesion. By weaving together seamless transitions with meticulously layered textures, he creates a space on the dancefloor where energy and meditation coexist.</p>
+          </div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
@@ -534,8 +539,26 @@
     const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
     const I18N = {
-      en: { toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT", download: "Download PDF", ready: "Ready", labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" } },
-      de: { toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER", download: "PDF herunterladen", ready: "Bereit", labels: { "win-main": "Grain_Delay.exe", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" } }
+      en: {
+        toggle: "EN | DE",
+        audioOff: "AUDIO: OFF",
+        audioOn: "AUDIO: ON",
+        audioAbout: "AUDIO: ABOUT",
+        download: "Download PDF",
+        ready: "Ready",
+        aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Hailing from the serene landscapes of Dehradun, India, and now a fixture in the industrial heart of Berlin, Abhimanyu Singh is an artist who masterfully bridges two worlds. His sound is a sophisticated evolution of deep, driving techno - a sonic identity defined by hypnotic rhythms and an unparalleled atmospheric depth that has become a hallmark of his residency in the German capital.</p><p>Abhimanyu’s artistry lies in the details; he is a master of the “long game,” utilizing intricate looping structures and subtle modulation to create a sense of constant, fluid motion. His performances are more than just sets; they are immersive, introspective journeys that explore the delicate balance between contrast and cohesion. By weaving together seamless transitions with meticulously layered textures, he creates a space on the dancefloor where energy and meditation coexist.</p>`,
+        labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" }
+      },
+      de: {
+        toggle: "DE | EN",
+        audioOff: "AUDIO: AUS",
+        audioOn: "AUDIO: AN",
+        audioAbout: "AUDIO: ÜBER",
+        download: "PDF herunterladen",
+        ready: "Bereit",
+        aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Ursprünglich aus der ruhigen Landschaft von Dehradun, Indien, und heute fest im industriellen Herzen Berlins verankert, verbindet Abhimanyu Singh meisterhaft zwei Welten. Sein Sound ist eine raffinierte Weiterentwicklung von tiefem, treibendem Techno – eine klangliche Identität, geprägt von hypnotischen Rhythmen und einer unvergleichlichen atmosphärischen Tiefe, die zum Markenzeichen seiner Arbeit in der deutschen Hauptstadt geworden ist.</p><p>Abhimanyus Kunst liegt im Detail: Er beherrscht das „lange Spiel“ und nutzt komplexe Looping-Strukturen sowie subtile Modulationen, um ein Gefühl konstanter, fließender Bewegung zu erzeugen. Seine Auftritte sind mehr als nur Sets; es sind immersive, introspektive Reisen, die das feine Gleichgewicht zwischen Kontrast und Kohärenz ausloten. Durch nahtlose Übergänge und präzise geschichtete Texturen schafft er einen Raum auf dem Dancefloor, in dem Energie und Meditation koexistieren.</p>`,
+        labels: { "win-main": "Grain_Delay.exe", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" }
+      }
     };
     let currentLang = "en";
     const langToggle = document.getElementById("langToggle");
@@ -635,6 +658,8 @@
     langToggle.addEventListener("click", () => {
       currentLang = currentLang === "en" ? "de" : "en";
       const t = I18N[currentLang]; langToggle.textContent = t.toggle; document.getElementById("resumeDownloadBtn").textContent = t.download; document.getElementById("resumeStatus").textContent = t.ready;
+      const aboutCopy = document.getElementById("aboutCopy");
+      if (aboutCopy && t.aboutHtml) aboutCopy.innerHTML = t.aboutHtml;
       Object.entries(t.labels).forEach(([id, text]) => {
         const win = document.getElementById(id); if (win) { win.dataset.title = text; const s = win.querySelector(".titlebar span"); if (s) s.textContent = text; }
         document.querySelectorAll(`[data-open="${id}"]`).forEach((btn) => { const s = btn.querySelector("span:last-child"); if (s) s.textContent = text; else if (btn.classList.contains("start-item")) btn.textContent = text; });
