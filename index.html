@@ -6,7 +6,7 @@
   <title>Grain Delay — Windows XP</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230055ea'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23f25022'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%237fba00'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%2300a4ef'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23ffb900'/%3E%3C/svg%3E" />
   <style>
-- { box-sizing: border-box; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -135,6 +135,7 @@
       user-select: none;
       touch-action: none;
     }
+    .fut-deck.hidden-for-reels { display: none !important; }
     .fut-deck:active { cursor: grabbing; }
     .fut-top {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -294,10 +295,10 @@
     /* Production Dossier (#win-work) */
     .dossier-bar {
       display: flex; align-items: center; gap: 6px;
-      padding: 6px 8px; background: #ece9d8; border-bottom: 1px solid #aca899; flex-shrink: 0;
+      padding: 6px 8px; background: #ece9d8; border-bottom: 1px solid #aca899; flex-shrink: 0; flex-wrap: wrap;
     }
     .dossier-path {
-      flex: 1; min-width: 0; padding: 4px 7px;
+      flex: 1; min-width: 180px; padding: 4px 7px;
       background: #fff; border: 1px solid #7f9db9;
       font-family: "Courier New", monospace; font-size: 11px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -348,8 +349,56 @@
       margin-bottom: 10px;
     }
     .yt-embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .dancae-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
-    .dancae-meta { font-size: 11px; color: #333; background: #ece9d8; border: 1px solid #c9c3b2; padding: 7px 9px; margin-top: 8px; }
+
+    /* Side-docked floating XP reel windows (DANCÆ & ALÉYA) */
+    .side-reel-layer {
+      position: fixed;
+      inset: 0 0 32px 0;
+      pointer-events: none;
+      z-index: 260;
+      display: none;
+    }
+    .side-reel-layer.active { display: block; }
+    .side-reel-win {
+      position: fixed;
+      width: 248px;
+      background: #ece9d8;
+      border: 3px solid #0055ea;
+      border-top: 0;
+      border-radius: 7px 7px 0 0;
+      box-shadow: 3px 6px 18px rgba(0,0,0,0.72);
+      pointer-events: auto;
+      overflow: hidden;
+    }
+    .side-reel-bar {
+      background: linear-gradient(180deg, #3b9eff 0%, #0053ee 50%, #003dd7 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      text-shadow: 1px 1px #0f1089;
+      padding: 3px 6px 4px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      cursor: grab;
+      user-select: none;
+    }
+    .side-reel-bar:active { cursor: grabbing; }
+    .side-reel-body { padding: 9px 10px; font-size: 11px; }
+    .side-reel-brand {
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: #0b3d91;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .side-reel-title { font-weight: bold; font-size: 12px; color: #111; margin-bottom: 4px; }
+    .side-reel-note { color: #333; margin-bottom: 8px; line-height: 1.35; }
+    @media (max-width: 980px) {
+      .side-reel-win { display: none; }
+    }
 
     .start-menu {
       position: fixed; left: 0; bottom: 32px; width: 240px; background: #ece9d8;
@@ -398,6 +447,7 @@
 </head>
 <body>
   <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
+  <div class="side-reel-layer" id="sideReelLayer" aria-label="DANCÆ and ALÉYA Side Reels"></div>
 
   <div class="desktop-layout">
     <nav class="desktop-icons" aria-label="Desktop Shortcuts">
@@ -455,6 +505,7 @@
         <div class="titlebar"><span>My Work — Abhimanyu Singh (Production &amp; Ops)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="dossier-bar">
           <div class="dossier-path">C:\Berlin\Abhimanyu_Singh\Production_Dossier\#work</div>
+          <button class="btn" type="button" id="toggleSideReelsBtn">Side Reels: ON</button>
           <button class="btn" type="button" id="closeFloatingClipsBtn">Close Floating Clips</button>
           <button class="btn" type="button" id="copyWorkUrlBtn">Copy #work URL</button>
         </div>
@@ -550,17 +601,10 @@
       <section class="window hidden" id="win-yt" data-win data-title="YouTube Set" data-closed="true">
         <div class="titlebar"><span>YouTube Set — Grain Delay</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
-          <div class="dancae-presets" aria-label="DANCÆ Archive Presets">
-            <button class="btn" type="button" data-yt-preset="SYrZD2USpu4" data-yt-label="DANCÆ × Chlär Excerpt (YouTube)">DANCÆ × Chlär Excerpt</button>
-            <button class="btn" type="button" data-yt-preset="" data-yt-label="Chasing Nothing — Dominic Kießling &amp; d&amp;b Soundscape (Add ID)">Chasing Nothing</button>
-            <button class="btn" type="button" data-yt-preset="" data-yt-label="Monopol — Encor Studio Archive (Add ID)">Monopol</button>
-            <button class="btn" type="button" id="ytResetPresetsBtn">Reset / Undo</button>
-          </div>
           <div class="yt-embed-wrap">
             <iframe id="ytFrame" src="" title="Grain Delay YouTube Set" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <div class="dancae-meta" id="dancaePresetMeta">Preset: Select a DANCÆ entry or paste a YouTube ID/URL below.</div>
-          <p style="margin-top:10px;">Paste a YouTube video ID or URL below to load a live set in this popup (or open YouTube directly).</p>
+          <p>Paste a YouTube video ID or URL below to load a live set in this popup (or open YouTube directly).</p>
           <div class="btn-row">
             <input id="ytInput" type="text" placeholder="YouTube URL or video ID" style="flex:1;min-width:180px;padding:5px 7px;border:1px solid #7f9db9;font-family:Tahoma,sans-serif;font-size:11px;" />
             <button class="btn" type="button" id="ytLoadBtn">Load Set</button>
@@ -700,6 +744,7 @@
     const musicBtn = document.getElementById("musicBtn");
     const kidCursor = document.getElementById("kidCursor");
     const winAboutEl = document.getElementById("win-about");
+    const winWorkEl = document.getElementById("win-work");
     const burstCanvas = document.getElementById("burstCanvas");
     const burstCtx = burstCanvas.getContext("2d");
     const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
@@ -848,6 +893,88 @@
     const startBtn = document.getElementById("startBtn");
     const startMenu = document.getElementById("startMenu");
 
+    /* Side-docked DANCÆ & ALÉYA floating windows */
+    const SIDE_REELS = [
+      { id: "reel-chlaer", side: "left", top: 68, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt on YouTube.", ytId: "SYrZD2USpu4", url: "https://www.youtube.com/watch?v=SYrZD2USpu4" },
+      { id: "reel-chasing", side: "left", top: 236, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "", url: "https://www.dancaeberlin.com/program" },
+      { id: "reel-monopol", side: "right", top: 68, brand: "DANCÆ · Venue", title: "Monopol", note: "Encor Studio & multi-night ops.", ytId: "", url: "https://www.dancaeberlin.com/program" },
+      { id: "reel-aleya-1", side: "right", top: 236, brand: "ALÉYA · Comms", title: "Fashion & Art Week", note: "Guest lists, comms & on-site ops.", ytId: "", url: "https://www.instagram.com/" }
+    ];
+    const sideReelLayer = document.getElementById("sideReelLayer");
+    const toggleSideReelsBtn = document.getElementById("toggleSideReelsBtn");
+    let sideReelsEnabled = true;
+
+    const ytInput = document.getElementById("ytInput"), ytFrame = document.getElementById("ytFrame"), ytExtLink = document.getElementById("ytExtLink"), ytStatus = document.getElementById("ytStatus");
+    const parseYtId = (raw) => {
+      const s = (raw || "").trim();
+      if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    };
+
+    const renderSideReels = () => {
+      sideReelLayer.innerHTML = "";
+      const vw = window.innerWidth;
+      SIDE_REELS.forEach((item) => {
+        const box = document.createElement("div");
+        box.className = "side-reel-win";
+        box.id = item.id;
+        const leftPx = item.side === "left" ? 12 : Math.max(12, vw - 260);
+        box.style.left = `${leftPx}px`;
+        box.style.top = `${item.top}px`;
+        box.innerHTML = `
+          <div class="side-reel-bar"><span>${item.title}</span><button class="saver-close" type="button" title="Hide">×</button></div>
+          <div class="side-reel-body">
+            <div class="side-reel-brand">${item.brand}</div>
+            <div class="side-reel-title">${item.title}</div>
+            <div class="side-reel-note">${item.note}</div>
+            <div class="btn-row" style="margin-top:0;">
+              ${item.ytId ? `<button class="btn" type="button" data-load-yt="${item.ytId}">Load in YT</button>` : ""}
+              <a class="btn" href="${item.url}" target="_blank" rel="noreferrer">Open ↗</a>
+            </div>
+          </div>
+        `;
+        const closeBtn = box.querySelector(".saver-close");
+        closeBtn.addEventListener("click", (e) => { e.stopPropagation(); box.style.display = "none"; syncSideReelsVisibility(); });
+        const loadBtn = box.querySelector("[data-load-yt]");
+        if (loadBtn) {
+          loadBtn.addEventListener("click", () => {
+            const id = loadBtn.dataset.loadYt;
+            ytInput.value = id;
+            ytFrame.src = `https://www.youtube.com/embed/${id}`;
+            ytExtLink.href = `https://www.youtube.com/watch?v=${id}`;
+            ytStatus.textContent = `Loaded ${item.title} (${id}).`;
+            openWindow("win-yt");
+          });
+        }
+        const bar = box.querySelector(".side-reel-bar");
+        let drag = false, sx = 0, sy = 0, ox = leftPx, oy = item.top;
+        bar.addEventListener("pointerdown", (e) => { if (e.target === closeBtn) return; drag = true; topZ += 1; box.style.zIndex = topZ; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); });
+        bar.addEventListener("pointermove", (e) => { if (!drag) return; ox = e.clientX - sx; oy = e.clientY - sy; box.style.left = `${ox}px`; box.style.top = `${oy}px`; });
+        bar.addEventListener("pointerup", () => { drag = false; });
+        sideReelLayer.appendChild(box);
+      });
+    };
+    renderSideReels();
+
+    const syncSideReelsVisibility = () => {
+      const workOpen = winWorkEl.dataset.closed !== "true" && !winWorkEl.classList.contains("hidden");
+      const anyVisibleBox = Array.from(sideReelLayer.querySelectorAll(".side-reel-win")).some((el) => el.style.display !== "none");
+      const showLayer = workOpen && sideReelsEnabled && anyVisibleBox && window.innerWidth >= 980;
+      sideReelLayer.classList.toggle("active", showLayer);
+      futDeck.classList.toggle("hidden-for-reels", showLayer);
+      if (showLayer) pauseWinamp();
+      if (toggleSideReelsBtn) toggleSideReelsBtn.textContent = `Side Reels: ${sideReelsEnabled ? "ON" : "OFF"}`;
+    };
+
+    toggleSideReelsBtn.addEventListener("click", () => {
+      sideReelsEnabled = !sideReelsEnabled;
+      if (sideReelsEnabled) sideReelLayer.querySelectorAll(".side-reel-win").forEach((el) => { el.style.display = ""; });
+      syncSideReelsVisibility();
+      document.getElementById("workStatus").textContent = sideReelsEnabled ? "Side reels shown (WEEKLY PICKS hidden)." : "Side reels hidden (WEEKLY PICKS restored).";
+    });
+    window.addEventListener("resize", syncSideReelsVisibility);
+
     const bringToFront = (win) => { topZ += 1; win.style.zIndex = topZ; document.querySelectorAll(".task-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden"))); };
     const syncTaskbar = () => {
       taskButtons.innerHTML = "";
@@ -856,7 +983,7 @@
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "task-btn" + (!win.classList.contains("hidden") ? " active" : "");
         btn.dataset.target = win.id; btn.textContent = win.dataset.title;
-        btn.addEventListener("click", () => { const wasHidden = win.classList.contains("hidden"); win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); } });
+        btn.addEventListener("click", () => { const wasHidden = win.classList.contains("hidden"); win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); syncSideReelsVisibility(); if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); } });
         taskButtons.appendChild(btn);
       });
     };
@@ -873,7 +1000,7 @@
       syncTaskbar();
     });
 
-    const openWindow = (id) => { const win = document.getElementById(id); if (!win) return; win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open"); syncTaskbar(); if (id === "win-about") syncAboutAudio(); };
+    const openWindow = (id) => { const win = document.getElementById(id); if (!win) return; win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility(); if (id === "win-about") syncAboutAudio(); };
     windows.forEach((win) => {
       const bar = win.querySelector(".titlebar");
       win.addEventListener("pointerdown", () => bringToFront(win));
@@ -882,7 +1009,7 @@
         if (act === "min") win.classList.add("hidden");
         else if (act === "max") { win.classList.toggle("maximized"); win.style.width = win.style.height = ""; bringToFront(win); }
         else if (act === "close") { win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true"; }
-        syncTaskbar(); if (win.id === "win-about") syncAboutAudio();
+        syncTaskbar(); syncSideReelsVisibility(); if (win.id === "win-about") syncAboutAudio();
       }));
       let sx, sy, ox = 0, oy = 0, drag = false;
       bar.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth < 700) return; drag = true; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); bringToFront(win); });
@@ -898,47 +1025,15 @@
     });
     document.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => { openWindow(el.dataset.open); if (el.dataset.open === "win-about") triggerAboutBurst(el); }));
     startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
-    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); });
+    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility(); syncAboutAudio(); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
 
-    /* YouTube Set popup loader & DANCÆ Archive Presets */
-    const ytInput = document.getElementById("ytInput"), ytFrame = document.getElementById("ytFrame"), ytExtLink = document.getElementById("ytExtLink"), ytStatus = document.getElementById("ytStatus"), dancaeMeta = document.getElementById("dancaePresetMeta");
-    const parseYtId = (raw) => {
-      const s = (raw || "").trim();
-      if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
-      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
-      return m ? m[1] : "";
-    };
     document.getElementById("ytLoadBtn").addEventListener("click", () => {
       const id = parseYtId(ytInput.value);
       if (!id) { ytStatus.textContent = "Enter a valid YouTube URL or 11-character ID."; return; }
       ytFrame.src = `https://www.youtube.com/embed/${id}`;
       ytExtLink.href = `https://www.youtube.com/watch?v=${id}`;
       ytStatus.textContent = `Loaded video ${id}.`;
-    });
-    document.querySelectorAll("[data-yt-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = (btn.dataset.ytPreset || "").trim();
-        const label = btn.dataset.ytLabel || "DANCÆ Archive";
-        if (dancaeMeta) dancaeMeta.textContent = `Preset: ${label}`;
-        ytInput.value = id;
-        if (id) {
-          ytFrame.src = `https://www.youtube.com/embed/${id}`;
-          ytExtLink.href = `https://www.youtube.com/watch?v=${id}`;
-          ytStatus.textContent = `Loaded ${label} (${id}).`;
-        } else {
-          ytFrame.src = "";
-          ytExtLink.href = "https://www.dancaeberlin.com/program";
-          ytStatus.textContent = "No public embed ID indexed yet — paste a video ID/URL or open DANCÆ program.";
-        }
-      });
-    });
-    document.getElementById("ytResetPresetsBtn").addEventListener("click", () => {
-      ytFrame.src = "";
-      ytInput.value = "";
-      ytExtLink.href = "https://www.youtube.com/";
-      if (dancaeMeta) dancaeMeta.textContent = "Preset: Select a DANCÆ entry or paste a YouTube ID/URL below.";
-      ytStatus.textContent = "Presets cleared.";
     });
 
     /* Production Dossier (#win-work) controls */
