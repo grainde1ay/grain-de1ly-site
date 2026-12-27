@@ -4,32 +4,59 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Grain Delay — Windows XP</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230055ea'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23f25022'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%237fba00'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%2300a4ef'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23ffb900'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230f0333'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23c00a0a'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%2350eea7'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%2371eaff'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23f1c449'/%3E%3C/svg%3E" />
   <style>
-    /* === PIXEL PALETTE THEME (swap hex codes from any Lospec .HEX file) === */
+    /* === CUSTOM MULTI-RAMP PALETTE === */
     :root {
-      --px-bg: #11131a;
-      --px-panel: #1f2433;
-      --px-panel-alt: #2b3245;
-      --px-border: #e6eef8;
-      --px-shadow: #050608;
-      --px-accent: #4aadff;
-      --px-accent-2: #5aff64;
-      --px-danger: #d9462a;
-      --px-text: #f1f5f9;
-      --px-muted: #94a3b8;
+      --px-bg: #0f0333;
+      --px-panel: #1a121b;
+      --px-panel-alt: #203d3c;
+      --px-border: #ffffff;
+      --px-shadow: #071827;
+      --px-accent: #71eaff;
+      --px-accent-2: #50eea7;
+      --px-danger: #c00a0a;
+      --px-text: #ffffff;
+      --px-muted: #b5daf2;
+
+      --ramp-violet: #8c57fb;
+      --ramp-magenta: #d647ae;
+      --ramp-cyan: #2cbcf3;
+      --ramp-mint: #0fc085;
+      --ramp-lime: #97ef12;
+      --ramp-gold: #f1c449;
+      --ramp-amber: #f98300;
+      --ramp-crimson: #ee2d53;
+      --ramp-slate: #5a7bc4;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(rgba(10, 12, 16, 0.35), rgba(10, 12, 16, 0.5)), url("wallpaper.jpg") center / cover no-repeat fixed;
+      background-color: var(--px-bg);
+      background-image: linear-gradient(rgba(15, 3, 51, 0.48), rgba(7, 24, 39, 0.68)), url("wallpaper.jpg");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       font-family: Tahoma, "Trebuchet MS", Verdana, sans-serif;
       font-size: 12px;
       color: var(--px-text);
       padding: 20px 16px 265px;
       overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 6px 6px;
     }
 
     img { image-rendering: pixelated; }
@@ -73,7 +100,7 @@
       box-shadow: 0 0 0 2px var(--px-accent-2), 5px 5px 0 var(--px-shadow);
     }
     .saver-bar {
-      background: var(--px-accent);
+      background: var(--ramp-cyan);
       color: var(--px-shadow); font-size: 11px; font-weight: bold;
       text-shadow: none;
       padding: 3px 6px 4px 8px;
@@ -86,14 +113,14 @@
       width: 17px; height: 17px; flex-shrink: 0;
       border: 2px solid var(--px-border); border-radius: 0;
       background: var(--px-danger);
-      color: #fff; font-size: 11px; font-weight: bold; line-height: 1; padding: 0;
+      color: var(--px-text); font-size: 11px; font-weight: bold; line-height: 1; padding: 0;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
       box-shadow: 2px 2px 0 var(--px-shadow);
     }
     .saver-screen { position: relative; aspect-ratio: 16 / 10; background: var(--px-shadow); overflow: hidden; }
     .saver-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .saver-scanlines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 2px, transparent 4px); }
-    .saver-stamp { position: absolute; left: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 9px; color: #ffd27d; text-shadow: 1px 1px 0 var(--px-shadow); pointer-events: none; }
+    .saver-scanlines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, transparent 2px, transparent 4px); }
+    .saver-stamp { position: absolute; left: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 9px; color: var(--ramp-gold); text-shadow: 1px 1px 0 var(--px-shadow); pointer-events: none; }
     .saver-status { position: absolute; right: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 8px; color: var(--px-accent-2); background: var(--px-bg); border: 1px solid var(--px-border); padding: 1px 4px; pointer-events: none; }
 
     @media (max-width: 720px) { .saver-box { width: 156px; } }
@@ -107,7 +134,7 @@
     .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
     .icon-btn {
       width: 108px; display: flex; flex-direction: column; align-items: center; gap: 5px;
-      background: rgba(17, 19, 26, 0.55); border: 2px solid transparent; border-radius: 0; padding: 5px 4px;
+      background: rgba(15, 3, 51, 0.72); border: 2px solid transparent; border-radius: 0; padding: 5px 4px;
       color: var(--px-text); font-family: Tahoma, sans-serif; font-size: 11px; line-height: 1.25; text-align: center; text-decoration: none;
       text-shadow: 2px 2px 0 var(--px-shadow); cursor: pointer;
     }
@@ -206,7 +233,7 @@
       font-family: "Courier New", monospace; font-size: 9px; padding: 2px 0; cursor: pointer;
       box-shadow: 2px 2px 0 var(--px-shadow);
     }
-    .fut-btn:hover { border-color: var(--px-accent-2); color: var(--px-accent-2); }
+    .fut-btn:hover { border-color: var(--px-accent); color: var(--px-accent); }
     .fut-vol { width: 100%; accent-color: var(--px-accent-2); height: 4px; cursor: pointer; }
 
     .fut-list {
@@ -215,7 +242,7 @@
     }
     .fut-row { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: var(--px-muted); padding: 2px 5px; cursor: pointer; }
     .fut-row:hover { background: var(--px-panel-alt); color: var(--px-text); }
-    .fut-row.active { background: var(--px-accent); color: var(--px-shadow); font-weight: bold; }
+    .fut-row.active { background: var(--ramp-violet); color: var(--px-text); font-weight: bold; }
     .fut-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Big centered XP popups */
@@ -259,7 +286,7 @@
     }
     .window.maximized .resize-handle { display: none; }
     .titlebar {
-      background: var(--px-accent);
+      background: var(--ramp-cyan);
       color: var(--px-shadow); padding: 4px 6px 5px 8px; font-size: 13px; font-weight: bold; text-shadow: none;
       display: flex; justify-content: space-between; align-items: center; cursor: grab; user-select: none;
       border-bottom: 3px solid var(--px-border); border-radius: 0; flex-shrink: 0;
@@ -271,12 +298,12 @@
       color: var(--px-text); font-size: 11px; font-weight: bold; padding: 0; cursor: pointer;
       box-shadow: 2px 2px 0 var(--px-shadow);
     }
-    .ctrl.close { background: var(--px-danger); color: #fff; }
+    .ctrl.close { background: var(--px-danger); color: var(--px-text); }
     .xp-menubar { display: flex; gap: 14px; padding: 3px 10px; background: var(--px-panel-alt); border-bottom: 2px solid var(--px-border); font-size: 11px; flex-shrink: 0; }
     .xp-addressbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; background: var(--px-panel-alt); border-bottom: 2px solid var(--px-border); flex-shrink: 0; }
     .xp-doc-path { flex: 1; min-width: 0; padding: 3px 6px; background: var(--px-bg); color: var(--px-text); border: 2px solid var(--px-border); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .xp-doc-viewer { background: var(--px-bg); padding: 8px; flex: 1; min-height: 0; }
-    .resume-frame { width: 100%; height: 100%; min-height: 360px; border: 2px solid var(--px-border); background: #fff; display: block; }
+    .resume-frame { width: 100%; height: 100%; min-height: 360px; border: 2px solid var(--px-border); background: var(--px-border); display: block; }
     .xp-statusbar { padding: 2px 8px; background: var(--px-panel-alt); border-top: 2px solid var(--px-border); font-size: 11px; flex-shrink: 0; }
     .body { padding: 18px; font-size: 13px; line-height: 1.5; background: var(--px-panel); color: var(--px-text); flex: 1; overflow-y: auto; }
     .body p { margin: 0 0 10px; }
@@ -395,7 +422,7 @@
     }
     .dossier-actions-left { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn-primary { background: var(--px-accent); color: var(--px-shadow); border-color: var(--px-border); font-weight: bold; }
-    .btn-artist { background: var(--px-danger); color: #fff; border-color: var(--px-border); font-weight: bold; }
+    .btn-artist { background: var(--ramp-crimson); color: var(--px-text); border-color: var(--px-border); font-weight: bold; }
     .dossier-foot {
       display: flex; justify-content: space-between; padding: 3px 8px;
       background: var(--px-panel-alt); border-top: 2px solid var(--px-border); font-size: 11px; color: var(--px-muted); flex-shrink: 0;
@@ -436,7 +463,7 @@
       flex-direction: column;
     }
     .side-reel-bar {
-      background: var(--px-accent);
+      background: var(--ramp-cyan);
       color: var(--px-shadow);
       font-size: 11px;
       font-weight: bold;
@@ -549,7 +576,7 @@
       border-radius: 0;
       border: 2px solid var(--px-border);
       background: var(--px-danger);
-      color: #fff;
+      color: var(--px-text);
       font-size: 11px;
       font-weight: bold;
       line-height: 1;
@@ -642,7 +669,7 @@
       box-shadow: 5px -4px 0 var(--px-shadow); z-index: 1000; display: none; overflow: hidden;
     }
     .start-menu.open { display: block; }
-    .start-header { background: var(--px-accent); color: var(--px-shadow); font-weight: bold; font-size: 13px; padding: 10px 12px; border-bottom: 3px solid var(--px-border); }
+    .start-header { background: var(--ramp-cyan); color: var(--px-shadow); font-weight: bold; font-size: 13px; padding: 10px 12px; border-bottom: 3px solid var(--px-border); }
     .start-items { background: var(--px-bg); padding: 6px 0; border-bottom: 2px solid var(--px-border); }
     .start-item { display: block; width: 100%; text-align: left; padding: 7px 14px; background: transparent; border: 0; font-family: Tahoma, sans-serif; font-size: 12px; color: var(--px-text); cursor: pointer; text-decoration: none; }
     .start-item:hover { background: var(--px-accent); color: var(--px-shadow); font-weight: bold; }
@@ -690,19 +717,19 @@
   <div class="desktop-layout">
     <nav class="desktop-icons" aria-label="Desktop Shortcuts">
       <button class="icon-btn" type="button" data-open="win-main">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="4" width="26" height="19" fill="#d4d0c8" stroke="#050608" stroke-width="2"/><rect x="6" y="7" width="20" height="13" fill="#4aadff"/><rect x="11" y="23" width="10" height="3" fill="#94a3b8" stroke="#050608" stroke-width="1.5"/><rect x="7" y="26" width="18" height="3" fill="#e6eef8" stroke="#050608" stroke-width="1.5"/></svg></span>
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="4" width="26" height="19" fill="#ffffff" stroke="#071827" stroke-width="2"/><rect x="6" y="7" width="20" height="13" fill="#2cbcf3"/><rect x="11" y="23" width="10" height="3" fill="#5a7bc4" stroke="#071827" stroke-width="1.5"/><rect x="7" y="26" width="18" height="3" fill="#ffffff" stroke="#071827" stroke-width="1.5"/></svg></span>
         <span>Grain_Delay.exe</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-work">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8h10l2 3h14v15H3V8z" fill="#4aadff" stroke="#050608" stroke-width="2"/><path d="M3 13h26v13H3V13z" fill="#e6eef8" stroke="#050608" stroke-width="1.5"/></svg></span>
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8h10l2 3h14v15H3V8z" fill="#71eaff" stroke="#071827" stroke-width="2"/><path d="M3 13h26v13H3V13z" fill="#ffffff" stroke="#071827" stroke-width="1.5"/></svg></span>
         <span>My Work</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-clips">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" fill="#1f2433" stroke="#e6eef8" stroke-width="2"/><polygon points="13,11 23,16 13,21" fill="#5aff64"/></svg></span>
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" fill="#1a121b" stroke="#ffffff" stroke-width="2"/><polygon points="13,11 23,16 13,21" fill="#50eea7"/></svg></span>
         <span>Gig Clips</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-yt">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" fill="#d9462a" stroke="#e6eef8" stroke-width="2"/><polygon points="13,11 22,16 13,21" fill="#fff"/></svg></span>
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" fill="#c00a0a" stroke="#ffffff" stroke-width="2"/><polygon points="13,11 22,16 13,21" fill="#ffffff"/></svg></span>
         <span>YouTube Set</span>
       </button>
       <button class="icon-btn sticker-icon" type="button" data-open="win-about" aria-label="Open About Me">
@@ -710,15 +737,15 @@
         <span>About Me</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-contact">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" fill="#ffd27d" stroke="#050608" stroke-width="2"/><path d="M4 8l12 10L28 8" fill="none" stroke="#050608" stroke-width="2"/></svg></span>
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" fill="#f1c449" stroke="#071827" stroke-width="2"/><path d="M4 8l12 10L28 8" fill="none" stroke="#071827" stroke-width="2"/></svg></span>
         <span>XP Contact</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-resume">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 3h13l6 6v20H7V3z" fill="#e6eef8" stroke="#050608" stroke-width="2"/><rect x="10" y="13" width="12" height="3" fill="#4aadff"/><rect x="10" y="18" width="12" height="2" fill="#1f2433"/></svg></span>
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 3h13l6 6v20H7V3z" fill="#ffffff" stroke="#071827" stroke-width="2"/><rect x="10" y="13" width="12" height="3" fill="#8c57fb"/><rect x="10" y="18" width="12" height="2" fill="#1a121b"/></svg></span>
         <span>Resume.pdf</span>
       </button>
-      <a class="icon-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" fill="#d9462a" stroke="#e6eef8" stroke-width="2"/><text x="16" y="21" text-anchor="middle" fill="#fff" font-family="Courier New, monospace" font-size="13" font-weight="900">RA</text></svg></span><span>Resident Advisor</span></a>
-      <a class="icon-btn" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#ff5500" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span><span>SoundCloud</span></a>
+      <a class="icon-btn" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" fill="#ee2d53" stroke="#ffffff" stroke-width="2"/><text x="16" y="21" text-anchor="middle" fill="#ffffff" font-family="Courier New, monospace" font-size="13" font-weight="900">RA</text></svg></span><span>Resident Advisor</span></a>
+      <a class="icon-btn" href="https://soundcloud.com/inkalap" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#f98300" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span><span>SoundCloud</span></a>
     </nav>
 
     <main class="desktop">
@@ -800,17 +827,17 @@
             <div class="dossier-actions-left">
               <a class="btn btn-primary btn-icon" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com&su=Production%20Brief%20%E2%80%94%20Berlin%20%2F%20EU" target="_blank" rel="noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#ea4335" d="M2 6.5V18c0 1.1.9 2 2 2h2V10.2l6 4.5 6-4.5V20h2c1.1 0 2-.9 2-2V6.5c0-1.7-1.9-2.7-3.3-1.7L12 11.4 5.3 4.8C3.9 3.8 2 4.8 2 6.5z"/>
+                  <path fill="#071827" d="M2 6.5V18c0 1.1.9 2 2 2h2V10.2l6 4.5 6-4.5V20h2c1.1 0 2-.9 2-2V6.5c0-1.7-1.9-2.7-3.3-1.7L12 11.4 5.3 4.8C3.9 3.8 2 4.8 2 6.5z"/>
                 </svg>
                 <span>Email</span>
               </a>
               <button class="btn" type="button" data-open="win-resume">View / Download CV</button>
               <a class="btn btn-icon" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
                 <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <rect x="2" y="2" width="28" height="28" fill="#0a66c2"/>
-                  <circle cx="9.5" cy="10" r="2.2" fill="#fff"/>
-                  <rect x="7.5" y="13.5" width="4" height="11" fill="#fff"/>
-                  <path d="M14.5 13.5h3.8v1.6c.8-1.1 2-1.9 3.8-1.9 3.1 0 4.4 2 4.4 5.2v6.1h-4v-5.4c0-1.5-.5-2.5-1.9-2.5-1.4 0-2.1 1-2.1 2.5v5.4h-4v-11z" fill="#fff"/>
+                  <rect x="2" y="2" width="28" height="28" fill="#13528e"/>
+                  <circle cx="9.5" cy="10" r="2.2" fill="#71eaff"/>
+                  <rect x="7.5" y="13.5" width="4" height="11" fill="#71eaff"/>
+                  <path d="M14.5 13.5h3.8v1.6c.8-1.1 2-1.9 3.8-1.9 3.1 0 4.4 2 4.4 5.2v6.1h-4v-5.4c0-1.5-.5-2.5-1.9-2.5-1.4 0-2.1 1-2.1 2.5v5.4h-4v-11z" fill="#ffffff"/>
                 </svg>
               </a>
             </div>
@@ -983,6 +1010,48 @@
   <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
 
   <script>
+    /* Pixelate wallpaper.jpg via offscreen canvas (falls back gracefully on CORS/load errors) */
+    const pixelateWallpaper = (src = "wallpaper.jpg", pixelSize = 8) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const vw = Math.max(320, Math.min(window.innerWidth || 1280, 1600));
+          const vh = Math.max(240, Math.min(window.innerHeight || 800, 1000));
+          const smallW = Math.max(16, Math.round(vw / pixelSize));
+          const smallH = Math.max(12, Math.round(vh / pixelSize));
+
+          const smallCanvas = document.createElement("canvas");
+          smallCanvas.width = smallW;
+          smallCanvas.height = smallH;
+          const sCtx = smallCanvas.getContext("2d");
+          sCtx.imageSmoothingEnabled = true;
+
+          const scale = Math.max(smallW / img.width, smallH / img.height);
+          const drawW = img.width * scale;
+          const drawH = img.height * scale;
+          const dx = (smallW - drawW) / 2;
+          const dy = (smallH - drawH) / 2;
+          sCtx.drawImage(img, dx, dy, drawW, drawH);
+
+          const outCanvas = document.createElement("canvas");
+          outCanvas.width = vw;
+          outCanvas.height = vh;
+          const oCtx = outCanvas.getContext("2d");
+          oCtx.imageSmoothingEnabled = false;
+          oCtx.drawImage(smallCanvas, 0, 0, smallW, smallH, 0, 0, vw, vh);
+
+          const dataUrl = outCanvas.toDataURL("image/png");
+          document.body.style.backgroundImage = `linear-gradient(rgba(15, 3, 51, 0.42), rgba(7, 24, 39, 0.62)), url("${dataUrl}")`;
+          document.body.style.backgroundSize = "cover";
+          document.body.style.backgroundPosition = "center";
+          document.body.style.backgroundAttachment = "fixed";
+        } catch {}
+      };
+      img.src = src;
+    };
+    pixelateWallpaper("wallpaper.jpg", 8);
+
     const clockEl = document.getElementById("clock");
     const tick = () => { clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
     tick(); setInterval(tick, 15000);
@@ -1459,7 +1528,10 @@
       syncSideReelsVisibility();
       document.getElementById("workStatus").textContent = sideReelsEnabled ? "Side reels shown (WEEKLY PICKS hidden)." : "Side reels hidden (WEEKLY PICKS restored).";
     });
-    window.addEventListener("resize", syncSideReelsVisibility);
+    window.addEventListener("resize", () => {
+      syncSideReelsVisibility();
+      pixelateWallpaper("wallpaper.jpg", 8);
+    });
 
     const bringToFront = (win) => { topZ += 1; win.style.zIndex = topZ; document.querySelectorAll(".task-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden"))); };
     const syncTaskbar = () => {
