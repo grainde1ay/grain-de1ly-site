@@ -59,6 +59,21 @@
       background-size: 6px 6px;
     }
 
+    .jugnu-canvas {
+      position: fixed;
+      inset: 0 0 32px 0;
+      width: 100vw;
+      height: calc(100vh - 32px);
+      pointer-events: none;
+      z-index: 1;
+      image-rendering: pixelated;
+    }
+    .jugnu-canvas.off { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .jugnu-canvas { display: none; }
+    }
+
     img { image-rendering: pixelated; }
 
     body.kid-cursor-active,
@@ -134,9 +149,9 @@
     .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
     .icon-btn {
       width: 108px; display: flex; flex-direction: column; align-items: center; gap: 5px;
-      background: rgba(15, 3, 51, 0.72); border: 2px solid transparent; border-radius: 0; padding: 5px 4px;
+      background: transparent; border: 2px solid transparent; border-radius: 0; padding: 5px 4px;
       color: var(--px-text); font-family: Tahoma, sans-serif; font-size: 11px; line-height: 1.25; text-align: center; text-decoration: none;
-      text-shadow: 2px 2px 0 var(--px-shadow); cursor: pointer;
+      text-shadow: 2px 2px 0 var(--px-shadow), 0 0 6px var(--px-shadow); cursor: pointer;
     }
     .icon-btn:hover { background: var(--px-panel-alt); border-color: var(--px-accent); }
     .icon-glyph { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(2px 2px 0 var(--px-shadow)); }
@@ -711,6 +726,7 @@
   </style>
 </head>
 <body>
+  <canvas class="jugnu-canvas" id="jugnuCanvas" aria-hidden="true"></canvas>
   <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
   <div class="side-reel-layer" id="sideReelLayer" aria-label="DANCÆ Side Reels"></div>
 
@@ -997,6 +1013,7 @@
         <span class="scale-readout" id="scaleReadout">100%</span>
         <button class="scale-btn" id="scaleUpBtn" type="button" aria-label="Increase pop-up size">+</button>
       </span>
+      <button class="lang-toggle" id="jugnuToggle" type="button" title="Toggle firefly pixel glow">JUGNU: ON</button>
       <button class="lang-toggle" id="langToggle" type="button">EN | DE</button>
       <span id="audioState">AUDIO: OFF</span>
       <span>BER</span>
@@ -1010,47 +1027,157 @@
   <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
 
   <script>
-    /* Pixelate wallpaper.jpg via offscreen canvas (falls back gracefully on CORS/load errors) */
+    /* Pixelate wallpaper.jpg via offscreen canvas (cached & debounced to stay light) */
+    let wallpaperSourceImg = null;
+    let wallpaperResizeTimer = null;
+    let lastWallpaperBucket = "";
+
+    const renderPixelWallpaper = (img, pixelSize = 8) => {
+      try {
+        const vw = Math.max(320, Math.min(window.innerWidth || 1280, 1280));
+        const vh = Math.max(240, Math.min(window.innerHeight || 800, 800));
+        const bucket = `${Math.round(vw / 160)}x${Math.round(vh / 160)}`;
+        if (bucket === lastWallpaperBucket && document.body.dataset.pxWallpaperReady === "1") return;
+
+        const smallW = Math.max(16, Math.round(vw / pixelSize));
+        const smallH = Math.max(12, Math.round(vh / pixelSize));
+
+        const smallCanvas = document.createElement("canvas");
+        smallCanvas.width = smallW;
+        smallCanvas.height = smallH;
+        const sCtx = smallCanvas.getContext("2d");
+        sCtx.imageSmoothingEnabled = true;
+
+        const scale = Math.max(smallW / img.width, smallH / img.height);
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        sCtx.drawImage(img, (smallW - drawW) / 2, (smallH - drawH) / 2, drawW, drawH);
+
+        const outCanvas = document.createElement("canvas");
+        outCanvas.width = vw;
+        outCanvas.height = vh;
+        const oCtx = outCanvas.getContext("2d");
+        oCtx.imageSmoothingEnabled = false;
+        oCtx.drawImage(smallCanvas, 0, 0, smallW, smallH, 0, 0, vw, vh);
+
+        const dataUrl = outCanvas.toDataURL("image/png");
+        document.body.style.backgroundImage = `linear-gradient(rgba(15, 3, 51, 0.42), rgba(7, 24, 39, 0.62)), url("${dataUrl}")`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+        document.body.dataset.pxWallpaperReady = "1";
+        lastWallpaperBucket = bucket;
+      } catch {}
+    };
+
     const pixelateWallpaper = (src = "wallpaper.jpg", pixelSize = 8) => {
+      if (wallpaperSourceImg && wallpaperSourceImg.complete && wallpaperSourceImg.naturalWidth) {
+        renderPixelWallpaper(wallpaperSourceImg, pixelSize);
+        return;
+      }
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.onload = () => {
-        try {
-          const vw = Math.max(320, Math.min(window.innerWidth || 1280, 1600));
-          const vh = Math.max(240, Math.min(window.innerHeight || 800, 1000));
-          const smallW = Math.max(16, Math.round(vw / pixelSize));
-          const smallH = Math.max(12, Math.round(vh / pixelSize));
-
-          const smallCanvas = document.createElement("canvas");
-          smallCanvas.width = smallW;
-          smallCanvas.height = smallH;
-          const sCtx = smallCanvas.getContext("2d");
-          sCtx.imageSmoothingEnabled = true;
-
-          const scale = Math.max(smallW / img.width, smallH / img.height);
-          const drawW = img.width * scale;
-          const drawH = img.height * scale;
-          const dx = (smallW - drawW) / 2;
-          const dy = (smallH - drawH) / 2;
-          sCtx.drawImage(img, dx, dy, drawW, drawH);
-
-          const outCanvas = document.createElement("canvas");
-          outCanvas.width = vw;
-          outCanvas.height = vh;
-          const oCtx = outCanvas.getContext("2d");
-          oCtx.imageSmoothingEnabled = false;
-          oCtx.drawImage(smallCanvas, 0, 0, smallW, smallH, 0, 0, vw, vh);
-
-          const dataUrl = outCanvas.toDataURL("image/png");
-          document.body.style.backgroundImage = `linear-gradient(rgba(15, 3, 51, 0.42), rgba(7, 24, 39, 0.62)), url("${dataUrl}")`;
-          document.body.style.backgroundSize = "cover";
-          document.body.style.backgroundPosition = "center";
-          document.body.style.backgroundAttachment = "fixed";
-        } catch {}
+        wallpaperSourceImg = img;
+        renderPixelWallpaper(img, pixelSize);
       };
       img.src = src;
     };
     pixelateWallpaper("wallpaper.jpg", 8);
+
+    /* Automated Jugnu (firefly) pixel glow across the wallpaper */
+    const jugnuCanvas = document.getElementById("jugnuCanvas");
+    const jugnuToggle = document.getElementById("jugnuToggle");
+    const jugnuCtx = jugnuCanvas ? jugnuCanvas.getContext("2d") : null;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let jugnuEnabled = !prefersReducedMotion;
+    let jugnuRaf = null;
+    let jugnuFireflies = [];
+    const JUGNU_COLORS = ["#71eaff", "#50eea7", "#f1c449", "#8c57fb", "#2cbcf3"];
+
+    const resizeJugnuCanvas = () => {
+      if (!jugnuCanvas || !jugnuCtx) return;
+      jugnuCanvas.width = window.innerWidth;
+      jugnuCanvas.height = Math.max(1, window.innerHeight - 32);
+      jugnuCtx.imageSmoothingEnabled = false;
+    };
+
+    const seedJugnuFireflies = () => {
+      const w = window.innerWidth;
+      const h = Math.max(1, window.innerHeight - 32);
+      const count = w < 720 ? 18 : 36;
+      jugnuFireflies = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.22,
+        px: Math.random() * 14 + 8,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.0012 + Math.random() * 0.0022,
+        color: JUGNU_COLORS[Math.floor(Math.random() * JUGNU_COLORS.length)]
+      }));
+    };
+
+    const stepJugnu = (now) => {
+      jugnuRaf = null;
+      if (!jugnuEnabled || !jugnuCtx || document.hidden) return;
+      const w = jugnuCanvas.width;
+      const h = jugnuCanvas.height;
+      jugnuCtx.clearRect(0, 0, w, h);
+
+      for (const f of jugnuFireflies) {
+        f.x += f.vx;
+        f.y += f.vy;
+        if (f.x < -24) f.x = w + 24;
+        if (f.x > w + 24) f.x = -24;
+        if (f.y < -24) f.y = h + 24;
+        if (f.y > h + 24) f.y = -24;
+
+        const wave = 0.5 + 0.5 * Math.sin(now * f.speed + f.phase);
+        const alpha = Math.pow(wave, 1.8) * 0.55;
+        if (alpha < 0.03) continue;
+
+        const gx = Math.round(f.x / 6) * 6;
+        const gy = Math.round(f.y / 6) * 6;
+
+        jugnuCtx.globalAlpha = alpha * 0.35;
+        jugnuCtx.fillStyle = f.color;
+        jugnuCtx.fillRect(gx - f.px, gy - f.px, f.px * 3, f.px * 3);
+
+        jugnuCtx.globalAlpha = alpha * 0.72;
+        jugnuCtx.fillRect(gx - 6, gy - 6, 18, 18);
+
+        jugnuCtx.globalAlpha = Math.min(0.95, alpha * 1.35);
+        jugnuCtx.fillStyle = "#ffffff";
+        jugnuCtx.fillRect(gx, gy, 6, 6);
+      }
+
+      jugnuCtx.globalAlpha = 1;
+      jugnuRaf = requestAnimationFrame(stepJugnu);
+    };
+
+    const syncJugnuState = () => {
+      if (!jugnuCanvas || !jugnuToggle) return;
+      jugnuCanvas.classList.toggle("off", !jugnuEnabled);
+      jugnuToggle.textContent = jugnuEnabled ? "JUGNU: ON" : "JUGNU: OFF";
+      if (jugnuEnabled && !document.hidden && !jugnuRaf) {
+        jugnuRaf = requestAnimationFrame(stepJugnu);
+      } else if ((!jugnuEnabled || document.hidden) && jugnuRaf) {
+        cancelAnimationFrame(jugnuRaf);
+        jugnuRaf = null;
+      }
+    };
+
+    if (jugnuToggle) {
+      jugnuToggle.addEventListener("click", () => {
+        jugnuEnabled = !jugnuEnabled;
+        syncJugnuState();
+      });
+    }
+    document.addEventListener("visibilitychange", syncJugnuState);
+    resizeJugnuCanvas();
+    seedJugnuFireflies();
+    syncJugnuState();
 
     const clockEl = document.getElementById("clock");
     const tick = () => { clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
@@ -1530,7 +1657,11 @@
     });
     window.addEventListener("resize", () => {
       syncSideReelsVisibility();
-      pixelateWallpaper("wallpaper.jpg", 8);
+      resizeJugnuCanvas();
+      seedJugnuFireflies();
+      syncJugnuState();
+      clearTimeout(wallpaperResizeTimer);
+      wallpaperResizeTimer = setTimeout(() => pixelateWallpaper("wallpaper.jpg", 8), 250);
     });
 
     const bringToFront = (win) => { topZ += 1; win.style.zIndex = topZ; document.querySelectorAll(".task-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden"))); };
