@@ -346,16 +346,6 @@
     .status-note { font-size: 11px; color: var(--px-muted); margin-top: 8px; min-height: 15px; }
 
     /* Production Dossier (#win-work) */
-    .dossier-bar {
-      display: flex; align-items: center; gap: 6px;
-      padding: 6px 8px; background: var(--px-panel-alt); border-bottom: 2px solid var(--px-border); flex-shrink: 0; flex-wrap: wrap;
-    }
-    .dossier-path {
-      flex: 1; min-width: 180px; padding: 4px 7px;
-      background: var(--px-bg); color: var(--px-text); border: 2px solid var(--px-border);
-      font-family: "Courier New", monospace; font-size: 11px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
     .dossier-card {
       background: var(--px-panel-alt); border: 2px solid var(--px-border); padding: 14px 16px; margin-bottom: 12px;
       box-shadow: 3px 3px 0 var(--px-shadow);
@@ -468,14 +458,8 @@
       background: #f4f6f8;
       border-color: #111111;
     }
-    #win-work .dossier-bar,
     #win-work .dossier-foot {
       background: #ece9d8;
-      color: #111111;
-      border-color: #111111;
-    }
-    #win-work .dossier-path {
-      background: #ffffff;
       color: #111111;
       border-color: #111111;
     }
@@ -568,190 +552,87 @@
       background: linear-gradient(135deg, transparent 55%, var(--px-muted) 55%, var(--px-muted) 65%, transparent 65%), linear-gradient(135deg, transparent 72%, var(--px-border) 72%, var(--px-border) 82%, transparent 82%);
     }
 
-    /* Nokia 3310 / retro candybar phone skin for vertical ALÉYA Reels */
-    .nokia-phone {
-      position: fixed;
-      top: 46px;
-      right: 28px;
-      width: 268px;
-      background: var(--px-panel-alt);
-      border: 3px solid var(--px-border);
-      border-radius: 0;
-      box-shadow: 6px 6px 0 var(--px-shadow);
-      padding: 14px 14px 20px;
-      color: var(--px-text);
-      font-family: Tahoma, "Courier New", sans-serif;
-      pointer-events: auto;
-      z-index: 320;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      user-select: none;
-    }
-    .nokia-phone.open { display: flex; }
-
-    .nokia-top {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: grab;
-      padding-top: 2px;
-    }
-    .nokia-top:active { cursor: grabbing; }
-    .nokia-speaker {
-      width: 48px;
-      height: 5px;
-      background: var(--px-shadow);
-      border: 1px solid var(--px-border);
-    }
-    .nokia-brand-row {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 6px;
-    }
-    .nokia-logo {
-      font-family: "Courier New", monospace;
-      font-size: 10.5px;
-      font-weight: bold;
-      letter-spacing: 1.5px;
-      color: var(--px-accent-2);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .nokia-close {
-      width: 19px;
-      height: 19px;
-      border-radius: 0;
-      border: 2px solid var(--px-border);
-      background: var(--px-danger);
-      color: var(--px-text);
-      font-size: 11px;
-      font-weight: bold;
-      line-height: 1;
-      padding: 0;
-      cursor: pointer;
-      flex-shrink: 0;
-      box-shadow: 2px 2px 0 var(--px-shadow);
-    }
-
-    .nokia-screen-bezel {
-      background: var(--px-bg);
-      border: 2px solid var(--px-border);
-      border-radius: 0;
-      padding: 6px;
-    }
-    .nokia-screen {
-      width: 100%;
-      aspect-ratio: 9 / 15;
-      background: var(--px-shadow);
-      border-radius: 0;
-      overflow: hidden;
-      position: relative;
-    }
-    .nokia-screen iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .nokia-keypad {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      padding-top: 2px;
-    }
-    .nokia-nav-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .nokia-nav-btn {
-      width: 78px;
-      height: 22px;
-      border-radius: 0;
-      background: var(--px-panel);
-      border: 2px solid var(--px-border);
-      box-shadow: 2px 2px 0 var(--px-shadow);
-      color: var(--px-text);
-      font-size: 9px;
-      font-weight: bold;
-      letter-spacing: 0.6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .nokia-nav-btn.step { width: 52px; }
-    .nokia-keys {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      padding: 0 6px;
-    }
-    .nokia-key {
-      height: 18px;
-      border-radius: 0;
-      background: var(--px-bg);
-      border: 2px solid var(--px-border);
-      box-shadow: 2px 2px 0 var(--px-shadow);
-      color: var(--px-text);
-      font-size: 9px;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     @media (max-width: 980px) {
       .side-reel-win { display: none; }
-      .nokia-phone { width: 210px; right: 12px; top: 96px; }
     }
 
+    /* Simple XP Start Menu */
     .start-menu {
-      position: fixed; left: 0; bottom: 32px; width: 240px; background: var(--px-panel);
-      border: 3px solid var(--px-border); border-bottom: 0; border-radius: 0;
+      position: fixed; left: 0; bottom: 32px; width: 292px;
+      background: #ffffff; color: #111111;
+      border: 2px solid #071827; border-bottom: 0; border-radius: 10px 10px 0 0;
       box-shadow: 5px -4px 0 var(--px-shadow); z-index: 1000; display: none; overflow: hidden;
     }
     .start-menu.open { display: block; }
-    .start-header { background: var(--ramp-cyan); color: var(--px-shadow); font-weight: bold; font-size: 13px; padding: 10px 12px; border-bottom: 3px solid var(--px-border); }
-    .start-items { background: var(--px-bg); padding: 6px 0; border-bottom: 2px solid var(--px-border); }
-    .start-item { display: block; width: 100%; text-align: left; padding: 7px 14px; background: transparent; border: 0; font-family: Tahoma, sans-serif; font-size: 12px; color: var(--px-text); cursor: pointer; text-decoration: none; }
-    .start-item:hover { background: var(--px-accent); color: var(--px-shadow); font-weight: bold; }
-    .start-footer { padding: 6px 10px; background: var(--px-panel-alt); text-align: right; }
-    .start-footer button { background: var(--px-panel); border: 2px solid var(--px-border); border-radius: 0; color: var(--px-text); font-size: 11px; padding: 3px 8px; cursor: pointer; box-shadow: 2px 2px 0 var(--px-shadow); }
+    .start-header {
+      display: flex; align-items: center; gap: 12px;
+      background: linear-gradient(180deg, var(--ramp-cyan) 0%, #13528e 100%);
+      color: #ffffff; padding: 12px 14px; border-bottom: 2px solid #071827;
+    }
+    .start-avatar {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+      border: 2px solid #ffffff; background: var(--px-bg);
+    }
+    .start-name { font-size: 14px; font-weight: bold; line-height: 1.2; }
+    .start-role { font-size: 11px; color: var(--px-muted); margin-top: 2px; }
+    .start-section-label {
+      font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase;
+      color: #596473; padding: 8px 14px 4px; border-bottom: 1px solid #e0e4e3;
+    }
+    .start-items { background: #ffffff; padding: 4px 0; }
+    .start-item {
+      display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+      padding: 8px 14px; background: transparent; border: 0;
+      font-family: Tahoma, sans-serif; color: #111111; cursor: pointer; text-decoration: none;
+    }
+    .start-item:hover { background: var(--ramp-cyan); color: #071827; }
+    .start-item-icon { width: 24px; height: 24px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .start-item-title { display: block; font-size: 12px; font-weight: bold; line-height: 1.2; }
+    .start-item-sub { display: block; font-size: 10.5px; color: #424957; margin-top: 1px; }
+    .start-footer {
+      display: flex; justify-content: flex-end; gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(180deg, var(--ramp-cyan) 0%, #13528e 100%);
+      border-top: 2px solid #071827;
+    }
+    .start-footer button {
+      background: linear-gradient(180deg, #ffffff 0%, #d1ccd2 100%);
+      border: 1px solid #071827; border-radius: 3px; color: #111111;
+      font-size: 11px; font-weight: bold; padding: 5px 12px; cursor: pointer;
+    }
 
+    /* Classic Blue/Green XP Taskbar using multi-ramp palette */
     .taskbar {
       position: fixed; left: 0; right: 0; bottom: 0; height: 32px;
-      background: var(--px-panel);
+      background: linear-gradient(180deg, var(--ramp-cyan) 0%, var(--ramp-slate) 14%, #13528e 88%, #071827 100%);
       border-top: 3px solid var(--px-border);
       display: flex; align-items: center; justify-content: space-between; z-index: 999;
     }
     .taskbar-left { display: flex; align-items: center; height: 100%; min-width: 0; flex: 1; overflow: hidden; }
     .start {
-      height: 100%; padding: 0 18px 0 14px;
-      background: var(--px-accent-2);
-      color: var(--px-shadow); font-family: "Courier New", monospace; font-size: 13px; font-weight: bold;
-      border: 0; border-right: 3px solid var(--px-border); border-radius: 0; cursor: pointer; flex-shrink: 0;
+      height: 100%; padding: 0 20px 0 14px;
+      background: linear-gradient(180deg, #9bffc3 0%, var(--px-accent-2) 18%, var(--ramp-mint) 86%, #066a45 100%);
+      color: var(--px-shadow); font-family: Tahoma, "Courier New", monospace; font-size: 13px; font-weight: bold;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+      border: 0; border-right: 3px solid var(--px-border); border-radius: 0 8px 0 0; cursor: pointer; flex-shrink: 0;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 2px 0 0 var(--px-shadow);
     }
+    .start:hover { filter: brightness(1.06); }
     .task-buttons { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
     .task-btn {
-      height: 24px; padding: 0 10px; background: var(--px-panel-alt);
-      color: var(--px-text); border: 2px solid var(--px-border); border-radius: 0; font-size: 11px; cursor: pointer; white-space: nowrap;
+      height: 24px; padding: 0 10px;
+      background: linear-gradient(180deg, var(--px-accent) 0%, var(--ramp-cyan) 65%, var(--ramp-slate) 100%);
+      color: var(--px-shadow); border: 2px solid var(--px-border); border-radius: 0; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap;
       box-shadow: 2px 2px 0 var(--px-shadow);
     }
-    .task-btn.active { background: var(--px-accent); color: var(--px-shadow); font-weight: bold; }
+    .task-btn.active {
+      background: linear-gradient(180deg, #102f59 0%, #13528e 100%);
+      color: var(--px-text);
+    }
     .tray {
       height: 100%; padding: 0 12px;
-      background: var(--px-panel-alt);
-      border-left: 3px solid var(--px-border); color: var(--px-text); font-size: 11px; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+      background: linear-gradient(180deg, var(--ramp-cyan) 0%, #25c7aa 55%, var(--ramp-mint) 100%);
+      border-left: 3px solid var(--px-border); color: var(--px-shadow); font-size: 11px; font-weight: bold; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
     }
     .scale-controls { display: inline-flex; align-items: center; gap: 2px; }
     .scale-btn, .lang-toggle {
@@ -821,13 +702,6 @@
 
       <section class="window hidden" id="win-work" data-win data-title="My Work" data-closed="true">
         <div class="titlebar"><span>My Work — Abhimanyu Singh (Production &amp; Ops)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="dossier-bar">
-          <div class="dossier-path">C:\Berlin\Abhimanyu_Singh\Production_Dossier\#work</div>
-          <button class="btn" type="button" id="toggleSideReelsBtn">Side Reels: ON</button>
-          <button class="btn" type="button" id="toggleAleyaBtn">ALÉYA Nokia</button>
-          <button class="btn" type="button" id="closeFloatingClipsBtn">Close Floating Clips</button>
-          <button class="btn" type="button" id="copyWorkUrlBtn">Copy #work URL</button>
-        </div>
         <div class="body">
           <div class="dossier-card">
             <div class="dossier-head">
@@ -839,7 +713,7 @@
               <span class="dossier-pill">● Berlin / EU · Open for Briefs</span>
             </div>
             <div class="dossier-kpis">
-              <div class="dossier-kpi"><strong>6+ Multi-Night Runs</strong><span>Monopol &amp; Kant-Garagen</span></div>
+              <div class="dossier-kpi"><strong>6+ Multi-Night Runs</strong><span>DANCÆ productions</span></div>
               <div class="dossier-kpi"><strong>220+ Guests / Night</strong><span>Stage &amp; lighting ops, fine art placement &amp; ticketing</span></div>
               <div class="dossier-kpi is-clickable" id="runNightKpi" role="button" tabindex="0" aria-expanded="false" aria-controls="runNightCloud">
                 <strong>How I Run the Night</strong>
@@ -855,7 +729,7 @@
           </div>
           <div class="dossier-panel active" id="work-tab-productions">
             <ul>
-              <li><strong>DANCÆ (Berlin — since Jan 2025):</strong> End-to-end production for six multi-night events (220+ guests each) across Monopol &amp; Kant-Garagen. Coordinated d&amp;b audiotechnik Soundscape spatial audio installations, fine art exhibitions (featuring Sven Marquardt &amp; Florian Hetz), studio collaborations (Encor Studio, AUSGANG Studio, Dominic Kießling, BBA Gallery), artist care for 15+ international performers (dancers from NDT, Stuttgart Ballet, Staatsballett Berlin, Semperoper Dresden, Staatstheater Hannover &amp; Deutsche Oper Berlin; electronic artists Chlär &amp; Norman Nodge; designers Marlon Ferry &amp; Kasia Kucharska), and ticketing via Universe.com &amp; Ticket Tailor.</li>
+              <li><strong>DANCÆ (Berlin — since Jan 2025):</strong> End-to-end production for six multi-night events (220+ guests each) across Berlin cultural spaces. Coordinated d&amp;b audiotechnik Soundscape spatial audio installations, fine art exhibitions (featuring Sven Marquardt &amp; Florian Hetz), studio collaborations (Encor Studio, AUSGANG Studio, Dominic Kießling, BBA Gallery), artist care for 15+ international performers (dancers from NDT, Stuttgart Ballet, Staatsballett Berlin, Semperoper Dresden, Staatstheater Hannover &amp; Deutsche Oper Berlin; electronic artists Chlär &amp; Norman Nodge; designers Marlon Ferry &amp; Kasia Kucharska), and ticketing via Universe.com &amp; Ticket Tailor.</li>
               <li><strong>ARTCLUB &amp; ALÉYA (Berlin — since Jul 2025):</strong> Project-based Events &amp; Production Coordinator managing Instagram &amp; community communications for ALÉYA while handling production, guest lists, and on-site operations across Berlin Fashion Week, Berlin Art Week, gallery exhibitions, and nightlife events.</li>
               <li><strong>Club &amp; Hospitality Ops (Berlin — 2024–2025):</strong> Floor &amp; bar operations including Bar Back at ELSE Event GmbH (Mar 2024 – Sep 2025), Bar Runner at RSO (Sep 2024 – Mar 2025), Kitchen Assistant at Burgermeister GmbH (Nov 2024 – Mar 2025), and part-time Hospitality &amp; Event Operations Assistant intern at Catalonia Hotels &amp; Resorts (Feb 2024 – Sep 2024).</li>
               <li><strong>Fashion &amp; Festival Production (Dehradun — Sep 2020 – Jan 2022):</strong> Full-time Junior Production Assistant at Mascot Model Management, coordinating Dehradun Fashion Week and multi-day music festivals for 100+ participants.</li>
@@ -1008,20 +882,42 @@
     <div class="fut-list" id="waPlaylist"></div>
   </section>
 
+  <!-- Simple XP Start Menu -->
   <nav class="start-menu" id="startMenu" aria-label="Start Menu">
-    <div class="start-header">Grain Delay</div>
-    <div class="start-items">
-      <button class="start-item" type="button" data-open="win-main">Grain_Delay.exe</button>
-      <button class="start-item" type="button" data-open="win-work">My Work</button>
-      <button class="start-item" type="button" data-open="win-clips">Gig Clips</button>
-      <button class="start-item" type="button" data-open="win-yt">YouTube Set</button>
-      <button class="start-item" type="button" data-open="win-about">About Me</button>
-      <button class="start-item" type="button" data-open="win-contact">XP Contact</button>
-      <button class="start-item" type="button" data-open="win-resume">Resume.pdf</button>
-      <button class="start-item" type="button" id="menuToggleSaver">Toggle Screensaver</button>
-      <a class="start-item" href="https://ra.co/dj/grainde1ly" target="_blank" rel="noreferrer">Resident Advisor</a>
+    <div class="start-header">
+      <img class="start-avatar" src="kid-sticker.png" alt="Abhimanyu Singh" />
+      <div>
+        <div class="start-name">Abhimanyu Singh</div>
+        <div class="start-role">Events &amp; Production · Grain Delay</div>
+      </div>
     </div>
-    <div class="start-footer"><button type="button" id="restoreAllBtn">Restore All Windows</button></div>
+    <div class="start-section-label">Open Window</div>
+    <div class="start-items">
+      <button class="start-item" type="button" data-open="win-work">
+        <span class="start-item-icon">📁</span>
+        <span><span class="start-item-title">My Work</span><span class="start-item-sub">Production &amp; live ops portfolio</span></span>
+      </button>
+      <button class="start-item" type="button" data-open="win-about">
+        <span class="start-item-icon">💿</span>
+        <span><span class="start-item-title">About Me</span><span class="start-item-sub">Who I am</span></span>
+      </button>
+      <button class="start-item" type="button" data-open="win-contact">
+        <span class="start-item-icon">✉️</span>
+        <span><span class="start-item-title">Contact</span><span class="start-item-sub">Get in touch</span></span>
+      </button>
+      <button class="start-item" type="button" data-open="win-resume">
+        <span class="start-item-icon">📄</span>
+        <span><span class="start-item-title">Resume.pdf</span><span class="start-item-sub">Download my CV</span></span>
+      </button>
+      <button class="start-item" type="button" data-open="win-clips">
+        <span class="start-item-icon">🎬</span>
+        <span><span class="start-item-title">Gig Clips</span><span class="start-item-sub">Launch floating VHS boxes</span></span>
+      </button>
+    </div>
+    <div class="start-footer">
+      <button type="button" id="restoreAllBtn">Log Off</button>
+      <button type="button" id="menuToggleSaver">Shut Down</button>
+    </div>
   </nav>
 
   <footer class="taskbar">
@@ -1388,28 +1284,10 @@
     const SIDE_REELS = [
       { id: "reel-chlaer", side: "left", top: 52, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt.", ytId: "SYrZD2USpu4" },
       { id: "reel-chasing", side: "left", top: 360, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "MBkIsLGwAPw" },
-      { id: "reel-modalities", side: "right", top: 52, brand: "DANCÆ · Modalities", title: "Modalities of Me", note: "Live performance & spatial study.", ytId: "QC1VVAJLnc0" },
-      { id: "reel-monopol", side: "right", top: 360, brand: "DANCÆ · Monopol", title: "Monopol", note: "Encor Studio & Monopol Berlin.", ytId: "vNo5zKzbMxo" }
+      { id: "reel-modalities", side: "right", top: 52, brand: "DANCÆ · Modalities", title: "Modalities of Me", note: "Live performance & spatial study.", ytId: "QC1VVAJLnc0" }
     ];
     const sideReelLayer = document.getElementById("sideReelLayer");
-    const toggleSideReelsBtn = document.getElementById("toggleSideReelsBtn");
     let sideReelsEnabled = true;
-
-    /* ALÉYA vertical Reels inside Nokia phone skin (opens when ALÉYA Nokia is toggled) */
-    const ALEYA_REELS = [
-      {
-        title: "ALÉYA · Reel 1",
-        embedUrl: "https://www.instagram.com/reel/DbWIfSwNzwj/embed/",
-        url: "https://www.instagram.com/reel/DbWIfSwNzwj/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
-      },
-      {
-        title: "ALÉYA · Reel 2",
-        embedUrl: "https://www.instagram.com/reel/DZK9auVs8GW/embed/",
-        url: "https://www.instagram.com/reel/DZK9auVs8GW/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
-      }
-    ];
-    let aleyaIdx = 0;
-    let aleyaSectionOpen = false;
 
     const ytInput = document.getElementById("ytInput"), ytFrame = document.getElementById("ytFrame"), ytExtLink = document.getElementById("ytExtLink"), ytStatus = document.getElementById("ytStatus");
     const parseYtId = (raw) => {
@@ -1499,7 +1377,14 @@
         attachAllSideResize(box);
 
         const closeBtn = box.querySelector(".saver-close");
-        closeBtn.addEventListener("click", (e) => { e.stopPropagation(); box.style.display = "none"; syncSideReelsVisibility(); });
+        closeBtn.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
+        closeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const iframe = box.querySelector("iframe");
+          if (iframe) iframe.src = "";
+          box.style.display = "none";
+          syncSideReelsVisibility();
+        });
 
         const bar = box.querySelector(".side-reel-bar");
         let drag = false, sx = 0, sy = 0;
@@ -1525,116 +1410,15 @@
     };
     renderSideReels();
 
-    const renderAleyaReel = () => {
-      if (document.getElementById("reel-aleya-nokia")) return;
-      const current = ALEYA_REELS[aleyaIdx];
-      const phone = document.createElement("div");
-      phone.className = "nokia-phone";
-      phone.id = "reel-aleya-nokia";
-      phone.innerHTML = `
-        <div class="nokia-top" title="Drag phone">
-          <div class="nokia-speaker"></div>
-          <div class="nokia-brand-row">
-            <span class="nokia-logo" id="nokiaTitle">NOKIA · ${current.title}</span>
-            <button class="nokia-close" type="button" title="Close">×</button>
-          </div>
-        </div>
-        <div class="nokia-screen-bezel">
-          <div class="nokia-screen">
-            <iframe id="nokiaFrame" src="${current.embedUrl}" title="${current.title}" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="nokia-keypad">
-          <div class="nokia-nav-row">
-            <button class="nokia-nav-btn step" type="button" id="nokiaPrev">&lt; 1</button>
-            <a class="nokia-nav-btn" id="nokiaOpenIg" href="${current.url}" target="_blank" rel="noreferrer">OPEN IG</a>
-            <button class="nokia-nav-btn step" type="button" id="nokiaNext">2 &gt;</button>
-          </div>
-          <div class="nokia-keys" aria-hidden="true">
-            <span class="nokia-key">1</span><span class="nokia-key">2</span><span class="nokia-key">3</span>
-            <span class="nokia-key">4</span><span class="nokia-key">5</span><span class="nokia-key">6</span>
-            <span class="nokia-key">7</span><span class="nokia-key">8</span><span class="nokia-key">9</span>
-            <span class="nokia-key">*</span><span class="nokia-key">0</span><span class="nokia-key">#</span>
-          </div>
-        </div>
-      `;
-
-      const updateReel = (idx) => {
-        aleyaIdx = (idx + ALEYA_REELS.length) % ALEYA_REELS.length;
-        const r = ALEYA_REELS[aleyaIdx];
-        phone.querySelector("#nokiaTitle").textContent = `NOKIA · ${r.title}`;
-        phone.querySelector("#nokiaFrame").src = r.embedUrl;
-        phone.querySelector("#nokiaOpenIg").href = r.url;
-      };
-
-      phone.querySelector("#nokiaPrev").addEventListener("click", (e) => { e.stopPropagation(); updateReel(aleyaIdx - 1); });
-      phone.querySelector("#nokiaNext").addEventListener("click", (e) => { e.stopPropagation(); updateReel(aleyaIdx + 1); });
-
-      const closeBtn = phone.querySelector(".nokia-close");
-      closeBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        aleyaSectionOpen = false;
-        phone.classList.remove("open");
-        syncSideReelsVisibility();
-      });
-
-      const handle = phone.querySelector(".nokia-top");
-      let drag = false, sx = 0, sy = 0;
-      handle.addEventListener("pointerdown", (e) => {
-        if (e.target === closeBtn) return;
-        drag = true; topZ += 1; phone.style.zIndex = topZ;
-        const r = phone.getBoundingClientRect();
-        phone.style.right = "auto";
-        phone.style.left = `${Math.round(r.left)}px`;
-        phone.style.top = `${Math.round(r.top)}px`;
-        sx = e.clientX - r.left; sy = e.clientY - r.top;
-        handle.setPointerCapture(e.pointerId);
-      });
-      handle.addEventListener("pointermove", (e) => {
-        if (!drag) return;
-        phone.style.left = `${Math.round(e.clientX - sx)}px`;
-        phone.style.top = `${Math.round(e.clientY - sy)}px`;
-      });
-      handle.addEventListener("pointerup", () => { drag = false; });
-      handle.addEventListener("pointercancel", () => { drag = false; });
-
-      document.body.appendChild(phone);
-    };
-
-    const setAleyaSection = (open) => {
-      aleyaSectionOpen = Boolean(open);
-      renderAleyaReel();
-      const phone = document.getElementById("reel-aleya-nokia");
-      if (phone) {
-        phone.classList.toggle("open", aleyaSectionOpen);
-        if (aleyaSectionOpen) { topZ += 1; phone.style.zIndex = topZ; }
-      }
-      syncSideReelsVisibility();
-    };
-
     const syncSideReelsVisibility = () => {
       const workOpen = winWorkEl.dataset.closed !== "true" && !winWorkEl.classList.contains("hidden");
       const anyVisibleBox = Array.from(sideReelLayer.querySelectorAll(".side-reel-win")).some((el) => el.style.display !== "none");
       const showLayer = workOpen && sideReelsEnabled && anyVisibleBox && window.innerWidth >= 980;
       sideReelLayer.classList.toggle("active", showLayer);
-      const hideDeck = showLayer || aleyaSectionOpen;
-      futDeck.classList.toggle("hidden-for-reels", hideDeck);
-      if (hideDeck) pauseWinamp();
+      futDeck.classList.toggle("hidden-for-reels", showLayer);
+      if (showLayer) pauseWinamp();
       if (!workOpen) closeRunNightCloud();
-      if (toggleSideReelsBtn) toggleSideReelsBtn.textContent = `Side Reels: ${sideReelsEnabled ? "ON" : "OFF"}`;
     };
-
-    document.getElementById("toggleAleyaBtn").addEventListener("click", () => {
-      setAleyaSection(!aleyaSectionOpen);
-      document.getElementById("workStatus").textContent = aleyaSectionOpen ? "ALÉYA Nokia phone opened (use < 1 / 2 > to switch reels)." : "ALÉYA Nokia phone closed.";
-    });
-
-    toggleSideReelsBtn.addEventListener("click", () => {
-      sideReelsEnabled = !sideReelsEnabled;
-      if (sideReelsEnabled) sideReelLayer.querySelectorAll(".side-reel-win").forEach((el) => { el.style.display = ""; });
-      syncSideReelsVisibility();
-      document.getElementById("workStatus").textContent = sideReelsEnabled ? "Side reels shown (WEEKLY PICKS hidden)." : "Side reels hidden (WEEKLY PICKS restored).";
-    });
 
     const bringToFront = (win) => { topZ += 1; win.style.zIndex = topZ; document.querySelectorAll(".task-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === win.id && !win.classList.contains("hidden"))); };
     const syncTaskbar = () => {
@@ -1644,7 +1428,7 @@
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "task-btn" + (!win.classList.contains("hidden") ? " active" : "");
         btn.dataset.target = win.id; btn.textContent = win.dataset.title;
-        btn.addEventListener("click", () => { const wasHidden = win.classList.contains("hidden"); win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); syncSideReelsVisibility(); if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); } });
+        btn.addEventListener("click", () => { const wasHidden = win.classList.contains("hidden"); hideGigClipsForWindow(); win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); syncSideReelsVisibility(); if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); } });
         taskButtons.appendChild(btn);
       });
     };
@@ -1661,7 +1445,32 @@
       syncTaskbar();
     });
 
-    const openWindow = (id) => { const win = document.getElementById(id); if (!win) return; win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility(); if (id === "win-about") syncAboutAudio(); };
+    const hideGigClipsForWindow = () => {
+      if (!saverEnabled) return;
+      saverEnabled = false;
+      saverLayer.classList.add("off");
+      saverBoxes.forEach((b) => {
+        b.video.muted = true;
+        b.video.pause();
+        b.el.classList.remove("is-audible");
+      });
+      cancelAnimationFrame(saverRaf);
+      saverRaf = null;
+    };
+
+    const openWindow = (id) => {
+      const win = document.getElementById(id);
+      if (!win) return;
+      hideGigClipsForWindow();
+      win.dataset.closed = "false";
+      win.classList.remove("hidden");
+      bringToFront(win);
+      startMenu.classList.remove("open");
+      syncTaskbar();
+      syncSideReelsVisibility();
+      if (id === "win-about") syncAboutAudio();
+    };
+
     windows.forEach((win) => {
       const bar = win.querySelector(".titlebar");
       win.addEventListener("pointerdown", () => bringToFront(win));
@@ -1715,7 +1524,15 @@
         else { saverMuted = true; video.muted = true; statusBadge.textContent = "PLAY"; state.textContent = I18N[currentLang].audioOff; }
       });
       const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
-      closeBtn.addEventListener("click", (e) => { e.stopPropagation(); video.muted = true; el.classList.remove("is-audible"); el.style.display = "none"; });
+      closeBtn.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        video.muted = true;
+        video.pause();
+        el.classList.remove("is-audible");
+        el.style.display = "none";
+        state.textContent = I18N[currentLang].audioOff;
+      });
       bar.addEventListener("pointerdown", (e) => { if (e.target === closeBtn) return; topZ += 1; el.style.zIndex = topZ; box.dragging = true; movedDuringDrag = false; box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y; bar.setPointerCapture(e.pointerId); });
       bar.addEventListener("pointermove", (e) => { if (box.dragging) { movedDuringDrag = true; box.x = e.clientX - box.offsetX; box.y = e.clientY - box.offsetY; } });
       bar.addEventListener("pointerup", () => { box.dragging = false; });
@@ -1771,7 +1588,7 @@
 
     startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
     document.getElementById("menuToggleSaver").addEventListener("click", () => { toggleSaver(); startMenu.classList.remove("open"); });
-    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility(); syncAboutAudio(); });
+    document.getElementById("restoreAllBtn").addEventListener("click", () => { hideGigClipsForWindow(); windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility(); syncAboutAudio(); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
 
     document.getElementById("ytLoadBtn").addEventListener("click", () => {
@@ -1789,22 +1606,6 @@
         document.querySelectorAll("[data-work-tab]").forEach((t) => t.classList.toggle("active", t === tab));
         document.querySelectorAll(".dossier-panel").forEach((p) => p.classList.toggle("active", p.id === `work-tab-${key}`));
       });
-    });
-
-    document.getElementById("closeFloatingClipsBtn").addEventListener("click", () => {
-      saverEnabled = false;
-      saverLayer.classList.add("off");
-      saverBoxes.forEach((b) => { b.video.muted = true; b.video.pause(); b.el.classList.remove("is-audible"); b.el.style.display = "none"; });
-      cancelAnimationFrame(saverRaf);
-      saverRaf = null;
-      document.getElementById("workStatus").textContent = "Floating clips closed.";
-    });
-
-    document.getElementById("copyWorkUrlBtn").addEventListener("click", async () => {
-      const workUrl = `${location.origin}${location.pathname}#work`;
-      try { await navigator.clipboard.writeText(workUrl); } catch {}
-      history.replaceState(null, "", "#work");
-      document.getElementById("workStatus").textContent = `Copied ${workUrl}`;
     });
 
     if (location.hash === "#work") openWindow("win-work");
