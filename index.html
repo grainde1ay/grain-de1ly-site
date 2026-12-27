@@ -91,6 +91,30 @@
     .saver-stamp { position: absolute; left: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 9px; color: var(--ramp-gold); text-shadow: 1px 1px 0 var(--px-shadow); }
     .saver-status { position: absolute; right: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 8px; font-weight: bold; color: #071827; background: var(--ramp-amber); border: 1px solid #071827; padding: 1px 4px; }
 
+    /* Side-docked DANCÆ floating video boxes */
+    .side-reel-layer { position: fixed; inset: 0 0 42px 0; pointer-events: none; z-index: 260; display: none; }
+    .side-reel-layer.active { display: block; }
+    .side-reel-win {
+      position: fixed; width: 300px; height: 288px;
+      background: var(--ramp-amber); border: 3px solid #071827;
+      box-shadow: 5px 5px 0 var(--px-shadow); pointer-events: auto;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .side-reel-bar {
+      background: linear-gradient(180deg, #b82914 0%, #6b1206 100%); color: #fff; font-size: 11px; font-weight: bold;
+      text-shadow: 1px 1px 0 var(--px-shadow); padding: 3px 6px 4px 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      cursor: grab; user-select: none; border-bottom: 3px solid #fff; flex-shrink: 0;
+    }
+    .side-reel-body {
+      padding: 8px 9px; font-size: 11px; flex: 1; min-height: 0;
+      display: flex; flex-direction: column; background: var(--ramp-amber); color: #071827;
+    }
+    .side-reel-brand { font-family: "Courier New", monospace; font-size: 9px; text-transform: uppercase; margin-bottom: 2px; }
+    .side-reel-title { font-weight: bold; font-size: 12px; margin-bottom: 2px; }
+    .side-reel-note { margin-bottom: 6px; line-height: 1.3; }
+    @media (max-width: 980px) { .side-reel-win { display: none; } }
+
     .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; height: 100%; }
     .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
     .icon-btn {
@@ -292,8 +316,28 @@
       height: 100%; padding: 0 22px 0 14px;
       background: linear-gradient(180deg, #9bffc3 0%, var(--px-accent-2) 18%, var(--ramp-mint) 86%, #066a45 100%);
       color: var(--px-shadow); font-family: Tahoma, "Courier New", monospace; font-size: 13px; font-weight: bold;
-      border: 0; border-right: 2px solid rgba(255, 255, 255, 0.45); border-radius: 0 10px 0 0; cursor: pointer;
+      border: 0; border-right: 2px solid rgba(255, 255, 255, 0.45); border-radius: 0 10px 0 0; cursor: pointer; flex-shrink: 0;
     }
+    .tray-ra {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      margin-left: 6px;
+      padding: 0 9px;
+      background: #e4002b;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 2px;
+      font-family: Tahoma, sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      box-shadow: 2px 2px 0 var(--px-shadow);
+      flex-shrink: 0;
+    }
+    .tray-ra:hover { filter: brightness(1.1); }
     .task-buttons { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
     .task-btn {
       height: 28px; padding: 0 10px;
@@ -312,6 +356,7 @@
 </head>
 <body>
   <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
+  <div class="side-reel-layer" id="sideReelLayer" aria-label="DANCÆ Side Reels"></div>
 
   <div class="desktop-layout">
     <nav class="desktop-icons" aria-label="Desktop Shortcuts">
@@ -343,10 +388,6 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" fill="#f1c449" stroke="#071827" stroke-width="2"/><path d="M4 8l12 10L28 8" fill="none" stroke="#071827" stroke-width="2"/></svg></span>
         <span>Booking/Contact</span>
       </button>
-      <a class="icon-btn" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" fill="#071827" stroke="#ffffff" stroke-width="2"/><text x="16" y="20" text-anchor="middle" fill="#71eaff" font-family="Tahoma, sans-serif" font-size="12" font-weight="bold">RA</text></svg></span>
-        <span>Resident Advisor</span>
-      </a>
       <a class="icon-btn" href="https://soundcloud.com/graindelay" target="_blank" rel="noreferrer">
         <span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#f98300" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span>
         <span>SoundCloud</span>
@@ -527,6 +568,7 @@
   <footer class="taskbar">
     <div class="taskbar-left">
       <button class="start" id="startBtn" type="button">start</button>
+      <a class="tray-ra" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer" aria-label="Resident Advisor" title="Resident Advisor">RA</a>
       <div class="task-buttons" id="taskButtons"></div>
     </div>
     <div class="tray">
@@ -562,7 +604,68 @@
     const startMenu = document.getElementById("startMenu");
     const taskButtons = document.getElementById("taskButtons");
     const windows = Array.from(document.querySelectorAll("[data-win]"));
+    const winWorkEl = document.getElementById("win-work");
+    const sideReelLayer = document.getElementById("sideReelLayer");
     let topZ = 20, popupScale = 1;
+
+    const SIDE_REELS = [
+      { id: "reel-chlaer", side: "left", top: 52, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt.", ytId: "SYrZD2USpu4" },
+      { id: "reel-chasing", side: "left", top: 360, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "MBkIsLGwAPw" },
+      { id: "reel-modalities", side: "right", top: 52, brand: "DANCÆ · Modalities", title: "Modalities of Me", note: "Live performance & spatial study.", ytId: "QC1VVAJLnc0" }
+    ];
+
+    const renderSideReels = () => {
+      sideReelLayer.innerHTML = "";
+      const vw = window.innerWidth;
+      SIDE_REELS.forEach((item) => {
+        const box = document.createElement("div");
+        box.className = "side-reel-win";
+        box.id = item.id;
+        box.style.left = `${item.side === "left" ? 12 : Math.max(12, vw - 312)}px`;
+        box.style.top = `${item.top}px`;
+        box.innerHTML = `
+          <div class="side-reel-bar"><span>${item.title}</span><button class="saver-close" type="button" title="Hide">×</button></div>
+          <div class="side-reel-body">
+            <div class="side-reel-brand">${item.brand}</div>
+            <div class="side-reel-title">${item.title}</div>
+            <div class="side-reel-note">${item.note}</div>
+            <div class="yt-embed-wrap"><iframe src="https://www.youtube.com/embed/${item.ytId}" title="${item.title}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+          </div>
+        `;
+        const closeBtn = box.querySelector(".saver-close");
+        closeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const iframe = box.querySelector("iframe");
+          if (iframe) iframe.src = "";
+          box.style.display = "none";
+          syncSideReelsVisibility();
+        });
+        const bar = box.querySelector(".side-reel-bar");
+        let drag = false, sx = 0, sy = 0;
+        bar.addEventListener("pointerdown", (e) => {
+          if (e.target === closeBtn) return;
+          drag = true; topZ += 1; box.style.zIndex = topZ;
+          const r = box.getBoundingClientRect(); sx = e.clientX - r.left; sy = e.clientY - r.top;
+          bar.setPointerCapture(e.pointerId);
+        });
+        bar.addEventListener("pointermove", (e) => {
+          if (!drag) return;
+          box.style.left = `${Math.round(e.clientX - sx)}px`;
+          box.style.top = `${Math.round(e.clientY - sy)}px`;
+        });
+        bar.addEventListener("pointerup", () => { drag = false; });
+        sideReelLayer.appendChild(box);
+      });
+    };
+
+    const syncSideReelsVisibility = () => {
+      const workOpen = winWorkEl && winWorkEl.dataset.closed !== "true" && !winWorkEl.classList.contains("hidden");
+      const anyVisibleBox = Array.from(sideReelLayer.querySelectorAll(".side-reel-win")).some((el) => el.style.display !== "none");
+      sideReelLayer.classList.toggle("active", Boolean(workOpen && anyVisibleBox && window.innerWidth >= 980));
+    };
+
+    renderSideReels();
+    window.addEventListener("resize", () => { renderSideReels(); syncSideReelsVisibility(); });
 
     musicBtn.addEventListener("click", async () => {
       if (audio.paused) { aboutAudio.pause(); try { await audio.play(); musicBtn.textContent = "Pause track"; } catch {} }
@@ -580,13 +683,13 @@
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "task-btn" + (!win.classList.contains("hidden") ? " active" : "");
         btn.dataset.target = win.id; btn.textContent = win.dataset.title;
-        btn.addEventListener("click", () => { win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); });
+        btn.addEventListener("click", () => { win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); syncSideReelsVisibility(); });
         taskButtons.appendChild(btn);
       });
     };
     const openWindow = (id) => {
       const win = document.getElementById(id); if (!win) return;
-      win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open"); syncTaskbar();
+      win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility();
       if (id === "win-about") { audio.pause(); aboutAudio.play().catch(() => {}); }
     };
 
@@ -598,7 +701,7 @@
         if (act === "min") win.classList.add("hidden");
         else if (act === "max") { win.classList.toggle("maximized"); win.style.width = win.style.height = ""; bringToFront(win); }
         else if (act === "close") { win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true"; if (win.id === "win-about") aboutAudio.pause(); }
-        syncTaskbar();
+        syncTaskbar(); syncSideReelsVisibility();
       }));
       let sx, sy, ox = 0, oy = 0, drag = false;
       bar.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || win.classList.contains("maximized")) return; drag = true; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); bringToFront(win); });
@@ -657,7 +760,7 @@
 
     startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
-    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); }); syncTaskbar(); });
+    document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); }); syncTaskbar(); syncSideReelsVisibility(); });
     document.getElementById("menuToggleSaver").addEventListener("click", () => { saverEnabled = false; saverLayer.classList.add("off"); startMenu.classList.remove("open"); });
     document.querySelectorAll("[data-work-tab]").forEach((tab) => tab.addEventListener("click", () => {
       const k = tab.dataset.workTab;
