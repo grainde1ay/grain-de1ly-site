@@ -74,14 +74,14 @@
     body.kid-cursor-active .kid-cursor { display: block; }
 
     .burst-canvas {
-      position: fixed; inset: 0 0 38px 0;
-      width: 100vw; height: calc(100vh - 38px);
+      position: fixed; inset: 0 0 42px 0;
+      width: 100vw; height: calc(100vh - 42px);
       pointer-events: none; z-index: 9990; display: none;
     }
     .burst-canvas.active { display: block; }
 
     .saver-layer {
-      position: fixed; inset: 0 0 38px 0;
+      position: fixed; inset: 0 0 42px 0;
       pointer-events: none; z-index: 2; overflow: hidden;
     }
     .saver-layer.off { display: none; }
@@ -480,7 +480,7 @@
       background: var(--px-panel-alt); border-top: 2px solid var(--px-border); font-size: 11px; color: var(--px-muted); flex-shrink: 0;
     }
 
-    /* Plain white background inside My Work dossier */
+    /* Plain white background inside My Work exp. dossier */
     #win-work .body,
     #win-work .dossier-card,
     #win-work .dossier-panel {
@@ -680,16 +680,6 @@
       box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 2px 0 0 var(--px-shadow);
     }
     .start:hover { filter: brightness(1.06); }
-    .task-ra {
-      height: 26px; padding: 0 10px; margin-left: 8px;
-      background: linear-gradient(180deg, #ff5f7e 0%, var(--ramp-crimson) 65%, #9e112e 100%);
-      color: var(--px-text); border: 2px solid var(--px-border); border-radius: 0;
-      font-family: "Courier New", monospace; font-size: 11px; font-weight: bold;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      box-shadow: 2px 2px 0 var(--px-shadow);
-    }
-    .task-ra:hover { filter: brightness(1.1); }
     .task-buttons { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
     .task-btn {
       height: 28px; padding: 0 10px;
@@ -709,14 +699,14 @@
       box-shadow: inset 1px 0 0 rgba(113, 234, 255, 0.35);
     }
     .tray-icons {
-      display: flex; align-items: center; gap: 8px;
-      padding: 0 10px;
+      display: flex; align-items: center; gap: 7px;
+      padding: 0 9px;
       border-right: 1px solid rgba(255, 255, 255, 0.25);
     }
-    .tray-mini-btn {
-      background: rgba(7, 24, 39, 0.35);
+    .tray-mini-btn, .scale-btn {
+      background: rgba(7, 24, 39, 0.4);
       color: var(--px-text);
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: 2px;
       font-family: Tahoma, sans-serif;
       font-size: 9.5px;
@@ -724,7 +714,8 @@
       padding: 1px 5px;
       cursor: pointer;
     }
-    .tray-mini-btn:hover { background: var(--ramp-cyan); color: var(--px-shadow); }
+    .scale-btn { width: 18px; height: 18px; padding: 0; }
+    .tray-mini-btn:hover, .scale-btn:hover { background: var(--ramp-cyan); color: var(--px-shadow); }
     .tray-clock {
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       padding: 0 12px;
@@ -732,22 +723,16 @@
       font-family: Tahoma, "Segoe UI", sans-serif;
       line-height: 1.12;
       text-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
-      min-width: 68px;
+      min-width: 66px;
     }
     .tray-time { font-size: 12px; font-weight: bold; }
     .tray-date { font-size: 10px; opacity: 0.92; }
     .scale-controls { display: inline-flex; align-items: center; gap: 2px; }
-    .scale-btn {
-      height: 18px; width: 18px; padding: 0; background: rgba(7, 24, 39, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 2px; color: var(--px-text);
-      font-family: Tahoma, sans-serif; font-size: 10px; font-weight: bold; cursor: pointer;
-    }
     @media (max-width: 720px) {
       .tray-icons { padding: 0 6px; gap: 5px; }
       .scale-controls { display: none; }
-      .tray-clock { padding: 0 8px; min-width: 56px; }
+      .tray-clock { padding: 0 8px; min-width: 54px; }
       .start { padding: 0 12px 0 10px; font-size: 12px; }
-      .task-ra { margin-left: 5px; padding: 0 7px; font-size: 10px; }
     }
   </style>
 </head>
@@ -764,7 +749,7 @@
       </button>
       <button class="icon-btn" type="button" data-open="win-work">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8h10l2 3h14v15H3V8z" fill="#71eaff" stroke="#071827" stroke-width="2"/><path d="M3 13h26v13H3V13z" fill="#ffffff" stroke="#071827" stroke-width="1.5"/></svg></span>
-        <span>Bookings/Contact</span>
+        <span>My Work exp.</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-clips">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" fill="#1a121b" stroke="#ffffff" stroke-width="2"/><polygon points="13,11 23,16 13,21" fill="#50eea7"/></svg></span>
@@ -780,7 +765,7 @@
       </button>
       <button class="icon-btn" type="button" data-open="win-contact">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" fill="#f1c449" stroke="#071827" stroke-width="2"/><path d="M4 8l12 10L28 8" fill="none" stroke="#071827" stroke-width="2"/></svg></span>
-        <span>XP Contact</span>
+        <span>Booking/Contact</span>
       </button>
       <a class="icon-btn" href="https://soundcloud.com/graindelay" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#f98300" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span><span>SoundCloud</span></a>
     </nav>
@@ -796,14 +781,14 @@
             <button class="btn" id="musicBtn" type="button">Play track</button>
             <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
             <button class="btn" type="button" data-open="win-yt">YouTube Set</button>
-            <button class="btn" type="button" data-open="win-contact">XP Contact</button>
+            <button class="btn" type="button" data-open="win-contact">Booking/Contact</button>
           </div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
-      <section class="window hidden" id="win-work" data-win data-title="Bookings/Contact" data-closed="true">
-        <div class="titlebar"><span>Bookings/Contact — Abhimanyu Singh (Production &amp; Ops)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+      <section class="window hidden" id="win-work" data-win data-title="My Work exp." data-closed="true">
+        <div class="titlebar"><span>My Work exp. — Abhimanyu Singh (Production &amp; Ops)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
           <div class="dossier-card">
             <div class="dossier-head">
@@ -907,8 +892,8 @@
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
-      <section class="window hidden" id="win-contact" data-win data-title="XP Contact" data-closed="true">
-        <div class="titlebar"><span>XP Contact</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+      <section class="window hidden" id="win-contact" data-win data-title="Booking/Contact" data-closed="true">
+        <div class="titlebar"><span>Booking/Contact</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
           <div class="contact-card">
             <div class="contact-meta">
@@ -997,7 +982,7 @@
     <div class="start-items">
       <button class="start-item" type="button" data-open="win-work">
         <span class="start-item-icon">📁</span>
-        <span><span class="start-item-title">Bookings/Contact</span><span class="start-item-sub">Production &amp; live ops portfolio</span></span>
+        <span><span class="start-item-title">My Work exp.</span><span class="start-item-sub">Production &amp; live ops portfolio</span></span>
       </button>
       <button class="start-item" type="button" data-open="win-about">
         <span class="start-item-icon">💿</span>
@@ -1005,7 +990,7 @@
       </button>
       <button class="start-item" type="button" data-open="win-contact">
         <span class="start-item-icon">✉️</span>
-        <span><span class="start-item-title">XP Contact</span><span class="start-item-sub">Get in touch</span></span>
+        <span><span class="start-item-title">Booking/Contact</span><span class="start-item-sub">Get in touch</span></span>
       </button>
       <button class="start-item" type="button" data-open="win-clips">
         <span class="start-item-icon">🎬</span>
@@ -1021,7 +1006,6 @@
   <footer class="taskbar">
     <div class="taskbar-left">
       <button class="start" id="startBtn" type="button">start</button>
-      <a class="task-ra" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer" title="Resident Advisor">RA</a>
       <div class="task-buttons" id="taskButtons"></div>
     </div>
     <div class="tray">
@@ -1382,14 +1366,14 @@
         download: "Download PDF",
         ready: "Ready",
         aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Hailing from the serene landscapes of Dehradun, India, and now a fixture in the industrial heart of Berlin, Abhimanyu Singh is an artist who masterfully bridges two worlds. His sound is a sophisticated evolution of deep, driving techno - a sonic identity defined by hypnotic rhythms and an unparalleled atmospheric depth that has become a hallmark of his residency in the German capital.</p><p>Abhimanyu’s artistry lies in the details; he is a master of the “long game,” utilizing intricate looping structures and subtle modulation to create a sense of constant, fluid motion. His performances are more than just sets; they are immersive, introspective journeys that explore the delicate balance between contrast and cohesion. By weaving together seamless transitions with meticulously layered textures, he creates a space on the dancefloor where energy and meditation coexist.</p>`,
-        labels: { "win-main": "Grain_Delay.exe", "win-work": "Bookings/Contact", "win-yt": "YouTube Set", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" }
+        labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work exp.", "win-yt": "YouTube Set", "win-about": "About Me", "win-contact": "Booking/Contact", "win-resume": "Resume.pdf" }
       },
       de: {
         toggle: "DE|EN",
         download: "PDF herunterladen",
         ready: "Bereit",
         aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Ursprünglich aus der ruhigen Landschaft von Dehradun, Indien, und heute fest im industriellen Herzen Berlins verankert, verbindet Abhimanyu Singh meisterhaft zwei Welten. Sein Sound ist eine raffinierte Weiterentwicklung von tiefem, treibendem Techno – eine klangliche Identität, geprägt von hypnotischen Rhythmen und einer unvergleichlichen atmosphärischen Tiefe, die zum Markenzeichen seiner Arbeit in der deutschen Hauptstadt geworden ist.</p><p>Abhimanyus Kunst liegt im Detail: Er beherrscht das „lange Spiel“ und nutzt komplexe Looping-Strukturen sowie subtile Modulationen, um ein Gefühl konstanter, fließender Bewegung zu erzeugen. Seine Auftritte sind mehr als nur Sets; es sind immersive, introspektive Reisen, die das feine Gleichgewicht zwischen Kontrast und Kohärenz ausloten. Durch nahtlose Übergänge und präzise geschichtete Texturen schafft er einen Raum auf dem Dancefloor, in dem Energie und Meditation koexistieren.</p>`,
-        labels: { "win-main": "Grain_Delay.exe", "win-work": "Bookings/Kontakt", "win-yt": "YouTube-Set", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" }
+        labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work exp.", "win-yt": "YouTube-Set", "win-about": "Über mich", "win-contact": "Booking/Kontakt", "win-resume": "Lebenslauf.pdf" }
       }
     };
     let currentLang = "en";
