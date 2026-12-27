@@ -668,12 +668,42 @@
     document.getElementById("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); windows.forEach((w) => { if (!w.classList.contains("maximized")) w.style.zoom = popupScale; }); });
 
     const DJ_SETS = [
-      { title: "1. Grain de1ay RENATE - 18th December 2029", mode: "EMBED", embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035974%3Fsecret_token%3Ds-lmCaNE9di9Q&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true", url: "https://soundcloud.com/inkalap/grain-de1ay-renate-18th/s-lmCaNE9di9Q" },
-      { title: "2. ancitent roots, dreamy, deep , upper", mode: "EMBED", embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035377%3Fsecret_token%3Ds-Lyk491gs2a6&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true", url: "https://soundcloud.com/inkalap/ancitent-roots-dreamy-deep/s-Lyk491gs2a6" },
-      { title: "3. tantra, jungle raw, rough end... love apex", mode: "EMBED", embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465034570%3Fsecret_token%3Ds-nMdwotEQD1g&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true", url: "https://soundcloud.com/inkalap/tantra-jungle-raw-rough-end/s-nMdwotEQD1g" },
-      { title: "4. sookk sook skoookkkk rumbaaaaa", mode: "LINK", url: "https://soundcloud.com/inkalap/sookk-sook-skoookkkk-rumbaaaaa/s-2ZzUPXKSF78?in=inkalap/sets/crash-downfall-tests-anger/s-xye32hWyirE&si=e05a0a20117f43ffa7eb091a9f5ad91b&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" },
-      { title: "5. dr martins, 22, bills, rent , weed", mode: "EMBED", embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2450375049%3Fsecret_token%3Ds-BpfmmrVS531&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true", url: "https://soundcloud.com/inkalap/dr-martins-22-bills-rent-weed/s-BpfmmrVS531" },
-      { title: "6. story-of-dance-and-techno", mode: "LINK", url: "https://soundcloud.com/inkalap/story-of-dance-and-techno/s-9vuS1T5EqDM?in=inkalap/sets/crash-downfall-tests-anger/s-xye32hWyirE&si=73d2212a8b2b4fe296a32731efbb892c&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" }
+      {
+        title: "1. Grain de1ay RENATE - 18th December 2029",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035974%3Fsecret_token%3Ds-lmCaNE9di9Q&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        url: "https://soundcloud.com/inkalap/grain-de1ay-renate-18th/s-lmCaNE9di9Q"
+      },
+      {
+        title: "2. ancitent roots, dreamy, deep , upper",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035377%3Fsecret_token%3Ds-Lyk491gs2a6&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        url: "https://soundcloud.com/inkalap/ancitent-roots-dreamy-deep/s-Lyk491gs2a6"
+      },
+      {
+        title: "3. tantra, jungle raw, rough end... love apex",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465034570%3Fsecret_token%3Ds-nMdwotEQD1g&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        url: "https://soundcloud.com/inkalap/tantra-jungle-raw-rough-end/s-nMdwotEQD1g"
+      },
+      {
+        title: "4. sookk sook skoookkkk rumbaaaaa",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465032662%3Fsecret_token%3Ds-2ZzUPXKSF78&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        url: "https://soundcloud.com/inkalap/sookk-sook-skoookkkk-rumbaaaaa/s-2ZzUPXKSF78"
+      },
+      {
+        title: "5. dr martins, 22, bills, rent , weed",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2450375049%3Fsecret_token%3Ds-BpfmmrVS531&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        url: "https://soundcloud.com/inkalap/dr-martins-22-bills-rent-weed/s-BpfmmrVS531"
+      },
+      {
+        title: "6. Story of dance and techno - Once upon a time in Wiesenstraße",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2444728389%3Fsecret_token%3Ds-9vuS1T5EqDM&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        url: "https://soundcloud.com/inkalap/story-of-dance-and-techno/s-9vuS1T5EqDM"
+      }
     ];
 
     const setsPlaylistEl = document.getElementById("setsPlaylist");
