@@ -44,7 +44,7 @@
       font-family: Tahoma, "Trebuchet MS", Verdana, sans-serif;
       font-size: 12px;
       color: var(--px-text);
-      padding: 16px 16px 48px;
+      padding: 16px 16px 52px;
       overflow: hidden;
     }
 
@@ -74,14 +74,14 @@
     body.kid-cursor-active .kid-cursor { display: block; }
 
     .burst-canvas {
-      position: fixed; inset: 0 0 32px 0;
-      width: 100vw; height: calc(100vh - 32px);
+      position: fixed; inset: 0 0 38px 0;
+      width: 100vw; height: calc(100vh - 38px);
       pointer-events: none; z-index: 9990; display: none;
     }
     .burst-canvas.active { display: block; }
 
     .saver-layer {
-      position: fixed; inset: 0 0 32px 0;
+      position: fixed; inset: 0 0 38px 0;
       pointer-events: none; z-index: 2; overflow: hidden;
     }
     .saver-layer.off { display: none; }
@@ -154,21 +154,23 @@
     }
     .icon-btn.sticker-icon:hover .sticker-icon-img { animation-play-state: paused; }
 
-    .desktop { flex: 1; min-width: 0; position: relative; height: calc(100vh - 64px); }
+    .desktop { flex: 1; min-width: 0; position: relative; height: calc(100vh - 70px); }
     @media (max-width: 720px) {
-      body { height: auto; overflow-x: hidden; overflow-y: auto; padding-bottom: 290px; }
-      .desktop-layout { flex-direction: column; gap: 16px; height: auto; }
-      .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 8px; }
-      .icon-btn, .icon-btn.sticker-icon { width: 88px; }
-      .sticker-icon-img { width: 64px; height: 64px; }
-      .desktop { height: auto; min-height: 0; }
+      body { height: 100dvh; min-height: 100dvh; overflow: hidden; padding: 10px 10px 238px; }
+      .desktop-layout { flex-direction: column; gap: 8px; height: 100%; }
+      .desktop-icons { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-top: 0; }
+      .icon-btn, .icon-btn.sticker-icon { width: 100%; margin-top: 0; padding: 3px 2px; font-size: 9.5px; gap: 2px; }
+      .icon-glyph { width: 26px; height: 26px; }
+      .icon-glyph svg { width: 24px; height: 24px; }
+      .sticker-icon-img { width: 42px; height: 42px; }
+      .desktop { height: auto; min-height: 0; flex: 0 0 auto; }
     }
 
     /* Pixel WEEKLY PICKS Deck pinned at bottom-right */
     .fut-deck {
       position: fixed;
       right: 16px;
-      bottom: 40px;
+      bottom: 48px;
       width: 440px;
       max-width: calc(100vw - 32px);
       background: var(--px-panel);
@@ -196,13 +198,14 @@
     .fut-deck.playing .fut-status { color: var(--px-accent-2); }
 
     .fut-shell { display: grid; grid-template-columns: 50px 1fr 104px; gap: 7px; align-items: stretch; }
-    @media (max-width: 520px) { .fut-shell { grid-template-columns: 46px 1fr; } .fut-pod { grid-column: 1 / -1; } }
+    @media (max-width: 520px) { .fut-shell { grid-template-columns: 42px 1fr; gap: 5px; } .fut-pod { grid-column: 1 / -1; } }
 
     .fut-cover {
       width: 50px; height: 50px;
       background: var(--px-bg); border: 2px solid var(--px-border); border-radius: 50%;
       overflow: hidden; flex-shrink: 0;
     }
+    @media (max-width: 520px) { .fut-cover { width: 42px; height: 42px; } }
     .fut-cover img {
       width: 100%; height: 100%; object-fit: cover; display: block;
       border-radius: 50%;
@@ -246,6 +249,10 @@
       margin-top: 6px; background: var(--px-bg); border: 2px solid var(--px-border); border-radius: 0;
       padding: 3px; max-height: 76px; overflow-y: auto; display: flex; flex-direction: column; gap: 1px;
     }
+    @media (max-width: 720px) {
+      .fut-deck { right: 10px; left: 10px; bottom: 46px; width: auto; max-width: none; padding: 5px 7px 6px; }
+      .fut-list { max-height: 52px; margin-top: 4px; }
+    }
     .fut-row { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: var(--px-muted); padding: 2px 5px; cursor: pointer; }
     .fut-row:hover { background: var(--px-panel-alt); color: var(--px-text); }
     .fut-row.active { background: var(--ramp-violet); color: var(--px-text); font-weight: bold; }
@@ -258,7 +265,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: min(760px, calc(100vw - 156px));
-      height: min(640px, calc(100vh - 110px));
+      height: min(640px, calc(100vh - 116px));
       background: var(--px-panel); border: 3px solid var(--px-border); border-radius: 0;
       box-shadow: 5px 5px 0 var(--px-shadow); overflow: hidden; z-index: 20;
       min-width: 280px; min-height: 180px;
@@ -270,7 +277,7 @@
       width: min(440px, calc(100vw - 32px));
       height: auto;
       min-height: 0;
-      max-height: calc(100vh - 168px);
+      max-height: calc(100vh - 176px);
     }
     #win-contact.maximized {
       width: auto !important;
@@ -280,7 +287,7 @@
       .window {
         top: 52px;
         width: min(820px, calc(100vw - 656px));
-        height: min(680px, calc(100vh - 104px));
+        height: min(680px, calc(100vh - 112px));
       }
       #win-contact {
         top: 132px;
@@ -291,9 +298,9 @@
     }
     @media (max-width: 720px) {
       .window {
-        top: 110px;
-        width: calc(100vw - 24px);
-        height: min(460px, calc(100vh - 230px));
+        top: 96px;
+        width: calc(100vw - 20px);
+        height: min(420px, calc(100dvh - 154px));
       }
       #win-contact {
         height: auto;
@@ -302,10 +309,10 @@
     }
     .window.hidden { display: none; }
     .window.maximized {
-      top: 8px !important; left: 8px !important; right: 8px !important; bottom: 40px !important;
+      top: 8px !important; left: 8px !important; right: 8px !important; bottom: 48px !important;
       width: auto !important; height: auto !important; transform: none !important; zoom: 1 !important; z-index: 500 !important;
     }
-    .window.maximized .resume-frame { height: calc(100vh - 205px); }
+    .window.maximized .resume-frame { height: calc(100vh - 213px); }
     .resize-handle {
       position: absolute; right: 2px; bottom: 2px; width: 14px; height: 14px; cursor: nwse-resize;
       background: linear-gradient(135deg, transparent 55%, var(--px-muted) 55%, var(--px-muted) 65%, transparent 65%), linear-gradient(135deg, transparent 72%, var(--px-border) 72%, var(--px-border) 82%, transparent 82%);
@@ -317,6 +324,11 @@
       color: var(--px-shadow); padding: 4px 6px 5px 8px; font-size: 13px; font-weight: bold; text-shadow: none;
       display: flex; justify-content: space-between; align-items: center; cursor: grab; user-select: none;
       border-bottom: 3px solid var(--px-border); border-radius: 0; flex-shrink: 0;
+    }
+    #win-contact .titlebar {
+      background: linear-gradient(180deg, #b82914 0%, #6b1206 100%);
+      color: var(--px-text);
+      text-shadow: 1px 1px 0 var(--px-shadow);
     }
     .win-controls { display: flex; gap: 3px; }
     .ctrl {
@@ -335,20 +347,27 @@
     .body { padding: 18px; font-size: 13px; line-height: 1.5; background: var(--px-panel); color: var(--px-text); flex: 1; overflow-y: auto; }
     .body p { margin: 0 0 10px; }
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
-    .contact-card {
-      background: var(--px-panel-alt);
-      border: 2px solid var(--px-border);
-      padding: 12px 14px;
-      box-shadow: 3px 3px 0 var(--px-shadow);
+    #win-contact .body {
+      background: var(--ramp-amber);
+      color: #071827;
     }
-    .contact-meta {
+    #win-contact .contact-card {
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid #071827;
+      padding: 12px 14px;
+      box-shadow: 3px 3px 0 #071827;
+    }
+    #win-contact .contact-meta {
       display: grid;
       gap: 6px;
       margin-bottom: 12px;
       font-size: 12px;
-      color: var(--px-muted);
+      color: #071827;
     }
-    .contact-meta strong { color: var(--px-text); }
+    #win-contact .contact-meta strong,
+    #win-contact a.xp-link {
+      color: #071827;
+    }
     .about-copy { max-width: 560px; margin: 0 auto; text-align: left; }
     .kid-sticker-wrap { position: relative; display: flex; justify-content: center; margin: 14px 0 18px; }
     .kid-sticker-wrap::after {
@@ -454,6 +473,8 @@
     .dossier-actions-left { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn-primary { background: var(--px-accent); color: var(--px-shadow); border-color: var(--px-border); font-weight: bold; }
     .btn-artist { background: var(--ramp-crimson); color: var(--px-text); border-color: var(--px-border); font-weight: bold; }
+    .btn-linkedin { background: #0a66c2; color: #ffffff; border-color: var(--px-border); font-weight: bold; }
+    .btn-linkedin:hover { background: #004182; color: #ffffff; }
     .dossier-foot {
       display: flex; justify-content: space-between; padding: 3px 8px;
       background: var(--px-panel-alt); border-top: 2px solid var(--px-border); font-size: 11px; color: var(--px-muted); flex-shrink: 0;
@@ -518,7 +539,7 @@
     /* Side-docked floating XP reel windows (DANCÆ) */
     .side-reel-layer {
       position: fixed;
-      inset: 0 0 32px 0;
+      inset: 0 0 42px 0;
       pointer-events: none;
       z-index: 260;
       display: none;
@@ -599,7 +620,7 @@
 
     /* Simple XP Start Menu */
     .start-menu {
-      position: fixed; left: 0; bottom: 32px; width: 292px;
+      position: fixed; left: 0; bottom: 42px; width: 292px;
       background: #ffffff; color: #111111;
       border: 2px solid #071827; border-bottom: 0; border-radius: 10px 10px 0 0;
       box-shadow: 5px -4px 0 var(--px-shadow); z-index: 1000; display: none; overflow: hidden;
@@ -642,25 +663,25 @@
       font-size: 11px; font-weight: bold; padding: 5px 12px; cursor: pointer;
     }
 
-    /* Classic Blue/Green XP Taskbar using multi-ramp palette */
+    /* Classic Blue/Green XP Taskbar + Vista-style Bottom-Right Tray */
     .taskbar {
-      position: fixed; left: 0; right: 0; bottom: 0; height: 32px;
+      position: fixed; left: 0; right: 0; bottom: 0; height: 42px;
       background: linear-gradient(180deg, var(--ramp-cyan) 0%, var(--ramp-slate) 14%, #13528e 88%, #071827 100%);
-      border-top: 3px solid var(--px-border);
+      border-top: 2px solid var(--px-border);
       display: flex; align-items: center; justify-content: space-between; z-index: 999;
     }
     .taskbar-left { display: flex; align-items: center; height: 100%; min-width: 0; flex: 1; overflow: hidden; }
     .start {
-      height: 100%; padding: 0 20px 0 14px;
+      height: 100%; padding: 0 22px 0 14px;
       background: linear-gradient(180deg, #9bffc3 0%, var(--px-accent-2) 18%, var(--ramp-mint) 86%, #066a45 100%);
       color: var(--px-shadow); font-family: Tahoma, "Courier New", monospace; font-size: 13px; font-weight: bold;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-      border: 0; border-right: 3px solid var(--px-border); border-radius: 0 8px 0 0; cursor: pointer; flex-shrink: 0;
+      border: 0; border-right: 2px solid rgba(255, 255, 255, 0.45); border-radius: 0 10px 0 0; cursor: pointer; flex-shrink: 0;
       box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 2px 0 0 var(--px-shadow);
     }
     .start:hover { filter: brightness(1.06); }
     .task-ra {
-      height: 24px; padding: 0 10px; margin-left: 8px;
+      height: 26px; padding: 0 10px; margin-left: 8px;
       background: linear-gradient(180deg, #ff5f7e 0%, var(--ramp-crimson) 65%, #9e112e 100%);
       color: var(--px-text); border: 2px solid var(--px-border); border-radius: 0;
       font-family: "Courier New", monospace; font-size: 11px; font-weight: bold;
@@ -671,7 +692,7 @@
     .task-ra:hover { filter: brightness(1.1); }
     .task-buttons { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
     .task-btn {
-      height: 24px; padding: 0 10px;
+      height: 28px; padding: 0 10px;
       background: linear-gradient(180deg, var(--px-accent) 0%, var(--ramp-cyan) 65%, var(--ramp-slate) 100%);
       color: var(--px-shadow); border: 2px solid var(--px-border); border-radius: 0; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap;
       box-shadow: 2px 2px 0 var(--px-shadow);
@@ -681,17 +702,53 @@
       color: var(--px-text);
     }
     .tray {
-      height: 100%; padding: 0 12px;
-      background: linear-gradient(180deg, var(--ramp-cyan) 0%, #25c7aa 55%, var(--ramp-mint) 100%);
-      border-left: 3px solid var(--px-border); color: var(--px-shadow); font-size: 11px; font-weight: bold; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+      height: 100%;
+      display: flex; align-items: stretch; flex-shrink: 0;
+      background: linear-gradient(180deg, #2b83e6 0%, #1659b8 55%, #0e3d85 100%);
+      border-left: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 1px 0 0 rgba(113, 234, 255, 0.35);
     }
+    .tray-icons {
+      display: flex; align-items: center; gap: 8px;
+      padding: 0 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .tray-mini-btn {
+      background: rgba(7, 24, 39, 0.35);
+      color: var(--px-text);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 2px;
+      font-family: Tahoma, sans-serif;
+      font-size: 9.5px;
+      font-weight: bold;
+      padding: 1px 5px;
+      cursor: pointer;
+    }
+    .tray-mini-btn:hover { background: var(--ramp-cyan); color: var(--px-shadow); }
+    .tray-clock {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 0 12px;
+      color: var(--px-text);
+      font-family: Tahoma, "Segoe UI", sans-serif;
+      line-height: 1.12;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
+      min-width: 68px;
+    }
+    .tray-time { font-size: 12px; font-weight: bold; }
+    .tray-date { font-size: 10px; opacity: 0.92; }
     .scale-controls { display: inline-flex; align-items: center; gap: 2px; }
-    .scale-btn, .lang-toggle {
-      height: 20px; padding: 0 6px; background: var(--px-bg);
-      border: 2px solid var(--px-border); border-radius: 0; color: var(--px-text);
+    .scale-btn {
+      height: 18px; width: 18px; padding: 0; background: rgba(7, 24, 39, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 2px; color: var(--px-text);
       font-family: Tahoma, sans-serif; font-size: 10px; font-weight: bold; cursor: pointer;
     }
-    .scale-readout { font-size: 10px; min-width: 30px; text-align: center; }
+    @media (max-width: 720px) {
+      .tray-icons { padding: 0 6px; gap: 5px; }
+      .scale-controls { display: none; }
+      .tray-clock { padding: 0 8px; min-width: 56px; }
+      .start { padding: 0 12px 0 10px; font-size: 12px; }
+      .task-ra { margin-left: 5px; padding: 0 7px; font-size: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -707,7 +764,7 @@
       </button>
       <button class="icon-btn" type="button" data-open="win-work">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8h10l2 3h14v15H3V8z" fill="#71eaff" stroke="#071827" stroke-width="2"/><path d="M3 13h26v13H3V13z" fill="#ffffff" stroke="#071827" stroke-width="1.5"/></svg></span>
-        <span>My Work</span>
+        <span>Bookings/Contact</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-clips">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" fill="#1a121b" stroke="#ffffff" stroke-width="2"/><polygon points="13,11 23,16 13,21" fill="#50eea7"/></svg></span>
@@ -725,7 +782,6 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" fill="#f1c449" stroke="#071827" stroke-width="2"/><path d="M4 8l12 10L28 8" fill="none" stroke="#071827" stroke-width="2"/></svg></span>
         <span>XP Contact</span>
       </button>
-      <a class="icon-btn" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" fill="#ee2d53" stroke="#ffffff" stroke-width="2"/><text x="16" y="21" text-anchor="middle" fill="#ffffff" font-family="Courier New, monospace" font-size="13" font-weight="900">RA</text></svg></span><span>Resident Advisor</span></a>
       <a class="icon-btn" href="https://soundcloud.com/graindelay" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#f98300" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span><span>SoundCloud</span></a>
     </nav>
 
@@ -746,8 +802,8 @@
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
-      <section class="window hidden" id="win-work" data-win data-title="My Work" data-closed="true">
-        <div class="titlebar"><span>My Work — Abhimanyu Singh (Production &amp; Ops)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+      <section class="window hidden" id="win-work" data-win data-title="Bookings/Contact" data-closed="true">
+        <div class="titlebar"><span>Bookings/Contact — Abhimanyu Singh (Production &amp; Ops)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
           <div class="dossier-card">
             <div class="dossier-head">
@@ -857,16 +913,13 @@
           <div class="contact-card">
             <div class="contact-meta">
               <div><strong>Direct:</strong> <a class="xp-link" href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></div>
-              <div><strong>Scope:</strong> DJ bookings, production briefs, press</div>
+              <div><strong>Scope:</strong> DJ bookings, Event production, Venue Management</div>
               <div><strong>Base:</strong> Berlin / EU (CET)</div>
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" id="copyEmailBtn" type="button">Copy email</button>
-              <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com" target="_blank" rel="noreferrer">Gmail</a>
-              <a class="btn" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer">RA</a>
-              <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com" target="_blank" rel="noreferrer">Gmail</a>
+              <a class="btn btn-linkedin" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
-            <div class="status-note" id="copyStatus"></div>
           </div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
@@ -944,7 +997,7 @@
     <div class="start-items">
       <button class="start-item" type="button" data-open="win-work">
         <span class="start-item-icon">📁</span>
-        <span><span class="start-item-title">My Work</span><span class="start-item-sub">Production &amp; live ops portfolio</span></span>
+        <span><span class="start-item-title">Bookings/Contact</span><span class="start-item-sub">Production &amp; live ops portfolio</span></span>
       </button>
       <button class="start-item" type="button" data-open="win-about">
         <span class="start-item-icon">💿</span>
@@ -952,7 +1005,7 @@
       </button>
       <button class="start-item" type="button" data-open="win-contact">
         <span class="start-item-icon">✉️</span>
-        <span><span class="start-item-title">Contact</span><span class="start-item-sub">Get in touch</span></span>
+        <span><span class="start-item-title">XP Contact</span><span class="start-item-sub">Get in touch</span></span>
       </button>
       <button class="start-item" type="button" data-open="win-clips">
         <span class="start-item-icon">🎬</span>
@@ -972,15 +1025,27 @@
       <div class="task-buttons" id="taskButtons"></div>
     </div>
     <div class="tray">
-      <span class="scale-controls" title="Resize all pop-ups">
-        <button class="scale-btn" id="scaleDownBtn" type="button" aria-label="Decrease pop-up size">−</button>
-        <span class="scale-readout" id="scaleReadout">100%</span>
-        <button class="scale-btn" id="scaleUpBtn" type="button" aria-label="Increase pop-up size">+</button>
-      </span>
-      <button class="lang-toggle" id="langToggle" type="button">EN | DE</button>
-      <span id="audioState">AUDIO: OFF</span>
-      <span>BER</span>
-      <span id="clock">--:--</span>
+      <div class="tray-icons" aria-label="System Tray">
+        <span class="scale-controls" title="Resize pop-ups">
+          <button class="scale-btn" id="scaleDownBtn" type="button" aria-label="Decrease pop-up size">−</button>
+          <button class="scale-btn" id="scaleUpBtn" type="button" aria-label="Increase pop-up size">+</button>
+        </span>
+        <svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true" title="Network">
+          <rect x="1" y="10" width="2.5" height="3" fill="#e6f2ff"/>
+          <rect x="4.8" y="8" width="2.5" height="5" fill="#e6f2ff"/>
+          <rect x="8.6" y="5.5" width="2.5" height="7.5" fill="#e6f2ff"/>
+          <rect x="12.4" y="3" width="2.5" height="10" fill="#71eaff"/>
+        </svg>
+        <svg id="traySpeaker" viewBox="0 0 16 14" width="16" height="14" aria-hidden="true" title="Audio status">
+          <polygon points="1,5 4.5,5 8.5,2 8.5,12 4.5,9 1,9" fill="#ffffff"/>
+          <path d="M11 4.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="#50eea7" stroke-width="1.5"/>
+        </svg>
+        <button class="tray-mini-btn" id="langToggle" type="button">EN|DE</button>
+      </div>
+      <div class="tray-clock" title="Berlin time">
+        <span class="tray-time" id="clock">--:--</span>
+        <span class="tray-date" id="dateStamp">-- ---</span>
+      </div>
     </div>
   </footer>
 
@@ -1288,7 +1353,12 @@
     });
 
     const clockEl = document.getElementById("clock");
-    const tick = () => { clockEl.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
+    const dateEl = document.getElementById("dateStamp");
+    const tick = () => {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+      dateEl.textContent = now.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    };
     tick(); setInterval(tick, 15000);
 
     const stickerImg = new Image(); stickerImg.src = "kid-sticker.png";
@@ -1297,7 +1367,7 @@
 
     const audio = document.getElementById("bgAudio");
     const aboutAudio = document.getElementById("aboutAudio");
-    const state = document.getElementById("audioState");
+    const traySpeaker = document.getElementById("traySpeaker");
     const musicBtn = document.getElementById("musicBtn");
     const kidCursor = document.getElementById("kidCursor");
     const winAboutEl = document.getElementById("win-about");
@@ -1308,24 +1378,18 @@
 
     const I18N = {
       en: {
-        toggle: "EN | DE",
-        audioOff: "AUDIO: OFF",
-        audioOn: "AUDIO: ON",
-        audioAbout: "AUDIO: ABOUT",
+        toggle: "EN|DE",
         download: "Download PDF",
         ready: "Ready",
         aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Hailing from the serene landscapes of Dehradun, India, and now a fixture in the industrial heart of Berlin, Abhimanyu Singh is an artist who masterfully bridges two worlds. His sound is a sophisticated evolution of deep, driving techno - a sonic identity defined by hypnotic rhythms and an unparalleled atmospheric depth that has become a hallmark of his residency in the German capital.</p><p>Abhimanyu’s artistry lies in the details; he is a master of the “long game,” utilizing intricate looping structures and subtle modulation to create a sense of constant, fluid motion. His performances are more than just sets; they are immersive, introspective journeys that explore the delicate balance between contrast and cohesion. By weaving together seamless transitions with meticulously layered textures, he creates a space on the dancefloor where energy and meditation coexist.</p>`,
-        labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work", "win-yt": "YouTube Set", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" }
+        labels: { "win-main": "Grain_Delay.exe", "win-work": "Bookings/Contact", "win-yt": "YouTube Set", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" }
       },
       de: {
-        toggle: "DE | EN",
-        audioOff: "AUDIO: AUS",
-        audioOn: "AUDIO: AN",
-        audioAbout: "AUDIO: ÜBER",
+        toggle: "DE|EN",
         download: "PDF herunterladen",
         ready: "Bereit",
         aboutHtml: `<p><strong>Grain Delay</strong> · Berlin</p><p>Ursprünglich aus der ruhigen Landschaft von Dehradun, Indien, und heute fest im industriellen Herzen Berlins verankert, verbindet Abhimanyu Singh meisterhaft zwei Welten. Sein Sound ist eine raffinierte Weiterentwicklung von tiefem, treibendem Techno – eine klangliche Identität, geprägt von hypnotischen Rhythmen und einer unvergleichlichen atmosphärischen Tiefe, die zum Markenzeichen seiner Arbeit in der deutschen Hauptstadt geworden ist.</p><p>Abhimanyus Kunst liegt im Detail: Er beherrscht das „lange Spiel“ und nutzt komplexe Looping-Strukturen sowie subtile Modulationen, um ein Gefühl konstanter, fließender Bewegung zu erzeugen. Seine Auftritte sind mehr als nur Sets; es sind immersive, introspektive Reisen, die das feine Gleichgewicht zwischen Kontrast und Kohärenz ausloten. Durch nahtlose Übergänge und präzise geschichtete Texturen schafft er einen Raum auf dem Dancefloor, in dem Energie und Meditation koexistieren.</p>`,
-        labels: { "win-main": "Grain_Delay.exe", "win-work": "Meine Arbeit", "win-yt": "YouTube-Set", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" }
+        labels: { "win-main": "Grain_Delay.exe", "win-work": "Bookings/Kontakt", "win-yt": "YouTube-Set", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" }
       }
     };
     let currentLang = "en";
@@ -1333,14 +1397,19 @@
 
     const waAudio = new Audio(); waAudio.preload = "none";
     const futDeck = document.getElementById("futDeck");
-    const pauseWinamp = () => { if (!waAudio.paused) { waAudio.pause(); futDeck.classList.remove("playing"); document.getElementById("waState").textContent = "PAUSED"; } };
+    const syncTrayAudio = () => {
+      const active = !audio.paused || !aboutAudio.paused || !waAudio.paused || saverBoxes.some((b) => !b.video.muted && !b.video.paused);
+      traySpeaker.style.opacity = active ? "1" : "0.55";
+      traySpeaker.setAttribute("title", active ? "Audio: ON" : "Audio: OFF");
+    };
+    const pauseWinamp = () => { if (!waAudio.paused) { waAudio.pause(); futDeck.classList.remove("playing"); document.getElementById("waState").textContent = "PAUSED"; } syncTrayAudio(); };
 
     let burstTimer = null, burstRaf = null, activeParticles = [];
     const setKidCursor = (active) => document.body.classList.toggle("kid-cursor-active", Boolean(active && !isTouchDevice));
     const resizeBurstCanvas = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       burstCanvas.width = Math.round(window.innerWidth * dpr);
-      burstCanvas.height = Math.round(Math.max(1, window.innerHeight - 32) * dpr);
+      burstCanvas.height = Math.round(Math.max(1, window.innerHeight - 42) * dpr);
       burstCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     const clearBurst = () => {
@@ -1352,7 +1421,7 @@
       clearBurst(); setKidCursor(true); resizeBurstCanvas(); burstCanvas.classList.add("active");
       const anchor = originEl || document.querySelector('.desktop-icons [data-open="win-about"]') || winAboutEl;
       const rect = anchor ? anchor.getBoundingClientRect() : null;
-      const vw = window.innerWidth, vh = Math.max(1, window.innerHeight - 32);
+      const vw = window.innerWidth, vh = Math.max(1, window.innerHeight - 42);
       const originX = rect ? rect.left + rect.width / 2 : vw * 0.2, originY = rect ? rect.top + rect.height / 2 : vh * 0.4;
       const now = performance.now(), duration = 10000;
       activeParticles = Array.from({ length: vw < 720 ? 36 : 72 }, () => {
@@ -1426,8 +1495,9 @@
     musicBtn.addEventListener("click", async () => {
       if (audio.paused) {
         pauseWinamp(); aboutAudio.pause(); aboutAudio.currentTime = 0;
-        try { await audio.play(); state.textContent = I18N[currentLang].audioOn; musicBtn.textContent = "Pause track"; } catch { state.textContent = "AUDIO: ERR"; }
-      } else { audio.pause(); state.textContent = I18N[currentLang].audioOff; musicBtn.textContent = "Play track"; }
+        try { await audio.play(); musicBtn.textContent = "Pause track"; } catch {}
+      } else { audio.pause(); musicBtn.textContent = "Play track"; }
+      syncTrayAudio();
     });
 
     const syncAboutAudio = () => {
@@ -1435,14 +1505,10 @@
       setKidCursor(isOpen); if (!isOpen) clearBurst();
       if (isOpen) {
         pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track";
-        aboutAudio.play().then(() => { state.textContent = I18N[currentLang].audioAbout; }).catch(() => {});
-      } else { aboutAudio.pause(); aboutAudio.currentTime = 0; if (audio.paused && waAudio.paused) state.textContent = I18N[currentLang].audioOff; }
+        aboutAudio.play().catch(() => {});
+      } else { aboutAudio.pause(); aboutAudio.currentTime = 0; }
+      syncTrayAudio();
     };
-
-    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText("manyuabhi1625@gmail.com"); document.getElementById("copyStatus").textContent = "Copied to clipboard."; }
-      catch { document.getElementById("copyStatus").textContent = "manyuabhi1625@gmail.com"; }
-    });
 
     let topZ = 20;
     const windows = Array.from(document.querySelectorAll("[data-win]"));
@@ -1465,7 +1531,7 @@
       const cloudH = runNightCloud.offsetHeight || 150;
       const top = rect.top - cloudH - 12 >= 12
         ? rect.top - cloudH - 12
-        : Math.min(window.innerHeight - cloudH - 44, rect.bottom + 12);
+        : Math.min(window.innerHeight - cloudH - 54, rect.bottom + 12);
       runNightCloud.style.left = `${Math.round(left)}px`;
       runNightCloud.style.top = `${Math.round(top)}px`;
     };
@@ -1695,8 +1761,9 @@
         ensureLoaded();
         const shouldUnmute = video.muted;
         saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); });
-        if (shouldUnmute) { pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); saverMuted = false; video.muted = false; video.volume = 1; video.play().catch(() => {}); el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; state.textContent = `AUDIO: ${clip.title}`; }
-        else { saverMuted = true; video.muted = true; statusBadge.textContent = "PLAY"; state.textContent = I18N[currentLang].audioOff; }
+        if (shouldUnmute) { pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); saverMuted = false; video.muted = false; video.volume = 1; video.play().catch(() => {}); el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; }
+        else { saverMuted = true; video.muted = true; statusBadge.textContent = "PLAY"; }
+        syncTrayAudio();
       });
       const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
 
@@ -1711,7 +1778,7 @@
         video.pause();
         el.classList.remove("is-audible");
         el.style.display = "none";
-        state.textContent = I18N[currentLang].audioOff;
+        syncTrayAudio();
       };
       closeBtn.addEventListener("pointerdown", dismissBox, true);
       closeBtn.addEventListener("pointerup", dismissBox, true);
@@ -1734,6 +1801,7 @@
       });
       cancelAnimationFrame(saverRaf);
       saverRaf = null;
+      syncTrayAudio();
     };
 
     const openWindow = (id) => {
@@ -1773,7 +1841,7 @@
     });
 
     const resetSaverBoxes = () => {
-      const vw = window.innerWidth, vh = window.innerHeight - 32;
+      const vw = window.innerWidth, vh = window.innerHeight - 42;
       saverBoxes.forEach((b, i) => {
         if (b.el.dataset.dismissed === "true") { b.el.style.display = "none"; return; }
         b.el.style.display = "";
@@ -1786,7 +1854,7 @@
     const stepSaver = () => {
       saverRaf = null; if (!saverEnabled) return;
       if (!document.hidden && !saverPaused) {
-        const vw = window.innerWidth, vh = window.innerHeight - 32;
+        const vw = window.innerWidth, vh = window.innerHeight - 42;
         saverBoxes.forEach((b) => { if (b.el.style.display === "none" || b.dragging) return; const bw = b.el.offsetWidth || 224, bh = b.el.offsetHeight || 160; b.x += b.vx; b.y += b.vy; if (b.x <= 0) { b.x = 0; b.vx = Math.abs(b.vx); } if (b.x + bw >= vw) { b.x = Math.max(0, vw - bw); b.vx = -Math.abs(b.vx); } if (b.y <= 0) { b.y = 0; b.vy = Math.abs(b.vy); } if (b.y + bh >= vh) { b.y = Math.max(0, vh - bh); b.vy = -Math.abs(b.vy); } b.el.style.transform = `translate3d(${Math.round(b.x)}px, ${Math.round(b.y)}px, 0)`; });
       }
       saverRaf = requestAnimationFrame(stepSaver);
@@ -1803,6 +1871,7 @@
         cancelAnimationFrame(saverRaf);
         saverRaf = null;
       }
+      syncTrayAudio();
     };
 
     const launchGigClips = () => {
@@ -1851,16 +1920,13 @@
     if (location.hash === "#work") openWindow("win-work");
 
     /* Global Pop-Up Size System */
-    const scaleReadout = document.getElementById("scaleReadout");
     const applyPopupScale = () => {
-      scaleReadout.textContent = `${Math.round(popupScale * 100)}%`;
       windows.forEach((win) => { if (!win.classList.contains("maximized")) win.style.zoom = popupScale; });
       const baseW = window.innerWidth <= 720 ? 156 : 224;
       saverBoxes.forEach((b) => { b.el.style.width = `${Math.round(baseW * popupScale)}px`; });
     };
     document.getElementById("scaleDownBtn").addEventListener("click", () => { popupScale = Math.max(0.6, +(popupScale - 0.1).toFixed(2)); applyPopupScale(); });
     document.getElementById("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); applyPopupScale(); });
-    scaleReadout.addEventListener("dblclick", () => { popupScale = 1; applyPopupScale(); });
 
     /* WEEKLY PICKS */
     const WEEKLY_PICKS = [
@@ -1892,11 +1958,11 @@
       audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause();
       saverMuted = true; saverBoxes.forEach((b) => { b.video.muted = true; b.el.classList.remove("is-audible"); });
       waNowTitle.textContent = t.title; syncCover(); renderWaPlaylist();
-      waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; state.textContent = "AUDIO: PICKS"; }).catch(() => { waState.textContent = `ERR ${t.src}`; futDeck.classList.remove("playing"); });
+      waAudio.play().then(() => { futDeck.classList.add("playing"); waState.textContent = "ACTIVE"; syncTrayAudio(); }).catch(() => { waState.textContent = `ERR ${t.src}`; futDeck.classList.remove("playing"); syncTrayAudio(); });
     };
     document.getElementById("waPlay").addEventListener("click", () => playWaTrack(false));
     document.getElementById("waPause").addEventListener("click", () => pauseWinamp());
-    document.getElementById("waStop").addEventListener("click", () => { waAudio.pause(); waAudio.currentTime = 0; waTime.textContent = "00:00"; futDeck.classList.remove("playing"); waState.textContent = "STOP"; state.textContent = I18N[currentLang].audioOff; });
+    document.getElementById("waStop").addEventListener("click", () => { waAudio.pause(); waAudio.currentTime = 0; waTime.textContent = "00:00"; futDeck.classList.remove("playing"); waState.textContent = "STOP"; syncTrayAudio(); });
     document.getElementById("waPrev").addEventListener("click", () => { waIdx = (waIdx - 1 + WEEKLY_PICKS.length) % WEEKLY_PICKS.length; playWaTrack(true); });
     document.getElementById("waNext").addEventListener("click", () => { waIdx = (waIdx + 1) % WEEKLY_PICKS.length; playWaTrack(true); });
     waVol.addEventListener("input", () => { waAudio.volume = parseFloat(waVol.value); });
