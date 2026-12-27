@@ -216,6 +216,13 @@
       display: flex; flex-direction: column;
       transform-origin: top center;
     }
+    @media (min-width: 981px) {
+      .window {
+        top: 52px;
+        width: min(820px, calc(100vw - 656px));
+        height: min(680px, calc(100vh - 104px));
+      }
+    }
     @media (max-width: 720px) {
       .window {
         top: 110px;
@@ -395,7 +402,8 @@
     .side-reel-layer.active { display: block; }
     .side-reel-win {
       position: fixed;
-      width: 264px;
+      width: 300px;
+      height: 288px;
       min-width: 210px;
       min-height: 165px;
       background: #ece9d8;
@@ -459,8 +467,155 @@
       background: linear-gradient(135deg, transparent 55%, #808080 55%, #808080 65%, transparent 65%), linear-gradient(135deg, transparent 72%, #fff 72%, #fff 82%, transparent 82%);
     }
 
+    /* Nokia 3310 / retro candybar phone skin for vertical ALÉYA Reels */
+    .nokia-phone {
+      position: fixed;
+      top: 46px;
+      right: 28px;
+      width: 268px;
+      background: linear-gradient(160deg, #3c4d66 0%, #243042 52%, #18212e 100%);
+      border: 3px solid #6b7d94;
+      border-radius: 30px 30px 44px 44px;
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,0.28),
+        inset 0 -6px 12px rgba(0,0,0,0.55),
+        0 14px 32px rgba(0,0,0,0.78);
+      padding: 14px 14px 20px;
+      color: #dbe4ef;
+      font-family: Tahoma, "Courier New", sans-serif;
+      pointer-events: auto;
+      z-index: 320;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      user-select: none;
+    }
+    .nokia-phone.open { display: flex; }
+
+    .nokia-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: grab;
+      padding-top: 2px;
+    }
+    .nokia-top:active { cursor: grabbing; }
+    .nokia-speaker {
+      width: 48px;
+      height: 5px;
+      border-radius: 99px;
+      background: #0d131a;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.18);
+    }
+    .nokia-brand-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 6px;
+    }
+    .nokia-logo {
+      font-family: "Arial Black", Tahoma, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      color: #e6eef8;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nokia-close {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1px solid #fff;
+      background: linear-gradient(180deg, #f5a695 0%, #d9462a 48%, #b3260d 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nokia-screen-bezel {
+      background: #0e141b;
+      border: 2px solid #8c9bad;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.85);
+    }
+    .nokia-screen {
+      width: 100%;
+      aspect-ratio: 9 / 15;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .nokia-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .nokia-keypad {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding-top: 2px;
+    }
+    .nokia-nav-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .nokia-nav-btn {
+      width: 78px;
+      height: 22px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #c6d2e0 0%, #8394a8 100%);
+      border: 1px solid #2b3847;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.65);
+      color: #162230;
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nokia-nav-btn.step { width: 52px; }
+    .nokia-keys {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 0 6px;
+    }
+    .nokia-key {
+      height: 18px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #b8c4d1 0%, #7d8d9e 100%);
+      border: 1px solid #233040;
+      box-shadow: 0 2px 2px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.55);
+      color: #13202e;
+      font-size: 9px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     @media (max-width: 980px) {
       .side-reel-win { display: none; }
+      .nokia-phone { width: 210px; right: 12px; top: 96px; }
     }
 
     .start-menu {
@@ -569,6 +724,7 @@
         <div class="dossier-bar">
           <div class="dossier-path">C:\Berlin\Abhimanyu_Singh\Production_Dossier\#work</div>
           <button class="btn" type="button" id="toggleSideReelsBtn">Side Reels: ON</button>
+          <button class="btn" type="button" id="toggleAleyaBtn">ALÉYA Nokia</button>
           <button class="btn" type="button" id="closeFloatingClipsBtn">Close Floating Clips</button>
           <button class="btn" type="button" id="copyWorkUrlBtn">Copy #work URL</button>
         </div>
@@ -1034,14 +1190,30 @@
 
     /* Side-docked DANCÆ floating video boxes (ready-to-play YouTube embeds, no link rows) */
     const SIDE_REELS = [
-      { id: "reel-chlaer", side: "left", top: 68, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt.", ytId: "SYrZD2USpu4" },
-      { id: "reel-chasing", side: "left", top: 328, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "MBkIsLGwAPw" },
-      { id: "reel-modalities", side: "right", top: 68, brand: "DANCÆ · Modalities", title: "Modalities of Me", note: "Live performance & spatial study.", ytId: "QC1VVAJLnc0" },
-      { id: "reel-monopol", side: "right", top: 328, brand: "DANCÆ · Monopol", title: "Monopol", note: "Encor Studio & Monopol Berlin.", ytId: "vNo5zKzbMxo" }
+      { id: "reel-chlaer", side: "left", top: 52, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt.", ytId: "SYrZD2USpu4" },
+      { id: "reel-chasing", side: "left", top: 360, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "MBkIsLGwAPw" },
+      { id: "reel-modalities", side: "right", top: 52, brand: "DANCÆ · Modalities", title: "Modalities of Me", note: "Live performance & spatial study.", ytId: "QC1VVAJLnc0" },
+      { id: "reel-monopol", side: "right", top: 360, brand: "DANCÆ · Monopol", title: "Monopol", note: "Encor Studio & Monopol Berlin.", ytId: "vNo5zKzbMxo" }
     ];
     const sideReelLayer = document.getElementById("sideReelLayer");
     const toggleSideReelsBtn = document.getElementById("toggleSideReelsBtn");
     let sideReelsEnabled = true;
+
+    /* ALÉYA vertical Reels inside Nokia phone skin (opens when ALÉYA Nokia is toggled) */
+    const ALEYA_REELS = [
+      {
+        title: "ALÉYA · Reel 1",
+        embedUrl: "https://www.instagram.com/reel/DbWIfSwNzwj/embed/",
+        url: "https://www.instagram.com/reel/DbWIfSwNzwj/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+      },
+      {
+        title: "ALÉYA · Reel 2",
+        embedUrl: "https://www.instagram.com/reel/DZK9auVs8GW/embed/",
+        url: "https://www.instagram.com/reel/DZK9auVs8GW/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+      }
+    ];
+    let aleyaIdx = 0;
+    let aleyaSectionOpen = false;
 
     const ytInput = document.getElementById("ytInput"), ytFrame = document.getElementById("ytFrame"), ytExtLink = document.getElementById("ytExtLink"), ytStatus = document.getElementById("ytStatus");
     const parseYtId = (raw) => {
@@ -1114,7 +1286,7 @@
         const box = document.createElement("div");
         box.className = "side-reel-win";
         box.id = item.id;
-        const leftPx = item.side === "left" ? 12 : Math.max(12, vw - 276);
+        const leftPx = item.side === "left" ? 12 : Math.max(12, vw - 312);
         box.style.left = `${leftPx}px`;
         box.style.top = `${item.top}px`;
 
@@ -1157,16 +1329,109 @@
     };
     renderSideReels();
 
+    const renderAleyaReel = () => {
+      if (document.getElementById("reel-aleya-nokia")) return;
+      const current = ALEYA_REELS[aleyaIdx];
+      const phone = document.createElement("div");
+      phone.className = "nokia-phone";
+      phone.id = "reel-aleya-nokia";
+      phone.innerHTML = `
+        <div class="nokia-top" title="Drag phone">
+          <div class="nokia-speaker"></div>
+          <div class="nokia-brand-row">
+            <span class="nokia-logo" id="nokiaTitle">NOKIA · ${current.title}</span>
+            <button class="nokia-close" type="button" title="Close">×</button>
+          </div>
+        </div>
+        <div class="nokia-screen-bezel">
+          <div class="nokia-screen">
+            <iframe id="nokiaFrame" src="${current.embedUrl}" title="${current.title}" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="nokia-keypad">
+          <div class="nokia-nav-row">
+            <button class="nokia-nav-btn step" type="button" id="nokiaPrev">&lt; 1</button>
+            <a class="nokia-nav-btn" id="nokiaOpenIg" href="${current.url}" target="_blank" rel="noreferrer">OPEN IG</a>
+            <button class="nokia-nav-btn step" type="button" id="nokiaNext">2 &gt;</button>
+          </div>
+          <div class="nokia-keys" aria-hidden="true">
+            <span class="nokia-key">1</span><span class="nokia-key">2</span><span class="nokia-key">3</span>
+            <span class="nokia-key">4</span><span class="nokia-key">5</span><span class="nokia-key">6</span>
+            <span class="nokia-key">7</span><span class="nokia-key">8</span><span class="nokia-key">9</span>
+            <span class="nokia-key">*</span><span class="nokia-key">0</span><span class="nokia-key">#</span>
+          </div>
+        </div>
+      `;
+
+      const updateReel = (idx) => {
+        aleyaIdx = (idx + ALEYA_REELS.length) % ALEYA_REELS.length;
+        const r = ALEYA_REELS[aleyaIdx];
+        phone.querySelector("#nokiaTitle").textContent = `NOKIA · ${r.title}`;
+        phone.querySelector("#nokiaFrame").src = r.embedUrl;
+        phone.querySelector("#nokiaOpenIg").href = r.url;
+      };
+
+      phone.querySelector("#nokiaPrev").addEventListener("click", (e) => { e.stopPropagation(); updateReel(aleyaIdx - 1); });
+      phone.querySelector("#nokiaNext").addEventListener("click", (e) => { e.stopPropagation(); updateReel(aleyaIdx + 1); });
+
+      const closeBtn = phone.querySelector(".nokia-close");
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        aleyaSectionOpen = false;
+        phone.classList.remove("open");
+        syncSideReelsVisibility();
+      });
+
+      const handle = phone.querySelector(".nokia-top");
+      let drag = false, sx = 0, sy = 0;
+      handle.addEventListener("pointerdown", (e) => {
+        if (e.target === closeBtn) return;
+        drag = true; topZ += 1; phone.style.zIndex = topZ;
+        const r = phone.getBoundingClientRect();
+        phone.style.right = "auto";
+        phone.style.left = `${Math.round(r.left)}px`;
+        phone.style.top = `${Math.round(r.top)}px`;
+        sx = e.clientX - r.left; sy = e.clientY - r.top;
+        handle.setPointerCapture(e.pointerId);
+      });
+      handle.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        phone.style.left = `${Math.round(e.clientX - sx)}px`;
+        phone.style.top = `${Math.round(e.clientY - sy)}px`;
+      });
+      handle.addEventListener("pointerup", () => { drag = false; });
+      handle.addEventListener("pointercancel", () => { drag = false; });
+
+      document.body.appendChild(phone);
+    };
+
+    const setAleyaSection = (open) => {
+      aleyaSectionOpen = Boolean(open);
+      renderAleyaReel();
+      const phone = document.getElementById("reel-aleya-nokia");
+      if (phone) {
+        phone.classList.toggle("open", aleyaSectionOpen);
+        if (aleyaSectionOpen) { topZ += 1; phone.style.zIndex = topZ; }
+      }
+      syncSideReelsVisibility();
+    };
+
     const syncSideReelsVisibility = () => {
       const workOpen = winWorkEl.dataset.closed !== "true" && !winWorkEl.classList.contains("hidden");
       const anyVisibleBox = Array.from(sideReelLayer.querySelectorAll(".side-reel-win")).some((el) => el.style.display !== "none");
       const showLayer = workOpen && sideReelsEnabled && anyVisibleBox && window.innerWidth >= 980;
       sideReelLayer.classList.toggle("active", showLayer);
-      futDeck.classList.toggle("hidden-for-reels", showLayer);
-      if (showLayer) pauseWinamp();
+      const hideDeck = showLayer || aleyaSectionOpen;
+      futDeck.classList.toggle("hidden-for-reels", hideDeck);
+      if (hideDeck) pauseWinamp();
       if (!workOpen) closeRunNightCloud();
       if (toggleSideReelsBtn) toggleSideReelsBtn.textContent = `Side Reels: ${sideReelsEnabled ? "ON" : "OFF"}`;
     };
+
+    document.getElementById("toggleAleyaBtn").addEventListener("click", () => {
+      setAleyaSection(!aleyaSectionOpen);
+      document.getElementById("workStatus").textContent = aleyaSectionOpen ? "ALÉYA Nokia phone opened (use < 1 / 2 > to switch reels)." : "ALÉYA Nokia phone closed.";
+    });
 
     toggleSideReelsBtn.addEventListener("click", () => {
       sideReelsEnabled = !sideReelsEnabled;
