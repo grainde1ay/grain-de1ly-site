@@ -47,36 +47,12 @@
       overflow: hidden;
     }
 
-    #bgCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      image-rendering: pixelated;
-    }
-
     img { image-rendering: pixelated; }
 
-    body.kid-cursor-active,
-    body.kid-cursor-active * { cursor: none !important; }
-    .kid-cursor {
-      position: fixed;
-      top: 0; left: 0;
-      width: 76px; max-width: none; height: auto;
-      pointer-events: none; z-index: 9999; display: none;
-      transform: translate(-50%, -50%) rotate(-4deg);
-      filter: drop-shadow(0 0 0 var(--px-border)) drop-shadow(2px 0 0 var(--px-border)) drop-shadow(-2px 0 0 var(--px-border)) drop-shadow(0 2px 0 var(--px-border)) drop-shadow(0 -2px 0 var(--px-border)) drop-shadow(3px 3px 0 var(--px-shadow));
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    body.kid-cursor-active .kid-cursor { display: block; }
-
-    .burst-canvas {
-      position: fixed; inset: 0 0 42px 0;
-      width: 100vw; height: calc(100vh - 42px);
-      pointer-events: none; z-index: 9990; display: none;
-    }
-    .burst-canvas.active { display: block; }
 
     .saver-layer {
       position: fixed; inset: 0 0 42px 0;
@@ -94,92 +70,53 @@
       pointer-events: auto; user-select: none; overflow: hidden;
       transform: translate3d(0,0,0); cursor: pointer;
     }
-    .saver-box.is-audible {
-      border-color: var(--px-border);
-      box-shadow: 0 0 0 2px var(--ramp-amber), 5px 5px 0 var(--px-shadow);
-    }
     .saver-bar {
-      position: relative;
-      z-index: 15;
+      position: relative; z-index: 15;
       background: linear-gradient(180deg, #b82914 0%, #6b1206 100%);
       color: var(--px-text); font-size: 11px; font-weight: bold;
       text-shadow: 1px 1px 0 var(--px-shadow);
       padding: 3px 6px 4px 8px;
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      cursor: grab; border-bottom: 3px solid var(--px-border); border-radius: 0;
+      cursor: grab; border-bottom: 3px solid var(--px-border);
     }
-    .saver-bar span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .saver-bar:active { cursor: grabbing; }
     .saver-close {
-      position: relative;
-      z-index: 25;
       width: 19px; height: 19px; flex-shrink: 0;
-      border: 2px solid var(--px-border); border-radius: 0;
-      background: var(--px-danger);
+      border: 2px solid var(--px-border); background: var(--px-danger);
       color: var(--px-text); font-size: 12px; font-weight: bold; line-height: 1; padding: 0;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-      box-shadow: 2px 2px 0 var(--px-shadow);
+      cursor: pointer; box-shadow: 2px 2px 0 var(--px-shadow);
     }
     .saver-screen { position: relative; aspect-ratio: 16 / 10; background: var(--px-shadow); overflow: hidden; }
     .saver-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .saver-scanlines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, transparent 2px, transparent 4px); }
-    .saver-stamp { position: absolute; left: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 9px; color: var(--ramp-gold); text-shadow: 1px 1px 0 var(--px-shadow); pointer-events: none; }
-    .saver-status {
-      position: absolute; right: 6px; bottom: 4px;
-      font-family: "Courier New", monospace; font-size: 8px; font-weight: bold;
-      color: #071827; background: var(--ramp-amber);
-      border: 1px solid #071827; padding: 1px 4px; pointer-events: none;
-    }
-
-    @media (max-width: 720px) { .saver-box { width: 156px; } }
-
-    @keyframes vinylSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    .saver-stamp { position: absolute; left: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 9px; color: var(--ramp-gold); text-shadow: 1px 1px 0 var(--px-shadow); }
+    .saver-status { position: absolute; right: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 8px; font-weight: bold; color: #071827; background: var(--ramp-amber); border: 1px solid #071827; padding: 1px 4px; }
 
     .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; height: 100%; }
     .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
     .icon-btn {
       width: 108px; display: flex; flex-direction: column; align-items: center; gap: 4px;
-      background: transparent; border: 2px solid transparent; border-radius: 0; padding: 4px 4px;
+      background: transparent; border: 2px solid transparent; padding: 4px;
       color: var(--px-text); font-family: Tahoma, sans-serif; font-size: 11px; line-height: 1.2; text-align: center; text-decoration: none;
       text-shadow: 2px 2px 0 var(--px-shadow), 0 0 6px var(--px-shadow); cursor: pointer;
     }
     .icon-btn:hover { background: rgba(32, 61, 60, 0.72); border-color: var(--px-accent); }
     .icon-glyph { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(2px 2px 0 var(--px-shadow)); font-weight: bold; }
-    .icon-btn.sticker-icon { width: 108px; margin-top: 2px; padding-top: 4px; }
+    .icon-btn.sticker-icon { margin-top: 2px; padding-top: 4px; }
     .sticker-icon-img {
-      width: 68px; height: 68px; display: block;
-      border-radius: 50%; object-fit: cover;
+      width: 68px; height: 68px; display: block; border-radius: 50%; object-fit: cover;
       animation: vinylSpin 7s linear infinite;
       filter: drop-shadow(0 0 0 var(--px-border)) drop-shadow(3px 0 0 var(--px-border)) drop-shadow(-3px 0 0 var(--px-border)) drop-shadow(0 3px 0 var(--px-border)) drop-shadow(0 -3px 0 var(--px-border)) drop-shadow(3px 3px 0 var(--px-shadow));
     }
-    .icon-btn.sticker-icon:hover .sticker-icon-img { animation-play-state: paused; }
-
     .dj-sticker-img {
-      width: 72px; height: 66px; display: block;
-      object-fit: contain;
+      width: 72px; height: 66px; display: block; object-fit: contain;
       filter: drop-shadow(0 0 0 var(--px-border)) drop-shadow(2px 0 0 var(--px-border)) drop-shadow(-2px 0 0 var(--px-border)) drop-shadow(0 2px 0 var(--px-border)) drop-shadow(0 -2px 0 var(--px-border)) drop-shadow(3px 3px 0 var(--px-shadow));
     }
 
     .desktop { flex: 1; min-width: 0; position: relative; height: calc(100vh - 70px); }
-    @media (max-width: 720px) {
-      body { height: 100dvh; min-height: 100dvh; overflow: hidden; padding: 10px 10px 64px; }
-      .desktop-layout { flex-direction: column; gap: 8px; height: 100%; }
-      .desktop-icons { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-top: 0; }
-      .icon-btn, .icon-btn.sticker-icon { width: 100%; margin-top: 0; padding: 3px 2px; font-size: 9.5px; gap: 2px; }
-      .icon-glyph { width: 26px; height: 26px; }
-      .icon-glyph svg { width: 24px; height: 24px; }
-      .sticker-icon-img { width: 42px; height: 42px; }
-      .dj-sticker-img { width: 48px; height: 44px; }
-      .desktop { height: auto; min-height: 0; flex: 0 0 auto; }
-    }
 
     /* WEEKLY PICKS hidden for now */
     .fut-deck { display: none !important; }
 
-    /* Big centered XP popups */
     .window {
       position: fixed;
       top: 54px;
@@ -187,7 +124,7 @@
       transform: translateX(-50%);
       width: min(760px, calc(100vw - 156px));
       height: min(640px, calc(100vh - 116px));
-      background: var(--px-panel); border: 3px solid var(--px-border); border-radius: 0;
+      background: var(--px-panel); border: 3px solid var(--px-border);
       box-shadow: 5px 5px 0 var(--px-shadow); overflow: hidden; z-index: 20;
       min-width: 280px; min-height: 180px;
       display: flex; flex-direction: column;
@@ -211,33 +148,6 @@
       width: auto !important;
       height: auto !important;
     }
-    @media (min-width: 981px) {
-      .window {
-        top: 52px;
-        width: min(820px, calc(100vw - 656px));
-        height: min(680px, calc(100vh - 112px));
-      }
-      #win-yt {
-        top: 110px;
-        width: min(520px, calc(100vw - 656px));
-        height: 320px;
-      }
-      #win-contact {
-        top: 132px;
-        width: min(440px, calc(100vw - 656px));
-        height: auto;
-        min-height: 0;
-      }
-    }
-    @media (max-width: 720px) {
-      .window {
-        top: 96px;
-        width: calc(100vw - 20px);
-        height: min(420px, calc(100dvh - 154px));
-      }
-      #win-yt { height: 280px; }
-      #win-contact { height: auto; min-height: 0; }
-    }
     .window.hidden { display: none; }
     .window.maximized {
       top: 8px !important; left: 8px !important; right: 8px !important; bottom: 48px !important;
@@ -255,12 +165,11 @@
       color: var(--px-text); padding: 4px 6px 5px 8px; font-size: 13px; font-weight: bold;
       text-shadow: 1px 1px 0 var(--px-shadow);
       display: flex; justify-content: space-between; align-items: center; cursor: grab; user-select: none;
-      border-bottom: 3px solid var(--px-border); border-radius: 0; flex-shrink: 0;
+      border-bottom: 3px solid var(--px-border); flex-shrink: 0;
     }
     .win-controls { display: flex; gap: 3px; }
     .ctrl {
-      width: 21px; height: 21px; border: 2px solid var(--px-border); border-radius: 0;
-      background: var(--px-panel-alt);
+      width: 21px; height: 21px; border: 2px solid var(--px-border); background: var(--px-panel-alt);
       color: var(--px-text); font-size: 11px; font-weight: bold; padding: 0; cursor: pointer;
       box-shadow: 2px 2px 0 var(--px-shadow);
     }
@@ -276,44 +185,30 @@
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
 
     #win-contact .body { background: var(--ramp-amber); color: #071827; }
-    #win-contact .contact-card {
-      background: rgba(255, 255, 255, 0.18);
-      border: 2px solid #071827;
-      padding: 12px 14px;
-      box-shadow: 3px 3px 0 #071827;
-    }
+    #win-contact .contact-card { background: rgba(255, 255, 255, 0.18); border: 2px solid #071827; padding: 12px 14px; box-shadow: 3px 3px 0 #071827; }
     #win-contact .contact-meta { display: grid; gap: 6px; margin-bottom: 12px; font-size: 12px; color: #071827; }
     #win-contact .contact-meta strong, #win-contact a.xp-link { color: #071827; }
 
-    /* DJ Sets (#win-sets) */
+    /* DJ Sets (#win-sets) — clean SoundCloud embed + timeline comments only */
     #win-sets .body { background: var(--ramp-amber); color: #071827; padding: 12px; }
-    .winamp-viz-shell {
-      background: #1a1d26;
-      border: 2px solid #071827;
-      box-shadow: 3px 3px 0 #071827;
-      padding: 8px;
+    .sets-track-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
       margin-bottom: 10px;
-      color: #e6f2ff;
-      font-family: "Courier New", monospace;
     }
-    .winamp-viz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; margin-bottom: 6px; color: var(--px-accent); flex-wrap: wrap; }
-    .winamp-canvas { width: 100%; height: 104px; display: block; background: #090b10; border: 2px solid #5a7bc4; image-rendering: pixelated; }
-    .winamp-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; font-size: 10px; color: #b5daf2; flex-wrap: wrap; }
-    .winamp-controls { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
-    .sets-track-list { display: grid; gap: 5px; margin-bottom: 10px; }
     .set-row {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      width: 100%; text-align: left; padding: 7px 10px;
+      width: 100%; text-align: left; padding: 6px 9px;
       background: rgba(255, 255, 255, 0.22); color: #071827; border: 2px solid #071827;
-      font-family: Tahoma, sans-serif; font-size: 11.5px; font-weight: bold; cursor: pointer;
+      font-family: Tahoma, sans-serif; font-size: 11px; font-weight: bold; cursor: pointer;
     }
     .set-row:hover { background: rgba(255, 255, 255, 0.42); }
     .set-row.active { background: #6b1206; color: #ffffff; }
-    .set-badge { font-family: "Courier New", monospace; font-size: 9.5px; padding: 1px 5px; border: 1px solid currentColor; flex-shrink: 0; }
+    .set-badge { font-family: "Courier New", monospace; font-size: 9px; padding: 1px 5px; border: 1px solid currentColor; flex-shrink: 0; }
     .set-player-box { background: rgba(255, 255, 255, 0.2); border: 2px solid #071827; padding: 10px; }
     .set-link-fallback { background: #1a121b; color: #ffffff; border: 2px solid #071827; padding: 14px; }
 
-    /* Timeline comments only (no reactions) */
     .set-comments-box { margin-top: 10px; background: #1a121b; color: #ffffff; border: 2px solid #071827; padding: 10px; }
     .set-timeline-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
     .set-timeline-bar { position: relative; flex: 1; height: 12px; background: #071827; border: 1px solid #ffffff; cursor: pointer; }
@@ -322,123 +217,53 @@
     .set-comment-form { display: flex; gap: 6px; margin-bottom: 8px; }
     .set-comment-form input { flex: 1; min-width: 0; padding: 5px 7px; background: #0f0333; color: #ffffff; border: 1px solid #b5daf2; font-family: Tahoma, sans-serif; font-size: 11px; }
     .set-comment-form #setCommentName { max-width: 120px; }
-    .set-comments-list { display: grid; gap: 5px; max-height: 150px; overflow-y: auto; font-size: 11px; }
+    .set-comments-list { display: grid; gap: 5px; max-height: 110px; overflow-y: auto; font-size: 11px; }
     .set-comment-row { padding: 5px 7px; background: #203d3c; border: 1px solid #5a7bc4; }
     .set-comment-row strong { color: #f1c449; margin-right: 6px; font-family: "Courier New", monospace; }
 
     .about-copy { max-width: 560px; margin: 0 auto; text-align: left; }
-    .kid-sticker-wrap { position: relative; display: flex; justify-content: center; margin: 14px 0 18px; }
-    .kid-sticker-wrap::after {
-      content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%;
-      background: var(--px-panel); border: 2px solid var(--px-border); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
-    }
+    .kid-sticker-wrap { display: flex; justify-content: center; margin: 14px 0 18px; }
     .kid-sticker {
       width: 240px; max-width: 100%; height: 240px; display: block; border-radius: 50%; object-fit: cover;
       animation: vinylSpin 7s linear infinite;
       filter: drop-shadow(0 0 0 var(--px-border)) drop-shadow(4px 0 0 var(--px-border)) drop-shadow(-4px 0 0 var(--px-border)) drop-shadow(0 4px 0 var(--px-border)) drop-shadow(0 -4px 0 var(--px-border)) drop-shadow(3px 3px 0 var(--px-shadow));
     }
-    .kid-sticker:hover { animation-play-state: paused; }
     .track-line { font-size: 12px; color: var(--px-muted); margin-top: 10px; padding-top: 8px; border-top: 2px solid var(--px-border); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .btn {
       display: inline-block; padding: 5px 13px; background: var(--px-panel-alt); color: var(--px-text);
-      text-decoration: none; border: 2px solid var(--px-border); border-radius: 0; font-family: Tahoma, sans-serif; font-size: 11px; cursor: pointer;
+      text-decoration: none; border: 2px solid var(--px-border); font-family: Tahoma, sans-serif; font-size: 11px; cursor: pointer;
       box-shadow: 2px 2px 0 var(--px-shadow);
     }
     .btn:hover { background: var(--px-accent); color: var(--px-shadow); font-weight: bold; }
-    .btn-icon { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
-    .btn-icon svg { width: 14px; height: 14px; flex-shrink: 0; display: block; }
-    a.xp-link { color: var(--px-accent); text-decoration: underline; }
-    .status-note { font-size: 11px; color: #071827; margin-top: 8px; min-height: 15px; }
+    a.xp-link { color: #071827; text-decoration: underline; }
 
     /* My Work exp. (#win-work) matched to Booking/Contact ember-red & amber */
-    .dossier-card {
-      background: rgba(255, 255, 255, 0.18); border: 2px solid #071827; padding: 14px 16px; margin-bottom: 12px;
-      box-shadow: 3px 3px 0 #071827;
-    }
+    #win-work .body { background: var(--ramp-amber); color: #071827; }
+    .dossier-card { background: rgba(255, 255, 255, 0.18); border: 2px solid #071827; padding: 14px 16px; margin-bottom: 12px; box-shadow: 3px 3px 0 #071827; }
     .dossier-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
     .dossier-kicker { font-family: "Courier New", monospace; font-size: 10px; letter-spacing: 1.2px; color: #071827; text-transform: uppercase; margin-bottom: 4px; font-weight: bold; }
     .dossier-title { margin: 0 0 4px; font-size: 18px; color: #071827; }
-    .dossier-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-      background: #6b1206; border: 2px solid #071827; color: #ffffff; font-size: 11px; font-weight: bold; border-radius: 0;
-    }
+    .dossier-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: #6b1206; border: 2px solid #071827; color: #ffffff; font-size: 11px; font-weight: bold; }
     .dossier-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-    @media (max-width: 640px) { .dossier-kpis { grid-template-columns: 1fr; } }
-    .dossier-kpi { position: relative; background: rgba(255, 255, 255, 0.28); border: 2px solid #071827; padding: 9px 10px; color: #071827; }
-    .dossier-kpi strong { display: block; font-family: "Courier New", monospace; font-size: 12px; color: #071827; margin-bottom: 3px; }
-    .dossier-kpi span { font-size: 11px; color: #071827; }
-    .dossier-kpi.is-clickable { cursor: pointer; }
-    .dossier-kpi.is-clickable:hover { background: rgba(255, 255, 255, 0.45); }
-    .dossier-kpi.is-active { border-color: #6b1206; box-shadow: 0 0 0 2px #6b1206; }
-
-    .kpi-cloud {
-      display: none; position: fixed; z-index: 9500; width: min(330px, calc(100vw - 24px));
-      padding: 12px 14px; background: var(--px-panel); color: var(--px-text); border: 3px solid var(--px-border);
-      border-radius: 0; box-shadow: 5px 5px 0 var(--px-shadow); font-size: 11.5px; line-height: 1.45;
-    }
-    .kpi-cloud.open { display: block; }
-    .kpi-cloud-title { font-family: "Courier New", monospace; font-size: 10px; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; color: var(--px-accent); margin-bottom: 6px; }
-    .kpi-cloud ul { margin: 0; padding-left: 16px; }
-    .kpi-cloud li { margin-bottom: 4px; }
-
+    .dossier-kpi { background: rgba(255, 255, 255, 0.28); border: 2px solid #071827; padding: 9px 10px; color: #071827; }
+    .dossier-kpi strong { display: block; font-family: "Courier New", monospace; font-size: 12px; margin-bottom: 3px; }
     .dossier-tabs { display: flex; gap: 3px; border-bottom: 2px solid #071827; margin-top: 12px; flex-wrap: wrap; }
-    .dossier-tab {
-      padding: 6px 12px; background: rgba(255, 255, 255, 0.25); color: #071827; border: 2px solid #071827; border-bottom: 0;
-      border-radius: 0; font-family: Tahoma, sans-serif; font-size: 11px; font-weight: bold; cursor: pointer;
-    }
+    .dossier-tab { padding: 6px 12px; background: rgba(255, 255, 255, 0.25); color: #071827; border: 2px solid #071827; border-bottom: 0; font-family: Tahoma, sans-serif; font-size: 11px; font-weight: bold; cursor: pointer; }
     .dossier-tab.active { background: #6b1206; color: #ffffff; position: relative; top: 2px; }
     .dossier-panel { display: none; background: rgba(255, 255, 255, 0.22); border: 2px solid #071827; border-top: 0; padding: 12px 14px; font-size: 12px; color: #071827; }
     .dossier-panel.active { display: block; }
     .dossier-panel li { margin-bottom: 8px; }
-    .dossier-actions {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.25); border: 2px solid #071827; padding: 9px 12px; margin-top: 12px;
-    }
+    .dossier-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(255, 255, 255, 0.25); border: 2px solid #071827; padding: 9px 12px; margin-top: 12px; }
     .dossier-actions-left { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn-primary { background: var(--px-accent); color: var(--px-shadow); border-color: #071827; font-weight: bold; }
     .btn-artist { background: #6b1206; color: #ffffff; border-color: #071827; font-weight: bold; }
     .btn-gmail { background: #ea4335; color: #ffffff; border-color: #071827; font-weight: bold; }
     .btn-linkedin { background: #0a66c2; color: #ffffff; border-color: #071827; font-weight: bold; }
-    .dossier-foot {
-      display: flex; justify-content: space-between; padding: 3px 8px;
-      background: #6b1206; border-top: 2px solid #071827; font-size: 11px; color: #ffffff; flex-shrink: 0;
-    }
-    #win-work .body { background: var(--ramp-amber); color: #071827; }
+    .dossier-foot { display: flex; justify-content: space-between; padding: 3px 8px; background: #6b1206; border-top: 2px solid #071827; font-size: 11px; color: #ffffff; flex-shrink: 0; }
 
-    .yt-embed-wrap { position: relative; width: 100%; flex: 1; min-height: 120px; background: var(--px-shadow); border: 2px solid var(--px-border); }
+    .yt-embed-wrap { position: relative; width: 100%; height: 100%; min-height: 120px; background: var(--px-shadow); border: 2px solid var(--px-border); }
     .yt-embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-
-    .side-reel-layer { position: fixed; inset: 0 0 42px 0; pointer-events: none; z-index: 260; display: none; }
-    .side-reel-layer.active { display: block; }
-    .side-reel-win {
-      position: fixed; width: 300px; height: 288px; min-width: 210px; min-height: 165px;
-      background: var(--ramp-amber); border: 3px solid #071827; box-shadow: 5px 5px 0 var(--px-shadow);
-      pointer-events: auto; overflow: hidden; display: flex; flex-direction: column;
-    }
-    .side-reel-bar {
-      background: linear-gradient(180deg, #b82914 0%, #6b1206 100%); color: var(--px-text); font-size: 11px; font-weight: bold;
-      text-shadow: 1px 1px 0 var(--px-shadow); padding: 3px 6px 4px 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      cursor: grab; user-select: none; border-bottom: 3px solid var(--px-border); flex-shrink: 0;
-    }
-    .side-reel-body { padding: 8px 9px; font-size: 11px; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--ramp-amber); color: #071827; }
-    .side-reel-brand { font-family: "Courier New", monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; flex-shrink: 0; }
-    .side-reel-title { font-weight: bold; font-size: 12px; margin-bottom: 2px; flex-shrink: 0; }
-    .side-reel-note { margin-bottom: 6px; line-height: 1.3; flex-shrink: 0; }
-
-    .reel-handle { position: absolute; z-index: 30; }
-    .reel-handle-n { top: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
-    .reel-handle-s { bottom: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
-    .reel-handle-e { top: 8px; right: 0; bottom: 8px; width: 6px; cursor: ew-resize; }
-    .reel-handle-w { top: 8px; left: 0; bottom: 8px; width: 6px; cursor: ew-resize; }
-    .reel-handle-nw { top: 0; left: 0; width: 11px; height: 11px; cursor: nwse-resize; }
-    .reel-handle-ne { top: 0; right: 0; width: 11px; height: 11px; cursor: nesw-resize; }
-    .reel-handle-sw { bottom: 0; left: 0; width: 11px; height: 11px; cursor: nesw-resize; }
-    .reel-handle-se {
-      bottom: 2px; right: 2px; width: 14px; height: 14px; cursor: nwse-resize;
-      background: linear-gradient(135deg, transparent 55%, var(--px-muted) 55%, var(--px-muted) 65%, transparent 65%), linear-gradient(135deg, transparent 72%, var(--px-border) 72%, var(--px-border) 82%, transparent 82%);
-    }
-    @media (max-width: 980px) { .side-reel-win { display: none; } }
 
     .start-menu {
       position: fixed; left: 0; bottom: 42px; width: 292px; background: #ffffff; color: #111111;
@@ -446,18 +271,16 @@
     }
     .start-menu.open { display: block; }
     .start-header { display: flex; align-items: center; gap: 12px; background: linear-gradient(180deg, var(--ramp-cyan) 0%, #13528e 100%); color: #ffffff; padding: 12px 14px; border-bottom: 2px solid #071827; }
-    .start-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #ffffff; background: var(--px-bg); }
-    .start-name { font-size: 14px; font-weight: bold; line-height: 1.2; }
-    .start-role { font-size: 11px; color: var(--px-muted); margin-top: 2px; }
+    .start-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #ffffff; }
+    .start-name { font-size: 14px; font-weight: bold; }
+    .start-role { font-size: 11px; color: var(--px-muted); }
     .start-section-label { font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: #596473; padding: 8px 14px 4px; border-bottom: 1px solid #e0e4e3; }
-    .start-items { background: #ffffff; padding: 4px 0; }
-    .start-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 8px 14px; background: transparent; border: 0; font-family: Tahoma, sans-serif; color: #111111; cursor: pointer; text-decoration: none; }
+    .start-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 8px 14px; background: transparent; border: 0; font-family: Tahoma, sans-serif; color: #111111; cursor: pointer; }
     .start-item:hover { background: var(--ramp-cyan); color: #071827; }
-    .start-item-icon { width: 24px; height: 24px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
-    .start-item-title { display: block; font-size: 12px; font-weight: bold; line-height: 1.2; }
-    .start-item-sub { display: block; font-size: 10.5px; color: #424957; margin-top: 1px; }
+    .start-item-title { display: block; font-size: 12px; font-weight: bold; }
+    .start-item-sub { display: block; font-size: 10.5px; color: #424957; }
     .start-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px; background: linear-gradient(180deg, var(--ramp-cyan) 0%, #13528e 100%); border-top: 2px solid #071827; }
-    .start-footer button { background: linear-gradient(180deg, #ffffff 0%, #d1ccd2 100%); border: 1px solid #071827; border-radius: 3px; color: #111111; font-size: 11px; font-weight: bold; padding: 5px 12px; cursor: pointer; }
+    .start-footer button { background: #ffffff; border: 1px solid #071827; border-radius: 3px; color: #111111; font-size: 11px; font-weight: bold; padding: 5px 12px; cursor: pointer; }
 
     .taskbar {
       position: fixed; left: 0; right: 0; bottom: 0; height: 42px;
@@ -469,7 +292,7 @@
       height: 100%; padding: 0 22px 0 14px;
       background: linear-gradient(180deg, #9bffc3 0%, var(--px-accent-2) 18%, var(--ramp-mint) 86%, #066a45 100%);
       color: var(--px-shadow); font-family: Tahoma, "Courier New", monospace; font-size: 13px; font-weight: bold;
-      border: 0; border-right: 2px solid rgba(255, 255, 255, 0.45); border-radius: 0 10px 0 0; cursor: pointer; flex-shrink: 0;
+      border: 0; border-right: 2px solid rgba(255, 255, 255, 0.45); border-radius: 0 10px 0 0; cursor: pointer;
     }
     .task-buttons { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
     .task-btn {
@@ -478,20 +301,17 @@
       color: var(--px-shadow); border: 2px solid var(--px-border); font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap;
     }
     .task-btn.active { background: linear-gradient(180deg, #102f59 0%, #13528e 100%); color: var(--px-text); }
-    .tray { height: 100%; display: flex; align-items: stretch; flex-shrink: 0; background: linear-gradient(180deg, #2b83e6 0%, #1659b8 55%, #0e3d85 100%); border-left: 1px solid rgba(255, 255, 255, 0.35); }
-    .tray-icons { display: flex; align-items: center; gap: 7px; padding: 0 9px; border-right: 1px solid rgba(255, 255, 255, 0.25); }
+    .tray { height: 100%; display: flex; align-items: stretch; background: linear-gradient(180deg, #2b83e6 0%, #1659b8 55%, #0e3d85 100%); border-left: 1px solid rgba(255, 255, 255, 0.35); }
+    .tray-icons { display: flex; align-items: center; gap: 6px; padding: 0 9px; border-right: 1px solid rgba(255, 255, 255, 0.25); }
     .tray-mini-btn, .scale-btn { background: rgba(7, 24, 39, 0.4); color: var(--px-text); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 2px; font-size: 9.5px; font-weight: bold; padding: 1px 5px; cursor: pointer; }
     .scale-btn { width: 18px; height: 18px; padding: 0; }
     .tray-clock { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 12px; color: var(--px-text); line-height: 1.12; min-width: 66px; }
     .tray-time { font-size: 12px; font-weight: bold; }
     .tray-date { font-size: 10px; opacity: 0.92; }
-    .scale-controls { display: inline-flex; align-items: center; gap: 2px; }
   </style>
 </head>
 <body>
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
   <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
-  <div class="side-reel-layer" id="sideReelLayer" aria-label="DANCÆ Side Reels"></div>
 
   <div class="desktop-layout">
     <nav class="desktop-icons" aria-label="Desktop Shortcuts">
@@ -524,7 +344,7 @@
         <span>Booking/Contact</span>
       </button>
       <a class="icon-btn" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer">
-        <span class="icon-glyph">RA</span>
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" fill="#071827" stroke="#ffffff" stroke-width="2"/><text x="16" y="20" text-anchor="middle" fill="#71eaff" font-family="Tahoma, sans-serif" font-size="12" font-weight="bold">RA</text></svg></span>
         <span>Resident Advisor</span>
       </a>
       <a class="icon-btn" href="https://soundcloud.com/graindelay" target="_blank" rel="noreferrer">
@@ -552,28 +372,10 @@
       </section>
 
       <section class="window hidden" id="win-sets" data-win data-title="DJ Sets" data-closed="true">
-        <div class="titlebar"><span>DJ Sets — Crash Downfall Tests Anger (Private Secret Links)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+        <div class="titlebar"><span>DJ Sets — Crash Downfall Tests Anger</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
-          <div class="winamp-viz-shell">
-            <div class="winamp-viz-top">
-              <span id="vizTrackTitle">1. Grain de1ay RENATE - 18th December 2029</span>
-              <span id="vizStatus">SIMULATED VIZ · STANDBY</span>
-            </div>
-            <canvas class="winamp-canvas" id="winampCanvas" width="480" height="104" aria-label="Simulated Winamp spectrum visualizer"></canvas>
-            <div class="winamp-meta">
-              <span>Cross-origin SoundCloud iframe cannot expose real FFT bars</span>
-              <span>SYNC: SC.Widget + Manual</span>
-            </div>
-            <div class="winamp-controls">
-              <button class="btn" id="vizToggleBtn" type="button">Toggle Viz</button>
-              <button class="btn" id="setPrevBtn" type="button">|&lt; Prev</button>
-              <button class="btn" id="setNextBtn" type="button">Next &gt;|</button>
-            </div>
-          </div>
-
           <div class="sets-track-list" id="setsPlaylist"></div>
           <div class="set-player-box" id="setPlayerMount"></div>
-
           <div class="set-comments-box" id="setCommentsBox">
             <div class="set-timeline-wrap">
               <div class="set-timeline-bar" id="setTimelineBar" title="Click to set comment timestamp">
@@ -593,7 +395,7 @@
       </section>
 
       <section class="window hidden" id="win-work" data-win data-title="My Work exp." data-closed="true">
-        <div class="titlebar"><span>My Work exp. — Abhimanyu Singh (Production &amp; Ops)</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+        <div class="titlebar"><span>My Work exp. — Abhimanyu Singh</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
           <div class="dossier-card">
             <div class="dossier-head">
@@ -607,13 +409,9 @@
             <div class="dossier-kpis">
               <div class="dossier-kpi"><strong>6+ Multi-Night Runs</strong><span>DANCÆ productions</span></div>
               <div class="dossier-kpi"><strong>220+ Guests / Night</strong><span>Stage &amp; lighting ops, fine art placement &amp; ticketing</span></div>
-              <div class="dossier-kpi is-clickable" id="runNightKpi" role="button" tabindex="0" aria-expanded="false" aria-controls="runNightCloud">
-                <strong>How I Run the Night</strong>
-                <span>Click for live floor &amp; stage runbook</span>
-              </div>
+              <div class="dossier-kpi"><strong>Spatial &amp; Floor Ops</strong><span>d&amp;b Soundscape, advancing &amp; strike</span></div>
             </div>
           </div>
-
           <div class="dossier-tabs" role="tablist">
             <button class="dossier-tab active" type="button" data-work-tab="productions">Selected Productions (04)</button>
             <button class="dossier-tab" type="button" data-work-tab="capabilities">Capabilities &amp; Credentials</button>
@@ -621,43 +419,36 @@
           </div>
           <div class="dossier-panel active" id="work-tab-productions">
             <ul>
-              <li><strong>DANCÆ (Berlin — since Jan 2025):</strong> End-to-end production for six multi-night events (220+ guests each) across Berlin cultural spaces. Coordinated d&amp;b audiotechnik Soundscape spatial audio installations, fine art exhibitions (featuring Sven Marquardt &amp; Florian Hetz), studio collaborations, artist care, and ticketing via Universe.com &amp; Ticket Tailor.</li>
-              <li><strong>ARTCLUB &amp; ALÉYA (Berlin — since Jul 2025):</strong> Project-based Events &amp; Production Coordinator managing communications, guest lists, and on-site operations across Berlin Fashion Week, Berlin Art Week, and gallery exhibitions.</li>
-              <li><strong>Club &amp; Hospitality Ops (Berlin — 2024–2025):</strong> Floor &amp; bar operations at ELSE Event GmbH, RSO, Burgermeister GmbH, and Catalonia Hotels &amp; Resorts.</li>
+              <li><strong>DANCÆ (Berlin — since Jan 2025):</strong> Production for six multi-night events across Berlin cultural spaces, spatial audio, fine art exhibitions, artist care, and ticketing.</li>
+              <li><strong>ARTCLUB &amp; ALÉYA (Berlin — since Jul 2025):</strong> Events &amp; Production Coordinator managing comms, guest lists, and on-site operations.</li>
+              <li><strong>Club &amp; Hospitality Ops (Berlin — 2024–2025):</strong> ELSE Event GmbH, RSO, Burgermeister GmbH, and Catalonia Hotels &amp; Resorts.</li>
               <li><strong>Fashion &amp; Festival Production (Dehradun — 2020–2022):</strong> Junior Production Assistant at Mascot Model Management.</li>
             </ul>
           </div>
           <div class="dossier-panel" id="work-tab-capabilities">
             <ul>
-              <li><strong>Credentials:</strong> MA International Tourism, Hospitality &amp; Event Management (BSBI / UNINETTUNO); Arts &amp; Heritage Management (Università Bocconi).</li>
-              <li><strong>Operations:</strong> Stage/venue advancing, art handling, ticketing workflows (Universe / Ticket Tailor), HACCP compliance.</li>
+              <li><strong>Credentials:</strong> MA International Tourism, Hospitality &amp; Event Management; Arts &amp; Heritage Management.</li>
+              <li><strong>Operations:</strong> Stage/venue advancing, art handling, ticketing workflows, HACCP compliance.</li>
               <li><strong>Languages:</strong> English, Hindi, German (A2 in progress).</li>
             </ul>
           </div>
           <div class="dossier-panel" id="work-tab-runbook">
             <ul>
               <li><strong>Pre-Show:</strong> Lock tech riders, arrival windows, load-in maps, and guest/press lists.</li>
-              <li><strong>Showtime:</strong> Own stage/room transitions, spatial audio cues, artist care, and incident escalation.</li>
-              <li><strong>Wrap:</strong> Strike verification, asset/artwork sign-off, invoice logs, and post-mortem notes.</li>
+              <li><strong>Showtime:</strong> Own stage/room transitions, audio cues, artist care, and escalation.</li>
+              <li><strong>Wrap:</strong> Strike verification, asset sign-off, invoice logs, and notes.</li>
             </ul>
           </div>
-
           <div class="dossier-actions">
             <div class="dossier-actions-left">
-              <a class="btn btn-primary btn-icon" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com&su=Production%20Brief%20%E2%80%94%20Berlin%20%2F%20EU" target="_blank" rel="noreferrer">
-                <span>Email</span>
-              </a>
+              <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com&su=Production%20Brief%20%E2%80%94%20Berlin%20%2F%20EU" target="_blank" rel="noreferrer">Email</a>
               <button class="btn" type="button" data-open="win-resume">View / Download CV</button>
               <a class="btn btn-linkedin" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
             <button class="btn btn-artist" type="button" data-open="win-main">Switch to Artist Side (Grain Delay) →</button>
           </div>
-          <div class="status-note" id="workStatus"></div>
         </div>
-        <div class="dossier-foot">
-          <span>Mode: Production Dossier (#work)</span>
-          <span>Berlin · CET</span>
-        </div>
+        <div class="dossier-foot"><span>Mode: Production Dossier (#work)</span><span>Berlin · CET</span></div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
@@ -713,15 +504,6 @@
     </main>
   </div>
 
-  <div class="kpi-cloud" id="runNightCloud" role="dialog" aria-label="How I Run the Night">
-    <div class="kpi-cloud-title">How I Run the Night</div>
-    <ul>
-      <li><strong>Load-In &amp; Advancing:</strong> Lock riders, arrival windows, floor maps, and guest/press lists.</li>
-      <li><strong>Stage &amp; Sound Ops:</strong> Coordinate transitions, spatial audio cues, lighting checks, and artist care.</li>
-      <li><strong>Strike &amp; Wrap:</strong> Verify equipment/artwork sign-off, invoices, and post-night notes.</li>
-    </ul>
-  </div>
-
   <nav class="start-menu" id="startMenu" aria-label="Start Menu">
     <div class="start-header">
       <img class="start-avatar" src="kid-sticker.png" alt="Abhimanyu Singh" />
@@ -731,13 +513,11 @@
       </div>
     </div>
     <div class="start-section-label">Open Window</div>
-    <div class="start-items">
-      <button class="start-item" type="button" data-open="win-sets"><span class="start-item-icon">🎛️</span><span><span class="start-item-title">DJ Sets</span><span class="start-item-sub">Private SoundCloud secret sets</span></span></button>
-      <button class="start-item" type="button" data-open="win-work"><span class="start-item-icon">📁</span><span><span class="start-item-title">My Work exp.</span><span class="start-item-sub">Production &amp; live ops portfolio</span></span></button>
-      <button class="start-item" type="button" data-open="win-about"><span class="start-item-icon">💿</span><span><span class="start-item-title">About Me</span><span class="start-item-sub">Who I am</span></span></button>
-      <button class="start-item" type="button" data-open="win-contact"><span class="start-item-icon">✉️</span><span><span class="start-item-title">Booking/Contact</span><span class="start-item-sub">Get in touch</span></span></button>
-      <button class="start-item" type="button" data-open="win-clips"><span class="start-item-icon">🎬</span><span><span class="start-item-title">Gig Clips</span><span class="start-item-sub">Launch floating VHS boxes</span></span></button>
-    </div>
+    <button class="start-item" type="button" data-open="win-sets"><span><span class="start-item-title">DJ Sets</span><span class="start-item-sub">Private SoundCloud secret sets</span></span></button>
+    <button class="start-item" type="button" data-open="win-work"><span><span class="start-item-title">My Work exp.</span><span class="start-item-sub">Production &amp; live ops portfolio</span></span></button>
+    <button class="start-item" type="button" data-open="win-about"><span><span class="start-item-title">About Me</span><span class="start-item-sub">Who I am</span></span></button>
+    <button class="start-item" type="button" data-open="win-contact"><span><span class="start-item-title">Booking/Contact</span><span class="start-item-sub">Get in touch</span></span></button>
+    <button class="start-item" type="button" data-open="win-clips"><span><span class="start-item-title">Gig Clips</span><span class="start-item-sub">Launch floating VHS boxes</span></span></button>
     <div class="start-footer">
       <button type="button" id="restoreAllBtn">Log Off</button>
       <button type="button" id="menuToggleSaver">Shut Down</button>
@@ -751,10 +531,8 @@
     </div>
     <div class="tray">
       <div class="tray-icons">
-        <span class="scale-controls">
-          <button class="scale-btn" id="scaleDownBtn" type="button">−</button>
-          <button class="scale-btn" id="scaleUpBtn" type="button">+</button>
-        </span>
+        <button class="scale-btn" id="scaleDownBtn" type="button">−</button>
+        <button class="scale-btn" id="scaleUpBtn" type="button">+</button>
         <button class="tray-mini-btn" id="langToggle" type="button">EN|DE</button>
       </div>
       <div class="tray-clock">
@@ -766,9 +544,6 @@
 
   <audio id="bgAudio" preload="none" loop><source src="track.mp3" type="audio/mpeg"></audio>
   <audio id="aboutAudio" preload="none" loop><source src="about.mp3" type="audio/mpeg"></audio>
-  <canvas class="burst-canvas" id="burstCanvas" aria-hidden="true"></canvas>
-  <img id="kidCursor" class="kid-cursor" src="kid-sticker.png" alt="" aria-hidden="true" />
-  <script src="https://w.soundcloud.com/player/api.js"></script>
 
   <script>
     const clockEl = document.getElementById("clock");
@@ -783,8 +558,6 @@
     const audio = document.getElementById("bgAudio");
     const aboutAudio = document.getElementById("aboutAudio");
     const musicBtn = document.getElementById("musicBtn");
-    const winAboutEl = document.getElementById("win-about");
-    const winWorkEl = document.getElementById("win-work");
     const startBtn = document.getElementById("startBtn");
     const startMenu = document.getElementById("startMenu");
     const taskButtons = document.getElementById("taskButtons");
@@ -833,7 +606,6 @@
       bar.addEventListener("pointerup", () => { drag = false; });
     });
 
-    /* Gig Clips bouncing boxes */
     const SAVER_CLIPS = [
       { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 02:40", sources: ["gig1.MP4", "gig1.mp4"] },
       { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 03:05", sources: ["gig2.MP4", "gig2.mp4"] },
@@ -867,6 +639,7 @@
       });
       saverRaf = requestAnimationFrame(stepSaver);
     };
+
     document.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => {
       if (el.dataset.open === "win-clips") {
         saverEnabled = !saverEnabled;
@@ -894,7 +667,6 @@
     document.getElementById("scaleDownBtn").addEventListener("click", () => { popupScale = Math.max(0.6, +(popupScale - 0.1).toFixed(2)); windows.forEach((w) => { if (!w.classList.contains("maximized")) w.style.zoom = popupScale; }); });
     document.getElementById("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); windows.forEach((w) => { if (!w.classList.contains("maximized")) w.style.zoom = popupScale; }); });
 
-    /* DJ Sets + simulated Winamp canvas + timeline comments (no reactions) */
     const DJ_SETS = [
       { title: "1. Grain de1ay RENATE - 18th December 2029", mode: "EMBED", embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035974%3Fsecret_token%3Ds-lmCaNE9di9Q&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true", url: "https://soundcloud.com/inkalap/grain-de1ay-renate-18th/s-lmCaNE9di9Q" },
       { title: "2. ancitent roots, dreamy, deep , upper", mode: "EMBED", embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035377%3Fsecret_token%3Ds-Lyk491gs2a6&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true", url: "https://soundcloud.com/inkalap/ancitent-roots-dreamy-deep/s-Lyk491gs2a6" },
@@ -906,13 +678,7 @@
 
     const setsPlaylistEl = document.getElementById("setsPlaylist");
     const setPlayerMount = document.getElementById("setPlayerMount");
-    const vizTrackTitle = document.getElementById("vizTrackTitle");
-    const vizStatus = document.getElementById("vizStatus");
-    const winampCanvas = document.getElementById("winampCanvas");
-    const winampCtx = winampCanvas.getContext("2d");
-
-    let setIdx = 0, vizAnimating = false, vizRaf = null, commentRatio = 0;
-    const barCount = 32, barLevels = new Array(barCount).fill(0.08), barPeaks = new Array(barCount).fill(0.1);
+    let setIdx = 0, commentRatio = 0;
     const COMMENT_STORAGE_KEY = "graindelay_set_comments_v1";
 
     const loadSetComments = () => { try { return JSON.parse(localStorage.getItem(COMMENT_STORAGE_KEY) || "{}"); } catch { return {}; } };
@@ -920,33 +686,6 @@
     const formatSetStamp = (ratio, totalSec = 3600) => {
       const sec = Math.max(0, Math.round(ratio * totalSec));
       return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
-    };
-
-    const drawWinampBars = () => {
-      const w = winampCanvas.width, h = winampCanvas.height;
-      winampCtx.fillStyle = "#090b10"; winampCtx.fillRect(0, 0, w, h);
-      const gap = 3, barW = Math.max(4, Math.floor((w - gap * (barCount + 1)) / barCount)), segH = 4;
-      for (let i = 0; i < barCount; i++) {
-        const target = vizAnimating ? Math.max(0.12, Math.min(1, 0.25 + 0.7 * Math.abs(Math.sin(performance.now() * 0.004 + i * 0.45)))) : 0.04;
-        barLevels[i] += (target - barLevels[i]) * (vizAnimating ? 0.28 : 0.14);
-        barPeaks[i] = Math.max(barLevels[i], barPeaks[i] - 0.012);
-        const x = gap + i * (barW + gap), litH = Math.round(barLevels[i] * (h - 10)), segments = Math.max(1, Math.floor(litH / segH));
-        for (let s = 0; s < segments; s++) {
-          const y = h - 4 - s * segH, ratio = s / Math.max(1, Math.floor((h - 10) / segH));
-          winampCtx.fillStyle = ratio > 0.78 ? "#ee2d53" : ratio > 0.52 ? "#f1c449" : "#50eea7";
-          winampCtx.fillRect(x, y - (segH - 1), barW, segH - 1);
-        }
-        winampCtx.fillStyle = "#ffffff";
-        winampCtx.fillRect(x, h - 4 - Math.round(barPeaks[i] * (h - 10)) - 2, barW, 2);
-      }
-      if (vizAnimating || barLevels.some((v) => v > 0.06)) vizRaf = requestAnimationFrame(drawWinampBars);
-      else vizRaf = null;
-    };
-
-    const setVizActive = (active, label) => {
-      vizAnimating = Boolean(active);
-      vizStatus.textContent = label || (vizAnimating ? "SIMULATED VIZ · PLAYING" : "SIMULATED VIZ · STANDBY");
-      if (vizAnimating && !vizRaf) vizRaf = requestAnimationFrame(drawWinampBars);
     };
 
     const renderSetComments = () => {
@@ -971,28 +710,15 @@
 
     const renderSetPlayer = () => {
       const item = DJ_SETS[setIdx]; if (!item) return;
-      vizTrackTitle.textContent = item.title;
       renderSetsPlaylist();
       if (item.mode === "EMBED" && item.embedSrc) {
-        setPlayerMount.innerHTML = `<iframe id="scSetFrame" width="100%" height="260" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="${item.embedSrc}"></iframe>`;
-        const iframe = document.getElementById("scSetFrame");
-        if (window.SC && window.SC.Widget && iframe) {
-          try {
-            const w = window.SC.Widget(iframe);
-            w.bind(window.SC.Widget.Events.PLAY, () => setVizActive(true, "SIMULATED VIZ · SC PLAY"));
-            w.bind(window.SC.Widget.Events.PAUSE, () => setVizActive(false, "SIMULATED VIZ · SC PAUSED"));
-            w.bind(window.SC.Widget.Events.FINISH, () => setVizActive(false, "SIMULATED VIZ · FINISHED"));
-          } catch {}
-        }
+        setPlayerMount.innerHTML = `<iframe width="100%" height="240" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="${item.embedSrc}"></iframe>`;
       } else {
         setPlayerMount.innerHTML = `<div class="set-link-fallback"><p><strong>Secret Link Only:</strong> ${item.title}</p><div class="btn-row"><a class="btn btn-primary" href="${item.url}" target="_blank" rel="noreferrer">Open Private Set on SoundCloud ↗</a></div></div>`;
       }
       renderSetComments();
     };
 
-    document.getElementById("vizToggleBtn").addEventListener("click", () => setVizActive(!vizAnimating, !vizAnimating ? "SIMULATED VIZ · MANUAL ON" : "SIMULATED VIZ · MANUAL OFF"));
-    document.getElementById("setPrevBtn").addEventListener("click", () => { setIdx = (setIdx - 1 + DJ_SETS.length) % DJ_SETS.length; commentRatio = 0; renderSetPlayer(); });
-    document.getElementById("setNextBtn").addEventListener("click", () => { setIdx = (setIdx + 1) % DJ_SETS.length; commentRatio = 0; renderSetPlayer(); });
     document.getElementById("setTimelineBar").addEventListener("click", (e) => {
       const r = e.currentTarget.getBoundingClientRect();
       commentRatio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
@@ -1009,7 +735,6 @@
     });
 
     renderSetPlayer();
-    drawWinampBars();
   </script>
 </body>
 </html>
