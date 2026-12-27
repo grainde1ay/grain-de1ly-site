@@ -100,6 +100,8 @@
       box-shadow: 5px 5px 0 var(--px-shadow);
     }
     .saver-bar {
+      position: relative;
+      z-index: 15;
       background: var(--ramp-cyan);
       color: var(--px-shadow); font-size: 11px; font-weight: bold;
       text-shadow: none;
@@ -110,10 +112,12 @@
     .saver-bar span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .saver-bar:active { cursor: grabbing; }
     .saver-close {
-      width: 17px; height: 17px; flex-shrink: 0;
+      position: relative;
+      z-index: 25;
+      width: 19px; height: 19px; flex-shrink: 0;
       border: 2px solid var(--px-border); border-radius: 0;
       background: var(--px-danger);
-      color: var(--px-text); font-size: 11px; font-weight: bold; line-height: 1; padding: 0;
+      color: var(--px-text); font-size: 12px; font-weight: bold; line-height: 1; padding: 0;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
       box-shadow: 2px 2px 0 var(--px-shadow);
     }
@@ -1428,7 +1432,7 @@
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "task-btn" + (!win.classList.contains("hidden") ? " active" : "");
         btn.dataset.target = win.id; btn.textContent = win.dataset.title;
-        btn.addEventListener("click", () => { const wasHidden = win.classList.contains("hidden"); hideGigClipsForWindow(); win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); syncSideReelsVisibility(); if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); } });
+        btn.addEventListener("click", () => { const wasHidden = win.classList.contains("hidden"); hideGigClips(true); win.classList.remove("hidden"); bringToFront(win); syncTaskbar(); syncSideReelsVisibility(); if (win.id === "win-about") { if (wasHidden) triggerAboutBurst(btn); syncAboutAudio(); } });
         taskButtons.appendChild(btn);
       });
     };
@@ -1445,14 +1449,68 @@
       syncTaskbar();
     });
 
-    const hideGigClipsForWindow = () => {
-      if (!saverEnabled) return;
+    /* Bouncing Gig Clips Screensaver (launches directly on click, no middle dialog) */
+    const SAVER_CLIPS = [
+      { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 02:40", sources: ["gig1.MP4", "gig1.mp4"] },
+      { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 03:05", sources: ["gig2.MP4", "gig2.mp4"] },
+      { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:20", sources: ["gig3.MOV", "gig3.mp4"] },
+      { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:35", sources: ["gig4.MOV", "gig4.mp4"] }
+    ];
+    const saverLayer = document.getElementById("saverLayer");
+    let saverEnabled = false, saverPaused = false, saverMuted = true, saverRaf = null, popupScale = 1;
+
+    const saverBoxes = SAVER_CLIPS.map((clip, i) => {
+      const el = document.createElement("div"); el.className = "saver-box";
+      el.innerHTML = `<div class="saver-bar"><span>${clip.title}</span><button class="saver-close" type="button" aria-label="Close clip">×</button></div><div class="saver-screen"><video muted loop playsinline preload="none"></video><div class="saver-scanlines"></div><div class="saver-stamp">${clip.stamp}</div><div class="saver-status">IDLE</div></div>`;
+      saverLayer.appendChild(el);
+      const video = el.querySelector("video"), statusBadge = el.querySelector(".saver-status"), closeBtn = el.querySelector(".saver-close"), bar = el.querySelector(".saver-bar");
+      let srcIdx = 0, loaded = false, movedDuringDrag = false;
+      const setSourceAndPlay = (idx) => { srcIdx = idx; video.preload = "auto"; video.src = clip.sources[srcIdx]; video.muted = saverMuted; statusBadge.textContent = `LOAD ${clip.sources[srcIdx]}`; video.load(); video.play().then(() => { statusBadge.textContent = video.muted ? "PLAY" : "PLAY (SND)"; }).catch(() => {}); };
+      const ensureLoaded = () => { if (!loaded) { loaded = true; setSourceAndPlay(0); } else { video.muted = saverMuted; video.play().catch(() => {}); } };
+      video.addEventListener("loadeddata", () => { statusBadge.textContent = video.muted ? "READY" : "PLAY (SND)"; });
+      video.addEventListener("error", () => { if (srcIdx + 1 < clip.sources.length) setSourceAndPlay(srcIdx + 1); else { statusBadge.textContent = `ERR ${video.error ? video.error.code : "?"}`; } });
+      el.addEventListener("pointerenter", ensureLoaded);
+      el.addEventListener("click", (e) => {
+        if (e.target.closest(".saver-close") || movedDuringDrag) { movedDuringDrag = false; return; }
+        ensureLoaded();
+        const shouldUnmute = video.muted;
+        saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); });
+        if (shouldUnmute) { pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); saverMuted = false; video.muted = false; video.volume = 1; video.play().catch(() => {}); el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; state.textContent = `AUDIO: ${clip.title}`; }
+        else { saverMuted = true; video.muted = true; statusBadge.textContent = "PLAY"; state.textContent = I18N[currentLang].audioOff; }
+      });
+      const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
+
+      const dismissBox = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        box.dragging = false;
+        movedDuringDrag = false;
+        el.dataset.dismissed = "true";
+        video.muted = true;
+        video.pause();
+        el.classList.remove("is-audible");
+        el.style.display = "none";
+        state.textContent = I18N[currentLang].audioOff;
+      };
+      closeBtn.addEventListener("pointerdown", dismissBox, true);
+      closeBtn.addEventListener("pointerup", dismissBox, true);
+      closeBtn.addEventListener("click", dismissBox, true);
+
+      bar.addEventListener("pointerdown", (e) => { if (e.target.closest(".saver-close")) return; topZ += 1; el.style.zIndex = topZ; box.dragging = true; movedDuringDrag = false; box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y; bar.setPointerCapture(e.pointerId); });
+      bar.addEventListener("pointermove", (e) => { if (box.dragging) { movedDuringDrag = true; box.x = e.clientX - box.offsetX; box.y = e.clientY - box.offsetY; } });
+      bar.addEventListener("pointerup", () => { box.dragging = false; });
+      return box;
+    });
+
+    const hideGigClips = (preserveDismissed = true) => {
       saverEnabled = false;
       saverLayer.classList.add("off");
       saverBoxes.forEach((b) => {
         b.video.muted = true;
         b.video.pause();
         b.el.classList.remove("is-audible");
+        if (!preserveDismissed) delete b.el.dataset.dismissed;
       });
       cancelAnimationFrame(saverRaf);
       saverRaf = null;
@@ -1461,7 +1519,7 @@
     const openWindow = (id) => {
       const win = document.getElementById(id);
       if (!win) return;
-      hideGigClipsForWindow();
+      hideGigClips(true);
       win.dataset.closed = "false";
       win.classList.remove("hidden");
       bringToFront(win);
@@ -1494,54 +1552,16 @@
       }
     });
 
-    /* Bouncing Gig Clips Screensaver (launches directly on click, no middle dialog) */
-    const SAVER_CLIPS = [
-      { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 02:40", sources: ["gig1.MP4", "gig1.mp4"] },
-      { title: "AVA Club - Berlin 2026", stamp: "14/11/98 · 03:05", sources: ["gig2.MP4", "gig2.mp4"] },
-      { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:20", sources: ["gig3.MOV", "gig3.mp4"] },
-      { title: "Sensorium Club - Berlin 2026", stamp: "15/11/98 · 03:35", sources: ["gig4.MOV", "gig4.mp4"] }
-    ];
-    const saverLayer = document.getElementById("saverLayer");
-    let saverEnabled = false, saverPaused = false, saverMuted = true, saverRaf = null, popupScale = 1;
-
-    const saverBoxes = SAVER_CLIPS.map((clip, i) => {
-      const el = document.createElement("div"); el.className = "saver-box";
-      el.innerHTML = `<div class="saver-bar"><span>${clip.title}</span><button class="saver-close" type="button">×</button></div><div class="saver-screen"><video muted loop playsinline preload="none"></video><div class="saver-scanlines"></div><div class="saver-stamp">${clip.stamp}</div><div class="saver-status">IDLE</div></div>`;
-      saverLayer.appendChild(el);
-      const video = el.querySelector("video"), statusBadge = el.querySelector(".saver-status"), closeBtn = el.querySelector(".saver-close"), bar = el.querySelector(".saver-bar");
-      let srcIdx = 0, loaded = false, movedDuringDrag = false;
-      const setSourceAndPlay = (idx) => { srcIdx = idx; video.preload = "auto"; video.src = clip.sources[srcIdx]; video.muted = saverMuted; statusBadge.textContent = `LOAD ${clip.sources[srcIdx]}`; video.load(); video.play().then(() => { statusBadge.textContent = video.muted ? "PLAY" : "PLAY (SND)"; }).catch(() => {}); };
-      const ensureLoaded = () => { if (!loaded) { loaded = true; setSourceAndPlay(0); } else { video.muted = saverMuted; video.play().catch(() => {}); } };
-      video.addEventListener("loadeddata", () => { statusBadge.textContent = video.muted ? "READY" : "PLAY (SND)"; });
-      video.addEventListener("error", () => { if (srcIdx + 1 < clip.sources.length) setSourceAndPlay(srcIdx + 1); else { statusBadge.textContent = `ERR ${video.error ? video.error.code : "?"}`; } });
-      el.addEventListener("pointerenter", ensureLoaded);
-      el.addEventListener("click", (e) => {
-        if (e.target === closeBtn || movedDuringDrag) { movedDuringDrag = false; return; }
-        ensureLoaded();
-        const shouldUnmute = video.muted;
-        saverBoxes.forEach((o) => { o.video.muted = true; o.el.classList.remove("is-audible"); });
-        if (shouldUnmute) { pauseWinamp(); audio.pause(); musicBtn.textContent = "Play track"; aboutAudio.pause(); saverMuted = false; video.muted = false; video.volume = 1; video.play().catch(() => {}); el.classList.add("is-audible"); statusBadge.textContent = "PLAY (SND)"; state.textContent = `AUDIO: ${clip.title}`; }
-        else { saverMuted = true; video.muted = true; statusBadge.textContent = "PLAY"; state.textContent = I18N[currentLang].audioOff; }
-      });
-      const box = { el, video, ensureLoaded, x: 130 + (i % 4) * 190, y: 40 + Math.floor(i / 4) * 210, vx: (i % 2 === 0 ? 1 : -1) * (0.65 + (i % 3) * 0.18), vy: (i % 3 === 0 ? -1 : 1) * (0.55 + (i % 2) * 0.2), dragging: false, offsetX: 0, offsetY: 0 };
-      closeBtn.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
-      closeBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        video.muted = true;
-        video.pause();
-        el.classList.remove("is-audible");
-        el.style.display = "none";
-        state.textContent = I18N[currentLang].audioOff;
-      });
-      bar.addEventListener("pointerdown", (e) => { if (e.target === closeBtn) return; topZ += 1; el.style.zIndex = topZ; box.dragging = true; movedDuringDrag = false; box.offsetX = e.clientX - box.x; box.offsetY = e.clientY - box.y; bar.setPointerCapture(e.pointerId); });
-      bar.addEventListener("pointermove", (e) => { if (box.dragging) { movedDuringDrag = true; box.x = e.clientX - box.offsetX; box.y = e.clientY - box.offsetY; } });
-      bar.addEventListener("pointerup", () => { box.dragging = false; });
-      return box;
-    });
-
     const resetSaverBoxes = () => {
       const vw = window.innerWidth, vh = window.innerHeight - 32;
-      saverBoxes.forEach((b, i) => { b.el.style.display = ""; const bw = b.el.offsetWidth || 224, bh = b.el.offsetHeight || 160; b.x = Math.min(Math.max(120, (i * 210) % Math.max(240, vw - bw - 20)), Math.max(0, vw - bw)); b.y = Math.min(Math.max(16, (i * 135) % Math.max(120, vh - bh - 20)), Math.max(0, vh - bh)); b.el.style.transform = `translate3d(${Math.round(b.x)}px, ${Math.round(b.y)}px, 0)`; });
+      saverBoxes.forEach((b, i) => {
+        if (b.el.dataset.dismissed === "true") { b.el.style.display = "none"; return; }
+        b.el.style.display = "";
+        const bw = b.el.offsetWidth || 224, bh = b.el.offsetHeight || 160;
+        b.x = Math.min(Math.max(120, (i * 210) % Math.max(240, vw - bw - 20)), Math.max(0, vw - bw));
+        b.y = Math.min(Math.max(16, (i * 135) % Math.max(120, vh - bh - 20)), Math.max(0, vh - bh));
+        b.el.style.transform = `translate3d(${Math.round(b.x)}px, ${Math.round(b.y)}px, 0)`;
+      });
     };
     const stepSaver = () => {
       saverRaf = null; if (!saverEnabled) return;
@@ -1556,7 +1576,7 @@
       saverLayer.classList.toggle("off", !saverEnabled);
       if (saverEnabled) {
         resetSaverBoxes();
-        saverBoxes.forEach((b) => b.ensureLoaded());
+        saverBoxes.forEach((b) => { if (b.el.dataset.dismissed !== "true") b.ensureLoaded(); });
         if (!saverRaf) saverRaf = requestAnimationFrame(stepSaver);
       } else {
         saverBoxes.forEach((b) => { b.video.muted = true; b.video.pause(); b.el.classList.remove("is-audible"); });
@@ -1567,6 +1587,7 @@
 
     const launchGigClips = () => {
       startMenu.classList.remove("open");
+      saverBoxes.forEach((b) => { delete b.el.dataset.dismissed; });
       if (!saverEnabled) {
         toggleSaver();
       } else {
@@ -1586,9 +1607,16 @@
       });
     });
 
+    /* Auto-hide floating Gig Clips whenever clicking outside them and outside the Gig Clips trigger */
+    document.addEventListener("pointerdown", (e) => {
+      if (!saverEnabled) return;
+      if (e.target.closest(".saver-box") || e.target.closest('[data-open="win-clips"]')) return;
+      hideGigClips(true);
+    });
+
     startBtn.addEventListener("click", (e) => { e.stopPropagation(); startMenu.classList.toggle("open"); });
-    document.getElementById("menuToggleSaver").addEventListener("click", () => { toggleSaver(); startMenu.classList.remove("open"); });
-    document.getElementById("restoreAllBtn").addEventListener("click", () => { hideGigClipsForWindow(); windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility(); syncAboutAudio(); });
+    document.getElementById("menuToggleSaver").addEventListener("click", () => { hideGigClips(true); startMenu.classList.remove("open"); });
+    document.getElementById("restoreAllBtn").addEventListener("click", () => { hideGigClips(true); windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncSideReelsVisibility(); syncAboutAudio(); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
 
     document.getElementById("ytLoadBtn").addEventListener("click", () => {
