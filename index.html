@@ -33,6 +33,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      height: 100vh;
       min-height: 100vh;
       background-color: var(--px-bg);
       background-image: linear-gradient(rgba(15, 3, 51, 0.42), rgba(7, 24, 39, 0.62)), url("wallpaper.jpg");
@@ -43,8 +44,8 @@
       font-family: Tahoma, "Trebuchet MS", Verdana, sans-serif;
       font-size: 12px;
       color: var(--px-text);
-      padding: 20px 16px 265px;
-      overflow-x: hidden;
+      padding: 16px 16px 48px;
+      overflow: hidden;
     }
 
     /* Native pixelated wallpaper canvas that gently breathes in place */
@@ -134,32 +135,33 @@
       to { transform: rotate(360deg); }
     }
 
-    .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; }
-    .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+    .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; height: 100%; }
+    .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
     .icon-btn {
-      width: 108px; display: flex; flex-direction: column; align-items: center; gap: 5px;
-      background: transparent; border: 2px solid transparent; border-radius: 0; padding: 5px 4px;
-      color: var(--px-text); font-family: Tahoma, sans-serif; font-size: 11px; line-height: 1.25; text-align: center; text-decoration: none;
+      width: 108px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: transparent; border: 2px solid transparent; border-radius: 0; padding: 4px 4px;
+      color: var(--px-text); font-family: Tahoma, sans-serif; font-size: 11px; line-height: 1.2; text-align: center; text-decoration: none;
       text-shadow: 2px 2px 0 var(--px-shadow), 0 0 6px var(--px-shadow); cursor: pointer;
     }
     .icon-btn:hover { background: rgba(32, 61, 60, 0.72); border-color: var(--px-accent); }
-    .icon-glyph { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(2px 2px 0 var(--px-shadow)); }
-    .icon-btn.sticker-icon { width: 108px; margin-top: 4px; padding-top: 6px; }
+    .icon-glyph { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(2px 2px 0 var(--px-shadow)); }
+    .icon-btn.sticker-icon { width: 108px; margin-top: 2px; padding-top: 4px; }
     .sticker-icon-img {
-      width: 78px; height: 78px; display: block;
+      width: 68px; height: 68px; display: block;
       border-radius: 50%; object-fit: cover;
       animation: vinylSpin 7s linear infinite;
       filter: drop-shadow(0 0 0 var(--px-border)) drop-shadow(3px 0 0 var(--px-border)) drop-shadow(-3px 0 0 var(--px-border)) drop-shadow(0 3px 0 var(--px-border)) drop-shadow(0 -3px 0 var(--px-border)) drop-shadow(3px 3px 0 var(--px-shadow));
     }
     .icon-btn.sticker-icon:hover .sticker-icon-img { animation-play-state: paused; }
 
-    .desktop { flex: 1; min-width: 0; position: relative; min-height: calc(100vh - 96px); }
+    .desktop { flex: 1; min-width: 0; position: relative; height: calc(100vh - 64px); }
     @media (max-width: 720px) {
-      body { padding-bottom: 290px; }
-      .desktop-layout { flex-direction: column; gap: 16px; }
+      body { height: auto; overflow-x: hidden; overflow-y: auto; padding-bottom: 290px; }
+      .desktop-layout { flex-direction: column; gap: 16px; height: auto; }
       .desktop-icons { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 8px; }
       .icon-btn, .icon-btn.sticker-icon { width: 88px; }
       .sticker-icon-img { width: 64px; height: 64px; }
+      .desktop { height: auto; min-height: 0; }
     }
 
     /* Pixel WEEKLY PICKS Deck pinned at bottom-right */
@@ -263,11 +265,28 @@
       display: flex; flex-direction: column;
       transform-origin: top center;
     }
+    #win-contact {
+      top: 120px;
+      width: min(440px, calc(100vw - 32px));
+      height: auto;
+      min-height: 0;
+      max-height: calc(100vh - 168px);
+    }
+    #win-contact.maximized {
+      width: auto !important;
+      height: auto !important;
+    }
     @media (min-width: 981px) {
       .window {
         top: 52px;
         width: min(820px, calc(100vw - 656px));
         height: min(680px, calc(100vh - 104px));
+      }
+      #win-contact {
+        top: 132px;
+        width: min(440px, calc(100vw - 656px));
+        height: auto;
+        min-height: 0;
       }
     }
     @media (max-width: 720px) {
@@ -275,6 +294,10 @@
         top: 110px;
         width: calc(100vw - 24px);
         height: min(460px, calc(100vh - 230px));
+      }
+      #win-contact {
+        height: auto;
+        min-height: 0;
       }
     }
     .window.hidden { display: none; }
@@ -312,6 +335,20 @@
     .body { padding: 18px; font-size: 13px; line-height: 1.5; background: var(--px-panel); color: var(--px-text); flex: 1; overflow-y: auto; }
     .body p { margin: 0 0 10px; }
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
+    .contact-card {
+      background: var(--px-panel-alt);
+      border: 2px solid var(--px-border);
+      padding: 12px 14px;
+      box-shadow: 3px 3px 0 var(--px-shadow);
+    }
+    .contact-meta {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--px-muted);
+    }
+    .contact-meta strong { color: var(--px-text); }
     .about-copy { max-width: 560px; margin: 0 auto; text-align: left; }
     .kid-sticker-wrap { position: relative; display: flex; justify-content: center; margin: 14px 0 18px; }
     .kid-sticker-wrap::after {
@@ -622,6 +659,16 @@
       box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 2px 0 0 var(--px-shadow);
     }
     .start:hover { filter: brightness(1.06); }
+    .task-ra {
+      height: 24px; padding: 0 10px; margin-left: 8px;
+      background: linear-gradient(180deg, #ff5f7e 0%, var(--ramp-crimson) 65%, #9e112e 100%);
+      color: var(--px-text); border: 2px solid var(--px-border); border-radius: 0;
+      font-family: "Courier New", monospace; font-size: 11px; font-weight: bold;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      box-shadow: 2px 2px 0 var(--px-shadow);
+    }
+    .task-ra:hover { filter: brightness(1.1); }
     .task-buttons { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
     .task-btn {
       height: 24px; padding: 0 10px;
@@ -678,11 +725,7 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" fill="#f1c449" stroke="#071827" stroke-width="2"/><path d="M4 8l12 10L28 8" fill="none" stroke="#071827" stroke-width="2"/></svg></span>
         <span>XP Contact</span>
       </button>
-      <button class="icon-btn" type="button" data-open="win-resume">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 3h13l6 6v20H7V3z" fill="#ffffff" stroke="#071827" stroke-width="2"/><rect x="10" y="13" width="12" height="3" fill="#8c57fb"/><rect x="10" y="18" width="12" height="2" fill="#1a121b"/></svg></span>
-        <span>Resume.pdf</span>
-      </button>
-      <a class="icon-btn" href="https://ra.co/dj/graindelay" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" fill="#ee2d53" stroke="#ffffff" stroke-width="2"/><text x="16" y="21" text-anchor="middle" fill="#ffffff" font-family="Courier New, monospace" font-size="13" font-weight="900">RA</text></svg></span><span>Resident Advisor</span></a>
+      <a class="icon-btn" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="28" height="28" fill="#ee2d53" stroke="#ffffff" stroke-width="2"/><text x="16" y="21" text-anchor="middle" fill="#ffffff" font-family="Courier New, monospace" font-size="13" font-weight="900">RA</text></svg></span><span>Resident Advisor</span></a>
       <a class="icon-btn" href="https://soundcloud.com/graindelay" target="_blank" rel="noreferrer"><span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#f98300" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span><span>SoundCloud</span></a>
     </nav>
 
@@ -698,7 +741,6 @@
             <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
             <button class="btn" type="button" data-open="win-yt">YouTube Set</button>
             <button class="btn" type="button" data-open="win-contact">XP Contact</button>
-            <button class="btn" type="button" data-open="win-resume">Resume.pdf</button>
           </div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
@@ -812,13 +854,20 @@
       <section class="window hidden" id="win-contact" data-win data-title="XP Contact" data-closed="true">
         <div class="titlebar"><span>XP Contact</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
-          <p>Bookings &amp; press: <a class="xp-link" href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></p>
-          <div class="btn-row">
-            <button class="btn" id="copyEmailBtn" type="button">Copy email</button>
-            <a class="btn" href="https://ra.co/dj/graindelay" target="_blank" rel="noreferrer">RA</a>
-            <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <div class="contact-card">
+            <div class="contact-meta">
+              <div><strong>Direct:</strong> <a class="xp-link" href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></div>
+              <div><strong>Scope:</strong> DJ bookings, production briefs, press</div>
+              <div><strong>Base:</strong> Berlin / EU (CET)</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="copyEmailBtn" type="button">Copy email</button>
+              <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com" target="_blank" rel="noreferrer">Gmail</a>
+              <a class="btn" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer">RA</a>
+              <a class="btn" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+            <div class="status-note" id="copyStatus"></div>
           </div>
-          <div class="status-note" id="copyStatus"></div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
@@ -905,10 +954,6 @@
         <span class="start-item-icon">✉️</span>
         <span><span class="start-item-title">Contact</span><span class="start-item-sub">Get in touch</span></span>
       </button>
-      <button class="start-item" type="button" data-open="win-resume">
-        <span class="start-item-icon">📄</span>
-        <span><span class="start-item-title">Resume.pdf</span><span class="start-item-sub">Download my CV</span></span>
-      </button>
       <button class="start-item" type="button" data-open="win-clips">
         <span class="start-item-icon">🎬</span>
         <span><span class="start-item-title">Gig Clips</span><span class="start-item-sub">Launch floating VHS boxes</span></span>
@@ -923,6 +968,7 @@
   <footer class="taskbar">
     <div class="taskbar-left">
       <button class="start" id="startBtn" type="button">start</button>
+      <a class="task-ra" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer" title="Resident Advisor">RA</a>
       <div class="task-buttons" id="taskButtons"></div>
     </div>
     <div class="tray">
