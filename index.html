@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GRAIN DE1LY — Windows XP</title>
+  <title>Grain Delay — Windows XP</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230055ea'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23f25022'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%237fba00'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%2300a4ef'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23ffb900'/%3E%3C/svg%3E" />
   <style>
-    * { box-sizing: border-box; }
+- { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -340,7 +340,7 @@
     <nav class="desktop-icons" aria-label="Desktop Shortcuts">
       <button class="icon-btn" type="button" data-open="win-main">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="4" width="26" height="19" rx="2" fill="#d4d0c8" stroke="#003c74" stroke-width="1.5"/><rect x="5" y="6" width="22" height="15" fill="#1e88e5"/><rect x="11" y="24" width="10" height="3" fill="#b0b0b0" stroke="#444"/><rect x="7" y="27" width="18" height="2" rx="1" fill="#888"/></svg></span>
-        <span>GRAIN_DE1LY.exe</span>
+        <span>Grain_Delay.exe</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-work">
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h8l2 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z" fill="#ffc928" stroke="#b37400" stroke-width="1.5"/><path d="M3 12h26v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12z" fill="#ffe066" stroke="#b37400" stroke-width="1.2"/></svg></span>
@@ -368,12 +368,12 @@
     </nav>
 
     <main class="desktop">
-      <section class="window hidden" id="win-main" data-win data-title="GRAIN_DE1LY.exe" data-closed="true">
-        <div class="titlebar"><span>GRAIN_DE1LY.exe</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+      <section class="window hidden" id="win-main" data-win data-title="Grain_Delay.exe" data-closed="true">
+        <div class="titlebar"><span>Grain_Delay.exe</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
           <p><strong>Berlin</strong> · Techno / Sound / Event Production</p>
           <p>Production, spatial audio, and club-ready lossless sets.</p>
-          <p class="track-line"><strong>Now playing:</strong> GRAIN DE1LY — Wiesenstraße</p>
+          <p class="track-line"><strong>Now playing:</strong> Grain Delay — Wiesenstraße</p>
           <div class="btn-row">
             <button class="btn" id="musicBtn" type="button">Play track</button>
             <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
@@ -453,7 +453,7 @@
 
       <div class="fut-screen">
         <div class="fut-readout">
-          <span class="fut-track" id="waNowTitle">1. GRAIN DE1LY — Wiesenstraße</span>
+          <span class="fut-track" id="waNowTitle">1. Grain Delay — Wiesenstraße</span>
           <span class="fut-time" id="waTime">00:00</span>
         </div>
         <div class="fut-scope" aria-hidden="true">
@@ -477,9 +477,9 @@
   </section>
 
   <nav class="start-menu" id="startMenu" aria-label="Start Menu">
-    <div class="start-header">GRAIN DE1LY</div>
+    <div class="start-header">Grain Delay</div>
     <div class="start-items">
-      <button class="start-item" type="button" data-open="win-main">GRAIN_DE1LY.exe</button>
+      <button class="start-item" type="button" data-open="win-main">Grain_Delay.exe</button>
       <button class="start-item" type="button" data-open="win-work">My Work</button>
       <button class="start-item" type="button" data-open="win-clips">Gig Clips</button>
       <button class="start-item" type="button" data-open="win-about">About Me</button>
@@ -534,8 +534,8 @@
     const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
 
     const I18N = {
-      en: { toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT", download: "Download PDF", ready: "Ready", labels: { "win-main": "GRAIN_DE1LY.exe", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" } },
-      de: { toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER", download: "PDF herunterladen", ready: "Bereit", labels: { "win-main": "GRAIN_DE1LY.exe", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" } }
+      en: { toggle: "EN | DE", audioOff: "AUDIO: OFF", audioOn: "AUDIO: ON", audioAbout: "AUDIO: ABOUT", download: "Download PDF", ready: "Ready", labels: { "win-main": "Grain_Delay.exe", "win-work": "My Work", "win-clips": "Gig Clips", "win-about": "About Me", "win-contact": "XP Contact", "win-resume": "Resume.pdf" } },
+      de: { toggle: "DE | EN", audioOff: "AUDIO: AUS", audioOn: "AUDIO: AN", audioAbout: "AUDIO: ÜBER", download: "PDF herunterladen", ready: "Bereit", labels: { "win-main": "Grain_Delay.exe", "win-work": "Meine Arbeit", "win-clips": "Gig-Clips", "win-about": "Über mich", "win-contact": "XP Kontakt", "win-resume": "Lebenslauf.pdf" } }
     };
     let currentLang = "en";
     const langToggle = document.getElementById("langToggle");
@@ -744,7 +744,7 @@
 
     /* WEEKLY PICKS */
     const WEEKLY_PICKS = [
-      { title: "1. GRAIN DE1LY — Wiesenstraße", src: "track.mp3", len: "04:12", cover: "kid-sticker.png" },
+      { title: "1. Grain Delay — Wiesenstraße", src: "track.mp3", len: "04:12", cover: "kid-sticker.png" },
       { title: "2. Quelza — Cloud Cream", src: "pick2.mp3", len: "05:40", cover: "cover-pick2.jpg" },
       { title: "3. Claudio PRC — Ebony Feathers", src: "pick3.mp3", len: "06:18", cover: "cover-pick3.jpg" },
       { title: "4. Peryl — Specular Echoes", src: "pick4.mp3", len: "05:25", cover: "cover-pick4.jpg" },
