@@ -954,6 +954,180 @@
     let basePixels = [];
     let shimmerCells = [];
 
+    /* Transparent wallpaper-pixel snake that eats the glowing shimmer dots */
+    const SNAKE_MAX_LEN = 18;
+    const SNAKE_STEP_MS = 135;
+
+    let snake = [];
+    let snakeDir = { x: 1, y: 0 };
+    let snakeManualTimer = 0;
+    let snakeLastStep = 0;
+    let eatenFlash = null;
+
+    const initWallpaperSnake = () => {
+      if (!bgGridW || !bgGridH) return;
+      const startX = Math.floor(bgGridW * 0.5);
+      const startY = Math.floor(bgGridH * 0.45);
+      snake = [
+        { x: startX, y: startY },
+        { x: startX - 1, y: startY },
+        { x: startX - 2, y: startY },
+        { x: startX - 3, y: startY }
+      ];
+      snakeDir = { x: 1, y: 0 };
+    };
+
+    const pickSnakeTargetDir = (head) => {
+      if (!shimmerCells.length) return snakeDir;
+
+      let best = shimmerCells[0];
+      let bestDist = Infinity;
+      for (let i = 0; i < shimmerCells.length; i += 2) {
+        const c = shimmerCells[i];
+        const d = Math.abs(c.x - head.x) + Math.abs(c.y - head.y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = c;
+        }
+      }
+
+      const candidates = [
+        { x: 1, y: 0 },
+        { x: -1, y: 0 },
+        { x: 0, y: 1 },
+        { x: 0, y: -1 }
+      ].filter((d) => !(d.x === -snakeDir.x && d.y === -snakeDir.y));
+
+      if (Math.random() < 0.14) {
+        return candidates[Math.floor(Math.random() * candidates.length)];
+      }
+
+      candidates.sort((a, b) => {
+        const ax = (head.x + a.x + bgGridW) % bgGridW;
+        const ay = (head.y + a.y + bgGridH) % bgGridH;
+        const bx = (head.x + b.x + bgGridW) % bgGridW;
+        const by = (head.y + b.y + bgGridH) % bgGridH;
+        const da = Math.abs(best.x - ax) + Math.abs(best.y - ay);
+        const db = Math.abs(best.x - bx) + Math.abs(best.y - by);
+        return da - db;
+      });
+
+      return candidates[0] || snakeDir;
+    };
+
+    const drawTransparentSnakeCell = (x, y, alpha, lift) => {
+      const idx = y * bgGridW + x;
+      const base = basePixels[idx];
+      if (!base) return;
+
+      bgCtx.fillStyle = `rgb(${base.r},${base.g},${base.b})`;
+      bgCtx.fillRect(x * bgCell, y * bgCell, bgCell, bgCell);
+
+      bgCtx.fillStyle = `rgba(113, 234, 255, ${alpha})`;
+      bgCtx.fillRect(x * bgCell, y * bgCell, bgCell, bgCell);
+
+      const r = Math.min(255, base.r + lift);
+      const g = Math.min(255, Math.round(base.g + lift * 0.95));
+      const b = Math.min(255, base.b + lift);
+      bgCtx.fillStyle = `rgba(${r},${g},${b},${alpha * 0.65})`;
+      bgCtx.fillRect(x * bgCell + 1, y * bgCell + 1, Math.max(1, bgCell - 2), Math.max(1, bgCell - 2));
+    };
+
+    const stepWallpaperSnake = (now) => {
+      if (!bgGridW || !bgGridH || !basePixels.length) return;
+      if (!snake.length) initWallpaperSnake();
+
+      if (now - snakeLastStep >= SNAKE_STEP_MS) {
+        snakeLastStep = now;
+
+        for (const seg of snake) {
+          const base = basePixels[seg.y * bgGridW + seg.x];
+          if (base) {
+            bgCtx.fillStyle = `rgb(${base.r},${base.g},${base.b})`;
+            bgCtx.fillRect(seg.x * bgCell, seg.y * bgCell, bgCell, bgCell);
+          }
+        }
+
+        if (snakeManualTimer > 0) {
+          snakeManualTimer -= SNAKE_STEP_MS;
+        } else {
+          snakeDir = pickSnakeTargetDir(snake[0]);
+        }
+
+        const nextHead = {
+          x: (snake[0].x + snakeDir.x + bgGridW) % bgGridW,
+          y: (snake[0].y + snakeDir.y + bgGridH) % bgGridH
+        };
+
+        snake.unshift(nextHead);
+
+        const hitIdx = shimmerCells.findIndex((c) => c.x === nextHead.x && c.y === nextHead.y);
+        let ate = false;
+        if (hitIdx !== -1) {
+          ate = true;
+          eatenFlash = { x: nextHead.x, y: nextHead.y, until: now + 260 };
+
+          const total = bgGridW * bgGridH;
+          for (let tries = 0; tries < 12; tries++) {
+            const rIdx = Math.floor(Math.random() * total);
+            const c = basePixels[rIdx];
+            if (c && c.r + c.g + c.b >= 35) {
+              shimmerCells[hitIdx] = {
+                x: rIdx % bgGridW,
+                y: Math.floor(rIdx / bgGridW),
+                r: c.r, g: c.g, b: c.b,
+                phase: Math.random() * Math.PI * 2,
+                speed: 0.0007 + Math.random() * 0.0014,
+                lift: 22 + Math.random() * 34
+              };
+              break;
+            }
+          }
+        }
+
+        if (!ate || snake.length > SNAKE_MAX_LEN) {
+          snake.pop();
+        }
+      }
+
+      if (eatenFlash && now < eatenFlash.until) {
+        const p = 1 - (eatenFlash.until - now) / 260;
+        bgCtx.strokeStyle = `rgba(80, 238, 167, ${(1 - p) * 0.45})`;
+        bgCtx.lineWidth = 1.5;
+        bgCtx.strokeRect(
+          (eatenFlash.x - 1) * bgCell,
+          (eatenFlash.y - 1) * bgCell,
+          bgCell * 3,
+          bgCell * 3
+        );
+      } else {
+        eatenFlash = null;
+      }
+
+      for (let i = snake.length - 1; i >= 0; i--) {
+        const seg = snake[i];
+        const t = 1 - i / Math.max(1, snake.length);
+        const alpha = i === 0 ? 0.34 : 0.06 + t * 0.18;
+        const lift = i === 0 ? 46 : Math.round(14 + t * 24);
+        drawTransparentSnakeCell(seg.x, seg.y, alpha, lift);
+      }
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      const map = {
+        ArrowUp: { x: 0, y: -1 }, KeyW: { x: 0, y: -1 },
+        ArrowDown: { x: 0, y: 1 }, KeyS: { x: 0, y: 1 },
+        ArrowLeft: { x: -1, y: 0 }, KeyA: { x: -1, y: 0 },
+        ArrowRight: { x: 1, y: 0 }, KeyD: { x: 1, y: 0 }
+      };
+      const next = map[e.code];
+      if (!next) return;
+      if (next.x === -snakeDir.x && next.y === -snakeDir.y) return;
+      snakeDir = next;
+      snakeManualTimer = 2600;
+    });
+
     const buildWallpaperGrid = (img) => {
       const vw = Math.max(320, window.innerWidth || 1280);
       const vh = Math.max(240, window.innerHeight || 800);
@@ -1006,6 +1180,7 @@
           lift: 22 + Math.random() * 34
         });
       }
+      snake = [];
     };
 
     const stepWallpaperShimmer = (now) => {
@@ -1022,6 +1197,7 @@
         bgCtx.fillRect(p.x * bgCell, p.y * bgCell, bgCell, bgCell);
       }
 
+      stepWallpaperSnake(now);
       bgRaf = requestAnimationFrame(stepWallpaperShimmer);
     };
 
