@@ -377,14 +377,14 @@
     .yt-embed-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      flex: 1;
+      min-height: 120px;
       background: #0b0b0b;
       border: 1px solid #aca899;
-      margin-bottom: 10px;
     }
     .yt-embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-    /* Side-docked floating XP reel windows (DANCÆ & ALÉYA) */
+    /* Side-docked floating XP reel windows (DANCÆ) */
     .side-reel-layer {
       position: fixed;
       inset: 0 0 32px 0;
@@ -395,7 +395,9 @@
     .side-reel-layer.active { display: block; }
     .side-reel-win {
       position: fixed;
-      width: 248px;
+      width: 264px;
+      min-width: 210px;
+      min-height: 165px;
       background: #ece9d8;
       border: 3px solid #0055ea;
       border-top: 0;
@@ -403,6 +405,8 @@
       box-shadow: 3px 6px 18px rgba(0,0,0,0.72);
       pointer-events: auto;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .side-reel-bar {
       background: linear-gradient(180deg, #3b9eff 0%, #0053ee 50%, #003dd7 100%);
@@ -417,19 +421,44 @@
       gap: 6px;
       cursor: grab;
       user-select: none;
+      flex-shrink: 0;
     }
     .side-reel-bar:active { cursor: grabbing; }
-    .side-reel-body { padding: 9px 10px; font-size: 11px; }
+    .side-reel-body {
+      padding: 8px 9px;
+      font-size: 11px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
     .side-reel-brand {
       font-family: "Courier New", monospace;
       font-size: 9px;
       letter-spacing: 1px;
       color: #0b3d91;
       text-transform: uppercase;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
+      flex-shrink: 0;
     }
-    .side-reel-title { font-weight: bold; font-size: 12px; color: #111; margin-bottom: 4px; }
-    .side-reel-note { color: #333; margin-bottom: 8px; line-height: 1.35; }
+    .side-reel-title { font-weight: bold; font-size: 12px; color: #111; margin-bottom: 2px; flex-shrink: 0; }
+    .side-reel-note { color: #333; margin-bottom: 6px; line-height: 1.3; flex-shrink: 0; }
+
+    /* All-side stretch/resize handles for side-reel windows */
+    .reel-handle { position: absolute; z-index: 30; }
+    .reel-handle-n { top: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+    .reel-handle-s { bottom: 0; left: 8px; right: 8px; height: 6px; cursor: ns-resize; }
+    .reel-handle-e { top: 8px; right: 0; bottom: 8px; width: 6px; cursor: ew-resize; }
+    .reel-handle-w { top: 8px; left: 0; bottom: 8px; width: 6px; cursor: ew-resize; }
+    .reel-handle-nw { top: 0; left: 0; width: 11px; height: 11px; cursor: nwse-resize; }
+    .reel-handle-ne { top: 0; right: 0; width: 11px; height: 11px; cursor: nesw-resize; }
+    .reel-handle-sw { bottom: 0; left: 0; width: 11px; height: 11px; cursor: nesw-resize; }
+    .reel-handle-se {
+      bottom: 2px; right: 2px; width: 14px; height: 14px; cursor: nwse-resize;
+      background: linear-gradient(135deg, transparent 55%, #808080 55%, #808080 65%, transparent 65%), linear-gradient(135deg, transparent 72%, #fff 72%, #fff 82%, transparent 82%);
+    }
+
     @media (max-width: 980px) {
       .side-reel-win { display: none; }
     }
@@ -481,7 +510,7 @@
 </head>
 <body>
   <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
-  <div class="side-reel-layer" id="sideReelLayer" aria-label="DANCÆ and ALÉYA Side Reels"></div>
+  <div class="side-reel-layer" id="sideReelLayer" aria-label="DANCÆ Side Reels"></div>
 
   <div class="desktop-layout">
     <nav class="desktop-icons" aria-label="Desktop Shortcuts">
@@ -554,7 +583,7 @@
               <span class="dossier-pill">● Berlin / EU · Open for Briefs</span>
             </div>
             <div class="dossier-kpis">
-              <div class="dossier-kpi"><strong>6+ Multi-Night Runs</strong><span>Studio 1111, Haus der Visionäre, Monopol, Kant-Garagen &amp; Quantum Art Gallery</span></div>
+              <div class="dossier-kpi"><strong>6+ Multi-Night Runs</strong><span>Monopol &amp; Kant-Garagen</span></div>
               <div class="dossier-kpi"><strong>220+ Guests / Night</strong><span>Stage &amp; lighting ops, fine art placement &amp; ticketing</span></div>
               <div class="dossier-kpi is-clickable" id="runNightKpi" role="button" tabindex="0" aria-expanded="false" aria-controls="runNightCloud">
                 <strong>How I Run the Night</strong>
@@ -570,7 +599,7 @@
           </div>
           <div class="dossier-panel active" id="work-tab-productions">
             <ul>
-              <li><strong>DANCÆ (Berlin — since Jan 2025):</strong> End-to-end production for six multi-night events (220+ guests each) across Studio 1111, Haus der Visionäre, Monopol, Kant-Garagen, and Quantum Art Gallery. Coordinated d&amp;b audiotechnik Soundscape spatial audio installations, fine art exhibitions (featuring Sven Marquardt &amp; Florian Hetz), studio collaborations (Encor Studio, AUSGANG Studio, Dominic Kießling, BBA Gallery), artist care for 15+ international performers (dancers from NDT, Stuttgart Ballet, Staatsballett Berlin, Semperoper Dresden, Staatstheater Hannover &amp; Deutsche Oper Berlin; electronic artists Chlär &amp; Norman Nodge; designers Marlon Ferry &amp; Kasia Kucharska), and ticketing via Universe.com &amp; Ticket Tailor.</li>
+              <li><strong>DANCÆ (Berlin — since Jan 2025):</strong> End-to-end production for six multi-night events (220+ guests each) across Monopol &amp; Kant-Garagen. Coordinated d&amp;b audiotechnik Soundscape spatial audio installations, fine art exhibitions (featuring Sven Marquardt &amp; Florian Hetz), studio collaborations (Encor Studio, AUSGANG Studio, Dominic Kießling, BBA Gallery), artist care for 15+ international performers (dancers from NDT, Stuttgart Ballet, Staatsballett Berlin, Semperoper Dresden, Staatstheater Hannover &amp; Deutsche Oper Berlin; electronic artists Chlär &amp; Norman Nodge; designers Marlon Ferry &amp; Kasia Kucharska), and ticketing via Universe.com &amp; Ticket Tailor.</li>
               <li><strong>ARTCLUB &amp; ALÉYA (Berlin — since Jul 2025):</strong> Project-based Events &amp; Production Coordinator managing Instagram &amp; community communications for ALÉYA while handling production, guest lists, and on-site operations across Berlin Fashion Week, Berlin Art Week, gallery exhibitions, and nightlife events.</li>
               <li><strong>Club &amp; Hospitality Ops (Berlin — 2024–2025):</strong> Floor &amp; bar operations including Bar Back at ELSE Event GmbH (Mar 2024 – Sep 2025), Bar Runner at RSO (Sep 2024 – Mar 2025), Kitchen Assistant at Burgermeister GmbH (Nov 2024 – Mar 2025), and part-time Hospitality &amp; Event Operations Assistant intern at Catalonia Hotels &amp; Resorts (Feb 2024 – Sep 2024).</li>
               <li><strong>Fashion &amp; Festival Production (Dehradun — Sep 2020 – Jan 2022):</strong> Full-time Junior Production Assistant at Mascot Model Management, coordinating Dehradun Fashion Week and multi-day music festivals for 100+ participants.</li>
@@ -1003,13 +1032,12 @@
       window.addEventListener("scroll", positionRunNightCloud, true);
     }
 
-    /* Side-docked DANCÆ & ALÉYA floating windows (YouTube embeds pre-loaded, no Play/Stop toggle) */
+    /* Side-docked DANCÆ floating video boxes (ready-to-play YouTube embeds, no link rows) */
     const SIDE_REELS = [
-      { id: "reel-chlaer", side: "left", top: 68, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt on YouTube.", ytId: "SYrZD2USpu4", url: "https://www.youtube.com/watch?v=SYrZD2USpu4" },
-      { id: "reel-chasing", side: "left", top: 248, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "", url: "https://www.youtube.com/results?search_query=DANCE+Chasing+Nothing" },
-      { id: "reel-monopol", side: "right", top: 68, brand: "DANCÆ · Venues", title: "Studio 1111 · Haus der Visionäre · Monopol · Kant-Garagen", note: "Spatial audio, Encor Studio & multi-night ops.", ytId: "", url: "https://www.youtube.com/results?search_query=DANCE+Berlin+Monopol" },
-      { id: "reel-quantum", side: "right", top: 248, brand: "DANCÆ · Exhibition", title: "Quantum Art Gallery", note: "Fine art programming & exhibition logistics.", ytId: "", url: "https://www.youtube.com/results?search_query=Quantum+Art+Gallery+Berlin" },
-      { id: "reel-aleya-1", side: "left", top: 428, brand: "ALÉYA · Comms", title: "Fashion & Art Week", note: "Guest lists, comms & on-site ops.", ytId: "", url: "https://www.youtube.com/results?search_query=ALEYA+Berlin" }
+      { id: "reel-chlaer", side: "left", top: 68, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt.", ytId: "SYrZD2USpu4" },
+      { id: "reel-chasing", side: "left", top: 328, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "MBkIsLGwAPw" },
+      { id: "reel-modalities", side: "right", top: 68, brand: "DANCÆ · Modalities", title: "Modalities of Me", note: "Live performance & spatial study.", ytId: "QC1VVAJLnc0" },
+      { id: "reel-monopol", side: "right", top: 328, brand: "DANCÆ · Monopol", title: "Monopol", note: "Encor Studio & Monopol Berlin.", ytId: "vNo5zKzbMxo" }
     ];
     const sideReelLayer = document.getElementById("sideReelLayer");
     const toggleSideReelsBtn = document.getElementById("toggleSideReelsBtn");
@@ -1023,6 +1051,62 @@
       return m ? m[1] : "";
     };
 
+    const attachAllSideResize = (box) => {
+      const minW = 210, minH = 165;
+      const dirs = ["n", "s", "e", "w", "nw", "ne", "sw", "se"];
+      dirs.forEach((dir) => {
+        const h = document.createElement("div");
+        h.className = `reel-handle reel-handle-${dir}`;
+        h.title = "Stretch window";
+        box.appendChild(h);
+
+        let resizing = false, startX = 0, startY = 0, startLeft = 0, startTop = 0, startW = 0, startH = 0;
+        h.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          resizing = true;
+          topZ += 1;
+          box.style.zIndex = topZ;
+          const r = box.getBoundingClientRect();
+          startX = e.clientX;
+          startY = e.clientY;
+          startLeft = r.left;
+          startTop = r.top;
+          startW = r.width;
+          startH = r.height;
+          h.setPointerCapture(e.pointerId);
+        });
+        h.addEventListener("pointermove", (e) => {
+          if (!resizing) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          let nextLeft = startLeft;
+          let nextTop = startTop;
+          let nextW = startW;
+          let nextH = startH;
+
+          if (dir.includes("e")) nextW = Math.max(minW, startW + dx);
+          if (dir.includes("s")) nextH = Math.max(minH, startH + dy);
+          if (dir.includes("w")) {
+            const candidateW = startW - dx;
+            if (candidateW >= minW) { nextW = candidateW; nextLeft = startLeft + dx; }
+            else { nextW = minW; nextLeft = startLeft + (startW - minW); }
+          }
+          if (dir.includes("n")) {
+            const candidateH = startH - dy;
+            if (candidateH >= minH) { nextH = candidateH; nextTop = startTop + dy; }
+            else { nextH = minH; nextTop = startTop + (startH - minH); }
+          }
+
+          box.style.left = `${Math.round(nextLeft)}px`;
+          box.style.top = `${Math.round(nextTop)}px`;
+          box.style.width = `${Math.round(nextW)}px`;
+          box.style.height = `${Math.round(nextH)}px`;
+        });
+        h.addEventListener("pointerup", () => { resizing = false; });
+        h.addEventListener("pointercancel", () => { resizing = false; });
+      });
+    };
+
     const renderSideReels = () => {
       sideReelLayer.innerHTML = "";
       const vw = window.innerWidth;
@@ -1030,13 +1114,9 @@
         const box = document.createElement("div");
         box.className = "side-reel-win";
         box.id = item.id;
-        const leftPx = item.side === "left" ? 12 : Math.max(12, vw - 260);
+        const leftPx = item.side === "left" ? 12 : Math.max(12, vw - 276);
         box.style.left = `${leftPx}px`;
         box.style.top = `${item.top}px`;
-
-        const mediaHtml = item.ytId
-          ? `<div class="yt-embed-wrap" style="margin-bottom:8px;"><iframe src="https://www.youtube.com/embed/${item.ytId}" title="${item.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
-          : "";
 
         box.innerHTML = `
           <div class="side-reel-bar"><span>${item.title}</span><button class="saver-close" type="button" title="Hide">×</button></div>
@@ -1044,21 +1124,34 @@
             <div class="side-reel-brand">${item.brand}</div>
             <div class="side-reel-title">${item.title}</div>
             <div class="side-reel-note">${item.note}</div>
-            ${mediaHtml}
-            <div class="btn-row" style="margin-top:0;">
-              <a class="btn" href="${item.url}" target="_blank" rel="noreferrer">YouTube ↗</a>
-            </div>
+            <div class="yt-embed-wrap"><iframe src="https://www.youtube.com/embed/${item.ytId}" title="${item.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
           </div>
         `;
+
+        attachAllSideResize(box);
 
         const closeBtn = box.querySelector(".saver-close");
         closeBtn.addEventListener("click", (e) => { e.stopPropagation(); box.style.display = "none"; syncSideReelsVisibility(); });
 
         const bar = box.querySelector(".side-reel-bar");
-        let drag = false, sx = 0, sy = 0, ox = leftPx, oy = item.top;
-        bar.addEventListener("pointerdown", (e) => { if (e.target === closeBtn) return; drag = true; topZ += 1; box.style.zIndex = topZ; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); });
-        bar.addEventListener("pointermove", (e) => { if (!drag) return; ox = e.clientX - sx; oy = e.clientY - sy; box.style.left = `${ox}px`; box.style.top = `${oy}px`; });
+        let drag = false, sx = 0, sy = 0;
+        bar.addEventListener("pointerdown", (e) => {
+          if (e.target === closeBtn) return;
+          drag = true;
+          topZ += 1;
+          box.style.zIndex = topZ;
+          const r = box.getBoundingClientRect();
+          sx = e.clientX - r.left;
+          sy = e.clientY - r.top;
+          bar.setPointerCapture(e.pointerId);
+        });
+        bar.addEventListener("pointermove", (e) => {
+          if (!drag) return;
+          box.style.left = `${Math.round(e.clientX - sx)}px`;
+          box.style.top = `${Math.round(e.clientY - sy)}px`;
+        });
         bar.addEventListener("pointerup", () => { drag = false; });
+        bar.addEventListener("pointercancel", () => { drag = false; });
         sideReelLayer.appendChild(box);
       });
     };
