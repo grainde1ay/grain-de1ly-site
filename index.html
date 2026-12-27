@@ -316,9 +316,43 @@
     }
     .dossier-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
     @media (max-width: 640px) { .dossier-kpis { grid-template-columns: 1fr; } }
-    .dossier-kpi { background: #f4f1e8; border: 1px solid #d5cfc0; padding: 9px 10px; }
+    .dossier-kpi { position: relative; background: #f4f1e8; border: 1px solid #d5cfc0; padding: 9px 10px; }
     .dossier-kpi strong { display: block; font-family: "Courier New", monospace; font-size: 12px; color: #0b3d91; margin-bottom: 3px; }
     .dossier-kpi span { font-size: 11px; color: #444; }
+    .dossier-kpi.is-clickable { cursor: pointer; }
+    .dossier-kpi.is-clickable:hover { border-color: #1b4f9c; background: #ece7d8; }
+    .dossier-kpi.is-active { border-color: #0053ee; box-shadow: 0 0 0 1px #0053ee; }
+
+    .kpi-cloud {
+      display: none;
+      position: fixed;
+      z-index: 9500;
+      width: min(330px, calc(100vw - 24px));
+      padding: 12px 14px;
+      background: #ffffff;
+      color: #111;
+      border: 1.5px solid #7f9db9;
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 0 0 2px #f4f8ff;
+      font-family: Tahoma, "Trebuchet MS", Verdana, sans-serif;
+      font-size: 11.5px;
+      line-height: 1.45;
+      pointer-events: auto;
+    }
+    .kpi-cloud.open { display: block; }
+    .kpi-cloud-title {
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #0b3d91;
+      margin-bottom: 6px;
+    }
+    .kpi-cloud ul { margin: 0; padding-left: 16px; }
+    .kpi-cloud li { margin-bottom: 4px; }
+    .kpi-cloud li:last-child { margin-bottom: 0; }
+
     .dossier-tabs { display: flex; gap: 2px; border-bottom: 1px solid #aca899; margin-top: 12px; flex-wrap: wrap; }
     .dossier-tab {
       padding: 6px 12px; background: #dfdbd0; border: 1px solid #aca899; border-bottom: 0;
@@ -522,7 +556,10 @@
             <div class="dossier-kpis">
               <div class="dossier-kpi"><strong>6+ Multi-Night Runs</strong><span>Monopol &amp; Kant-Garagen</span></div>
               <div class="dossier-kpi"><strong>220+ Guests / Night</strong><span>Stage &amp; lighting ops, fine art placement &amp; ticketing</span></div>
-              <div class="dossier-kpi"><strong>15+ Int'l Performers</strong><span>Techno headliners &amp; national ballet dancers advanced</span></div>
+              <div class="dossier-kpi is-clickable" id="runNightKpi" role="button" tabindex="0" aria-expanded="false" aria-controls="runNightCloud">
+                <strong>How I Run the Night</strong>
+                <span>Click for live floor &amp; stage runbook</span>
+              </div>
             </div>
           </div>
 
@@ -651,6 +688,17 @@
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
     </main>
+  </div>
+
+  <!-- Cloud callout for "How I Run the Night" KPI card -->
+  <div class="kpi-cloud" id="runNightCloud" role="dialog" aria-label="How I Run the Night">
+    <div class="kpi-cloud-title">How I Run the Night</div>
+    <ul>
+      <li><strong>Load-In &amp; Advancing:</strong> Lock riders, arrival windows, floor maps, and guest/press lists.</li>
+      <li><strong>Stage &amp; Sound Ops:</strong> Coordinate transitions, spatial audio cues, lighting checks, and artist care.</li>
+      <li><strong>Escalation:</strong> Own door/room bottlenecks, safety calls, and timing adjustments live.</li>
+      <li><strong>Strike &amp; Wrap:</strong> Verify equipment/artwork sign-off, invoices, and post-night notes.</li>
+    </ul>
   </div>
 
   <!-- Green Winamp WEEKLY PICKS Deck pinned at bottom-right -->
@@ -893,12 +941,74 @@
     const startBtn = document.getElementById("startBtn");
     const startMenu = document.getElementById("startMenu");
 
+    /* Cloud callout for "How I Run the Night" KPI card */
+    const runNightKpi = document.getElementById("runNightKpi");
+    const runNightCloud = document.getElementById("runNightCloud");
+
+    const positionRunNightCloud = () => {
+      if (!runNightKpi || !runNightCloud || !runNightCloud.classList.contains("open")) return;
+      const rect = runNightKpi.getBoundingClientRect();
+      const cloudW = Math.min(330, window.innerWidth - 24);
+      const left = Math.min(
+        Math.max(12, rect.left + rect.width / 2 - cloudW / 2),
+        window.innerWidth - cloudW - 12
+      );
+      const cloudH = runNightCloud.offsetHeight || 150;
+      const top = rect.top - cloudH - 12 >= 12
+        ? rect.top - cloudH - 12
+        : Math.min(window.innerHeight - cloudH - 44, rect.bottom + 12);
+      runNightCloud.style.left = `${Math.round(left)}px`;
+      runNightCloud.style.top = `${Math.round(top)}px`;
+    };
+
+    const closeRunNightCloud = () => {
+      if (!runNightCloud || !runNightKpi) return;
+      runNightCloud.classList.remove("open");
+      runNightKpi.classList.remove("is-active");
+      runNightKpi.setAttribute("aria-expanded", "false");
+    };
+
+    if (runNightKpi && runNightCloud) {
+      runNightKpi.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !runNightCloud.classList.contains("open");
+        closeRunNightCloud();
+        if (willOpen) {
+          runNightCloud.classList.add("open");
+          runNightKpi.classList.add("is-active");
+          runNightKpi.setAttribute("aria-expanded", "true");
+          positionRunNightCloud();
+        }
+      });
+
+      runNightKpi.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          runNightKpi.click();
+        }
+      });
+
+      document.addEventListener("pointerdown", (e) => {
+        if (!runNightCloud.classList.contains("open")) return;
+        if (!runNightCloud.contains(e.target) && !runNightKpi.contains(e.target)) {
+          closeRunNightCloud();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeRunNightCloud();
+      });
+
+      window.addEventListener("resize", positionRunNightCloud);
+      window.addEventListener("scroll", positionRunNightCloud, true);
+    }
+
     /* Side-docked DANCÆ & ALÉYA floating windows */
     const SIDE_REELS = [
-      { id: "reel-chlaer", side: "left", top: 68, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt on YouTube.", ytId: "SYrZD2USpu4", url: "https://www.youtube.com/watch?v=SYrZD2USpu4" },
-      { id: "reel-chasing", side: "left", top: 236, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "", url: "https://www.dancaeberlin.com/program" },
-      { id: "reel-monopol", side: "right", top: 68, brand: "DANCÆ · Venue", title: "Monopol", note: "Encor Studio & multi-night ops.", ytId: "", url: "https://www.dancaeberlin.com/program" },
-      { id: "reel-aleya-1", side: "right", top: 236, brand: "ALÉYA · Comms", title: "Fashion & Art Week", note: "Guest lists, comms & on-site ops.", ytId: "", url: "https://www.instagram.com/" }
+      { id: "reel-chlaer", side: "left", top: 68, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt on YouTube.", ytId: "SYrZD2USpu4", videoSrc: "", url: "https://www.youtube.com/watch?v=SYrZD2USpu4" },
+      { id: "reel-chasing", side: "left", top: 236, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "", videoSrc: "", url: "https://www.dancaeberlin.com/program" },
+      { id: "reel-monopol", side: "right", top: 68, brand: "DANCÆ · Venue", title: "Monopol", note: "Encor Studio & multi-night ops.", ytId: "", videoSrc: "", url: "https://www.dancaeberlin.com/program" },
+      { id: "reel-aleya-1", side: "right", top: 236, brand: "ALÉYA · Comms", title: "Fashion & Art Week", note: "Guest lists, comms & on-site ops.", ytId: "", videoSrc: "", url: "https://www.instagram.com/" }
     ];
     const sideReelLayer = document.getElementById("sideReelLayer");
     const toggleSideReelsBtn = document.getElementById("toggleSideReelsBtn");
@@ -922,31 +1032,49 @@
         const leftPx = item.side === "left" ? 12 : Math.max(12, vw - 260);
         box.style.left = `${leftPx}px`;
         box.style.top = `${item.top}px`;
+
+        const mediaHtml = item.ytId
+          ? `<div class="yt-embed-wrap" style="display:none;margin-bottom:8px;"><iframe title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+          : `<video class="reel-video" controls playsinline preload="none" style="display:none;width:100%;aspect-ratio:16/9;background:#000;margin-bottom:8px;"></video>`;
+
         box.innerHTML = `
           <div class="side-reel-bar"><span>${item.title}</span><button class="saver-close" type="button" title="Hide">×</button></div>
           <div class="side-reel-body">
             <div class="side-reel-brand">${item.brand}</div>
             <div class="side-reel-title">${item.title}</div>
             <div class="side-reel-note">${item.note}</div>
+            ${mediaHtml}
             <div class="btn-row" style="margin-top:0;">
-              ${item.ytId ? `<button class="btn" type="button" data-load-yt="${item.ytId}">Load in YT</button>` : ""}
+              <button class="btn" type="button" data-play-reel>Play</button>
               <a class="btn" href="${item.url}" target="_blank" rel="noreferrer">Open ↗</a>
             </div>
           </div>
         `;
+
         const closeBtn = box.querySelector(".saver-close");
         closeBtn.addEventListener("click", (e) => { e.stopPropagation(); box.style.display = "none"; syncSideReelsVisibility(); });
-        const loadBtn = box.querySelector("[data-load-yt]");
-        if (loadBtn) {
-          loadBtn.addEventListener("click", () => {
-            const id = loadBtn.dataset.loadYt;
-            ytInput.value = id;
-            ytFrame.src = `https://www.youtube.com/embed/${id}`;
-            ytExtLink.href = `https://www.youtube.com/watch?v=${id}`;
-            ytStatus.textContent = `Loaded ${item.title} (${id}).`;
-            openWindow("win-yt");
-          });
-        }
+
+        const playBtn = box.querySelector("[data-play-reel]");
+        playBtn.addEventListener("click", () => {
+          if (item.ytId) {
+            const wrap = box.querySelector(".yt-embed-wrap");
+            const frame = wrap.querySelector("iframe");
+            const opening = wrap.style.display === "none";
+            wrap.style.display = opening ? "block" : "none";
+            frame.src = opening ? `https://www.youtube.com/embed/${item.ytId}?autoplay=1` : "";
+            playBtn.textContent = opening ? "Stop" : "Play";
+          } else if (item.videoSrc) {
+            const vid = box.querySelector(".reel-video");
+            const opening = vid.style.display === "none";
+            vid.style.display = opening ? "block" : "none";
+            if (opening) { vid.src = item.videoSrc; vid.play().catch(() => {}); }
+            else { vid.pause(); vid.removeAttribute("src"); }
+            playBtn.textContent = opening ? "Stop" : "Play";
+          } else {
+            window.open(item.url, "_blank", "noopener,noreferrer");
+          }
+        });
+
         const bar = box.querySelector(".side-reel-bar");
         let drag = false, sx = 0, sy = 0, ox = leftPx, oy = item.top;
         bar.addEventListener("pointerdown", (e) => { if (e.target === closeBtn) return; drag = true; topZ += 1; box.style.zIndex = topZ; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); });
@@ -964,6 +1092,7 @@
       sideReelLayer.classList.toggle("active", showLayer);
       futDeck.classList.toggle("hidden-for-reels", showLayer);
       if (showLayer) pauseWinamp();
+      if (!workOpen) closeRunNightCloud();
       if (toggleSideReelsBtn) toggleSideReelsBtn.textContent = `Side Reels: ${sideReelsEnabled ? "ON" : "OFF"}`;
     };
 
