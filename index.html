@@ -348,6 +348,8 @@
       margin-bottom: 10px;
     }
     .yt-embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .dancae-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .dancae-meta { font-size: 11px; color: #333; background: #ece9d8; border: 1px solid #c9c3b2; padding: 7px 9px; margin-top: 8px; }
 
     .start-menu {
       position: fixed; left: 0; bottom: 32px; width: 240px; background: #ece9d8;
@@ -548,10 +550,17 @@
       <section class="window hidden" id="win-yt" data-win data-title="YouTube Set" data-closed="true">
         <div class="titlebar"><span>YouTube Set — Grain Delay</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
+          <div class="dancae-presets" aria-label="DANCÆ Archive Presets">
+            <button class="btn" type="button" data-yt-preset="SYrZD2USpu4" data-yt-label="DANCÆ × Chlär Excerpt (YouTube)">DANCÆ × Chlär Excerpt</button>
+            <button class="btn" type="button" data-yt-preset="" data-yt-label="Chasing Nothing — Dominic Kießling &amp; d&amp;b Soundscape (Add ID)">Chasing Nothing</button>
+            <button class="btn" type="button" data-yt-preset="" data-yt-label="Monopol — Encor Studio Archive (Add ID)">Monopol</button>
+            <button class="btn" type="button" id="ytResetPresetsBtn">Reset / Undo</button>
+          </div>
           <div class="yt-embed-wrap">
             <iframe id="ytFrame" src="" title="Grain Delay YouTube Set" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <p>Paste a YouTube video ID or URL below to load a live set in this popup (or open YouTube directly).</p>
+          <div class="dancae-meta" id="dancaePresetMeta">Preset: Select a DANCÆ entry or paste a YouTube ID/URL below.</div>
+          <p style="margin-top:10px;">Paste a YouTube video ID or URL below to load a live set in this popup (or open YouTube directly).</p>
           <div class="btn-row">
             <input id="ytInput" type="text" placeholder="YouTube URL or video ID" style="flex:1;min-width:180px;padding:5px 7px;border:1px solid #7f9db9;font-family:Tahoma,sans-serif;font-size:11px;" />
             <button class="btn" type="button" id="ytLoadBtn">Load Set</button>
@@ -892,8 +901,8 @@
     document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); w.style.transform = w.style.width = w.style.height = ""; }); startMenu.classList.remove("open"); syncTaskbar(); syncAboutAudio(); });
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
 
-    /* YouTube Set popup loader */
-    const ytInput = document.getElementById("ytInput"), ytFrame = document.getElementById("ytFrame"), ytExtLink = document.getElementById("ytExtLink"), ytStatus = document.getElementById("ytStatus");
+    /* YouTube Set popup loader & DANCÆ Archive Presets */
+    const ytInput = document.getElementById("ytInput"), ytFrame = document.getElementById("ytFrame"), ytExtLink = document.getElementById("ytExtLink"), ytStatus = document.getElementById("ytStatus"), dancaeMeta = document.getElementById("dancaePresetMeta");
     const parseYtId = (raw) => {
       const s = (raw || "").trim();
       if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
@@ -906,6 +915,30 @@
       ytFrame.src = `https://www.youtube.com/embed/${id}`;
       ytExtLink.href = `https://www.youtube.com/watch?v=${id}`;
       ytStatus.textContent = `Loaded video ${id}.`;
+    });
+    document.querySelectorAll("[data-yt-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = (btn.dataset.ytPreset || "").trim();
+        const label = btn.dataset.ytLabel || "DANCÆ Archive";
+        if (dancaeMeta) dancaeMeta.textContent = `Preset: ${label}`;
+        ytInput.value = id;
+        if (id) {
+          ytFrame.src = `https://www.youtube.com/embed/${id}`;
+          ytExtLink.href = `https://www.youtube.com/watch?v=${id}`;
+          ytStatus.textContent = `Loaded ${label} (${id}).`;
+        } else {
+          ytFrame.src = "";
+          ytExtLink.href = "https://www.dancaeberlin.com/program";
+          ytStatus.textContent = "No public embed ID indexed yet — paste a video ID/URL or open DANCÆ program.";
+        }
+      });
+    });
+    document.getElementById("ytResetPresetsBtn").addEventListener("click", () => {
+      ytFrame.src = "";
+      ytInput.value = "";
+      ytExtLink.href = "https://www.youtube.com/";
+      if (dancaeMeta) dancaeMeta.textContent = "Preset: Select a DANCÆ entry or paste a YouTube ID/URL below.";
+      ytStatus.textContent = "Presets cleared.";
     });
 
     /* Production Dossier (#win-work) controls */
