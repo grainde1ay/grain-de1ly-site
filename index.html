@@ -112,7 +112,7 @@
     .saver-stamp { position: absolute; left: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 9px; color: var(--ramp-gold); text-shadow: 1px 1px 0 var(--px-shadow); }
     .saver-status { position: absolute; right: 6px; bottom: 4px; font-family: "Courier New", monospace; font-size: 8px; font-weight: bold; color: #071827; background: var(--ramp-amber); border: 1px solid #071827; padding: 1px 4px; }
 
-    /* Side-docked DANCÆ floating video boxes */
+    /* Side-docked floating project video boxes */
     .side-reel-layer { position: fixed; inset: 0 0 42px 0; pointer-events: none; z-index: 260; display: none; }
     .side-reel-layer.active { display: block; }
     .side-reel-win {
@@ -134,21 +134,32 @@
     .side-reel-brand { font-family: "Courier New", monospace; font-size: 9px; text-transform: uppercase; margin-bottom: 2px; }
     .side-reel-title { font-weight: bold; font-size: 12px; margin-bottom: 2px; }
     .side-reel-note { margin-bottom: 6px; line-height: 1.3; }
+    .side-reel-placeholder {
+      flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 12px; background: #1c0f0a; color: #fff3e6; border: 2px solid #071827;
+      font-family: "Courier New", monospace; font-size: 11px; line-height: 1.45;
+    }
     @media (max-width: 980px) { .side-reel-win { display: none; } }
 
-    /* Bare draggable die-cut Tech Rider sticker */
+    /* Bare draggable die-cut Tech Rider sticker with white outline */
     .sticker-layer { position: fixed; inset: 0 0 42px 0; pointer-events: none; z-index: 270; display: none; }
     .sticker-layer.active { display: block; }
     .sticker-pop {
       position: fixed;
-      width: 190px;
+      width: 220px;
       background: transparent;
       border: 0;
       box-shadow: none;
       pointer-events: auto;
       user-select: none;
       cursor: grab;
-      filter: drop-shadow(3px 3px 0 var(--px-shadow));
+      filter:
+        drop-shadow(0 0 0 #ffffff)
+        drop-shadow(2.5px 0 0 #ffffff)
+        drop-shadow(-2.5px 0 0 #ffffff)
+        drop-shadow(0 2.5px 0 #ffffff)
+        drop-shadow(0 -2.5px 0 #ffffff)
+        drop-shadow(3px 3px 0 var(--px-shadow));
     }
     .sticker-pop.hidden { display: none; }
     .sticker-pop img {
@@ -159,8 +170,8 @@
     }
     .sticker-x {
       position: absolute;
-      top: -6px;
-      right: -6px;
+      top: -8px;
+      right: -8px;
       width: 18px;
       height: 18px;
       border: 2px solid #ffffff;
@@ -373,27 +384,44 @@
     .btn:hover { background: var(--px-accent); color: var(--px-shadow); font-weight: bold; }
     a.xp-link { color: #071827; text-decoration: underline; }
 
-    /* My Work exp. (#win-work) matched to Booking/Contact ember-red & amber */
-    #win-work .body { background: var(--ramp-amber); color: #071827; }
-    .dossier-card { background: rgba(255, 255, 255, 0.18); border: 2px solid #071827; padding: 14px 16px; margin-bottom: 12px; box-shadow: 3px 3px 0 #071827; }
+    /* My Work exp. (#win-work) minimal project drawers + ops drawers */
+    #win-work .body { background: var(--ramp-amber); color: #071827; padding: 14px; }
+    .dossier-card { background: rgba(255, 255, 255, 0.18); border: 2px solid #071827; padding: 12px 14px; margin-bottom: 12px; box-shadow: 3px 3px 0 #071827; }
     .dossier-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-    .dossier-kicker { font-family: "Courier New", monospace; font-size: 10px; letter-spacing: 1.2px; color: #071827; text-transform: uppercase; margin-bottom: 4px; font-weight: bold; }
-    .dossier-title { margin: 0 0 4px; font-size: 18px; color: #071827; }
+    .dossier-kicker { font-family: "Courier New", monospace; font-size: 10px; letter-spacing: 1.2px; color: #071827; text-transform: uppercase; margin-bottom: 3px; font-weight: bold; }
+    .dossier-title { margin: 0 0 3px; font-size: 17px; color: #071827; }
     .dossier-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: #6b1206; border: 2px solid #071827; color: #ffffff; font-size: 11px; font-weight: bold; }
-    .dossier-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-    .dossier-kpi { background: rgba(255, 255, 255, 0.28); border: 2px solid #071827; padding: 9px 10px; color: #071827; }
-    .dossier-kpi strong { display: block; font-family: "Courier New", monospace; font-size: 12px; margin-bottom: 3px; }
-    .dossier-tabs { display: flex; gap: 3px; border-bottom: 2px solid #071827; margin-top: 12px; flex-wrap: wrap; }
-    .dossier-tab { padding: 6px 12px; background: rgba(255, 255, 255, 0.25); color: #071827; border: 2px solid #071827; border-bottom: 0; font-family: Tahoma, sans-serif; font-size: 11px; font-weight: bold; cursor: pointer; }
-    .dossier-tab.active { background: #6b1206; color: #ffffff; position: relative; top: 2px; }
-    .dossier-panel { display: none; background: rgba(255, 255, 255, 0.22); border: 2px solid #071827; border-top: 0; padding: 12px 14px; font-size: 12px; color: #071827; }
-    .dossier-panel.active { display: block; }
-    .dossier-panel li { margin-bottom: 8px; }
-    .dossier-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(255, 255, 255, 0.25); border: 2px solid #071827; padding: 9px 12px; margin-top: 12px; }
+
+    .project-grid,
+    .ops-toggle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 680px) {
+      .project-grid,
+      .ops-toggle-grid { grid-template-columns: 1fr; }
+    }
+    .project-box {
+      width: 100%; text-align: left; padding: 11px 12px;
+      background: rgba(255, 255, 255, 0.25); color: #071827;
+      border: 2px solid #071827; box-shadow: 3px 3px 0 #071827; cursor: pointer;
+    }
+    .project-box:hover { background: rgba(255, 255, 255, 0.42); }
+    .project-box.active { background: #6b1206; color: #ffffff; }
+    .project-box-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .project-box-name { font-size: 14px; font-weight: bold; }
+    .project-box-tag { font-family: "Courier New", monospace; font-size: 10px; padding: 1px 6px; border: 1px solid currentColor; }
+    .project-box-sub { font-size: 11.5px; opacity: 0.92; }
+
+    .project-drawer {
+      background: #1c0f0a; color: #fff3e6; border: 2px solid #071827;
+      padding: 12px 14px; margin-bottom: 12px; box-shadow: 3px 3px 0 #071827;
+    }
+    .project-drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(249, 131, 0, 0.45); }
+    .project-drawer-title { font-family: "Courier New", monospace; font-size: 12px; color: var(--ramp-gold); font-weight: bold; }
+    .project-drawer ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 12px; }
+
+    .dossier-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(255, 255, 255, 0.25); border: 2px solid #071827; padding: 9px 12px; }
     .dossier-actions-left { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .btn-primary { background: var(--px-accent); color: var(--px-shadow); border-color: #071827; font-weight: bold; }
     .btn-artist { background: #6b1206; color: #ffffff; border-color: #071827; font-weight: bold; }
-    .btn-gmail { background: #ea4335; color: #ffffff; border-color: #071827; font-weight: bold; }
     .btn-linkedin { background: #0a66c2; color: #ffffff; border-color: #071827; font-weight: bold; }
     .dossier-foot { display: flex; justify-content: space-between; padding: 3px 8px; background: #6b1206; border-top: 2px solid #071827; font-size: 11px; color: #ffffff; flex-shrink: 0; }
 
@@ -468,7 +496,7 @@
 <body>
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
   <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
-  <div class="side-reel-layer" id="sideReelLayer" aria-label="DANCÆ Side Reels"></div>
+  <div class="side-reel-layer" id="sideReelLayer" aria-label="Project Side Reels"></div>
   <div class="sticker-layer" id="stickerLayer" aria-label="Tech Rider Sticker">
     <div class="sticker-pop hidden" id="sticker-setup">
       <button class="sticker-x" type="button" title="Dismiss sticker">×</button>
@@ -578,47 +606,64 @@
               <div>
                 <div class="dossier-kicker">Berlin · Cultural Production · Art Logistics · Live Ops</div>
                 <h2 class="dossier-title">Abhimanyu Singh — Events &amp; Production Coordinator</h2>
-                <p>End-to-end live production across Berlin club architecture, stage &amp; lighting setups, fine art installations, international artist advancing, and cultural comms.</p>
               </div>
               <span class="dossier-pill">● Berlin / EU · Open for Briefs</span>
             </div>
-            <div class="dossier-kpis">
-              <div class="dossier-kpi"><strong>6+ Multi-Night Runs</strong><span>DANCÆ productions</span></div>
-              <div class="dossier-kpi"><strong>220+ Guests / Night</strong><span>Stage &amp; lighting ops, fine art placement &amp; ticketing</span></div>
-              <div class="dossier-kpi"><strong>Spatial &amp; Floor Ops</strong><span>d&amp;b Soundscape, advancing &amp; strike</span></div>
+          </div>
+
+          <div class="project-grid">
+            <button class="project-box" type="button" data-project="dancae" aria-expanded="false">
+              <div class="project-box-top">
+                <span class="project-box-name">DANCÆ</span>
+                <span class="project-box-tag">REELS ▾</span>
+              </div>
+              <div class="project-box-sub">Events Assistant &amp; Production Coordinator (01/2025 – Present)</div>
+            </button>
+            <button class="project-box" type="button" data-project="aleya" aria-expanded="false">
+              <div class="project-box-top">
+                <span class="project-box-name">ARTCLUB &amp; ALÉYA</span>
+                <span class="project-box-tag">DRAWER ▾</span>
+              </div>
+              <div class="project-box-sub">Events &amp; Production Coordinator (07/2025 – Present)</div>
+            </button>
+          </div>
+
+          <div class="project-drawer" id="projectDrawer" hidden>
+            <div class="project-drawer-head">
+              <span class="project-drawer-title" id="projectDrawerTitle"></span>
+              <button class="btn" id="closeProjectDrawerBtn" type="button" style="padding:2px 8px;font-size:10px;">Hide</button>
             </div>
+            <ul id="projectDrawerList"></ul>
           </div>
-          <div class="dossier-tabs" role="tablist">
-            <button class="dossier-tab active" type="button" data-work-tab="productions">Selected Productions (04)</button>
-            <button class="dossier-tab" type="button" data-work-tab="capabilities">Capabilities &amp; Credentials</button>
-            <button class="dossier-tab" type="button" data-work-tab="runbook">How I Run a Night</button>
+
+          <div class="ops-toggle-grid">
+            <button class="project-box" type="button" data-ops="capabilities" aria-expanded="false">
+              <div class="project-box-top">
+                <span class="project-box-name">Capabilities</span>
+                <span class="project-box-tag">OPEN ▾</span>
+              </div>
+              <div class="project-box-sub">Credentials, advancing, art handling &amp; languages</div>
+            </button>
+            <button class="project-box" type="button" data-ops="runbook" aria-expanded="false">
+              <div class="project-box-top">
+                <span class="project-box-name">How I Run a Night</span>
+                <span class="project-box-tag">OPEN ▾</span>
+              </div>
+              <div class="project-box-sub">Pre-show lock, showtime cues &amp; strike wrap</div>
+            </button>
           </div>
-          <div class="dossier-panel active" id="work-tab-productions">
-            <ul>
-              <li><strong>DANCÆ (Berlin — since Jan 2025):</strong> Production for six multi-night events across Berlin cultural spaces, spatial audio, fine art exhibitions, artist care, and ticketing.</li>
-              <li><strong>ARTCLUB &amp; ALÉYA (Berlin — since Jul 2025):</strong> Events &amp; Production Coordinator managing comms, guest lists, and on-site operations.</li>
-              <li><strong>Club &amp; Hospitality Ops (Berlin — 2024–2025):</strong> ELSE Event GmbH, RSO, Burgermeister GmbH, and Catalonia Hotels &amp; Resorts.</li>
-              <li><strong>Fashion &amp; Festival Production (Dehradun — 2020–2022):</strong> Junior Production Assistant at Mascot Model Management.</li>
-            </ul>
+
+          <div class="project-drawer" id="opsDrawer" hidden>
+            <div class="project-drawer-head">
+              <span class="project-drawer-title" id="opsDrawerTitle"></span>
+              <button class="btn" id="closeOpsDrawerBtn" type="button" style="padding:2px 8px;font-size:10px;">Hide</button>
+            </div>
+            <ul id="opsDrawerList"></ul>
           </div>
-          <div class="dossier-panel" id="work-tab-capabilities">
-            <ul>
-              <li><strong>Credentials:</strong> MA International Tourism, Hospitality &amp; Event Management; Arts &amp; Heritage Management.</li>
-              <li><strong>Operations:</strong> Stage/venue advancing, art handling, ticketing workflows, HACCP compliance.</li>
-              <li><strong>Languages:</strong> English, Hindi, German (A2 in progress).</li>
-            </ul>
-          </div>
-          <div class="dossier-panel" id="work-tab-runbook">
-            <ul>
-              <li><strong>Pre-Show:</strong> Lock tech riders, arrival windows, load-in maps, and guest/press lists.</li>
-              <li><strong>Showtime:</strong> Own stage/room transitions, audio cues, artist care, and escalation.</li>
-              <li><strong>Wrap:</strong> Strike verification, asset sign-off, invoice logs, and notes.</li>
-            </ul>
-          </div>
+
           <div class="dossier-actions">
             <div class="dossier-actions-left">
-              <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com&su=Production%20Brief%20%E2%80%94%20Berlin%20%2F%20EU" target="_blank" rel="noreferrer">Email</a>
-              <button class="btn" type="button" data-open="win-resume">View / Download CV</button>
+              <button class="btn btn-primary" type="button" data-open="win-resume">View / Download CV</button>
               <a class="btn btn-linkedin" href="https://www.linkedin.com/in/abhimanyu-bln/" target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
             <button class="btn btn-artist" type="button" data-open="win-main">Switch to Artist Side (Grain Delay) →</button>
@@ -890,31 +935,79 @@
     const winPinEl = document.getElementById("win-pin");
     const sideReelLayer = document.getElementById("sideReelLayer");
     const stickerLayer = document.getElementById("stickerLayer");
-    let topZ = 20, popupScale = 1;
+    let topZ = 20, popupScale = 1, activeProjectKey = null, activeOpsKey = null;
 
-    /* Side-docked DANCÆ floating video boxes */
-    const SIDE_REELS = [
-      { id: "reel-chlaer", side: "left", top: 52, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt.", ytId: "SYrZD2USpu4" },
-      { id: "reel-chasing", side: "left", top: 360, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "MBkIsLGwAPw" },
-      { id: "reel-modalities", side: "right", top: 52, brand: "DANCÆ · Modalities", title: "Modalities of Me", note: "Live performance & spatial study.", ytId: "QC1VVAJLnc0" }
-    ];
+    /* Project dropdown data + floating reels */
+    const PROJECT_DATA = {
+      dancae: {
+        title: "DANCÆ — Events Assistant & Production Coordinator (Berlin)",
+        bullets: [
+          "End-to-end logistics for multi-night spatial audio and cultural productions.",
+          "Fine art installation handling, artist advancing, and ticketing workflows.",
+          "Floor/stage cues across Berlin spaces and d&b Soundscape setups."
+        ],
+        reels: [
+          { id: "reel-chlaer", side: "left", top: 52, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt.", ytId: "SYrZD2USpu4" },
+          { id: "reel-chasing", side: "left", top: 360, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "MBkIsLGwAPw" },
+          { id: "reel-modalities", side: "right", top: 52, brand: "DANCÆ · Modalities", title: "Modalities of Me", note: "Live performance & spatial study.", ytId: "QC1VVAJLnc0" }
+        ]
+      },
+      aleya: {
+        title: "ARTCLUB & ALÉYA — Events & Production Coordinator (Berlin)",
+        bullets: [
+          "Social media communications, guest lists, and on-site operations.",
+          "Hybrid cultural activations, gallery exhibitions, and artist coordination.",
+          "Video reels slot ready for ALÉYA archive clips."
+        ],
+        reels: [
+          { id: "reel-aleya-1", side: "right", top: 52, brand: "ALÉYA · Archive", title: "ALÉYA Reel Slot 01", note: "Add YouTube/MP4 clip ID when ready.", placeholder: true },
+          { id: "reel-aleya-2", side: "right", top: 360, brand: "ALÉYA · Archive", title: "ALÉYA Reel Slot 02", note: "Add YouTube/MP4 clip ID when ready.", placeholder: true }
+        ]
+      }
+    };
 
-    const renderSideReels = () => {
+    const OPS_DATA = {
+      capabilities: {
+        title: "Capabilities & Credentials",
+        bullets: [
+          "MA International Tourism, Hospitality & Event Management; Arts & Heritage Management.",
+          "Stage/venue advancing, art handling, ticketing workflows, HACCP compliance.",
+          "English, Hindi, German (A2 in progress)."
+        ]
+      },
+      runbook: {
+        title: "How I Run a Night",
+        bullets: [
+          "<strong>Pre-Show:</strong> Lock tech riders, arrival windows, load-in maps, guest/press lists.",
+          "<strong>Showtime:</strong> Own stage/room transitions, audio cues, artist care, escalation.",
+          "<strong>Wrap:</strong> Strike verification, asset sign-off, invoice logs, notes."
+        ]
+      }
+    };
+
+    const renderProjectReels = (projectKey) => {
       sideReelLayer.innerHTML = "";
+      if (!projectKey || !PROJECT_DATA[projectKey]) {
+        sideReelLayer.classList.remove("active");
+        return;
+      }
       const vw = window.innerWidth;
-      SIDE_REELS.forEach((item) => {
+      PROJECT_DATA[projectKey].reels.forEach((item) => {
         const box = document.createElement("div");
         box.className = "side-reel-win";
         box.id = item.id;
         box.style.left = `${item.side === "left" ? 12 : Math.max(12, vw - 312)}px`;
         box.style.top = `${item.top}px`;
+        const mediaHtml = item.placeholder
+          ? `<div class="side-reel-placeholder">ALÉYA reel slot ready.<br/>Drop clip URL later.</div>`
+          : `<div class="yt-embed-wrap"><iframe src="https://www.youtube.com/embed/${item.ytId}" title="${item.title}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
         box.innerHTML = `
           <div class="side-reel-bar"><span>${item.title}</span><button class="saver-close" type="button" title="Hide">×</button></div>
           <div class="side-reel-body">
             <div class="side-reel-brand">${item.brand}</div>
             <div class="side-reel-title">${item.title}</div>
             <div class="side-reel-note">${item.note}</div>
-            <div class="yt-embed-wrap"><iframe src="https://www.youtube.com/embed/${item.ytId}" title="${item.title}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+            ${mediaHtml}
           </div>
         `;
         const closeBtn = box.querySelector(".saver-close");
@@ -941,12 +1034,13 @@
         bar.addEventListener("pointerup", () => { drag = false; });
         sideReelLayer.appendChild(box);
       });
+      syncSideReelsVisibility();
     };
 
     const syncSideReelsVisibility = () => {
       const workOpen = winWorkEl && winWorkEl.dataset.closed !== "true" && !winWorkEl.classList.contains("hidden");
       const anyVisibleBox = Array.from(sideReelLayer.querySelectorAll(".side-reel-win")).some((el) => el.style.display !== "none");
-      sideReelLayer.classList.toggle("active", Boolean(workOpen && anyVisibleBox && window.innerWidth >= 980));
+      sideReelLayer.classList.toggle("active", Boolean(workOpen && activeProjectKey && anyVisibleBox && window.innerWidth >= 980));
     };
 
     const syncStickersVisibility = () => {
@@ -954,22 +1048,96 @@
       if (!contactOpen) stickerLayer.classList.remove("active");
     };
 
-    renderSideReels();
-    window.addEventListener("resize", () => { renderSideReels(); syncSideReelsVisibility(); });
+    const projectDrawer = document.getElementById("projectDrawer");
+    const projectDrawerTitle = document.getElementById("projectDrawerTitle");
+    const projectDrawerList = document.getElementById("projectDrawerList");
+    const projectBoxes = Array.from(document.querySelectorAll("[data-project]"));
 
-    // Bare draggable die-cut Tech Rider sticker with white-bg knockout
+    const selectProject = (key) => {
+      const data = PROJECT_DATA[key];
+      if (!data) return;
+      if (activeProjectKey === key) {
+        activeProjectKey = null;
+        projectDrawer.hidden = true;
+        projectBoxes.forEach((btn) => { btn.classList.remove("active"); btn.setAttribute("aria-expanded", "false"); });
+        sideReelLayer.innerHTML = "";
+        sideReelLayer.classList.remove("active");
+        return;
+      }
+      activeProjectKey = key;
+      projectBoxes.forEach((btn) => {
+        const isActive = btn.dataset.project === key;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-expanded", String(isActive));
+      });
+      projectDrawerTitle.textContent = data.title;
+      projectDrawerList.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
+      projectDrawer.hidden = false;
+      renderProjectReels(key);
+    };
+
+    projectBoxes.forEach((btn) => btn.addEventListener("click", () => selectProject(btn.dataset.project)));
+    document.getElementById("closeProjectDrawerBtn").addEventListener("click", () => {
+      activeProjectKey = null;
+      projectDrawer.hidden = true;
+      projectBoxes.forEach((btn) => { btn.classList.remove("active"); btn.setAttribute("aria-expanded", "false"); });
+      sideReelLayer.innerHTML = "";
+      sideReelLayer.classList.remove("active");
+    });
+
+    const opsDrawer = document.getElementById("opsDrawer");
+    const opsDrawerTitle = document.getElementById("opsDrawerTitle");
+    const opsDrawerList = document.getElementById("opsDrawerList");
+    const opsButtons = Array.from(document.querySelectorAll("[data-ops]"));
+
+    const selectOps = (key) => {
+      const data = OPS_DATA[key];
+      if (!data) return;
+      if (activeOpsKey === key) {
+        activeOpsKey = null;
+        opsDrawer.hidden = true;
+        opsButtons.forEach((btn) => { btn.classList.remove("active"); btn.setAttribute("aria-expanded", "false"); });
+        return;
+      }
+      activeOpsKey = key;
+      opsButtons.forEach((btn) => {
+        const isActive = btn.dataset.ops === key;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-expanded", String(isActive));
+      });
+      opsDrawerTitle.textContent = data.title;
+      opsDrawerList.innerHTML = data.bullets.map((item) => `<li>${item}</li>`).join("");
+      opsDrawer.hidden = false;
+    };
+
+    opsButtons.forEach((btn) => btn.addEventListener("click", () => selectOps(btn.dataset.ops)));
+    document.getElementById("closeOpsDrawerBtn").addEventListener("click", () => {
+      activeOpsKey = null;
+      opsDrawer.hidden = true;
+      opsButtons.forEach((btn) => { btn.classList.remove("active"); btn.setAttribute("aria-expanded", "false"); });
+    });
+
+    window.addEventListener("resize", () => {
+      if (activeProjectKey) renderProjectReels(activeProjectKey);
+      else syncSideReelsVisibility();
+    });
+
+    // Bare draggable die-cut Tech Rider sticker with white outline + safe white-bg knockout
     const stickerSetup = document.getElementById("sticker-setup");
     const stickerClose = stickerSetup.querySelector(".sticker-x");
     const riderStickerImg = document.getElementById("riderStickerImg");
 
     const knockOutWhiteBg = (img) => {
       try {
+        if (img.dataset.knockedOut === "1") return;
+        const w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h || w > 1400 || h > 1400) return;
         const c = document.createElement("canvas");
-        c.width = img.naturalWidth;
-        c.height = img.naturalHeight;
+        c.width = w;
+        c.height = h;
         const ctx = c.getContext("2d");
         ctx.drawImage(img, 0, 0);
-        const data = ctx.getImageData(0, 0, c.width, c.height);
+        const data = ctx.getImageData(0, 0, w, h);
         const px = data.data;
         for (let i = 0; i < px.length; i += 4) {
           if (px[i] > 238 && px[i + 1] > 238 && px[i + 2] > 238) {
@@ -977,6 +1145,7 @@
           }
         }
         ctx.putImageData(data, 0, 0);
+        img.dataset.knockedOut = "1";
         img.src = c.toDataURL("image/png");
       } catch {
         // Keep original image if canvas is tainted
@@ -989,6 +1158,22 @@
       e.stopPropagation();
       stickerSetup.classList.add("hidden");
     });
+
+    const positionRiderStickerOnBooking = () => {
+      const rect = winContactEl.getBoundingClientRect();
+      const stickerW = stickerSetup.offsetWidth || 220;
+      const stickerH = stickerSetup.offsetHeight || 110;
+      const left = Math.max(
+        12,
+        Math.min(window.innerWidth - stickerW - 12, Math.round(rect.right - stickerW * 0.65))
+      );
+      const top = Math.max(
+        12,
+        Math.min(window.innerHeight - stickerH - 56, Math.round(rect.bottom - stickerH * 0.55))
+      );
+      stickerSetup.style.left = `${left}px`;
+      stickerSetup.style.top = `${top}px`;
+    };
 
     let sDrag = false, ssx = 0, ssy = 0;
     stickerSetup.addEventListener("pointerdown", (e) => {
@@ -1031,13 +1216,11 @@
       copyWithFeedback(copyRiderBtn, `Grain Delay — Tech Rider\n${riderText}`, "Copy Rider");
     });
     openRiderStickerBtn.addEventListener("click", () => {
-      const rect = winContactEl.getBoundingClientRect();
       stickerLayer.classList.add("active");
       stickerSetup.classList.remove("hidden");
-      stickerSetup.style.left = `${Math.min(window.innerWidth - 206, Math.round(rect.right - 36))}px`;
-      stickerSetup.style.top = `${Math.max(16, Math.round(rect.top - 24))}px`;
       topZ += 1;
       stickerLayer.style.zIndex = topZ;
+      requestAnimationFrame(positionRiderStickerOnBooking);
     });
 
     musicBtn.addEventListener("click", async () => {
@@ -1180,11 +1363,6 @@
     document.addEventListener("click", (e) => { if (!startMenu.contains(e.target) && e.target !== startBtn) startMenu.classList.remove("open"); });
     document.getElementById("restoreAllBtn").addEventListener("click", () => { windows.forEach((w) => { if (w.id === "win-sets" && !isSetsUnlocked()) return; w.dataset.closed = "false"; w.classList.remove("hidden", "maximized"); }); syncTaskbar(); syncSideReelsVisibility(); syncStickersVisibility(); });
     document.getElementById("menuToggleSaver").addEventListener("click", () => { saverEnabled = false; saverLayer.classList.add("off"); startMenu.classList.remove("open"); });
-    document.querySelectorAll("[data-work-tab]").forEach((tab) => tab.addEventListener("click", () => {
-      const k = tab.dataset.workTab;
-      document.querySelectorAll("[data-work-tab]").forEach((t) => t.classList.toggle("active", t === tab));
-      document.querySelectorAll(".dossier-panel").forEach((p) => p.classList.toggle("active", p.id === `work-tab-${k}`));
-    }));
     document.getElementById("scaleDownBtn").addEventListener("click", () => { popupScale = Math.max(0.6, +(popupScale - 0.1).toFixed(2)); windows.forEach((w) => { if (!w.classList.contains("maximized")) w.style.zoom = popupScale; }); });
     document.getElementById("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); windows.forEach((w) => { if (!w.classList.contains("maximized")) w.style.zoom = popupScale; }); });
 
