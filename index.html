@@ -1379,7 +1379,7 @@
         bullets: [
           "Social media communications, guest lists, and on-site operations.",
           "Hybrid cultural activations, gallery exhibitions, and artist coordination.",
-          "Archive reels linked for ALÉYA event recaps."
+          "Local recap clips for ALÉYA events."
         ],
         reels: [
           {
@@ -1387,18 +1387,18 @@
             side: "right",
             top: 52,
             brand: "ALÉYA · Reel 01",
-            title: "ALÉYA Reel — DbWIfSwNzwj",
-            note: "Instagram Reel recap.",
-            igUrl: "https://www.instagram.com/reel/DbWIfSwNzwj/"
+            title: "ALÉYA Reel — 01",
+            note: "Local recap clip.",
+            mp4: "aleya-1.mp4"
           },
           {
             id: "reel-aleya-2",
             side: "right",
             top: 360,
             brand: "ALÉYA · Reel 02",
-            title: "ALÉYA Reel — DZknKq6NXUO",
-            note: "Instagram Reel recap.",
-            igUrl: "https://www.instagram.com/reel/DZknKq6NXUO/"
+            title: "ALÉYA Reel — 02",
+            note: "Local recap clip.",
+            mp4: "aleya-2.mp4"
           }
         ]
       }
@@ -1476,6 +1476,8 @@
           e.stopPropagation();
           const iframe = box.querySelector("iframe");
           if (iframe) iframe.src = "";
+          const vid = box.querySelector("video");
+          if (vid) vid.pause();
           box.style.display = "none";
           syncSideReelsVisibility();
         });
