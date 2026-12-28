@@ -333,6 +333,8 @@
     .set-row:hover { background: rgba(255, 255, 255, 0.42); }
     .set-row.active { background: #6b1206; color: #ffffff; }
     .set-led {
+      position: relative;
+      z-index: 2;
       width: 10px;
       height: 10px;
       flex-shrink: 0;
@@ -407,7 +409,21 @@
     .project-box.active { background: #6b1206; color: #ffffff; }
     .project-box-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .project-box-name { font-size: 14px; font-weight: bold; }
-    .project-box-tag { font-family: "Courier New", monospace; font-size: 10px; padding: 1px 6px; border: 1px solid currentColor; }
+    .project-box-tag {
+      position: relative;
+      z-index: 2;
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      background: rgba(7, 24, 39, 0.45);
+      border: 1px solid #071827;
+      image-rendering: pixelated;
+    }
+    .project-box.active .project-box-tag {
+      background: #50eea7;
+      border-color: #ffffff;
+      animation: activePixelGlow 3.2s ease-in-out infinite;
+    }
     .project-box-sub { font-size: 11.5px; opacity: 0.92; }
 
     .project-drawer {
@@ -615,14 +631,14 @@
             <button class="project-box" type="button" data-project="dancae" aria-expanded="false">
               <div class="project-box-top">
                 <span class="project-box-name">DANCÆ</span>
-                <span class="project-box-tag">REELS ▾</span>
+                <span class="project-box-tag" aria-hidden="true"></span>
               </div>
               <div class="project-box-sub">Events Assistant &amp; Production Coordinator (01/2025 – Present)</div>
             </button>
             <button class="project-box" type="button" data-project="aleya" aria-expanded="false">
               <div class="project-box-top">
                 <span class="project-box-name">ARTCLUB &amp; ALÉYA</span>
-                <span class="project-box-tag">DRAWER ▾</span>
+                <span class="project-box-tag" aria-hidden="true"></span>
               </div>
               <div class="project-box-sub">Events &amp; Production Coordinator (07/2025 – Present)</div>
             </button>
@@ -640,14 +656,14 @@
             <button class="project-box" type="button" data-ops="capabilities" aria-expanded="false">
               <div class="project-box-top">
                 <span class="project-box-name">Capabilities</span>
-                <span class="project-box-tag">OPEN ▾</span>
+                <span class="project-box-tag" aria-hidden="true"></span>
               </div>
               <div class="project-box-sub">Credentials, advancing, art handling &amp; languages</div>
             </button>
             <button class="project-box" type="button" data-ops="runbook" aria-expanded="false">
               <div class="project-box-top">
-                <span class="project-box-name">How I Run a Night</span>
-                <span class="project-box-tag">OPEN ▾</span>
+                <span class="project-box-name">How I Run a Night / Workflow</span>
+                <span class="project-box-tag" aria-hidden="true"></span>
               </div>
               <div class="project-box-sub">Pre-show lock, showtime cues &amp; strike wrap</div>
             </button>
@@ -796,6 +812,16 @@
     const SNAKE_MAX_LEN = 18, SNAKE_STEP_MS = 135;
     let snake = [], snakeDir = { x: 1, y: 0 }, snakeManualTimer = 0, snakeLastStep = 0;
 
+    const getGlowingBoxRects = () =>
+      Array.from(document.querySelectorAll(".set-row.active .set-led, .project-box.active .project-box-tag"))
+        .map((el) => el.getBoundingClientRect());
+
+    const cellHitsGlowBox = (x, y, rects) => {
+      const cx = x * bgCell + bgCell * 0.5;
+      const cy = y * bgCell + bgCell * 0.5;
+      return rects.some((r) => cx >= r.left - 4 && cx <= r.right + 4 && cy >= r.top - 4 && cy <= r.bottom + 4);
+    };
+
     const restoreGridCellToBase = (x, y) => {
       const base = basePixels[y * bgGridW + x];
       if (!base) return;
@@ -808,18 +834,36 @@
       snakeDir = { x: 1, y: 0 };
     };
     const pickSnakeTargetDir = (head) => {
-      if (!shimmerCells.length) return snakeDir;
-      let best = shimmerCells[0], bestDist = Infinity;
-      for (let i = 0; i < shimmerCells.length; i += 2) {
-        const c = shimmerCells[i], d = Math.abs(c.x - head.x) + Math.abs(c.y - head.y);
-        if (d < bestDist) { bestDist = d; best = c; }
+      const glowRects = getGlowingBoxRects();
+      let target = shimmerCells[0] || { x: Math.floor(bgGridW * 0.5), y: Math.floor(bgGridH * 0.5) };
+
+      if (glowRects.length && Math.random() < 0.65) {
+        const r = glowRects[Math.floor(Math.random() * glowRects.length)];
+        target = {
+          x: Math.max(0, Math.min(bgGridW - 1, Math.floor((r.left + r.width * 0.5) / bgCell))),
+          y: Math.max(0, Math.min(bgGridH - 1, Math.floor((r.top + r.height * 0.5) / bgCell)))
+        };
+      } else if (shimmerCells.length) {
+        let bestDist = Infinity;
+        for (let i = 0; i < shimmerCells.length; i += 2) {
+          const c = shimmerCells[i];
+          const d = Math.abs(c.x - head.x) + Math.abs(c.y - head.y);
+          if (d < bestDist) { bestDist = d; target = c; }
+        }
       }
+
       const candidates = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }]
         .filter((d) => !(d.x === -snakeDir.x && d.y === -snakeDir.y));
-      if (Math.random() < 0.14) return candidates[Math.floor(Math.random() * candidates.length)];
+
       candidates.sort((a, b) => {
-        const da = Math.abs(best.x - ((head.x + a.x + bgGridW) % bgGridW)) + Math.abs(best.y - ((head.y + a.y + bgGridH) % bgGridH));
-        const db = Math.abs(best.x - ((head.x + b.x + bgGridW) % bgGridW)) + Math.abs(best.y - ((head.y + b.y + bgGridH) % bgGridH));
+        const ax = (head.x + a.x + bgGridW) % bgGridW;
+        const ay = (head.y + a.y + bgGridH) % bgGridH;
+        const bx = (head.x + b.x + bgGridW) % bgGridW;
+        const by = (head.y + b.y + bgGridH) % bgGridH;
+        const penaltyA = cellHitsGlowBox(ax, ay, glowRects) ? 25 : 0;
+        const penaltyB = cellHitsGlowBox(bx, by, glowRects) ? 25 : 0;
+        const da = Math.abs(target.x - ax) + Math.abs(target.y - ay) + penaltyA;
+        const db = Math.abs(target.x - bx) + Math.abs(target.y - by) + penaltyB;
         return da - db;
       });
       return candidates[0] || snakeDir;
@@ -838,6 +882,7 @@
     const stepWallpaperSnake = (now) => {
       if (!bgGridW || !bgGridH || !basePixels.length) return;
       if (!snake.length) initWallpaperSnake();
+      const glowRects = getGlowingBoxRects();
       if (now - snakeLastStep >= SNAKE_STEP_MS) {
         snakeLastStep = now;
         for (const seg of snake) restoreGridCellToBase(seg.x, seg.y);
@@ -857,7 +902,9 @@
         if (!ate || snake.length > SNAKE_MAX_LEN) snake.pop();
       }
       for (let i = snake.length - 1; i >= 0; i--) {
-        const seg = snake[i], t = 1 - i / Math.max(1, snake.length);
+        const seg = snake[i];
+        if (cellHitsGlowBox(seg.x, seg.y, glowRects)) continue;
+        const t = 1 - i / Math.max(1, snake.length);
         drawTransparentSnakeCell(seg.x, seg.y, i === 0 ? 0.34 : 0.06 + t * 0.18, i === 0 ? 46 : Math.round(14 + t * 24));
       }
     };
@@ -976,7 +1023,7 @@
         ]
       },
       runbook: {
-        title: "How I Run a Night",
+        title: "How I Run a Night / Workflow",
         bullets: [
           "<strong>Pre-Show:</strong> Lock tech riders, arrival windows, load-in maps, guest/press lists.",
           "<strong>Showtime:</strong> Own stage/room transitions, audio cues, artist care, escalation.",
