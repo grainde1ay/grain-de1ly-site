@@ -141,7 +141,7 @@
     }
     @media (max-width: 980px) { .side-reel-win { display: none; } }
 
-    /* Bare draggable die-cut Tech Rider sticker with white outline */
+    /* Draggable die-cut Tech Rider sticker (mobile-tested behavior kept intact) */
     .sticker-layer { position: fixed; inset: 0 0 42px 0; pointer-events: none; z-index: 270; display: none; }
     .sticker-layer.active { display: block; }
     .sticker-pop {
@@ -287,7 +287,7 @@
     .body p { margin: 0 0 10px; }
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
 
-    /* Booking/Contact (#win-contact) compact press card + Tech Rider */
+    /* Booking/Contact (#win-contact) compact press card + roll-down Tech Rider */
     #win-contact .body { background: var(--ramp-amber); color: #071827; padding: 12px; }
     #win-contact .contact-card { background: rgba(255, 255, 255, 0.22); border: 2px solid #071827; padding: 12px 14px; box-shadow: 3px 3px 0 #071827; }
     .press-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(7, 24, 39, 0.35); }
@@ -295,8 +295,43 @@
     .press-region { font-family: "Courier New", monospace; font-size: 11px; font-weight: bold; background: #6b1206; color: #ffffff; padding: 2px 6px; border: 1px solid #071827; }
     #win-contact .contact-meta { display: grid; gap: 5px; margin-bottom: 10px; font-size: 12px; color: #071827; }
     #win-contact .contact-meta strong, #win-contact a.xp-link { color: #071827; }
-    .rider-box { margin-top: 10px; background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px 12px; }
+    .rider-box {
+      margin-top: 10px;
+      background: #1c0f0a;
+      color: #fff3e6;
+      border: 2px solid #071827;
+      padding: 10px 12px;
+      max-height: 320px;
+      overflow: hidden;
+      opacity: 1;
+      transition: max-height 0.24s ease, opacity 0.2s ease, padding 0.2s ease, margin-top 0.2s ease;
+    }
+    .rider-box.collapsed {
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin-top: 0;
+      opacity: 0;
+      border-width: 0;
+      pointer-events: none;
+    }
     .rider-title { font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 0.8px; color: var(--ramp-gold); text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .rider-copy-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: 0;
+      padding: 2px 4px;
+      color: #50eea7;
+      cursor: pointer;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: bold;
+      text-shadow: 0 0 6px rgba(80, 238, 167, 0.85), 0 0 12px rgba(80, 238, 167, 0.5);
+    }
+    .rider-copy-icon:hover { color: #9bffc3; }
+    .rider-copy-icon.copied { color: #ffffff; }
     .rider-list { margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: 11px; line-height: 1.35; }
 
     /* Standalone PIN window (#win-pin) */
@@ -332,15 +367,17 @@
     }
     .set-row:hover { background: rgba(255, 255, 255, 0.42); }
     .set-row.active { background: #6b1206; color: #ffffff; }
-    .set-row-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .set-row-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .set-disc {
-      width: 20px;
-      height: 20px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
-      border: 1.5px solid #ffffff;
-      box-shadow: 1px 1px 0 #071827;
+      border: 2px solid #ffffff;
+      box-shadow: 2px 2px 0 #071827;
+      image-rendering: auto;
+      background: #1c0f0a;
     }
     .set-row.active .set-disc { animation: vinylSpin 5s linear infinite; }
     .set-row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -360,6 +397,7 @@
       animation: activePixelGlow 3.2s ease-in-out infinite;
     }
     .set-player-box { background: rgba(255, 255, 255, 0.2); border: 2px solid #071827; padding: 8px; }
+    .set-player-box:empty { display: none; }
     .set-link-fallback { background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 12px; }
 
     .set-comments-box { margin-top: 10px; background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px; }
@@ -762,13 +800,19 @@
               <a class="btn" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer">RA</a>
               <a class="btn" href="https://soundcloud.com/graindelay" target="_blank" rel="noreferrer">SoundCloud</a>
               <a class="btn btn-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com&su=Booking%20%E2%80%94%20Grain%20Delay" target="_blank" rel="noreferrer">Gmail</a>
-              <button class="btn" id="openRiderStickerBtn" type="button">Tech Rider</button>
+              <button class="btn" id="openRiderStickerBtn" type="button" aria-expanded="false">Tech Rider</button>
             </div>
 
-            <div class="rider-box">
+            <div class="rider-box collapsed" id="riderBox" aria-hidden="true">
               <div class="rider-title">
                 <span>Tech Rider</span>
-                <button class="btn" id="copyRiderBtn" type="button" style="padding:2px 7px;font-size:10px;">Copy Rider</button>
+                <button class="rider-copy-icon" id="copyRiderBtn" type="button" title="Copy Tech Rider" aria-label="Copy Tech Rider">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="5" y="2" width="8" height="9" rx="1"/>
+                    <path d="M3 5v8h8"/>
+                  </svg>
+                  <span id="copyRiderLabel">Copy</span>
+                </button>
               </div>
               <ul class="rider-list" id="riderList">
                 <li><strong>Mixer:</strong> 1× Allen &amp; Heath Xone:96 or Xone:92 (no substitutions without approval)</li>
@@ -1260,41 +1304,14 @@
       else syncSideReelsVisibility();
     });
 
-    // Bare draggable die-cut Tech Rider sticker with white outline + safe white-bg knockout
+    // Draggable Tech Rider deck sticker (mobile-tested behavior left as-is)
     const stickerSetup = document.getElementById("sticker-setup");
     const stickerClose = stickerSetup.querySelector(".sticker-x");
-    const riderStickerImg = document.getElementById("riderStickerImg");
-
-    const knockOutWhiteBg = (img) => {
-      try {
-        if (img.dataset.knockedOut === "1") return;
-        const w = img.naturalWidth, h = img.naturalHeight;
-        if (!w || !h || w > 1400 || h > 1400) return;
-        const c = document.createElement("canvas");
-        c.width = w;
-        c.height = h;
-        const ctx = c.getContext("2d");
-        ctx.drawImage(img, 0, 0);
-        const data = ctx.getImageData(0, 0, w, h);
-        const px = data.data;
-        for (let i = 0; i < px.length; i += 4) {
-          if (px[i] > 238 && px[i + 1] > 238 && px[i + 2] > 238) {
-            px[i + 3] = 0;
-          }
-        }
-        ctx.putImageData(data, 0, 0);
-        img.dataset.knockedOut = "1";
-        img.src = c.toDataURL("image/png");
-      } catch {
-        // Keep original image if canvas is tainted
-      }
-    };
-    if (riderStickerImg.complete && riderStickerImg.naturalWidth) knockOutWhiteBg(riderStickerImg);
-    else riderStickerImg.addEventListener("load", () => knockOutWhiteBg(riderStickerImg), { once: true });
 
     stickerClose.addEventListener("click", (e) => {
       e.stopPropagation();
       stickerSetup.classList.add("hidden");
+      stickerLayer.classList.remove("active");
     });
 
     const positionRiderStickerOnBooking = () => {
@@ -1331,31 +1348,41 @@
     });
     stickerSetup.addEventListener("pointerup", () => { sDrag = false; });
 
-    const copyWithFeedback = async (btn, text, label) => {
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = "Copied";
-      } catch {
-        btn.textContent = "Copy failed";
-      }
-      setTimeout(() => { btn.textContent = label; }, 1400);
-    };
-
+    const riderBox = document.getElementById("riderBox");
     const copyRiderBtn = document.getElementById("copyRiderBtn");
+    const copyRiderLabel = document.getElementById("copyRiderLabel");
     const openRiderStickerBtn = document.getElementById("openRiderStickerBtn");
 
-    copyRiderBtn.addEventListener("click", () => {
+    copyRiderBtn.addEventListener("click", async () => {
       const riderText = Array.from(document.querySelectorAll("#riderList li"))
         .map((li) => `- ${li.textContent.trim()}`)
         .join("\n");
-      copyWithFeedback(copyRiderBtn, `Grain Delay — Tech Rider\n${riderText}`, "Copy Rider");
+      try {
+        await navigator.clipboard.writeText(`Grain Delay — Tech Rider\n${riderText}`);
+        copyRiderLabel.textContent = "Copied";
+        copyRiderBtn.classList.add("copied");
+      } catch {
+        copyRiderLabel.textContent = "Failed";
+      }
+      setTimeout(() => {
+        copyRiderLabel.textContent = "Copy";
+        copyRiderBtn.classList.remove("copied");
+      }, 1400);
     });
+
     openRiderStickerBtn.addEventListener("click", () => {
-      stickerLayer.classList.add("active");
-      stickerSetup.classList.remove("hidden");
-      topZ += 1;
-      stickerLayer.style.zIndex = topZ;
-      requestAnimationFrame(positionRiderStickerOnBooking);
+      const willOpen = riderBox.classList.contains("collapsed");
+      riderBox.classList.toggle("collapsed", !willOpen);
+      riderBox.setAttribute("aria-hidden", String(!willOpen));
+      openRiderStickerBtn.setAttribute("aria-expanded", String(willOpen));
+
+      stickerLayer.classList.toggle("active", willOpen);
+      stickerSetup.classList.toggle("hidden", !willOpen);
+      if (willOpen) {
+        topZ += 1;
+        stickerLayer.style.zIndex = topZ;
+        requestAnimationFrame(positionRiderStickerOnBooking);
+      }
     });
 
     musicBtn.addEventListener("click", async () => {
@@ -1502,7 +1529,8 @@
     document.getElementById("scaleDownBtn").addEventListener("click", () => { popupScale = Math.max(0.6, +(popupScale - 0.1).toFixed(2)); windows.forEach((w) => { if (!w.classList.contains("maximized")) w.style.zoom = popupScale; }); });
     document.getElementById("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); windows.forEach((w) => { if (!w.classList.contains("maximized")) w.style.zoom = popupScale; }); });
 
-    const SET_FALLBACK_DISC = "kid-sticker.png";
+    const SET_FALLBACK_DISC =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231c0f0a' stroke='%23f98300' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%236b1206'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%23ffffff'/%3E%3C/svg%3E";
     const DJ_SETS = [
       {
         title: "1. Grain de1ay RENATE - 18th December 2029",
@@ -1549,7 +1577,7 @@
       {
         title: "7. YouTube Set — Grain Delay",
         mode: "YT",
-        cover: "kid-sticker.png",
+        cover: SET_FALLBACK_DISC,
         ytIndex: 0
       },
       {
@@ -1557,12 +1585,14 @@
         mode: "LINK",
         cover: "sets/beef.jpg",
         url: "https://soundcloud.com/inkalap/want-some-beef",
-        ringtoneUrl: "ringtones/want-some-beef-20s.mp3"
+        ringtoneUrl: "ringtones/want-some-beef-20s.wav",
+        ringtoneLabel: "Download WAV (5.2 MB)"
       },
       {
-        title: "9. milk in my blood",
-        mode: "LINK",
+        title: "9. MILK IN MY BLOOD***",
+        mode: "EMBED",
         cover: "sets/milk.jpg",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2231541209&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/milk-in-my-blood"
       },
       {
@@ -1572,28 +1602,31 @@
         url: "https://on.soundcloud.com/Iu9pPbL9cBLrFSvap1"
       },
       {
-        title: "11. techno was black at first",
-        mode: "LINK",
+        title: "11. Shadows of my fungus***",
+        mode: "EMBED",
         cover: "sets/blackfirst.jpg",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2333115806&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/techno-was-black-at-first"
       },
       {
-        title: "12. who are you if you are not I",
-        mode: "LINK",
+        title: "12. who are you ? when u r not i !",
+        mode: "EMBED",
         cover: "sets/whoareyou.jpg",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2352175661&color=%23bc4c14&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/who-are-you-if-you-are-not-i"
       },
       {
-        title: "13. fibbikeys",
-        mode: "LINK",
+        title: "13. what if our walls became our floor",
+        mode: "EMBED",
         cover: "sets/fibbikeys.jpg",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2355922820&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/fibbikeys"
       }
     ];
 
     const setsPlaylistEl = document.getElementById("setsPlaylist");
     const setPlayerMount = document.getElementById("setPlayerMount");
-    let setIdx = 0, commentRatio = 0;
+    let setIdx = 0, commentRatio = 0, ringPreviewAudio = null;
     const COMMENT_STORAGE_KEY = "graindelay_set_comments_v1";
 
     const loadSetComments = () => { try { return JSON.parse(localStorage.getItem(COMMENT_STORAGE_KEY) || "{}"); } catch { return {}; } };
@@ -1633,22 +1666,63 @@
     const renderSetPlayer = () => {
       const item = DJ_SETS[setIdx]; if (!item) return;
       renderSetsPlaylist();
+
+      if (ringPreviewAudio) {
+        ringPreviewAudio.pause();
+        ringPreviewAudio = null;
+      }
+
       if (item.mode === "YT") {
         const ytIdx = typeof item.ytIndex === "number" ? item.ytIndex : 0;
         renderYtSet(ytIdx);
         openWindow("win-yt");
-        setPlayerMount.innerHTML = `<div class="set-link-fallback"><p><strong>YouTube Set:</strong> ${item.title}</p><div class="btn-row"><button class="btn btn-primary" type="button" onclick="openWindow('win-yt')">Focus YouTube Window</button></div></div>`;
+        setPlayerMount.innerHTML = "";
         renderSetComments();
         return;
       }
-      const ringtoneBtn = item.ringtoneUrl
-        ? `<a class="btn" href="${item.ringtoneUrl}" download>Download 20s Ringtone</a>`
+
+      const ringtoneBox = item.ringtoneUrl
+        ? `
+          <div class="set-comments-box" style="margin-top:8px;">
+            <div class="rider-title"><span>WANT NEW RINGTONE?</span><span>▶ WAV CUT</span></div>
+            <div class="btn-row" style="margin-top:6px;">
+              <button class="btn" id="ringPreviewBtn" type="button">Play 20s</button>
+              <a class="btn btn-primary" href="${item.ringtoneUrl}" download="want-some-beef-20s.wav">${item.ringtoneLabel || "Download WAV"}</a>
+            </div>
+          </div>
+        `
         : "";
+
       if (item.mode === "EMBED" && item.embedSrc) {
-        setPlayerMount.innerHTML = `<iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="${item.embedSrc}"></iframe>${ringtoneBtn ? `<div class="btn-row">${ringtoneBtn}</div>` : ""}`;
+        setPlayerMount.innerHTML = `<iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="${item.embedSrc}"></iframe>${ringtoneBox}`;
+      } else if (item.ringtoneUrl) {
+        setPlayerMount.innerHTML = ringtoneBox;
       } else {
-        setPlayerMount.innerHTML = `<div class="set-link-fallback"><p><strong>Secret Link Only:</strong> ${item.title}</p><div class="btn-row"><a class="btn btn-primary" href="${item.url}" target="_blank" rel="noreferrer">Open Private Set on SoundCloud ↗</a>${ringtoneBtn}</div></div>`;
+        setPlayerMount.innerHTML = "";
+        if (item.url) window.open(item.url, "_blank", "noopener,noreferrer");
       }
+
+      const previewBtn = document.getElementById("ringPreviewBtn");
+      if (previewBtn && item.ringtoneUrl) {
+        ringPreviewAudio = new Audio(item.ringtoneUrl);
+        ringPreviewAudio.preload = "none";
+        previewBtn.addEventListener("click", async () => {
+          if (!ringPreviewAudio.paused) {
+            ringPreviewAudio.pause();
+            previewBtn.textContent = "Play 20s";
+            return;
+          }
+          try {
+            ringPreviewAudio.currentTime = 0;
+            await ringPreviewAudio.play();
+            previewBtn.textContent = "Stop";
+          } catch {
+            previewBtn.textContent = "Missing WAV";
+          }
+        });
+        ringPreviewAudio.addEventListener("ended", () => { previewBtn.textContent = "Play 20s"; });
+      }
+
       renderSetComments();
     };
 
