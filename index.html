@@ -164,7 +164,13 @@
       pointer-events: auto;
       user-select: none;
       cursor: grab;
-      filter: drop-shadow(3px 3px 0 var(--px-shadow));
+      filter:
+        drop-shadow(0 0 0 #ffffff)
+        drop-shadow(2.5px 0 0 #ffffff)
+        drop-shadow(-2.5px 0 0 #ffffff)
+        drop-shadow(0 2.5px 0 #ffffff)
+        drop-shadow(0 -2.5px 0 #ffffff)
+        drop-shadow(3px 3px 0 var(--px-shadow));
     }
     .sticker-pop:not(.hidden) {
       animation: riderHoverFloat 3.6s ease-in-out infinite;
@@ -175,7 +181,6 @@
       height: auto;
       display: block;
       background: transparent;
-      border: 2px solid #ffffff;
     }
     .sticker-x {
       position: absolute;
@@ -195,7 +200,7 @@
       box-shadow: 2px 2px 0 var(--px-shadow);
     }
 
-    /* Autonomous settling About Me sticker clones (GPU-friendly) */
+    /* Autonomous settling About Me sticker clones */
     .about-clone-layer {
       position: fixed;
       inset: 0 0 42px 0;
@@ -209,9 +214,13 @@
       object-fit: cover;
       pointer-events: none;
       will-change: transform;
-      border: 2px solid #ffffff;
-      box-shadow: 2px 2px 0 var(--px-shadow);
-      filter: none;
+      filter:
+        drop-shadow(0 0 0 #ffffff)
+        drop-shadow(2px 0 0 #ffffff)
+        drop-shadow(-2px 0 0 #ffffff)
+        drop-shadow(0 2px 0 #ffffff)
+        drop-shadow(0 -2px 0 #ffffff)
+        drop-shadow(3px 3px 0 var(--px-shadow));
     }
 
     /* Bottom-right WAV prompt + arrow callout */
@@ -272,12 +281,11 @@
     .sticker-icon-img {
       width: 68px; height: 68px; display: block; border-radius: 50%; object-fit: cover;
       animation: vinylSpin 7s linear infinite;
-      border: 2px solid var(--px-border);
-      box-shadow: 3px 3px 0 var(--px-shadow);
+      filter: drop-shadow(0 0 0 var(--px-border)) drop-shadow(3px 0 0 var(--px-border)) drop-shadow(-3px 0 0 var(--px-border)) drop-shadow(0 3px 0 var(--px-border)) drop-shadow(0 -3px 0 var(--px-border)) drop-shadow(3px 3px 0 var(--px-shadow));
     }
     .dj-sticker-img {
       width: 72px; height: 66px; display: block; object-fit: contain;
-      filter: drop-shadow(3px 3px 0 var(--px-shadow));
+      filter: drop-shadow(0 0 0 var(--px-border)) drop-shadow(2px 0 0 var(--px-border)) drop-shadow(-2px 0 0 var(--px-border)) drop-shadow(0 2px 0 var(--px-border)) drop-shadow(0 -2px 0 var(--px-border)) drop-shadow(3px 3px 0 var(--px-shadow));
     }
 
     .desktop { flex: 1; min-width: 0; position: relative; height: calc(100vh - 70px); }
@@ -502,8 +510,7 @@
     .kid-sticker {
       width: 240px; max-width: 100%; height: 240px; display: block; border-radius: 50%; object-fit: cover;
       animation: vinylSpin 7s linear infinite;
-      border: 3px solid var(--px-border);
-      box-shadow: 3px 3px 0 var(--px-shadow);
+      filter: drop-shadow(0 0 0 var(--px-border)) drop-shadow(4px 0 0 var(--px-border)) drop-shadow(-4px 0 0 var(--px-border)) drop-shadow(0 4px 0 var(--px-border)) drop-shadow(0 -4px 0 var(--px-border)) drop-shadow(3px 3px 0 var(--px-shadow));
     }
     .track-line { font-size: 12px; color: var(--px-muted); margin-top: 10px; padding-top: 8px; border-top: 2px solid var(--px-border); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -677,9 +684,7 @@
         padding: 4px 2px;
         font-size: 10px;
       }
-      .sticker-icon-img { width: 44px; height: 44px; animation: none; }
-      .kid-sticker { animation: none; }
-      .sticker-pop:not(.hidden) { animation: none; }
+      .sticker-icon-img { width: 44px; height: 44px; }
       .dj-sticker-img { width: 48px; height: 44px; }
       .desktop {
         width: 100%;
@@ -713,6 +718,9 @@
         flex: 1 1 110px;
       }
       .sticker-pop { width: 176px; }
+      .about-clone-sticker {
+        filter: drop-shadow(2px 2px 0 var(--px-shadow));
+      }
       .wav-prompt-layer {
         right: 8px;
         bottom: 48px;
@@ -1026,13 +1034,11 @@
 
   <script src="https://w.soundcloud.com/player/api.js"></script>
   <script>
-    /* Background pixelated wallpaper shimmer + transparent pixel snake (throttled for smoothness) */
+    /* Background pixelated wallpaper shimmer + transparent pixel snake */
     const bgCanvas = document.getElementById("bgCanvas");
     const bgCtx = bgCanvas.getContext("2d");
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let bgRaf = null, bgGridW = 0, bgGridH = 0, bgCell = 10, basePixels = [], shimmerCells = [], calmUntilByIdx = new Map();
-    let lastShimmerDraw = 0;
-    const SHIMMER_INTERVAL_MS = 42;
     const SNAKE_MAX_LEN = 18, SNAKE_STEP_MS = 135;
     let snake = [], snakeDir = { x: 1, y: 0 }, snakeManualTimer = 0, snakeLastStep = 0;
 
@@ -1134,7 +1140,7 @@
     };
     const buildWallpaperGrid = (img) => {
       const vw = Math.max(320, window.innerWidth), vh = Math.max(240, window.innerHeight);
-      bgCell = vw < 720 ? 10 : 12;
+      bgCell = vw < 720 ? 8 : 10;
       bgGridW = Math.ceil(vw / bgCell); bgGridH = Math.ceil(vh / bgCell);
       bgCanvas.width = vw; bgCanvas.height = vh; bgCtx.imageSmoothingEnabled = false;
       const sample = document.createElement("canvas"); sample.width = bgGridW; sample.height = bgGridH;
@@ -1151,7 +1157,7 @@
       }
       shimmerCells = [];
       const total = bgGridW * bgGridH;
-      for (let n = 0; n < Math.floor(total * 0.05); n++) {
+      for (let n = 0; n < Math.floor(total * 0.06); n++) {
         const idx = Math.floor(Math.random() * total), c = basePixels[idx];
         if (c.r + c.g + c.b < 35) continue;
         shimmerCells.push({ x: idx % bgGridW, y: Math.floor(idx / bgGridW), r: c.r, g: c.g, b: c.b, phase: Math.random() * Math.PI * 2, speed: 0.0007 + Math.random() * 0.0014, lift: 22 + Math.random() * 34 });
@@ -1161,18 +1167,15 @@
     const stepWallpaperShimmer = (now) => {
       bgRaf = null;
       if (prefersReducedMotion || document.hidden || !shimmerCells.length) return;
-      if (now - lastShimmerDraw >= SHIMMER_INTERVAL_MS && !cloneRaf) {
-        lastShimmerDraw = now;
-        for (const p of shimmerCells) {
-          const idx = p.y * bgGridW + p.x, calmUntil = calmUntilByIdx.get(idx);
-          if (calmUntil && now < calmUntil) { restoreGridCellToBase(p.x, p.y); continue; }
-          if (calmUntil) calmUntilByIdx.delete(idx);
-          const boost = Math.pow(0.5 + 0.5 * Math.sin(now * p.speed + p.phase), 2.2) * p.lift;
-          bgCtx.fillStyle = `rgb(${Math.min(255, Math.round(p.r + boost))},${Math.min(255, Math.round(p.g + boost))},${Math.min(255, Math.round(p.b + boost))})`;
-          bgCtx.fillRect(p.x * bgCell, p.y * bgCell, bgCell, bgCell);
-        }
-        stepWallpaperSnake(now);
+      for (const p of shimmerCells) {
+        const idx = p.y * bgGridW + p.x, calmUntil = calmUntilByIdx.get(idx);
+        if (calmUntil && now < calmUntil) { restoreGridCellToBase(p.x, p.y); continue; }
+        if (calmUntil) calmUntilByIdx.delete(idx);
+        const boost = Math.pow(0.5 + 0.5 * Math.sin(now * p.speed + p.phase), 2.2) * p.lift;
+        bgCtx.fillStyle = `rgb(${Math.min(255, Math.round(p.r + boost))},${Math.min(255, Math.round(p.g + boost))},${Math.min(255, Math.round(p.b + boost))})`;
+        bgCtx.fillRect(p.x * bgCell, p.y * bgCell, bgCell, bgCell);
       }
+      stepWallpaperSnake(now);
       bgRaf = requestAnimationFrame(stepWallpaperShimmer);
     };
     document.addEventListener("keydown", (e) => {
@@ -1240,12 +1243,11 @@
       }
     });
 
-    /* Smooth delta-time settling About Me sticker clones */
-    const MAX_ABOUT_CLONES = window.innerWidth <= 760 ? 28 : 48;
+    /* Multiplying, settling About Me sticker clones */
+    const MAX_ABOUT_CLONES = 90;
     const aboutClones = [];
-    let cloneRaf = null, lastCloneTime = 0;
-
-    const spawnAboutStickerBurst = (count = 10) => {
+    let cloneRaf = null;
+    const spawnAboutStickerBurst = (count = 12) => {
       if (!aboutCloneLayer) return;
       const vw = Math.max(240, window.innerWidth);
       const aboutBtn = document.getElementById("aboutStickerIconBtn");
@@ -1256,7 +1258,7 @@
           const oldest = aboutClones.shift();
           if (oldest && oldest.el) oldest.el.remove();
         }
-        const size = 38 + Math.round(Math.random() * 22);
+        const size = 36 + Math.round(Math.random() * 24);
         const el = document.createElement("img");
         el.src = "kid-sticker.png";
         el.alt = "";
@@ -1271,28 +1273,20 @@
           size,
           x: startX,
           y: startY,
-          vx: (Math.random() - 0.5) * 6.5,
-          vy: -3.0 - Math.random() * 4.8,
+          vx: (Math.random() - 0.5) * 6.8,
+          vy: -3.2 - Math.random() * 5.2,
           rot: Math.random() * 360,
-          vr: (Math.random() - 0.5) * 10,
-          settled: false
+          vr: (Math.random() - 0.5) * 11
         };
         aboutCloneLayer.appendChild(el);
         aboutClones.push(clone);
       }
-      if (!cloneRaf) {
-        lastCloneTime = 0;
-        cloneRaf = requestAnimationFrame(stepAboutClones);
-      }
+      if (!cloneRaf) cloneRaf = requestAnimationFrame(stepAboutClones);
     };
 
-    const stepAboutClones = (now = performance.now()) => {
+    const stepAboutClones = () => {
       cloneRaf = null;
       if (!aboutClones.length) return;
-
-      const dt = lastCloneTime ? Math.min(2, (now - lastCloneTime) / 16.667) : 1;
-      lastCloneTime = now;
-
       const vw = window.innerWidth;
       const floorY = window.innerHeight - 42;
       const gravity = 0.45;
@@ -1300,55 +1294,54 @@
 
       for (let i = 0; i < aboutClones.length; i++) {
         const c = aboutClones[i];
-        if (c.settled) continue;
+        const onFloor = c.y + c.size >= floorY - 0.5 && Math.abs(c.vy) < 0.85;
 
-        c.vy += gravity * dt;
-        c.x += c.vx * dt;
-        c.y += c.vy * dt;
-        c.rot += c.vr * dt;
+        if (!onFloor) {
+          c.vy += gravity;
+          c.x += c.vx;
+          c.y += c.vy;
+          c.rot += c.vr;
+          anyMoving = true;
+        } else {
+          c.y = floorY - c.size;
+          c.vy = 0;
+          c.vx *= 0.84;
+          c.vr *= 0.82;
+          c.x += c.vx;
+          c.rot += c.vr;
+          if (Math.abs(c.vx) < 0.12) c.vx = 0;
+          if (Math.abs(c.vr) < 0.15) c.vr = 0;
+          if (c.vx !== 0 || c.vr !== 0) anyMoving = true;
+        }
 
-        if (c.x <= 4) { c.x = 4; c.vx = Math.abs(c.vx) * 0.65; }
-        if (c.x + c.size >= vw - 4) { c.x = vw - 4 - c.size; c.vx = -Math.abs(c.vx) * 0.65; }
-        if (c.y <= 4) { c.y = 4; c.vy = Math.abs(c.vy) * 0.5; }
+        if (c.x <= 4) { c.x = 4; c.vx = Math.abs(c.vx) * 0.65; anyMoving = true; }
+        if (c.x + c.size >= vw - 4) { c.x = vw - 4 - c.size; c.vx = -Math.abs(c.vx) * 0.65; anyMoving = true; }
+        if (c.y <= 4) { c.y = 4; c.vy = Math.abs(c.vy) * 0.5; anyMoving = true; }
 
         if (c.y + c.size >= floorY) {
           c.y = floorY - c.size;
-          if (Math.abs(c.vy) > 1.8) {
-            c.vy = -Math.abs(c.vy) * 0.42;
-            c.vx *= 0.82;
-            c.vr *= 0.78;
-          } else {
-            c.vy = 0;
-            c.vx *= 0.72;
-            c.vr *= 0.7;
-            if (Math.abs(c.vx) < 0.25 && Math.abs(c.vr) < 0.25) {
-              c.vx = 0;
-              c.vr = 0;
-              c.settled = true;
-            }
-          }
+          c.vy = Math.abs(c.vy) > 1.8 ? -c.vy * 0.45 : 0;
+          c.vx *= 0.82;
+          c.vr *= 0.78;
+          if (c.vy !== 0) anyMoving = true;
         }
 
-        if (!c.settled) anyMoving = true;
-        c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, 0) rotate(${c.rot.toFixed(1)}deg)`;
+        c.el.style.opacity = "1";
+        c.el.style.transform = `translate3d(${Math.round(c.x)}px, ${Math.round(c.y)}px, 0) rotate(${Math.round(c.rot)}deg)`;
       }
 
-      if (anyMoving) {
-        cloneRaf = requestAnimationFrame(stepAboutClones);
-      } else {
-        lastCloneTime = 0;
-      }
+      if (anyMoving) cloneRaf = requestAnimationFrame(stepAboutClones);
     };
 
     const triggerAboutMultiplyBurst = () => {
-      spawnAboutStickerBurst(10);
+      spawnAboutStickerBurst(12);
+      setTimeout(() => spawnAboutStickerBurst(6), 180);
     };
 
     const clearAboutStickerClones = () => {
       aboutClones.splice(0, aboutClones.length);
       if (aboutCloneLayer) aboutCloneLayer.innerHTML = "";
       if (cloneRaf) { cancelAnimationFrame(cloneRaf); cloneRaf = null; }
-      lastCloneTime = 0;
     };
     document.getElementById("aboutStickerIconBtn")?.addEventListener("click", triggerAboutMultiplyBurst);
 
@@ -1617,7 +1610,7 @@
       stickerSetup.style.top = `${top}px`;
     };
 
-    let sDrag = false, ssx = 0, ssy = 0, sRaf = null, sNextX = 0, sNextY = 0;
+    let sDrag = false, ssx = 0, ssy = 0;
     stickerSetup.addEventListener("pointerdown", (e) => {
       if (e.target === stickerClose) return;
       sDrag = true;
@@ -1630,15 +1623,8 @@
     });
     stickerSetup.addEventListener("pointermove", (e) => {
       if (!sDrag) return;
-      sNextX = Math.round(e.clientX - ssx);
-      sNextY = Math.round(e.clientY - ssy);
-      if (!sRaf) {
-        sRaf = requestAnimationFrame(() => {
-          sRaf = null;
-          stickerSetup.style.left = `${sNextX}px`;
-          stickerSetup.style.top = `${sNextY}px`;
-        });
-      }
+      stickerSetup.style.left = `${Math.round(e.clientX - ssx)}px`;
+      stickerSetup.style.top = `${Math.round(e.clientY - ssy)}px`;
     });
     stickerSetup.addEventListener("pointerup", () => { sDrag = false; });
 
@@ -1748,7 +1734,7 @@
         syncTaskbar(); syncSideReelsVisibility(); syncStickersVisibility();
       }));
 
-      let sx, sy, ox = 0, oy = 0, drag = false, dragRaf = null;
+      let sx, sy, ox = 0, oy = 0, drag = false;
       bar.addEventListener("pointerdown", (e) => {
         if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth <= 760) return;
         drag = true; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); bringToFront(win);
@@ -1756,18 +1742,13 @@
       bar.addEventListener("pointermove", (e) => {
         if (!drag) return;
         ox = e.clientX - sx; oy = e.clientY - sy;
-        if (!dragRaf) {
-          dragRaf = requestAnimationFrame(() => {
-            dragRaf = null;
-            win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`;
-            if (win.id === "win-contact" && !stickerSetup.classList.contains("hidden")) positionRiderStickerOnBooking();
-          });
-        }
+        win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`;
+        if (win.id === "win-contact" && !stickerSetup.classList.contains("hidden")) positionRiderStickerOnBooking();
       });
       bar.addEventListener("pointerup", () => { drag = false; });
 
       if (resizeHandle) {
-        let rDrag = false, startX = 0, startY = 0, startW = 0, startH = 0, rRaf = null, nextW = 0, nextH = 0;
+        let rDrag = false, startX = 0, startY = 0, startW = 0, startH = 0;
         resizeHandle.addEventListener("pointerdown", (e) => {
           if (win.classList.contains("maximized")) return;
           e.stopPropagation();
@@ -1781,16 +1762,11 @@
         resizeHandle.addEventListener("pointermove", (e) => {
           if (!rDrag) return;
           const scale = parseFloat(win.style.zoom || popupScale || 1) || 1;
-          nextW = Math.max(220, (startW + (e.clientX - startX)) / scale);
-          nextH = Math.max(150, (startH + (e.clientY - startY)) / scale);
-          if (!rRaf) {
-            rRaf = requestAnimationFrame(() => {
-              rRaf = null;
-              win.style.width = `${Math.round(nextW)}px`;
-              win.style.height = `${Math.round(nextH)}px`;
-              win.style.maxHeight = "none";
-            });
-          }
+          const nextW = Math.max(220, (startW + (e.clientX - startX)) / scale);
+          const nextH = Math.max(150, (startH + (e.clientY - startY)) / scale);
+          win.style.width = `${Math.round(nextW)}px`;
+          win.style.height = `${Math.round(nextH)}px`;
+          win.style.maxHeight = "none";
         });
         resizeHandle.addEventListener("pointerup", () => { rDrag = false; });
       }
