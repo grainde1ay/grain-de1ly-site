@@ -443,13 +443,6 @@
     .set-row:hover { background: rgba(255, 255, 255, 0.42); }
     .set-row.active { background: #6b1206; color: #ffffff; }
     .set-row-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .set-row-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .set-plays {
-      font-family: "Courier New", monospace;
-      font-size: 10px;
-      opacity: 0.88;
-      white-space: nowrap;
-    }
     .set-row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .set-led {
       position: relative;
@@ -1839,55 +1832,47 @@
     const DJ_SETS = [
       {
         title: "1. Grain de1ay RENATE - 18th December 2029",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035974%3Fsecret_token%3Ds-lmCaNE9di9Q&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/grain-de1ay-renate-18th/s-lmCaNE9di9Q"
       },
       {
         title: "2. ancitent roots, dreamy, deep , upper",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035377%3Fsecret_token%3Ds-Lyk491gs2a6&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/ancitent-roots-dreamy-deep/s-Lyk491gs2a6"
       },
       {
         title: "3. tantra, jungle raw, rough end... love apex",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465034570%3Fsecret_token%3Ds-nMdwotEQD1g&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/tantra-jungle-raw-rough-end/s-nMdwotEQD1g"
       },
       {
         title: "4. sookk sook skoookkkk rumbaaaaa",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465032662%3Fsecret_token%3Ds-2ZzUPXKSF78&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/sookk-sook-skoookkkk-rumbaaaaa/s-2ZzUPXKSF78"
       },
       {
         title: "5. dr martins, 22, bills, rent , weed",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2450375049%3Fsecret_token%3Ds-BpfmmrVS531&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/dr-martins-22-bills-rent-weed/s-BpfmmrVS531"
       },
       {
         title: "6. Story of dance and techno - Once upon a time in Wiesenstraße",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2444728389%3Fsecret_token%3Ds-9vuS1T5EqDM&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/story-of-dance-and-techno/s-9vuS1T5EqDM"
       },
       {
         title: "7. YouTube Set — Grain Delay",
-        plays: "YT",
         mode: "YT",
         ytIndex: 0
       },
       {
         title: "8. want some beef (20s Ringtone)",
-        plays: "WAV",
         mode: "LINK",
         url: "https://soundcloud.com/inkalap/want-some-beef",
         ringtoneUrl: "want-some-beef-20s.wav",
@@ -1896,35 +1881,30 @@
       },
       {
         title: "9. MILK IN MY BLOOD***",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2231541209&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/milk-in-my-blood"
       },
       {
         title: "10. Snax club 2025 - Man Meat in Action",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2081536944&color=%23bc4c14&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/snax-club-2025-man-meat-in-action"
       },
       {
         title: "11. Shadows of my fungus***",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2333115806&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/techno-was-black-at-first"
       },
       {
         title: "12. who are you ? when u r not i !",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2352175661&color=%23bc4c14&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/who-are-you-if-you-are-not-i"
       },
       {
         title: "13. what if our walls became our floor",
-        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2355922820&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/fibbikeys"
@@ -1934,7 +1914,6 @@
     const setsPlaylistEl = document.getElementById("setsPlaylist");
     const setPlayerMount = document.getElementById("setPlayerMount");
     let setIdx = 0, currentTrackSec = 0, trackDurationSec = 3600, ringPreviewAudio = null, scWidget = null;
-    let livePlaysMap = {};
     const COMMENT_STORAGE_KEY = "graindelay_set_comments_v1";
 
     const loadSetComments = () => { try { return JSON.parse(localStorage.getItem(COMMENT_STORAGE_KEY) || "{}"); } catch { return {}; } };
@@ -1970,33 +1949,18 @@
     const renderSetsPlaylist = () => {
       setsPlaylistEl.innerHTML = "";
       DJ_SETS.forEach((item, i) => {
-        const count = livePlaysMap[String(i)] || item.plays || "";
-        const playsBadge = count ? `<span class="set-plays">${count}</span>` : "";
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "set-row" + (i === setIdx ? " active" : "");
         btn.innerHTML = `
           <span class="set-row-left">
             <span class="set-row-title">${item.title}</span>
           </span>
-          <span class="set-row-right">
-            ${playsBadge}
-            <span class="set-led" aria-hidden="true"></span>
-          </span>
+          <span class="set-led" aria-hidden="true"></span>
         `;
         btn.addEventListener("click", () => { setIdx = i; currentTrackSec = 0; trackDurationSec = 3600; renderSetPlayer(); });
         setsPlaylistEl.appendChild(btn);
       });
     };
-
-    fetch("plays.json", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : {}))
-      .then((data) => {
-        if (data && typeof data === "object") {
-          livePlaysMap = data;
-          renderSetsPlaylist();
-        }
-      })
-      .catch(() => {});
 
     const bindSoundCloudWidget = (iframe) => {
       scWidget = null;
