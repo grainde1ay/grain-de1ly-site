@@ -200,7 +200,7 @@
       box-shadow: 2px 2px 0 var(--px-shadow);
     }
 
-    /* Autonomous bouncing About Me sticker clones */
+    /* Autonomous settling About Me sticker clones */
     .about-clone-layer {
       position: fixed;
       inset: 0 0 42px 0;
@@ -221,6 +221,50 @@
         drop-shadow(0 2px 0 #ffffff)
         drop-shadow(0 -2px 0 #ffffff)
         drop-shadow(3px 3px 0 var(--px-shadow));
+    }
+
+    /* Bottom-right WAV prompt + arrow callout */
+    .wav-prompt-layer {
+      position: fixed;
+      right: 14px;
+      bottom: 50px;
+      z-index: 1005;
+      display: none;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+    .wav-prompt-layer.open {
+      display: flex;
+    }
+    .wav-prompt-card {
+      pointer-events: auto;
+      width: 236px;
+      max-width: calc(100vw - 24px);
+      background: #1c0f0a;
+      color: #fff3e6;
+      border: 3px solid #ffffff;
+      box-shadow: 4px 4px 0 #071827;
+      padding: 10px 12px;
+    }
+    .wav-prompt-title {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: bold;
+      color: #f1c449;
+      margin-bottom: 4px;
+    }
+    .wav-prompt-copy {
+      font-size: 11.5px;
+      line-height: 1.35;
+      margin: 0 0 8px;
+    }
+    .wav-arrow-svg {
+      display: block;
+      width: 64px;
+      height: 34px;
+      margin-right: 48px;
+      filter: drop-shadow(2px 2px 0 #071827);
     }
 
     .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; height: 100%; }
@@ -677,6 +721,13 @@
       .about-clone-sticker {
         filter: drop-shadow(2px 2px 0 var(--px-shadow));
       }
+      .wav-prompt-layer {
+        right: 8px;
+        bottom: 48px;
+      }
+      .wav-arrow-svg {
+        margin-right: 34px;
+      }
       .tray-icons .scale-btn { display: none; }
       .tray-clock { min-width: 56px; padding: 0 8px; }
     }
@@ -923,6 +974,21 @@
     </main>
   </div>
 
+  <div class="wav-prompt-layer" id="wavPromptLayer" role="dialog" aria-label="Ringtone download prompt">
+    <div class="wav-prompt-card">
+      <div class="wav-prompt-title">Need a new ringtone?</div>
+      <p class="wav-prompt-copy">Tired of your current one? Grab <strong>want-some-beef-20s.wav</strong>.</p>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn btn-primary" id="wavConfirmBtn" type="button">Get ringtone</button>
+        <button class="btn" id="wavCancelBtn" type="button">Nah</button>
+      </div>
+    </div>
+    <svg class="wav-arrow-svg" viewBox="0 0 64 34" fill="none" aria-hidden="true">
+      <path d="M10 4 C24 12, 36 18, 52 28" stroke="#50eea7" stroke-width="4" stroke-linecap="round"/>
+      <path d="M41 29 L54 29 L50 17" stroke="#50eea7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
   <nav class="start-menu" id="startMenu" aria-label="Start Menu">
     <div class="start-header">
       <img class="start-avatar" src="kid-sticker.png" alt="Abhimanyu Singh" />
@@ -951,7 +1017,7 @@
     </div>
     <div class="tray">
       <div class="tray-icons">
-        <a class="tray-mini-btn" href="want-some-beef-20s.wav" download="want-some-beef-20s.wav" title="Download 20s WAV ringtone">WAV</a>
+        <button class="tray-mini-btn" id="wavTrayBtn" type="button" title="Ringtone options">WAV</button>
         <button class="scale-btn" id="scaleDownBtn" type="button">−</button>
         <button class="scale-btn" id="scaleUpBtn" type="button">+</button>
         <button class="tray-mini-btn" id="langToggle" type="button">EN|DE</button>
@@ -1149,11 +1215,39 @@
     const aboutCloneLayer = document.getElementById("aboutCloneLayer");
     let topZ = 20, popupScale = 1, activeProjectKey = null, activeOpsKey = null;
 
-    /* Autonomous bouncing About Me sticker clones */
-    const MAX_ABOUT_CLONES = 40;
+    /* Bottom-right WAV prompt + arrow callout */
+    const wavTrayBtn = document.getElementById("wavTrayBtn");
+    const wavPromptLayer = document.getElementById("wavPromptLayer");
+    const wavConfirmBtn = document.getElementById("wavConfirmBtn");
+    const wavCancelBtn = document.getElementById("wavCancelBtn");
+    const closeWavPrompt = () => wavPromptLayer?.classList.remove("open");
+
+    wavTrayBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      wavPromptLayer?.classList.toggle("open");
+    });
+    wavCancelBtn?.addEventListener("click", closeWavPrompt);
+    wavConfirmBtn?.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.href = "want-some-beef-20s.wav";
+      link.download = "want-some-beef-20s.wav";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      closeWavPrompt();
+    });
+    document.addEventListener("click", (e) => {
+      if (!wavPromptLayer?.classList.contains("open")) return;
+      if (!wavPromptLayer.contains(e.target) && e.target !== wavTrayBtn) {
+        closeWavPrompt();
+      }
+    });
+
+    /* Multiplying, settling About Me sticker clones */
+    const MAX_ABOUT_CLONES = 90;
     const aboutClones = [];
     let cloneRaf = null;
-    const spawnAboutStickerBurst = (count = 5) => {
+    const spawnAboutStickerBurst = (count = 12) => {
       if (!aboutCloneLayer) return;
       const vw = Math.max(240, window.innerWidth);
       const aboutBtn = document.getElementById("aboutStickerIconBtn");
@@ -1164,7 +1258,7 @@
           const oldest = aboutClones.shift();
           if (oldest && oldest.el) oldest.el.remove();
         }
-        const size = 44 + Math.round(Math.random() * 28);
+        const size = 36 + Math.round(Math.random() * 24);
         const el = document.createElement("img");
         el.src = "kid-sticker.png";
         el.alt = "";
@@ -1172,17 +1266,17 @@
         el.style.width = `${size}px`;
         el.style.height = `${size}px`;
 
-        const startX = Math.max(8, Math.min(vw - size - 8, btnRect.left + (Math.random() - 0.5) * 90));
-        const startY = Math.max(8, btnRect.top + (Math.random() - 0.5) * 40);
+        const startX = Math.max(8, Math.min(vw - size - 8, btnRect.left + (Math.random() - 0.5) * 140));
+        const startY = Math.max(8, btnRect.top + (Math.random() - 0.5) * 60);
         const clone = {
           el,
           size,
           x: startX,
           y: startY,
-          vx: (Math.random() - 0.5) * 5.2,
-          vy: -2.5 - Math.random() * 4.5,
+          vx: (Math.random() - 0.5) * 6.8,
+          vy: -3.2 - Math.random() * 5.2,
           rot: Math.random() * 360,
-          vr: (Math.random() - 0.5) * 8
+          vr: (Math.random() - 0.5) * 11
         };
         aboutCloneLayer.appendChild(el);
         aboutClones.push(clone);
@@ -1195,31 +1289,53 @@
       if (!aboutClones.length) return;
       const vw = window.innerWidth;
       const floorY = window.innerHeight - 42;
-      const gravity = 0.42;
+      const gravity = 0.45;
+      let anyMoving = false;
 
       for (let i = 0; i < aboutClones.length; i++) {
         const c = aboutClones[i];
-        c.vy += gravity;
-        c.x += c.vx;
-        c.y += c.vy;
-        c.rot += c.vr;
+        const onFloor = c.y + c.size >= floorY - 0.5 && Math.abs(c.vy) < 0.85;
 
-        if (c.x <= 4) { c.x = 4; c.vx = Math.abs(c.vx) * 0.85; }
-        if (c.x + c.size >= vw - 4) { c.x = vw - 4 - c.size; c.vx = -Math.abs(c.vx) * 0.85; }
-        if (c.y <= 4) { c.y = 4; c.vy = Math.abs(c.vy) * 0.7; }
+        if (!onFloor) {
+          c.vy += gravity;
+          c.x += c.vx;
+          c.y += c.vy;
+          c.rot += c.vr;
+          anyMoving = true;
+        } else {
+          c.y = floorY - c.size;
+          c.vy = 0;
+          c.vx *= 0.84;
+          c.vr *= 0.82;
+          c.x += c.vx;
+          c.rot += c.vr;
+          if (Math.abs(c.vx) < 0.12) c.vx = 0;
+          if (Math.abs(c.vr) < 0.15) c.vr = 0;
+          if (c.vx !== 0 || c.vr !== 0) anyMoving = true;
+        }
+
+        if (c.x <= 4) { c.x = 4; c.vx = Math.abs(c.vx) * 0.65; anyMoving = true; }
+        if (c.x + c.size >= vw - 4) { c.x = vw - 4 - c.size; c.vx = -Math.abs(c.vx) * 0.65; anyMoving = true; }
+        if (c.y <= 4) { c.y = 4; c.vy = Math.abs(c.vy) * 0.5; anyMoving = true; }
 
         if (c.y + c.size >= floorY) {
           c.y = floorY - c.size;
-          c.vy = -Math.max(3.2, Math.abs(c.vy) * 0.72);
-          c.vx += (Math.random() - 0.5) * 2.4;
-          c.vx = Math.max(-6.5, Math.min(6.5, c.vx * 0.92));
-          c.vr = (Math.random() - 0.5) * 12;
+          c.vy = Math.abs(c.vy) > 1.8 ? -c.vy * 0.45 : 0;
+          c.vx *= 0.82;
+          c.vr *= 0.78;
+          if (c.vy !== 0) anyMoving = true;
         }
 
+        c.el.style.opacity = "1";
         c.el.style.transform = `translate3d(${Math.round(c.x)}px, ${Math.round(c.y)}px, 0) rotate(${Math.round(c.rot)}deg)`;
       }
 
-      cloneRaf = requestAnimationFrame(stepAboutClones);
+      if (anyMoving) cloneRaf = requestAnimationFrame(stepAboutClones);
+    };
+
+    const triggerAboutMultiplyBurst = () => {
+      spawnAboutStickerBurst(12);
+      setTimeout(() => spawnAboutStickerBurst(6), 180);
     };
 
     const clearAboutStickerClones = () => {
@@ -1227,9 +1343,7 @@
       if (aboutCloneLayer) aboutCloneLayer.innerHTML = "";
       if (cloneRaf) { cancelAnimationFrame(cloneRaf); cloneRaf = null; }
     };
-    document.getElementById("aboutStickerIconBtn")?.addEventListener("click", () => {
-      spawnAboutStickerBurst(5);
-    });
+    document.getElementById("aboutStickerIconBtn")?.addEventListener("click", triggerAboutMultiplyBurst);
 
     /* Project dropdown data + floating reels */
     const PROJECT_DATA = {
@@ -1598,7 +1712,7 @@
       if (id === "win-about") {
         audio.pause();
         aboutAudio.play().catch(() => {});
-        spawnAboutStickerBurst(5);
+        triggerAboutMultiplyBurst();
       }
     };
 
