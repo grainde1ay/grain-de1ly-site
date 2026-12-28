@@ -125,12 +125,12 @@
     .side-reel-note { margin-bottom: 6px; line-height: 1.3; }
     @media (max-width: 980px) { .side-reel-win { display: none; } }
 
-    /* Pop-up stickers around Booking/Contact */
+    /* Pop-up sticker around Booking/Contact */
     .sticker-layer { position: fixed; inset: 0 0 42px 0; pointer-events: none; z-index: 270; display: none; }
     .sticker-layer.active { display: block; }
     .sticker-pop {
       position: fixed;
-      width: 116px;
+      width: 248px;
       background: var(--ramp-amber);
       border: 2px solid #071827;
       box-shadow: 4px 4px 0 var(--px-shadow);
@@ -158,16 +158,11 @@
       font-size: 10px; line-height: 1; padding: 0;
       cursor: pointer;
     }
-    .sticker-body {
-      padding: 6px;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      color: #071827; font-family: "Courier New", monospace; font-size: 9.5px; font-weight: bold;
-    }
+    .sticker-body { padding: 6px; }
     .sticker-body img {
-      width: 72px; height: 72px; object-fit: cover; border-radius: 50%;
-      border: 2px solid #071827; background: #1c0f0a;
+      width: 100%; height: auto; display: block;
+      border-radius: 0; border: 2px solid #071827; background: #ffffff;
     }
-    .sticker-tag { background: #1c0f0a; color: var(--ramp-gold); padding: 1px 5px; border: 1px solid #071827; }
 
     .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; height: 100%; }
     .desktop-icons { width: 112px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
@@ -281,7 +276,8 @@
     .rider-box { margin-top: 10px; background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px 12px; }
     .rider-title { font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 0.8px; color: var(--ramp-gold); text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
     .rider-list { margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: 11.5px; line-height: 1.35; }
-    .rider-diagram { margin-top: 8px; padding: 6px 8px; background: #120907; border: 1px dashed #f98300; font-family: "Courier New", monospace; font-size: 10px; color: #ffe8d6; text-align: center; }
+    .rider-diagram { margin-top: 8px; padding: 6px; background: #ffffff; border: 1px solid #071827; }
+    .rider-diagram img { width: 100%; height: auto; display: block; }
     .press-preview { margin-top: 10px; padding: 7px 9px; background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; font-family: "Courier New", monospace; font-size: 10.5px; line-height: 1.4; word-break: break-word; }
 
     /* Standalone PIN window (#win-pin) */
@@ -453,26 +449,11 @@
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
   <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
   <div class="side-reel-layer" id="sideReelLayer" aria-label="DANCÆ Side Reels"></div>
-  <div class="sticker-layer" id="stickerLayer" aria-label="Booking Pop-up Stickers">
-    <div class="sticker-pop" id="sticker-1" style="top: 84px; left: 136px;">
-      <div class="sticker-bar"><span>vinyl.exe</span><button class="sticker-x" type="button">×</button></div>
+  <div class="sticker-layer" id="stickerLayer" aria-label="Booking Sticker">
+    <div class="sticker-pop" id="sticker-setup" style="top: 96px; right: 24px;">
+      <div class="sticker-bar"><span>140cm Booth</span><button class="sticker-x" type="button">×</button></div>
       <div class="sticker-body">
-        <img src="kid-sticker.png" alt="Grain Delay sticker" />
-        <span class="sticker-tag">140cm BOOTH</span>
-      </div>
-    </div>
-    <div class="sticker-pop" id="sticker-2" style="top: 136px; right: 32px;">
-      <div class="sticker-bar"><span>xone96.bmp</span><button class="sticker-x" type="button">×</button></div>
-      <div class="sticker-body">
-        <img src="dj-sets-sticker.png" alt="DJ Sets sticker" />
-        <span class="sticker-tag">RV-5 FX</span>
-      </div>
-    </div>
-    <div class="sticker-pop" id="sticker-3" style="bottom: 32px; right: 56px;">
-      <div class="sticker-bar"><span>berlin.ico</span><button class="sticker-x" type="button">×</button></div>
-      <div class="sticker-body">
-        <span class="sticker-tag">BERLIN / EU</span>
-        <span>AIFF · WAV · 12"</span>
+        <img src="tech-rider-sticker.png" alt="3x CDJ-2000NXS2 and Allen & Heath Xone:96 — 140 cm" />
       </div>
     </div>
   </div>
@@ -684,7 +665,9 @@
                 <li><strong>Booth / Riser:</strong> ≥ 1 m² (140 cm width layout); 2× ear-level stereo monitors with independent volume (prefer not JBL/Mackie)</li>
                 <li><strong>Floor &amp; Guestlist:</strong> Club PA system + reasonable artist guestlist</li>
               </ul>
-              <div class="rider-diagram">[CDJ-2000NXS2] [XONE:96] [CDJ-2000NXS2] [CDJ-2000NXS2] — 140 cm</div>
+              <div class="rider-diagram">
+                <img src="tech-rider-sticker.png" alt="3x CDJ-2000NXS2 and Allen & Heath Xone:96 — 140 cm" />
+              </div>
             </div>
 
             <div class="press-preview" id="pressLineText">Grain Delay (Berlin / EU) — Vinyl / CDJ-3000 (AIFF &amp; WAV) · RA: ra.co/dj/n30.w4v · SC: soundcloud.com/graindelay · Booking: manyuabhi1625@gmail.com</div>
@@ -961,7 +944,7 @@
     renderSideReels();
     window.addEventListener("resize", () => { renderSideReels(); syncSideReelsVisibility(); });
 
-    // Draggable & closeable pop-up stickers
+    // Draggable & closeable pop-up sticker
     const stickers = Array.from(document.querySelectorAll(".sticker-pop"));
     stickers.forEach((sticker) => {
       const bar = sticker.querySelector(".sticker-bar");
