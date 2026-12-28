@@ -233,10 +233,10 @@
       min-height: 150px;
     }
     #win-yt {
-      top: 110px;
-      width: min(520px, calc(100vw - 32px));
-      height: 320px;
-      min-height: 240px;
+      top: 90px;
+      width: min(560px, calc(100vw - 32px));
+      height: min(560px, calc(100vh - 140px));
+      min-height: 320px;
     }
     #win-contact {
       top: 120px;
@@ -326,12 +326,24 @@
     }
     .set-row {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      width: 100%; text-align: left; padding: 6px 9px;
+      width: 100%; text-align: left; padding: 5px 8px;
       background: rgba(255, 255, 255, 0.22); color: #071827; border: 2px solid #071827;
       font-family: Tahoma, sans-serif; font-size: 11px; font-weight: bold; cursor: pointer;
     }
     .set-row:hover { background: rgba(255, 255, 255, 0.42); }
     .set-row.active { background: #6b1206; color: #ffffff; }
+    .set-row-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .set-disc {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid #ffffff;
+      box-shadow: 1px 1px 0 #071827;
+    }
+    .set-row.active .set-disc { animation: vinylSpin 5s linear infinite; }
+    .set-row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .set-led {
       position: relative;
       z-index: 2;
@@ -347,8 +359,8 @@
       border-color: #ffffff;
       animation: activePixelGlow 3.2s ease-in-out infinite;
     }
-    .set-player-box { background: rgba(255, 255, 255, 0.2); border: 2px solid #071827; padding: 10px; }
-    .set-link-fallback { background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 14px; }
+    .set-player-box { background: rgba(255, 255, 255, 0.2); border: 2px solid #071827; padding: 8px; }
+    .set-link-fallback { background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 12px; }
 
     .set-comments-box { margin-top: 10px; background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px; }
     .set-timeline-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -377,7 +389,7 @@
       filter: drop-shadow(0 0 0 var(--px-border)) drop-shadow(4px 0 0 var(--px-border)) drop-shadow(-4px 0 0 var(--px-border)) drop-shadow(0 4px 0 var(--px-border)) drop-shadow(0 -4px 0 var(--px-border)) drop-shadow(3px 3px 0 var(--px-shadow));
     }
     .track-line { font-size: 12px; color: var(--px-muted); margin-top: 10px; padding-top: 8px; border-top: 2px solid var(--px-border); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .btn {
       display: inline-block; padding: 5px 13px; background: var(--px-panel-alt); color: var(--px-text);
       text-decoration: none; border: 2px solid var(--px-border); font-family: Tahoma, sans-serif; font-size: 11px; cursor: pointer;
@@ -441,8 +453,27 @@
     .btn-linkedin { background: #0a66c2; color: #ffffff; border-color: #071827; font-weight: bold; }
     .dossier-foot { display: flex; justify-content: space-between; padding: 3px 8px; background: #6b1206; border-top: 2px solid #071827; font-size: 11px; color: #ffffff; flex-shrink: 0; }
 
-    .yt-embed-wrap { position: relative; width: 100%; height: 100%; min-height: 120px; background: var(--px-shadow); border: 2px solid var(--px-border); }
+    /* YouTube Set (#win-yt) */
+    #win-yt .body { background: var(--ramp-amber); color: #071827; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .yt-embed-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 180px; background: var(--px-shadow); border: 2px solid var(--px-border); flex-shrink: 0; }
     .yt-embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .yt-desc-box { background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px 12px; }
+    .yt-desc-title { font-family: "Courier New", monospace; font-size: 11px; color: var(--ramp-gold); text-transform: uppercase; margin-bottom: 4px; font-weight: bold; }
+    .yt-desc-text { margin: 0; font-size: 11.5px; line-height: 1.45; white-space: pre-line; }
+    .yt-comments-box { background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px 12px; }
+    .yt-comment-form { display: flex; gap: 6px; margin-bottom: 8px; }
+    .yt-comment-form input {
+      flex: 1; min-width: 0; padding: 5px 7px;
+      background: #120907; color: #fff3e6; border: 1px solid #b85d1a;
+      font-family: Tahoma, sans-serif; font-size: 11px;
+    }
+    .yt-comment-form input::placeholder { color: #b88b6b; }
+    .yt-comment-form #ytCommentName { max-width: 120px; }
+    .yt-comment-form .btn { background: #6b1206; color: #ffffff; border-color: #f98300; }
+    .yt-comment-form .btn:hover { background: #f98300; color: #071827; }
+    .yt-comments-list { display: grid; gap: 5px; max-height: 110px; overflow-y: auto; font-size: 11px; }
+    .yt-comment-row { padding: 5px 7px; background: #2b160e; border: 1px solid #6b1206; color: #ffe8d6; }
+    .yt-comment-row strong { color: #f1c449; margin-right: 6px; font-family: "Courier New", monospace; }
 
     .start-menu {
       position: fixed; left: 0; bottom: 42px; width: 292px; background: #ffffff; color: #111111;
@@ -538,22 +569,14 @@
         <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" fill="#1a121b" stroke="#ffffff" stroke-width="2"/><polygon points="13,11 23,16 13,21" fill="#50eea7"/></svg></span>
         <span>Gig Clips</span>
       </button>
-      <button class="icon-btn" type="button" data-open="win-yt">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" fill="#c00a0a" stroke="#ffffff" stroke-width="2"/><polygon points="13,11 22,16 13,21" fill="#ffffff"/></svg></span>
-        <span>YouTube Set</span>
+      <button class="icon-btn" type="button" data-open="win-contact">
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" fill="#f1c449" stroke="#071827" stroke-width="2"/><path d="M4 8l12 10L28 8" fill="none" stroke="#071827" stroke-width="2"/></svg></span>
+        <span>Booking/Contact</span>
       </button>
       <button class="icon-btn sticker-icon" type="button" data-open="win-about" aria-label="Open About Me">
         <img class="sticker-icon-img" src="kid-sticker.png" alt="About Me sticker" />
         <span>About Me</span>
       </button>
-      <button class="icon-btn" type="button" data-open="win-contact">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" fill="#f1c449" stroke="#071827" stroke-width="2"/><path d="M4 8l12 10L28 8" fill="none" stroke="#071827" stroke-width="2"/></svg></span>
-        <span>Booking/Contact</span>
-      </button>
-      <a class="icon-btn" href="https://soundcloud.com/graindelay" target="_blank" rel="noreferrer">
-        <span class="icon-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="#f98300" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.55 0 2.68-1.15 2.68-2.66 0-1.48-1.08-2.62-2.55-2.66-.16-2.4-2.12-4.27-4.53-4.27-1.17 0-2.25.44-3.06 1.18-.2-.1-.41-.16-.64-.16-.3 0-.56.16-.66.44zm-1.62.45v7.68h.84V9.32h-.84zm-1.64.96v6.72h.84v-6.72h-.84zm-1.65.87v5.85h.84v-5.85h-.84zm-1.65.58v5.27h.84v-5.27h-.84zm-1.64.86v4.41h.84v-4.41h-.84zm-1.64 1.16v3.25h.84v-3.25h-.84z"/></svg></span>
-        <span>SoundCloud</span>
-      </a>
     </nav>
 
     <main class="desktop">
@@ -567,7 +590,6 @@
             <button class="btn" id="musicBtn" type="button">Play track</button>
             <button class="btn" type="button" data-open="win-sets">DJ Sets</button>
             <button class="btn" type="button" data-open="win-clips">Gig Clips</button>
-            <button class="btn" type="button" data-open="win-yt">YouTube Set</button>
             <button class="btn" type="button" data-open="win-contact">Booking/Contact</button>
           </div>
         </div>
@@ -690,10 +712,23 @@
       </section>
 
       <section class="window hidden" id="win-yt" data-win data-title="YouTube Set" data-closed="true">
-        <div class="titlebar"><span>YouTube Set — Grain Delay</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+        <div class="titlebar"><span id="ytWinTitle">YouTube Set — Grain Delay</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
           <div class="yt-embed-wrap">
             <iframe id="ytFrame" src="https://www.youtube.com/embed/4BZVL-kzD3s" title="Grain Delay YouTube Set" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="yt-desc-box">
+            <div class="yt-desc-title">Description</div>
+            <p class="yt-desc-text" id="ytDescText"></p>
+          </div>
+          <div class="yt-comments-box">
+            <div class="yt-desc-title">Leave a Comment</div>
+            <form class="yt-comment-form" id="ytCommentForm">
+              <input id="ytCommentName" type="text" placeholder="Name (optional)" maxlength="32" />
+              <input id="ytCommentInput" type="text" placeholder="Write a comment..." maxlength="180" required />
+              <button class="btn" type="submit">Post</button>
+            </form>
+            <div class="yt-comments-list" id="ytCommentsList"></div>
           </div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
@@ -720,7 +755,6 @@
               <span class="press-region">Berlin / EU</span>
             </div>
             <div class="contact-meta">
-              <div><strong>Format:</strong> Vinyl / CDJ-3000 (AIFF &amp; WAV)</div>
               <div><strong>Scope:</strong> DJ bookings, Event production, Venue Management</div>
               <div><strong>Direct:</strong> <a class="xp-link" href="mailto:manyuabhi1625@gmail.com">manyuabhi1625@gmail.com</a></div>
             </div>
@@ -728,7 +762,6 @@
               <a class="btn" href="https://ra.co/dj/n30.w4v" target="_blank" rel="noreferrer">RA</a>
               <a class="btn" href="https://soundcloud.com/graindelay" target="_blank" rel="noreferrer">SoundCloud</a>
               <a class="btn btn-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com&su=Booking%20%E2%80%94%20Grain%20Delay" target="_blank" rel="noreferrer">Gmail</a>
-              <button class="btn btn-primary" id="copyPressBtn" type="button">Copy Press Line</button>
               <button class="btn" id="openRiderStickerBtn" type="button">Tech Rider</button>
             </div>
 
@@ -1032,6 +1065,64 @@
       }
     };
 
+    /* Reusable YouTube Sets config (add future YouTube IDs here) */
+    const YT_SETS = [
+      {
+        id: "4BZVL-kzD3s",
+        title: "YouTube Set — Grain Delay",
+        description:
+          "Abhimanyu Singh a.k.a. Grain Delay was born in the foothills of Dehradun, India. When he arrived in the city in 2023, techno didn’t just enter his life it cracked him open. Nights spent working in clubs turned into an obsession.\n\nToday, rooted in deep, driving techno, his sound moves through hypnotic rhythms, atmospheric depth, and intricate layering that evolve with looping structures, subtle modulation, and seamless transitions. His sets are pure instinct — no pre-written tracklists, no safety nets. Just carefully organised folders and honest labels that help him move freely when the moment calls.\n\nEvery set exists only in the moment it’s played one of one, impossible to recreate, and gone the second the last kick fades out."
+      }
+    ];
+    let activeYtIdx = 0;
+    const YT_COMMENT_STORAGE_KEY = "graindelay_yt_comments_v1";
+
+    const loadYtComments = () => {
+      try { return JSON.parse(localStorage.getItem(YT_COMMENT_STORAGE_KEY) || "{}"); } catch { return {}; }
+    };
+    const saveYtComments = (data) => {
+      try { localStorage.setItem(YT_COMMENT_STORAGE_KEY, JSON.stringify(data)); } catch {}
+    };
+
+    const renderYtSet = (idx = activeYtIdx) => {
+      const item = YT_SETS[idx] || YT_SETS[0];
+      if (!item) return;
+      activeYtIdx = idx;
+      const ytFrame = document.getElementById("ytFrame");
+      const ytWinTitle = document.getElementById("ytWinTitle");
+      const ytDescText = document.getElementById("ytDescText");
+      const ytCommentsList = document.getElementById("ytCommentsList");
+
+      if (ytFrame && !ytFrame.src.includes(item.id)) {
+        ytFrame.src = `https://www.youtube.com/embed/${item.id}`;
+      }
+      if (ytWinTitle) ytWinTitle.textContent = item.title;
+      if (ytDescText) ytDescText.textContent = item.description || "No description added yet.";
+
+      const rows = loadYtComments()[item.id] || [];
+      if (ytCommentsList) {
+        ytCommentsList.innerHTML = rows.length
+          ? rows.map((c) => `<div class="yt-comment-row"><strong>${c.author}</strong><span>${c.text}</span></div>`).join("")
+          : `<div class="yt-comment-row"><span>No comments yet.</span></div>`;
+      }
+    };
+
+    document.getElementById("ytCommentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const item = YT_SETS[activeYtIdx] || YT_SETS[0];
+      if (!item) return;
+      const nameEl = document.getElementById("ytCommentName");
+      const inputEl = document.getElementById("ytCommentInput");
+      const text = inputEl.value.trim();
+      if (!text) return;
+      const all = loadYtComments();
+      all[item.id] = all[item.id] || [];
+      all[item.id].push({ author: nameEl.value.trim() || "Anon", text });
+      saveYtComments(all);
+      inputEl.value = "";
+      renderYtSet(activeYtIdx);
+    });
+
     const renderProjectReels = (projectKey) => {
       sideReelLayer.innerHTML = "";
       if (!projectKey || !PROJECT_DATA[projectKey]) {
@@ -1250,12 +1341,9 @@
       setTimeout(() => { btn.textContent = label; }, 1400);
     };
 
-    const copyPressBtn = document.getElementById("copyPressBtn");
     const copyRiderBtn = document.getElementById("copyRiderBtn");
     const openRiderStickerBtn = document.getElementById("openRiderStickerBtn");
-    const pressLine = "Grain Delay (Berlin / EU) — Vinyl / CDJ-3000 (AIFF & WAV) · RA: ra.co/dj/n30.w4v · SC: soundcloud.com/graindelay · Booking: manyuabhi1625@gmail.com";
 
-    copyPressBtn.addEventListener("click", () => copyWithFeedback(copyPressBtn, pressLine, "Copy Press Line"));
     copyRiderBtn.addEventListener("click", () => {
       const riderText = Array.from(document.querySelectorAll("#riderList li"))
         .map((li) => `- ${li.textContent.trim()}`)
@@ -1311,6 +1399,7 @@
       win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open");
       syncTaskbar(); syncSideReelsVisibility(); syncStickersVisibility();
       if (id === "win-sets") renderSetPlayer();
+      if (id === "win-yt") renderYtSet(activeYtIdx);
       if (id === "win-about") { audio.pause(); aboutAudio.play().catch(() => {}); }
     };
 
@@ -1413,42 +1502,92 @@
     document.getElementById("scaleDownBtn").addEventListener("click", () => { popupScale = Math.max(0.6, +(popupScale - 0.1).toFixed(2)); windows.forEach((w) => { if (!w.classList.contains("maximized")) w.style.zoom = popupScale; }); });
     document.getElementById("scaleUpBtn").addEventListener("click", () => { popupScale = Math.min(1.5, +(popupScale + 0.1).toFixed(2)); windows.forEach((w) => { if (!w.classList.contains("maximized")) w.style.zoom = popupScale; }); });
 
+    const SET_FALLBACK_DISC = "kid-sticker.png";
     const DJ_SETS = [
       {
         title: "1. Grain de1ay RENATE - 18th December 2029",
         mode: "EMBED",
-        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035974%3Fsecret_token%3Ds-lmCaNE9di9Q&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        cover: "sets/renate.jpg",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035974%3Fsecret_token%3Ds-lmCaNE9di9Q&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/grain-de1ay-renate-18th/s-lmCaNE9di9Q"
       },
       {
         title: "2. ancitent roots, dreamy, deep , upper",
         mode: "EMBED",
-        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035377%3Fsecret_token%3Ds-Lyk491gs2a6&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        cover: "sets/roots.jpg",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035377%3Fsecret_token%3Ds-Lyk491gs2a6&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/ancitent-roots-dreamy-deep/s-Lyk491gs2a6"
       },
       {
         title: "3. tantra, jungle raw, rough end... love apex",
         mode: "EMBED",
-        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465034570%3Fsecret_token%3Ds-nMdwotEQD1g&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        cover: "sets/tantra.jpg",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465034570%3Fsecret_token%3Ds-nMdwotEQD1g&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/tantra-jungle-raw-rough-end/s-nMdwotEQD1g"
       },
       {
         title: "4. sookk sook skoookkkk rumbaaaaa",
         mode: "EMBED",
-        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465032662%3Fsecret_token%3Ds-2ZzUPXKSF78&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        cover: "sets/sookk.jpg",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465032662%3Fsecret_token%3Ds-2ZzUPXKSF78&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/sookk-sook-skoookkkk-rumbaaaaa/s-2ZzUPXKSF78"
       },
       {
         title: "5. dr martins, 22, bills, rent , weed",
         mode: "EMBED",
-        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2450375049%3Fsecret_token%3Ds-BpfmmrVS531&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        cover: "sets/drmartins.jpg",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2450375049%3Fsecret_token%3Ds-BpfmmrVS531&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/dr-martins-22-bills-rent-weed/s-BpfmmrVS531"
       },
       {
         title: "6. Story of dance and techno - Once upon a time in Wiesenstraße",
         mode: "EMBED",
-        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2444728389%3Fsecret_token%3Ds-9vuS1T5EqDM&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true",
+        cover: "sets/wiesenstrasse.jpg",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2444728389%3Fsecret_token%3Ds-9vuS1T5EqDM&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/story-of-dance-and-techno/s-9vuS1T5EqDM"
+      },
+      {
+        title: "7. YouTube Set — Grain Delay",
+        mode: "YT",
+        cover: "kid-sticker.png",
+        ytIndex: 0
+      },
+      {
+        title: "8. want some beef (20s Ringtone)",
+        mode: "LINK",
+        cover: "sets/beef.jpg",
+        url: "https://soundcloud.com/inkalap/want-some-beef",
+        ringtoneUrl: "ringtones/want-some-beef-20s.mp3"
+      },
+      {
+        title: "9. milk in my blood",
+        mode: "LINK",
+        cover: "sets/milk.jpg",
+        url: "https://soundcloud.com/inkalap/milk-in-my-blood"
+      },
+      {
+        title: "10. SoundCloud Set (archive)",
+        mode: "LINK",
+        cover: "sets/archive9.jpg",
+        url: "https://on.soundcloud.com/Iu9pPbL9cBLrFSvap1"
+      },
+      {
+        title: "11. techno was black at first",
+        mode: "LINK",
+        cover: "sets/blackfirst.jpg",
+        url: "https://soundcloud.com/inkalap/techno-was-black-at-first"
+      },
+      {
+        title: "12. who are you if you are not I",
+        mode: "LINK",
+        cover: "sets/whoareyou.jpg",
+        url: "https://soundcloud.com/inkalap/who-are-you-if-you-are-not-i"
+      },
+      {
+        title: "13. fibbikeys",
+        mode: "LINK",
+        cover: "sets/fibbikeys.jpg",
+        url: "https://soundcloud.com/inkalap/fibbikeys"
       }
     ];
 
@@ -1478,7 +1617,14 @@
       DJ_SETS.forEach((item, i) => {
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "set-row" + (i === setIdx ? " active" : "");
-        btn.innerHTML = `<span>${item.title}</span><span class="set-led" aria-hidden="true"></span>`;
+        const discSrc = item.cover || SET_FALLBACK_DISC;
+        btn.innerHTML = `
+          <span class="set-row-left">
+            <img class="set-disc" src="${discSrc}" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='${SET_FALLBACK_DISC}';" />
+            <span class="set-row-title">${item.title}</span>
+          </span>
+          <span class="set-led" aria-hidden="true"></span>
+        `;
         btn.addEventListener("click", () => { setIdx = i; commentRatio = 0; renderSetPlayer(); });
         setsPlaylistEl.appendChild(btn);
       });
@@ -1487,10 +1633,21 @@
     const renderSetPlayer = () => {
       const item = DJ_SETS[setIdx]; if (!item) return;
       renderSetsPlaylist();
+      if (item.mode === "YT") {
+        const ytIdx = typeof item.ytIndex === "number" ? item.ytIndex : 0;
+        renderYtSet(ytIdx);
+        openWindow("win-yt");
+        setPlayerMount.innerHTML = `<div class="set-link-fallback"><p><strong>YouTube Set:</strong> ${item.title}</p><div class="btn-row"><button class="btn btn-primary" type="button" onclick="openWindow('win-yt')">Focus YouTube Window</button></div></div>`;
+        renderSetComments();
+        return;
+      }
+      const ringtoneBtn = item.ringtoneUrl
+        ? `<a class="btn" href="${item.ringtoneUrl}" download>Download 20s Ringtone</a>`
+        : "";
       if (item.mode === "EMBED" && item.embedSrc) {
-        setPlayerMount.innerHTML = `<iframe width="100%" height="240" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="${item.embedSrc}"></iframe>`;
+        setPlayerMount.innerHTML = `<iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="${item.embedSrc}"></iframe>${ringtoneBtn ? `<div class="btn-row">${ringtoneBtn}</div>` : ""}`;
       } else {
-        setPlayerMount.innerHTML = `<div class="set-link-fallback"><p><strong>Secret Link Only:</strong> ${item.title}</p><div class="btn-row"><a class="btn btn-primary" href="${item.url}" target="_blank" rel="noreferrer">Open Private Set on SoundCloud ↗</a></div></div>`;
+        setPlayerMount.innerHTML = `<div class="set-link-fallback"><p><strong>Secret Link Only:</strong> ${item.title}</p><div class="btn-row"><a class="btn btn-primary" href="${item.url}" target="_blank" rel="noreferrer">Open Private Set on SoundCloud ↗</a>${ringtoneBtn}</div></div>`;
       }
       renderSetComments();
     };
@@ -1528,6 +1685,7 @@
       }
     });
 
+    renderYtSet(0);
     if (isSetsUnlocked()) {
       renderSetPlayer();
     }
