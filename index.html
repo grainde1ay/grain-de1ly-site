@@ -160,9 +160,16 @@
       height: min(640px, calc(100vh - 116px));
       background: var(--px-panel); border: 3px solid var(--px-border);
       box-shadow: 5px 5px 0 var(--px-shadow); overflow: hidden; z-index: 20;
-      min-width: 280px; min-height: 180px;
+      min-width: 240px; min-height: 150px;
       display: flex; flex-direction: column;
       transform-origin: top center;
+    }
+    #win-sets.locked {
+      top: 160px;
+      width: 260px;
+      height: 172px;
+      min-width: 220px;
+      min-height: 150px;
     }
     #win-yt {
       top: 110px;
@@ -189,9 +196,9 @@
     }
     .window.maximized .resume-frame { height: calc(100vh - 213px); }
     .resize-handle {
-      position: absolute; right: 2px; bottom: 2px; width: 14px; height: 14px; cursor: nwse-resize;
+      position: absolute; right: 2px; bottom: 2px; width: 16px; height: 16px; cursor: nwse-resize;
       background: linear-gradient(135deg, transparent 55%, var(--px-muted) 55%, var(--px-muted) 65%, transparent 65%), linear-gradient(135deg, transparent 72%, var(--px-border) 72%, var(--px-border) 82%, transparent 82%);
-      z-index: 20;
+      z-index: 30; touch-action: none;
     }
     .window.maximized .resize-handle { display: none; }
     .titlebar {
@@ -223,16 +230,22 @@
     #win-contact .contact-meta { display: grid; gap: 6px; margin-bottom: 12px; font-size: 12px; color: #071827; }
     #win-contact .contact-meta strong, #win-contact a.xp-link { color: #071827; }
 
-    /* DJ Sets (#win-sets) — password gate + SoundCloud embed + warm ember/amber comments */
-    #win-sets .body { background: var(--ramp-amber); color: #071827; padding: 12px; }
-    .sets-lock-gate { background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 14px; margin-bottom: 10px; }
-    .sets-lock-form { display: flex; gap: 6px; margin-top: 8px; }
-    .sets-lock-form input {
-      flex: 1; min-width: 0; padding: 6px 8px;
-      background: #120907; color: #fff3e6; border: 1px solid #b85d1a;
-      font-family: Tahoma, sans-serif; font-size: 12px;
+    /* DJ Sets (#win-sets) — compact PIN gate + SoundCloud embed + warm ember/amber comments */
+    #win-sets .body { background: var(--ramp-amber); color: #071827; padding: 10px; }
+    .sets-pin-gate {
+      background: #1c0f0a; color: #fff3e6; border: 2px solid #071827;
+      padding: 10px; display: flex; flex-direction: column; gap: 7px;
     }
-    .sets-lock-error { margin-top: 6px; font-size: 11px; color: #f1c449; min-height: 14px; }
+    .sets-pin-label { font-family: "Courier New", monospace; font-size: 10px; letter-spacing: 1px; color: #f1c449; text-transform: uppercase; }
+    .sets-pin-form { display: flex; gap: 5px; }
+    .sets-pin-input {
+      width: 100%; min-width: 0; padding: 5px 8px;
+      background: #120907; color: #fff3e6; border: 1px solid #f98300;
+      font-family: "Courier New", monospace; font-size: 14px; font-weight: bold;
+      letter-spacing: 6px; text-align: center;
+    }
+    .sets-pin-form .btn { padding: 5px 10px; background: #6b1206; color: #fff; border-color: #f98300; }
+    .sets-pin-error { font-size: 10.5px; color: #f1c449; min-height: 13px; }
 
     .sets-track-list {
       display: grid;
@@ -439,16 +452,16 @@
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
-      <section class="window hidden" id="win-sets" data-win data-title="DJ Sets" data-closed="true">
-        <div class="titlebar"><span>DJ Sets — Crash Downfall Tests Anger</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
+      <section class="window hidden locked" id="win-sets" data-win data-title="DJ Sets" data-closed="true">
+        <div class="titlebar"><span>DJ Sets</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
-          <div class="sets-lock-gate" id="setsLockGate">
-            <p><strong>Private Sets Locked</strong> — enter password to mount the SoundCloud players.</p>
-            <form class="sets-lock-form" id="setsLockForm">
-              <input id="setsPassInput" type="password" placeholder="Password" autocomplete="off" required />
-              <button class="btn btn-primary" type="submit">Unlock</button>
+          <div class="sets-pin-gate" id="setsLockGate">
+            <div class="sets-pin-label">PIN</div>
+            <form class="sets-pin-form" id="setsLockForm">
+              <input class="sets-pin-input" id="setsPassInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" required />
+              <button class="btn" type="submit">OK</button>
             </form>
-            <div class="sets-lock-error" id="setsLockError" aria-live="polite"></div>
+            <div class="sets-pin-error" id="setsLockError" aria-live="polite"></div>
           </div>
 
           <div class="sets-vault" id="setsVault" hidden>
@@ -740,6 +753,7 @@
       bgRaf = requestAnimationFrame(stepWallpaperShimmer);
     };
     document.addEventListener("keydown", (e) => {
+      if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
       const map = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
       const d = map[e.code];
       if (!d || (d[0] === -snakeDir.x && d[1] === -snakeDir.y)) return;
@@ -768,6 +782,7 @@
     const taskButtons = document.getElementById("taskButtons");
     const windows = Array.from(document.querySelectorAll("[data-win]"));
     const winWorkEl = document.getElementById("win-work");
+    const winSetsEl = document.getElementById("win-sets");
     const sideReelLayer = document.getElementById("sideReelLayer");
     let topZ = 20, popupScale = 1;
 
@@ -859,7 +874,9 @@
 
     windows.forEach((win) => {
       const bar = win.querySelector(".titlebar");
+      const resizeHandle = win.querySelector("[data-resize]");
       win.addEventListener("pointerdown", () => bringToFront(win));
+
       win.querySelectorAll("[data-action]").forEach((btn) => btn.addEventListener("click", (e) => {
         e.stopPropagation(); const act = btn.dataset.action;
         if (act === "min") win.classList.add("hidden");
@@ -867,10 +884,35 @@
         else if (act === "close") { win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true"; if (win.id === "win-about") aboutAudio.pause(); }
         syncTaskbar(); syncSideReelsVisibility();
       }));
+
       let sx, sy, ox = 0, oy = 0, drag = false;
       bar.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || win.classList.contains("maximized")) return; drag = true; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); bringToFront(win); });
       bar.addEventListener("pointermove", (e) => { if (drag) { ox = e.clientX - sx; oy = e.clientY - sy; win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`; } });
       bar.addEventListener("pointerup", () => { drag = false; });
+
+      if (resizeHandle) {
+        let rDrag = false, startX = 0, startY = 0, startW = 0, startH = 0;
+        resizeHandle.addEventListener("pointerdown", (e) => {
+          if (win.classList.contains("maximized")) return;
+          e.stopPropagation();
+          rDrag = true;
+          const rect = win.getBoundingClientRect();
+          startX = e.clientX; startY = e.clientY;
+          startW = rect.width; startH = rect.height;
+          resizeHandle.setPointerCapture(e.pointerId);
+          bringToFront(win);
+        });
+        resizeHandle.addEventListener("pointermove", (e) => {
+          if (!rDrag) return;
+          const scale = parseFloat(win.style.zoom || popupScale || 1) || 1;
+          const nextW = Math.max(220, (startW + (e.clientX - startX)) / scale);
+          const nextH = Math.max(150, (startH + (e.clientY - startY)) / scale);
+          win.style.width = `${Math.round(nextW)}px`;
+          win.style.height = `${Math.round(nextH)}px`;
+          win.style.maxHeight = "none";
+        });
+        resizeHandle.addEventListener("pointerup", () => { rDrag = false; });
+      }
     });
 
     const SAVER_CLIPS = [
@@ -1031,9 +1073,9 @@
       saveSetComments(all); textEl.value = ""; renderSetComments();
     });
 
-    /* Password gate for DJ Sets (replace SETS_PASS_SHA256 with your own SHA-256 hex) */
+    /* Compact PIN gate for DJ Sets (0007) */
     const SETS_AUTH_STORAGE_KEY = "graindelay_sets_unlocked_v1";
-    const SETS_PASS_SHA256 = "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f";
+    const SETS_PIN_TARGET = "0007";
 
     const setsLockGate = document.getElementById("setsLockGate");
     const setsVault = document.getElementById("setsVault");
@@ -1041,33 +1083,27 @@
     const setsPassInput = document.getElementById("setsPassInput");
     const setsLockError = document.getElementById("setsLockError");
 
-    const sha256Hex = async (value) => {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    };
-
     const unlockSetsVault = (persist = true) => {
       if (persist) {
         try { sessionStorage.setItem(SETS_AUTH_STORAGE_KEY, "1"); } catch {}
       }
+      winSetsEl.classList.remove("locked");
+      winSetsEl.style.width = "";
+      winSetsEl.style.height = "";
       setsLockGate.hidden = true;
       setsVault.hidden = false;
       setsLockError.textContent = "";
       renderSetPlayer();
     };
 
-    setsLockForm.addEventListener("submit", async (e) => {
+    setsLockForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!crypto.subtle) {
-        setsLockError.textContent = "Web Crypto unavailable in this browser context.";
-        return;
-      }
-      const digest = await sha256Hex(setsPassInput.value);
-      if (digest === SETS_PASS_SHA256) {
+      const pin = setsPassInput.value.trim();
+      if (pin === SETS_PIN_TARGET) {
         setsPassInput.value = "";
         unlockSetsVault(true);
       } else {
-        setsLockError.textContent = "Wrong password.";
+        setsLockError.textContent = "Wrong PIN.";
         setsPassInput.select();
       }
     });
