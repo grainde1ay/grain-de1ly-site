@@ -58,6 +58,7 @@
     }
 
     img { image-rendering: pixelated; }
+    .sc-icon-svg { image-rendering: auto; shape-rendering: geometricPrecision; }
 
     @keyframes vinylSpin {
       from { transform: rotate(0deg); }
@@ -73,6 +74,20 @@
         opacity: 1;
         box-shadow: 0 0 6px #50eea7, 0 0 14px rgba(80, 238, 167, 0.9);
       }
+    }
+
+    @keyframes amberPixelPulse {
+      0%, 100% {
+        box-shadow: 0 0 6px #f98300, 0 0 12px rgba(249, 131, 0, 0.7);
+      }
+      50% {
+        box-shadow: 0 0 10px #ffb347, 0 0 20px rgba(249, 131, 0, 0.95);
+      }
+    }
+
+    @keyframes riderHoverFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+      50% { transform: translate3d(0, -7px, 0) rotate(1.5deg); }
     }
 
     .saver-layer {
@@ -141,7 +156,7 @@
     }
     @media (max-width: 980px) { .side-reel-win { display: none; } }
 
-    /* Draggable die-cut Tech Rider sticker (mobile-tested behavior kept intact) */
+    /* Draggable die-cut Tech Rider sticker */
     .sticker-layer { position: fixed; inset: 0 0 42px 0; pointer-events: none; z-index: 270; display: none; }
     .sticker-layer.active { display: block; }
     .sticker-pop {
@@ -160,6 +175,9 @@
         drop-shadow(0 2.5px 0 #ffffff)
         drop-shadow(0 -2.5px 0 #ffffff)
         drop-shadow(3px 3px 0 var(--px-shadow));
+    }
+    .sticker-pop:not(.hidden) {
+      animation: riderHoverFloat 3.6s ease-in-out infinite;
     }
     .sticker-pop.hidden { display: none; }
     .sticker-pop img {
@@ -186,12 +204,12 @@
       box-shadow: 2px 2px 0 var(--px-shadow);
     }
 
-    /* Multiplying About Me sticker clones */
+    /* Autonomous bouncing About Me sticker clones */
     .about-clone-layer {
       position: fixed;
       inset: 0 0 42px 0;
       pointer-events: none;
-      z-index: 8;
+      z-index: 265;
       overflow: hidden;
     }
     .about-clone-sticker {
@@ -199,13 +217,13 @@
       border-radius: 50%;
       object-fit: cover;
       pointer-events: none;
-      animation: vinylSpin 6s linear infinite;
+      will-change: transform;
       filter:
         drop-shadow(0 0 0 #ffffff)
-        drop-shadow(2.5px 0 0 #ffffff)
-        drop-shadow(-2.5px 0 0 #ffffff)
-        drop-shadow(0 2.5px 0 #ffffff)
-        drop-shadow(0 -2.5px 0 #ffffff)
+        drop-shadow(2px 0 0 #ffffff)
+        drop-shadow(-2px 0 0 #ffffff)
+        drop-shadow(0 2px 0 #ffffff)
+        drop-shadow(0 -2px 0 #ffffff)
         drop-shadow(3px 3px 0 var(--px-shadow));
     }
 
@@ -255,12 +273,6 @@
       min-width: 220px;
       min-height: 150px;
     }
-    #win-yt {
-      top: 90px;
-      width: min(560px, calc(100vw - 32px));
-      height: min(560px, calc(100vh - 140px));
-      min-height: 320px;
-    }
     #win-contact {
       top: 120px;
       width: min(440px, calc(100vw - 32px));
@@ -269,7 +281,6 @@
       max-height: calc(100vh - 176px);
     }
     #win-contact.maximized,
-    #win-yt.maximized,
     #win-pin.maximized {
       width: auto !important;
       height: auto !important;
@@ -306,7 +317,7 @@
     .xp-doc-viewer { background: var(--px-bg); padding: 8px; flex: 1; min-height: 0; }
     .resume-frame { width: 100%; height: 100%; min-height: 360px; border: 2px solid var(--px-border); background: var(--px-border); display: block; }
     .xp-statusbar { padding: 2px 8px; background: var(--px-panel-alt); border-top: 2px solid var(--px-border); font-size: 11px; flex-shrink: 0; }
-    .body { padding: 18px; font-size: 13px; line-height: 1.5; background: var(--px-panel); color: var(--px-text); flex: 1; overflow-y: auto; }
+    .body { padding: 18px; font-size: 13px; line-height: 1.5; background: var(--px-panel); color: var(--px-text); flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .body p { margin: 0 0 10px; }
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
 
@@ -342,19 +353,19 @@
     .rider-copy-icon {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
       background: transparent;
       border: 0;
       padding: 2px 4px;
       color: #50eea7;
       cursor: pointer;
-      font-family: "Courier New", monospace;
-      font-size: 10px;
-      font-weight: bold;
       text-shadow: 0 0 6px rgba(80, 238, 167, 0.85), 0 0 12px rgba(80, 238, 167, 0.5);
     }
     .rider-copy-icon:hover { color: #9bffc3; }
-    .rider-copy-icon.copied { color: #ffffff; }
+    .rider-copy-icon.copied {
+      color: #ffffff;
+      text-shadow: 0 0 10px #50eea7, 0 0 18px rgba(80, 238, 167, 0.95);
+    }
     .rider-list { margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: 11px; line-height: 1.35; }
 
     /* Standalone PIN window (#win-pin) */
@@ -409,19 +420,72 @@
     }
     .set-player-box { background: rgba(255, 255, 255, 0.2); border: 2px solid #071827; padding: 8px; }
     .set-player-box:empty { display: none; }
+    .sc-fisheye-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px / 18px;
+      border: 3px solid #071827;
+      box-shadow:
+        inset 0 0 28px rgba(0, 0, 0, 0.72),
+        inset 0 10px 18px rgba(255, 255, 255, 0.14),
+        4px 4px 0 #071827;
+      transform: perspective(700px) rotateX(2.5deg);
+    }
+    .sc-fisheye-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 50% 45%, transparent 56%, rgba(7, 24, 39, 0.58) 100%),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 2px,
+          transparent 4px
+        );
+    }
     .sc-blend-dark {
       display: block;
       width: 100%;
       height: 166px;
-      border: 2px solid #071827;
+      border: 0;
+      transform: scale(1.03);
+      transform-origin: center;
       filter: invert(0.92) hue-rotate(180deg) contrast(1.08);
     }
+    .yt-inline-wrap { display: grid; gap: 8px; }
+    .yt-embed-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 180px; background: var(--px-shadow); border: 2px solid #071827; }
+    .yt-embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .yt-desc-box { background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px 12px; }
+    .yt-desc-title { font-family: "Courier New", monospace; font-size: 11px; color: var(--ramp-gold); text-transform: uppercase; margin-bottom: 4px; font-weight: bold; }
+    .yt-desc-text { margin: 0; font-size: 11.5px; line-height: 1.45; white-space: pre-line; }
     .set-link-fallback { background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 12px; }
 
     .set-comments-box { margin-top: 10px; background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px; }
     .set-timeline-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .set-timeline-bar { position: relative; flex: 1; height: 12px; background: #0d0604; border: 1px solid #f98300; cursor: pointer; }
-    .set-timeline-fill { height: 100%; width: 0%; background: #f98300; }
+    .set-timeline-bar { position: relative; flex: 1; height: 14px; background: #0d0604; border: 1px solid #f98300; cursor: pointer; overflow: visible; }
+    .set-timeline-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6b1206 0%, #f98300 100%);
+      transition: width 0.14s linear;
+    }
+    .set-timeline-fill::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: -3px;
+      width: 10px;
+      height: 18px;
+      background: #ffb347;
+      border: 1px solid #ffffff;
+      image-rendering: pixelated;
+      animation: amberPixelPulse 2.4s ease-in-out infinite;
+    }
     .set-timeline-stamp { font-family: "Courier New", monospace; font-size: 11px; color: #f1c449; min-width: 42px; text-align: right; }
     .set-comment-form { display: flex; gap: 6px; margin-bottom: 8px; }
     .set-comment-form input {
@@ -509,29 +573,7 @@
     .btn-linkedin { background: #0a66c2; color: #ffffff; border-color: #071827; font-weight: bold; }
     .dossier-foot { display: flex; justify-content: space-between; padding: 3px 8px; background: #6b1206; border-top: 2px solid #071827; font-size: 11px; color: #ffffff; flex-shrink: 0; }
 
-    /* YouTube Set (#win-yt) */
-    #win-yt .body { background: var(--ramp-amber); color: #071827; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .yt-embed-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 180px; background: var(--px-shadow); border: 2px solid var(--px-border); flex-shrink: 0; }
-    .yt-embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .yt-desc-box { background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px 12px; }
-    .yt-desc-title { font-family: "Courier New", monospace; font-size: 11px; color: var(--ramp-gold); text-transform: uppercase; margin-bottom: 4px; font-weight: bold; }
-    .yt-desc-text { margin: 0; font-size: 11.5px; line-height: 1.45; white-space: pre-line; }
-    .yt-comments-box { background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px 12px; }
-    .yt-comment-form { display: flex; gap: 6px; margin-bottom: 8px; }
-    .yt-comment-form input {
-      flex: 1; min-width: 0; padding: 5px 7px;
-      background: #120907; color: #fff3e6; border: 1px solid #b85d1a;
-      font-family: Tahoma, sans-serif; font-size: 11px;
-    }
-    .yt-comment-form input::placeholder { color: #b88b6b; }
-    .yt-comment-form #ytCommentName { max-width: 120px; }
-    .yt-comment-form .btn { background: #6b1206; color: #ffffff; border-color: #f98300; }
-    .yt-comment-form .btn:hover { background: #f98300; color: #071827; }
-    .yt-comments-list { display: grid; gap: 5px; max-height: 110px; overflow-y: auto; font-size: 11px; }
-    .yt-comment-row { padding: 5px 7px; background: #2b160e; border: 1px solid #6b1206; color: #ffe8d6; }
-    .yt-comment-row strong { color: #f1c449; margin-right: 6px; font-family: "Courier New", monospace; }
-
-    /* Theme-matched Start Menu & Taskbar (oxblood / amber / dark crate) */
+    /* Theme-matched Start Menu & Red/Oxblood Taskbar */
     .start-menu {
       position: fixed; left: 0; bottom: 42px; width: 292px; background: #1c0f0a; color: #fff3e6;
       border: 2px solid #f98300; border-bottom: 0; border-radius: 10px 10px 0 0; box-shadow: 5px -4px 0 var(--px-shadow); z-index: 1000; display: none; overflow: hidden;
@@ -552,7 +594,7 @@
 
     .taskbar {
       position: fixed; left: 0; right: 0; bottom: 0; height: 42px;
-      background: linear-gradient(180deg, #4a2314 0%, #2a140c 18%, #160a06 88%, #071827 100%);
+      background: linear-gradient(180deg, #b82914 0%, #6b1206 78%, #3a0803 100%);
       border-top: 2px solid var(--px-border); display: flex; align-items: center; justify-content: space-between; z-index: 999;
     }
     .taskbar-left { display: flex; align-items: center; height: 100%; min-width: 0; flex: 1; overflow: hidden; }
@@ -586,7 +628,7 @@
     .task-buttons { display: flex; align-items: center; gap: 4px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
     .task-btn {
       height: 28px; padding: 0 10px;
-      background: linear-gradient(180deg, #3a1d12 0%, #20100a 100%);
+      background: linear-gradient(180deg, #5c1409 0%, #2b0803 100%);
       color: #ffe8d6; border: 2px solid #f98300; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap;
     }
     .task-btn.active {
@@ -595,15 +637,93 @@
     }
     .tray {
       height: 100%; display: flex; align-items: stretch;
-      background: linear-gradient(180deg, #3a1d12 0%, #1c0f0a 70%, #0d0604 100%);
+      background: linear-gradient(180deg, #9c210f 0%, #5c0f05 75%, #330702 100%);
       border-left: 2px solid #f98300;
     }
     .tray-icons { display: flex; align-items: center; gap: 6px; padding: 0 9px; border-right: 1px solid rgba(249, 131, 0, 0.35); }
-    .tray-mini-btn, .scale-btn { background: rgba(28, 15, 10, 0.85); color: #ffe8d6; border: 1px solid #f98300; border-radius: 2px; font-size: 9.5px; font-weight: bold; padding: 1px 5px; cursor: pointer; }
+    .tray-mini-btn, .scale-btn { background: rgba(43, 8, 3, 0.85); color: #ffe8d6; border: 1px solid #f98300; border-radius: 2px; font-size: 9.5px; font-weight: bold; padding: 1px 5px; cursor: pointer; }
     .scale-btn { width: 18px; height: 18px; padding: 0; }
     .tray-clock { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 12px; color: #ffe8d6; line-height: 1.12; min-width: 66px; }
     .tray-time { font-size: 12px; font-weight: bold; }
     .tray-date { font-size: 10px; opacity: 0.92; }
+
+    /* Mobile & GPU Optimisations */
+    @media (max-width: 760px) {
+      body {
+        padding: 10px 10px 54px;
+        background-attachment: scroll;
+      }
+      .desktop-layout {
+        flex-direction: column;
+        gap: 10px;
+        height: auto;
+      }
+      .desktop-icons {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        padding: 2px 2px 6px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .desktop-icons::-webkit-scrollbar { display: none; }
+      .icon-btn {
+        width: 76px;
+        min-width: 76px;
+        flex-shrink: 0;
+        padding: 4px 2px;
+        font-size: 10px;
+      }
+      .sticker-icon-img { width: 44px; height: 44px; }
+      .dj-sticker-img { width: 48px; height: 44px; }
+      .desktop {
+        width: 100%;
+        height: calc(100vh - 148px);
+      }
+      .window {
+        top: 12px !important;
+        left: 8px !important;
+        right: 8px !important;
+        width: auto !important;
+        transform: none !important;
+        height: min(76vh, calc(100vh - 122px));
+        max-height: calc(100vh - 122px);
+      }
+      #win-contact {
+        height: auto;
+        max-height: calc(100vh - 128px);
+      }
+      #win-contact .body { touch-action: pan-y; }
+      #win-pin {
+        height: auto;
+      }
+      .sets-track-list {
+        grid-template-columns: 1fr;
+      }
+      .set-comment-form {
+        flex-wrap: wrap;
+      }
+      .set-comment-form #setCommentName {
+        max-width: none;
+        flex: 1 1 110px;
+      }
+      .sc-fisheye-shell {
+        border-radius: 18px / 14px;
+        transform: none;
+      }
+      .sc-blend-dark {
+        filter: none;
+        transform: none;
+      }
+      .sticker-pop { width: 164px; }
+      .about-clone-sticker {
+        filter: drop-shadow(2px 2px 0 var(--px-shadow));
+      }
+      .tray-icons .scale-btn { display: none; }
+      .tray-clock { min-width: 56px; padding: 0 8px; }
+    }
   </style>
 </head>
 <body>
@@ -614,7 +734,7 @@
   <div class="sticker-layer" id="stickerLayer" aria-label="Tech Rider Sticker">
     <div class="sticker-pop hidden" id="sticker-setup">
       <button class="sticker-x" type="button" title="Dismiss sticker">×</button>
-      <img id="riderStickerImg" src="tech-rider-sticker.png" alt="3x CDJ-2000NXS2 and Allen & Heath Xone:96 — 140 cm" />
+      <img id="riderStickerImg" src="tech-rider-sticker.png" alt="3x CDJ-2000NXS2 and Allen & Heath Xone:96" />
     </div>
   </div>
 
@@ -645,7 +765,7 @@
         <span>About Me</span>
       </button>
       <a class="icon-btn" href="https://soundcloud.com/graindelay" target="_blank" rel="noreferrer" aria-label="SoundCloud">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="4" fill="#ff5500" stroke="#ffffff" stroke-width="2"/><path d="M9 20h13a3 3 0 0 0 .3-6 4.5 4.5 0 0 0-8.7-1.2A3.5 3.5 0 0 0 9 16.5Z" fill="#ffffff"/></svg></span>
+        <span class="icon-glyph"><svg class="sc-icon-svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><defs><linearGradient id="scGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff7a00"/><stop offset="100%" stop-color="#ff3b00"/></linearGradient></defs><path fill="url(#scGrad)" d="M10.2 25.5c-.6 0-1-.4-1-1v-6.7c0-.6.4-1 1-1s1 .4 1 1v6.7c0 .6-.4 1-1 1zm-3.1-.5c-.5 0-.9-.4-.9-.9v-4.2c0-.5.4-.9.9-.9s.9.4.9.9v4.2c0 .5-.4.9-.9.9zm-3-.8c-.5 0-.9-.4-.9-.9v-2.4c0-.5.4-.9.9-.9s.9.4.9.9v2.4c0 .5-.4.9-.9.9zm9.2 1.3c-.6 0-1-.4-1-1v-9.4c0-.6.4-1 1-1s1 .4 1 1v9.4c0 .6-.4 1-1 1zm3.1 0c-.6 0-1-.4-1-1V13.4c0-.6.4-1 1-1s1 .4 1 1v11.1c0 .6-.4 1-1 1zm3.1 0h9.4c2.5 0 4.5-2 4.5-4.5 0-2.4-1.9-4.3-4.2-4.5-.6-3.9-4-6.9-8.1-6.9-1.1 0-2.2.2-3.1.6-.5.2-.8.8-.6 1.3.2.5.8.8 1.3.6.7-.3 1.5-.4 2.4-.4 3.2 0 5.9 2.4 6.2 5.6 0 .5.4.9.9.9h.4c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5h-9.4c-.6 0-1 .4-1 1s.4 1 1 1z"/></svg></span>
         <span>SoundCloud</span>
       </a>
     </nav>
@@ -782,29 +902,6 @@
         <div class="resize-handle" data-resize title="Resize window"></div>
       </section>
 
-      <section class="window hidden" id="win-yt" data-win data-title="YouTube Set" data-closed="true">
-        <div class="titlebar"><span id="ytWinTitle">YouTube Set — Grain Delay</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
-        <div class="body">
-          <div class="yt-embed-wrap">
-            <iframe id="ytFrame" src="https://www.youtube.com/embed/4BZVL-kzD3s" title="Grain Delay YouTube Set" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="yt-desc-box">
-            <div class="yt-desc-title">Description</div>
-            <p class="yt-desc-text" id="ytDescText"></p>
-          </div>
-          <div class="yt-comments-box">
-            <div class="yt-desc-title">Leave a Comment</div>
-            <form class="yt-comment-form" id="ytCommentForm">
-              <input id="ytCommentName" type="text" placeholder="Name (optional)" maxlength="32" />
-              <input id="ytCommentInput" type="text" placeholder="Write a comment..." maxlength="180" required />
-              <button class="btn" type="submit">Post</button>
-            </form>
-            <div class="yt-comments-list" id="ytCommentsList"></div>
-          </div>
-        </div>
-        <div class="resize-handle" data-resize title="Resize window"></div>
-      </section>
-
       <section class="window hidden" id="win-about" data-win data-title="About Me" data-closed="true">
         <div class="titlebar"><span>About Me</span><span class="win-controls"><button class="ctrl" data-action="min" type="button">_</button><button class="ctrl" data-action="max" type="button">□</button><button class="ctrl close" data-action="close" type="button">×</button></span></div>
         <div class="body">
@@ -812,9 +909,6 @@
           <div class="about-copy" id="aboutCopy">
             <p><strong>Grain Delay</strong> · Berlin</p>
             <p>Abhimanyu Singh bridges Dehradun and Berlin through deep, driving, hypnotic techno and spatial cultural production.</p>
-          </div>
-          <div class="btn-row">
-            <button class="btn" id="clearAboutClonesBtn" type="button">Clear Stickers</button>
           </div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
@@ -843,18 +937,16 @@
               <div class="rider-title">
                 <span>Tech Rider</span>
                 <button class="rider-copy-icon" id="copyRiderBtn" type="button" title="Copy Tech Rider" aria-label="Copy Tech Rider">
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <svg id="copyRiderSvg" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                     <rect x="5" y="2" width="8" height="9" rx="1"/>
                     <path d="M3 5v8h8"/>
                   </svg>
-                  <span id="copyRiderLabel">Copy</span>
                 </button>
               </div>
               <ul class="rider-list" id="riderList">
                 <li><strong>Mixer:</strong> 1× Allen &amp; Heath Xone:96 or Xone:92 (no substitutions without approval)</li>
-                <li><strong>Players:</strong> 3× Pioneer DJ CDJ-2000NXS2 (linked)</li>
+                <li><strong>Players:</strong> 3× Pioneer DJ CDJ-2000NXS2</li>
                 <li><strong>FX Space:</strong> Room left of mixer for Boss RV-5 digital reverb (brought by artist)</li>
-                <li><strong>Booth / Riser:</strong> ≥ 1 m² (140 cm width layout); 2× ear-level stereo monitors with independent volume (prefer not JBL/Mackie)</li>
                 <li><strong>Floor &amp; Guestlist:</strong> Club PA system + reasonable artist guestlist</li>
               </ul>
             </div>
@@ -916,6 +1008,7 @@
   <audio id="bgAudio" preload="none" loop><source src="track.mp3" type="audio/mpeg"></audio>
   <audio id="aboutAudio" preload="none" loop><source src="about.mp3" type="audio/mpeg"></audio>
 
+  <script src="https://w.soundcloud.com/player/api.js"></script>
   <script>
     /* Background pixelated wallpaper shimmer + transparent pixel snake */
     const bgCanvas = document.getElementById("bgCanvas");
@@ -1098,57 +1191,87 @@
     const aboutCloneLayer = document.getElementById("aboutCloneLayer");
     let topZ = 20, popupScale = 1, activeProjectKey = null, activeOpsKey = null;
 
-    /* Multiplying About Me sticker icon clones */
-    const MAX_ABOUT_CLONES = 28;
+    /* Autonomous bouncing About Me sticker clones */
+    const MAX_ABOUT_CLONES = 40;
     const aboutClones = [];
     let cloneRaf = null;
-    const spawnAboutStickerClone = () => {
+    const spawnAboutStickerBurst = (count = 5) => {
       if (!aboutCloneLayer) return;
-      if (aboutClones.length >= MAX_ABOUT_CLONES) {
-        const oldest = aboutClones.shift();
-        if (oldest && oldest.el) oldest.el.remove();
-      }
-      const size = 48 + Math.round(Math.random() * 34);
       const vw = Math.max(240, window.innerWidth);
-      const vh = Math.max(200, window.innerHeight - 42);
-      const el = document.createElement("img");
-      el.src = "kid-sticker.png";
-      el.alt = "";
-      el.className = "about-clone-sticker";
-      el.style.width = `${size}px`;
-      el.style.height = `${size}px`;
-      const clone = {
-        el,
-        size,
-        x: Math.max(12, Math.random() * Math.max(40, vw - size - 24)),
-        y: Math.max(12, Math.random() * Math.max(40, vh - size - 24)),
-        vx: (Math.random() < 0.5 ? -1 : 1) * (0.65 + Math.random() * 1.1),
-        vy: (Math.random() < 0.5 ? -1 : 1) * (0.55 + Math.random() * 0.95)
-      };
-      aboutCloneLayer.appendChild(el);
-      aboutClones.push(clone);
+      const aboutBtn = document.getElementById("aboutStickerIconBtn");
+      const btnRect = aboutBtn ? aboutBtn.getBoundingClientRect() : { left: 20, top: 320, width: 68, height: 68 };
+
+      for (let i = 0; i < count; i++) {
+        if (aboutClones.length >= MAX_ABOUT_CLONES) {
+          const oldest = aboutClones.shift();
+          if (oldest && oldest.el) oldest.el.remove();
+        }
+        const size = 44 + Math.round(Math.random() * 28);
+        const el = document.createElement("img");
+        el.src = "kid-sticker.png";
+        el.alt = "";
+        el.className = "about-clone-sticker";
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+
+        const startX = Math.max(8, Math.min(vw - size - 8, btnRect.left + (Math.random() - 0.5) * 90));
+        const startY = Math.max(8, btnRect.top + (Math.random() - 0.5) * 40);
+        const clone = {
+          el,
+          size,
+          x: startX,
+          y: startY,
+          vx: (Math.random() - 0.5) * 5.2,
+          vy: -2.5 - Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 8
+        };
+        aboutCloneLayer.appendChild(el);
+        aboutClones.push(clone);
+      }
       if (!cloneRaf) cloneRaf = requestAnimationFrame(stepAboutClones);
     };
+
     const stepAboutClones = () => {
       cloneRaf = null;
       if (!aboutClones.length) return;
       const vw = window.innerWidth;
-      const vh = window.innerHeight - 42;
-      aboutClones.forEach((c) => {
+      const floorY = window.innerHeight - 42;
+      const gravity = 0.42;
+
+      for (let i = 0; i < aboutClones.length; i++) {
+        const c = aboutClones[i];
+        c.vy += gravity;
         c.x += c.vx;
         c.y += c.vy;
-        if (c.x <= 0 || c.x + c.size >= vw) c.vx *= -1;
-        if (c.y <= 0 || c.y + c.size >= vh) c.vy *= -1;
-        c.el.style.transform = `translate3d(${Math.round(c.x)}px, ${Math.round(c.y)}px, 0)`;
-      });
+        c.rot += c.vr;
+
+        if (c.x <= 4) { c.x = 4; c.vx = Math.abs(c.vx) * 0.85; }
+        if (c.x + c.size >= vw - 4) { c.x = vw - 4 - c.size; c.vx = -Math.abs(c.vx) * 0.85; }
+        if (c.y <= 4) { c.y = 4; c.vy = Math.abs(c.vy) * 0.7; }
+
+        if (c.y + c.size >= floorY) {
+          c.y = floorY - c.size;
+          c.vy = -Math.max(3.2, Math.abs(c.vy) * 0.72);
+          c.vx += (Math.random() - 0.5) * 2.4;
+          c.vx = Math.max(-6.5, Math.min(6.5, c.vx * 0.92));
+          c.vr = (Math.random() - 0.5) * 12;
+        }
+
+        c.el.style.transform = `translate3d(${Math.round(c.x)}px, ${Math.round(c.y)}px, 0) rotate(${Math.round(c.rot)}deg)`;
+      }
+
       cloneRaf = requestAnimationFrame(stepAboutClones);
     };
+
     const clearAboutStickerClones = () => {
       aboutClones.splice(0, aboutClones.length);
       if (aboutCloneLayer) aboutCloneLayer.innerHTML = "";
       if (cloneRaf) { cancelAnimationFrame(cloneRaf); cloneRaf = null; }
     };
-    document.getElementById("clearAboutClonesBtn").addEventListener("click", clearAboutStickerClones);
+    document.getElementById("aboutStickerIconBtn")?.addEventListener("click", () => {
+      spawnAboutStickerBurst(5);
+    });
 
     /* Project dropdown data + floating reels */
     const PROJECT_DATA = {
@@ -1170,11 +1293,27 @@
         bullets: [
           "Social media communications, guest lists, and on-site operations.",
           "Hybrid cultural activations, gallery exhibitions, and artist coordination.",
-          "Video reels slot ready for ALÉYA archive clips."
+          "Archive reels linked for ALÉYA event recaps."
         ],
         reels: [
-          { id: "reel-aleya-1", side: "right", top: 52, brand: "ALÉYA · Archive", title: "ALÉYA Reel Slot 01", note: "Add YouTube/MP4 clip ID when ready.", placeholder: true },
-          { id: "reel-aleya-2", side: "right", top: 360, brand: "ALÉYA · Archive", title: "ALÉYA Reel Slot 02", note: "Add YouTube/MP4 clip ID when ready.", placeholder: true }
+          {
+            id: "reel-aleya-1",
+            side: "right",
+            top: 52,
+            brand: "ALÉYA · Reel 01",
+            title: "ALÉYA Reel — DbWIfSwNzwj",
+            note: "Instagram Reel recap.",
+            igUrl: "https://www.instagram.com/reel/DbWIfSwNzwj/"
+          },
+          {
+            id: "reel-aleya-2",
+            side: "right",
+            top: 360,
+            brand: "ALÉYA · Reel 02",
+            title: "ALÉYA Reel — DZknKq6NXUO",
+            note: "Instagram Reel recap.",
+            igUrl: "https://www.instagram.com/reel/DZknKq6NXUO/"
+          }
         ]
       }
     };
@@ -1198,7 +1337,7 @@
       }
     };
 
-    /* Reusable YouTube Sets config (add future YouTube IDs here) */
+    /* Inline YouTube Set config */
     const YT_SETS = [
       {
         id: "4BZVL-kzD3s",
@@ -1207,54 +1346,6 @@
           "Abhimanyu Singh a.k.a. Grain Delay was born in the foothills of Dehradun, India. When he arrived in the city in 2023, techno didn’t just enter his life it cracked him open. Nights spent working in clubs turned into an obsession.\n\nToday, rooted in deep, driving techno, his sound moves through hypnotic rhythms, atmospheric depth, and intricate layering that evolve with looping structures, subtle modulation, and seamless transitions. His sets are pure instinct — no pre-written tracklists, no safety nets. Just carefully organised folders and honest labels that help him move freely when the moment calls.\n\nEvery set exists only in the moment it’s played one of one, impossible to recreate, and gone the second the last kick fades out."
       }
     ];
-    let activeYtIdx = 0;
-    const YT_COMMENT_STORAGE_KEY = "graindelay_yt_comments_v1";
-
-    const loadYtComments = () => {
-      try { return JSON.parse(localStorage.getItem(YT_COMMENT_STORAGE_KEY) || "{}"); } catch { return {}; }
-    };
-    const saveYtComments = (data) => {
-      try { localStorage.setItem(YT_COMMENT_STORAGE_KEY, JSON.stringify(data)); } catch {}
-    };
-
-    const renderYtSet = (idx = activeYtIdx) => {
-      const item = YT_SETS[idx] || YT_SETS[0];
-      if (!item) return;
-      activeYtIdx = idx;
-      const ytFrame = document.getElementById("ytFrame");
-      const ytWinTitle = document.getElementById("ytWinTitle");
-      const ytDescText = document.getElementById("ytDescText");
-      const ytCommentsList = document.getElementById("ytCommentsList");
-
-      if (ytFrame && !ytFrame.src.includes(item.id)) {
-        ytFrame.src = `https://www.youtube.com/embed/${item.id}`;
-      }
-      if (ytWinTitle) ytWinTitle.textContent = item.title;
-      if (ytDescText) ytDescText.textContent = item.description || "No description added yet.";
-
-      const rows = loadYtComments()[item.id] || [];
-      if (ytCommentsList) {
-        ytCommentsList.innerHTML = rows.length
-          ? rows.map((c) => `<div class="yt-comment-row"><strong>${c.author}</strong><span>${c.text}</span></div>`).join("")
-          : `<div class="yt-comment-row"><span>No comments yet.</span></div>`;
-      }
-    };
-
-    document.getElementById("ytCommentForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const item = YT_SETS[activeYtIdx] || YT_SETS[0];
-      if (!item) return;
-      const nameEl = document.getElementById("ytCommentName");
-      const inputEl = document.getElementById("ytCommentInput");
-      const text = inputEl.value.trim();
-      if (!text) return;
-      const all = loadYtComments();
-      all[item.id] = all[item.id] || [];
-      all[item.id].push({ author: nameEl.value.trim() || "Anon", text });
-      saveYtComments(all);
-      inputEl.value = "";
-      renderYtSet(activeYtIdx);
-    });
 
     const renderProjectReels = (projectKey) => {
       sideReelLayer.innerHTML = "";
@@ -1263,15 +1354,28 @@
         return;
       }
       const vw = window.innerWidth;
+      let hasIgReel = false;
+
       PROJECT_DATA[projectKey].reels.forEach((item) => {
         const box = document.createElement("div");
         box.className = "side-reel-win";
         box.id = item.id;
         box.style.left = `${item.side === "left" ? 12 : Math.max(12, vw - 312)}px`;
         box.style.top = `${item.top}px`;
-        const mediaHtml = item.placeholder
-          ? `<div class="side-reel-placeholder">ALÉYA reel slot ready.<br/>Drop clip URL later.</div>`
-          : `<div class="yt-embed-wrap"><iframe src="https://www.youtube.com/embed/${item.ytId}" title="${item.title}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+
+        const mediaHtml = item.mp4
+          ? `<div class="yt-embed-wrap"><video src="${item.mp4}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;background:#071827;"></video></div>`
+          : item.igUrl
+            ? `
+              <div class="side-reel-placeholder" style="flex-direction:column;gap:8px;overflow-y:auto;">
+                <blockquote class="instagram-media" data-instgrm-permalink="${item.igUrl}" data-instgrm-version="14" style="margin:0;width:100%;min-width:0;"></blockquote>
+                <a class="btn btn-primary" href="${item.igUrl}" target="_blank" rel="noopener noreferrer">Open on Instagram</a>
+              </div>
+            `
+            : item.placeholder
+              ? `<div class="side-reel-placeholder">ALÉYA reel slot ready.<br/>Drop clip URL later.</div>`
+              : `<div class="yt-embed-wrap"><iframe src="https://www.youtube.com/embed/${item.ytId}" title="${item.title}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+
         box.innerHTML = `
           <div class="side-reel-bar"><span>${item.title}</span><button class="saver-close" type="button" title="Hide">×</button></div>
           <div class="side-reel-body">
@@ -1304,7 +1408,21 @@
         });
         bar.addEventListener("pointerup", () => { drag = false; });
         sideReelLayer.appendChild(box);
+        if (item.igUrl) hasIgReel = true;
       });
+
+      if (hasIgReel) {
+        if (window.instgrm && window.instgrm.Embeds) {
+          window.instgrm.Embeds.process();
+        } else if (!document.getElementById("igEmbedScript")) {
+          const s = document.createElement("script");
+          s.id = "igEmbedScript";
+          s.async = true;
+          s.src = "https://www.instagram.com/embed.js";
+          document.body.appendChild(s);
+        }
+      }
+
       syncSideReelsVisibility();
     };
 
@@ -1393,7 +1511,7 @@
       else syncSideReelsVisibility();
     });
 
-    // Draggable Tech Rider deck sticker (mobile-tested behavior left as-is)
+    // Draggable Tech Rider sticker hovering below Booking/Contact
     const stickerSetup = document.getElementById("sticker-setup");
     const stickerClose = stickerSetup.querySelector(".sticker-x");
 
@@ -1407,14 +1525,12 @@
       const rect = winContactEl.getBoundingClientRect();
       const stickerW = stickerSetup.offsetWidth || 220;
       const stickerH = stickerSetup.offsetHeight || 110;
-      const left = Math.max(
-        12,
-        Math.min(window.innerWidth - stickerW - 12, Math.round(rect.right - stickerW * 0.65))
-      );
-      const top = Math.max(
-        12,
-        Math.min(window.innerHeight - stickerH - 56, Math.round(rect.bottom - stickerH * 0.55))
-      );
+      const centeredLeft = rect.left + rect.width * 0.5 - stickerW * 0.5;
+      const left = Math.max(12, Math.min(window.innerWidth - stickerW - 12, Math.round(centeredLeft)));
+      const belowTop = rect.bottom + 12;
+      const top = belowTop + stickerH <= window.innerHeight - 52
+        ? Math.round(belowTop)
+        : Math.max(12, Math.round(rect.top - stickerH - 12));
       stickerSetup.style.left = `${left}px`;
       stickerSetup.style.top = `${top}px`;
     };
@@ -1439,8 +1555,10 @@
 
     const riderBox = document.getElementById("riderBox");
     const copyRiderBtn = document.getElementById("copyRiderBtn");
-    const copyRiderLabel = document.getElementById("copyRiderLabel");
+    const copyRiderSvg = document.getElementById("copyRiderSvg");
     const openRiderStickerBtn = document.getElementById("openRiderStickerBtn");
+    const COPY_SVG_DEFAULT = `<rect x="5" y="2" width="8" height="9" rx="1"/><path d="M3 5v8h8"/>`;
+    const COPY_SVG_DONE = `<path d="M3 8.5l3 3 7-7"/>`;
 
     copyRiderBtn.addEventListener("click", async () => {
       const riderText = Array.from(document.querySelectorAll("#riderList li"))
@@ -1448,14 +1566,14 @@
         .join("\n");
       try {
         await navigator.clipboard.writeText(`Grain Delay — Tech Rider\n${riderText}`);
-        copyRiderLabel.textContent = "Copied";
         copyRiderBtn.classList.add("copied");
+        if (copyRiderSvg) copyRiderSvg.innerHTML = COPY_SVG_DONE;
       } catch {
-        copyRiderLabel.textContent = "Failed";
+        copyRiderBtn.classList.remove("copied");
       }
       setTimeout(() => {
-        copyRiderLabel.textContent = "Copy";
         copyRiderBtn.classList.remove("copied");
+        if (copyRiderSvg) copyRiderSvg.innerHTML = COPY_SVG_DEFAULT;
       }, 1400);
     });
 
@@ -1515,11 +1633,10 @@
       win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open");
       syncTaskbar(); syncSideReelsVisibility(); syncStickersVisibility();
       if (id === "win-sets") renderSetPlayer();
-      if (id === "win-yt") renderYtSet(activeYtIdx);
       if (id === "win-about") {
         audio.pause();
         aboutAudio.play().catch(() => {});
-        spawnAboutStickerClone();
+        spawnAboutStickerBurst(5);
       }
     };
 
@@ -1532,19 +1649,26 @@
         e.stopPropagation(); const act = btn.dataset.action;
         if (act === "min") {
           win.classList.add("hidden");
-          if (win.id === "win-about") clearAboutStickerClones();
         } else if (act === "max") {
           win.classList.toggle("maximized"); win.style.width = win.style.height = ""; bringToFront(win);
         } else if (act === "close") {
           win.classList.add("hidden"); win.classList.remove("maximized"); win.dataset.closed = "true";
-          if (win.id === "win-about") { aboutAudio.pause(); clearAboutStickerClones(); }
+          if (win.id === "win-about") { aboutAudio.pause(); }
         }
         syncTaskbar(); syncSideReelsVisibility(); syncStickersVisibility();
       }));
 
       let sx, sy, ox = 0, oy = 0, drag = false;
-      bar.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || win.classList.contains("maximized")) return; drag = true; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); bringToFront(win); });
-      bar.addEventListener("pointermove", (e) => { if (drag) { ox = e.clientX - sx; oy = e.clientY - sy; win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`; } });
+      bar.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button") || win.classList.contains("maximized") || window.innerWidth <= 760) return;
+        drag = true; sx = e.clientX - ox; sy = e.clientY - oy; bar.setPointerCapture(e.pointerId); bringToFront(win);
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        ox = e.clientX - sx; oy = e.clientY - sy;
+        win.style.transform = `translate(calc(-50% + ${ox}px), ${oy}px)`;
+        if (win.id === "win-contact" && !stickerSetup.classList.contains("hidden")) positionRiderStickerOnBooking();
+      });
       bar.addEventListener("pointerup", () => { drag = false; });
 
       if (resizeHandle) {
@@ -1674,7 +1798,8 @@
         title: "8. want some beef (20s Ringtone)",
         mode: "LINK",
         url: "https://soundcloud.com/inkalap/want-some-beef",
-        ringtoneUrl: "ringtones/want-some-beef-20s.wav",
+        ringtoneUrl: "want-some-beef-20s.wav",
+        ringtoneSources: ["want-some-beef-20s.wav", "ringtones/want-some-beef-20s.wav"],
         ringtoneLabel: "Download WAV (5.2 MB)"
       },
       {
@@ -1684,9 +1809,10 @@
         url: "https://soundcloud.com/inkalap/milk-in-my-blood"
       },
       {
-        title: "10. SoundCloud Set (archive)",
-        mode: "LINK",
-        url: "https://on.soundcloud.com/Iu9pPbL9cBLrFSvap1"
+        title: "10. Snax club 2025 - Man Meat in Action",
+        mode: "EMBED",
+        embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2081536944&color=%23bc4c14&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
+        url: "https://soundcloud.com/inkalap/snax-club-2025-man-meat-in-action"
       },
       {
         title: "11. Shadows of my fungus***",
@@ -1710,19 +1836,23 @@
 
     const setsPlaylistEl = document.getElementById("setsPlaylist");
     const setPlayerMount = document.getElementById("setPlayerMount");
-    let setIdx = 0, commentRatio = 0, ringPreviewAudio = null;
+    let setIdx = 0, commentRatio = 0, trackDurationSec = 3600, ringPreviewAudio = null, scWidget = null;
     const COMMENT_STORAGE_KEY = "graindelay_set_comments_v1";
 
     const loadSetComments = () => { try { return JSON.parse(localStorage.getItem(COMMENT_STORAGE_KEY) || "{}"); } catch { return {}; } };
     const saveSetComments = (data) => { try { localStorage.setItem(COMMENT_STORAGE_KEY, JSON.stringify(data)); } catch {} };
-    const formatSetStamp = (ratio, totalSec = 3600) => {
-      const sec = Math.max(0, Math.round(ratio * totalSec));
-      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    const formatSeconds = (sec) => {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    };
+
+    const renderTimelineUI = () => {
+      document.getElementById("setTimelineFill").style.width = `${Math.round(commentRatio * 100)}%`;
+      document.getElementById("setTimelineStamp").textContent = formatSeconds(commentRatio * trackDurationSec);
     };
 
     const renderSetComments = () => {
-      document.getElementById("setTimelineFill").style.width = `${Math.round(commentRatio * 100)}%`;
-      document.getElementById("setTimelineStamp").textContent = formatSetStamp(commentRatio);
+      renderTimelineUI();
       const rows = (loadSetComments()[setIdx] || []);
       document.getElementById("setCommentsList").innerHTML = rows.length
         ? rows.map((c) => `<div class="set-comment-row"><strong>[${c.stamp}]</strong><span>${c.author}: ${c.text}</span></div>`).join("")
@@ -1740,8 +1870,36 @@
           </span>
           <span class="set-led" aria-hidden="true"></span>
         `;
-        btn.addEventListener("click", () => { setIdx = i; commentRatio = 0; renderSetPlayer(); });
+        btn.addEventListener("click", () => { setIdx = i; commentRatio = 0; trackDurationSec = 3600; renderSetPlayer(); });
         setsPlaylistEl.appendChild(btn);
+      });
+    };
+
+    const bindSoundCloudWidget = (iframe) => {
+      scWidget = null;
+      if (!iframe || !window.SC || !window.SC.Widget) return;
+      const widget = window.SC.Widget(iframe);
+      scWidget = widget;
+      widget.bind(window.SC.Widget.Events.READY, () => {
+        widget.getDuration((ms) => {
+          if (ms && ms > 0) {
+            trackDurationSec = ms / 1000;
+            renderTimelineUI();
+          }
+        });
+      });
+      widget.bind(window.SC.Widget.Events.PLAY_PROGRESS, (data) => {
+        if (!data) return;
+        if (data.duration && data.duration > 0) trackDurationSec = data.duration / 1000;
+        if (typeof data.relativePosition === "number") {
+          commentRatio = Math.min(1, Math.max(0, data.relativePosition));
+          renderTimelineUI();
+        }
+      });
+      widget.bind(window.SC.Widget.Events.SEEK, (data) => {
+        if (!data || typeof data.relativePosition !== "number") return;
+        commentRatio = Math.min(1, Math.max(0, data.relativePosition));
+        renderTimelineUI();
       });
     };
 
@@ -1755,10 +1913,19 @@
       }
 
       if (item.mode === "YT") {
-        const ytIdx = typeof item.ytIndex === "number" ? item.ytIndex : 0;
-        renderYtSet(ytIdx);
-        openWindow("win-yt");
-        setPlayerMount.innerHTML = "";
+        const yt = YT_SETS[typeof item.ytIndex === "number" ? item.ytIndex : 0] || YT_SETS[0];
+        scWidget = null;
+        setPlayerMount.innerHTML = `
+          <div class="yt-inline-wrap">
+            <div class="yt-embed-wrap">
+              <iframe src="https://www.youtube.com/embed/${yt.id}" title="${yt.title}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="yt-desc-box">
+              <div class="yt-desc-title">${yt.title}</div>
+              <p class="yt-desc-text">${yt.description}</p>
+            </div>
+          </div>
+        `;
         renderSetComments();
         return;
       }
@@ -1776,18 +1943,32 @@
         : "";
 
       if (item.mode === "EMBED" && item.embedSrc) {
-        setPlayerMount.innerHTML = `<iframe class="sc-blend-dark" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="${item.embedSrc}"></iframe>${ringtoneBox}`;
+        setPlayerMount.innerHTML = `<div class="sc-fisheye-shell"><iframe id="scActiveFrame" class="sc-blend-dark" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="${item.embedSrc}"></iframe></div>${ringtoneBox}`;
+        bindSoundCloudWidget(document.getElementById("scActiveFrame"));
       } else if (item.ringtoneUrl) {
+        scWidget = null;
         setPlayerMount.innerHTML = ringtoneBox;
+      } else if (item.url) {
+        scWidget = null;
+        setPlayerMount.innerHTML = `<div class="set-link-fallback"><a class="btn btn-primary" href="${item.url}" target="_blank" rel="noreferrer">Open on SoundCloud</a></div>`;
       } else {
+        scWidget = null;
         setPlayerMount.innerHTML = "";
-        if (item.url) window.open(item.url, "_blank", "noopener,noreferrer");
       }
 
       const previewBtn = document.getElementById("ringPreviewBtn");
-      if (previewBtn && item.ringtoneUrl) {
-        ringPreviewAudio = new Audio(item.ringtoneUrl);
+      if (previewBtn && (item.ringtoneSources || item.ringtoneUrl)) {
+        const candidates = item.ringtoneSources || [item.ringtoneUrl];
+        let srcIdx = 0;
+        ringPreviewAudio = new Audio(candidates[srcIdx]);
         ringPreviewAudio.preload = "none";
+
+        const playCandidate = async () => {
+          ringPreviewAudio.src = candidates[srcIdx];
+          ringPreviewAudio.currentTime = 0;
+          await ringPreviewAudio.play();
+        };
+
         previewBtn.addEventListener("click", async () => {
           if (!ringPreviewAudio.paused) {
             ringPreviewAudio.pause();
@@ -1795,10 +1976,17 @@
             return;
           }
           try {
-            ringPreviewAudio.currentTime = 0;
-            await ringPreviewAudio.play();
+            await playCandidate();
             previewBtn.textContent = "Stop";
           } catch {
+            if (srcIdx + 1 < candidates.length) {
+              srcIdx += 1;
+              try {
+                await playCandidate();
+                previewBtn.textContent = "Stop";
+                return;
+              } catch {}
+            }
             previewBtn.textContent = "Missing WAV";
           }
         });
@@ -1811,7 +1999,10 @@
     document.getElementById("setTimelineBar").addEventListener("click", (e) => {
       const r = e.currentTarget.getBoundingClientRect();
       commentRatio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      renderSetComments();
+      renderTimelineUI();
+      if (scWidget && trackDurationSec > 0) {
+        scWidget.seekTo(Math.round(commentRatio * trackDurationSec * 1000));
+      }
     });
     document.getElementById("setCommentForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1819,7 +2010,7 @@
       const text = textEl.value.trim(); if (!text) return;
       const all = loadSetComments();
       all[setIdx] = all[setIdx] || [];
-      all[setIdx].push({ stamp: formatSetStamp(commentRatio), author: nameEl.value.trim() || "Anon", text });
+      all[setIdx].push({ stamp: formatSeconds(commentRatio * trackDurationSec), author: nameEl.value.trim() || "Anon", text });
       saveSetComments(all); textEl.value = ""; renderSetComments();
     });
 
@@ -1841,7 +2032,6 @@
       }
     });
 
-    renderYtSet(0);
     if (isSetsUnlocked()) {
       renderSetPlayer();
     }
