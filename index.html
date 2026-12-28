@@ -142,8 +142,6 @@
       padding: 8px 9px; font-size: 11px; flex: 1; min-height: 0;
       display: flex; flex-direction: column; background: var(--ramp-amber); color: #071827;
     }
-    .side-reel-brand { font-family: "Courier New", monospace; font-size: 9px; text-transform: uppercase; margin-bottom: 2px; }
-    .side-reel-title { font-weight: bold; font-size: 12px; margin-bottom: 2px; }
     .side-reel-note { margin-bottom: 6px; line-height: 1.3; }
     .side-reel-placeholder {
       flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
@@ -445,6 +443,13 @@
     .set-row:hover { background: rgba(255, 255, 255, 0.42); }
     .set-row.active { background: #6b1206; color: #ffffff; }
     .set-row-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .set-row-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .set-plays {
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      opacity: 0.88;
+      white-space: nowrap;
+    }
     .set-row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .set-led {
       position: relative;
@@ -760,7 +765,7 @@
         <span>My Work exp.</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-clips">
-        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" fill="#1a121b" stroke="#ffffff" stroke-width="2"/><polygon points="13,11 23,16 13,21" fill="#50eea7"/></svg></span>
+        <span class="icon-glyph"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="7" width="28" height="18" rx="1" fill="#1c0f0a" stroke="#071827" stroke-width="2"/><rect x="4" y="9" width="24" height="6" fill="#f98300" stroke="#071827" stroke-width="1"/><rect x="6" y="10.5" width="20" height="3" fill="#f1c449"/><circle cx="10" cy="20" r="3" fill="#6b1206" stroke="#ffffff" stroke-width="1.2"/><circle cx="22" cy="20" r="3" fill="#6b1206" stroke="#ffffff" stroke-width="1.2"/><rect x="14" y="18.5" width="4" height="3" fill="#071827" stroke="#f98300" stroke-width="1"/></svg></span>
         <span>Gig Clips</span>
       </button>
       <button class="icon-btn" type="button" data-open="win-contact">
@@ -865,7 +870,6 @@
           <div class="project-drawer" id="projectDrawer" hidden>
             <div class="project-drawer-head">
               <span class="project-drawer-title" id="projectDrawerTitle"></span>
-              <button class="btn" id="closeProjectDrawerBtn" type="button" style="padding:2px 8px;font-size:10px;">Hide</button>
             </div>
             <ul id="projectDrawerList"></ul>
           </div>
@@ -890,7 +894,6 @@
           <div class="project-drawer" id="opsDrawer" hidden>
             <div class="project-drawer-head">
               <span class="project-drawer-title" id="opsDrawerTitle"></span>
-              <button class="btn" id="closeOpsDrawerBtn" type="button" style="padding:2px 8px;font-size:10px;">Hide</button>
             </div>
             <ul id="opsDrawerList"></ul>
           </div>
@@ -1369,9 +1372,9 @@
           "Floor/stage cues across Berlin spaces and d&b Soundscape setups."
         ],
         reels: [
-          { id: "reel-chlaer", side: "left", top: 52, brand: "DANCÆ · Archive", title: "DANCÆ × Chlär Excerpt", note: "Spatial audio excerpt.", ytId: "SYrZD2USpu4" },
-          { id: "reel-chasing", side: "left", top: 360, brand: "DANCÆ · Program", title: "Chasing Nothing", note: "Dominic Kießling & d&b Soundscape.", ytId: "MBkIsLGwAPw" },
-          { id: "reel-modalities", side: "right", top: 52, brand: "DANCÆ · Modalities", title: "Modalities of Me", note: "Live performance & spatial study.", ytId: "QC1VVAJLnc0" }
+          { id: "reel-chlaer", side: "left", top: 52, title: "DANCÆ × Chlär Excerpt", note: "Role: Spatial audio & floor support.", ytId: "SYrZD2USpu4" },
+          { id: "reel-chasing", side: "left", top: 360, title: "Chasing Nothing", note: "Role: Production & artist care.", ytId: "MBkIsLGwAPw" },
+          { id: "reel-modalities", side: "right", top: 52, title: "Modalities of Me", note: "Role: Live ops & stage cues.", ytId: "QC1VVAJLnc0" }
         ]
       },
       aleya: {
@@ -1379,25 +1382,23 @@
         bullets: [
           "Social media communications, guest lists, and on-site operations.",
           "Hybrid cultural activations, gallery exhibitions, and artist coordination.",
-          "Local recap clips for ALÉYA events."
+          "Archive reels for ALÉYA events."
         ],
         reels: [
           {
             id: "reel-aleya-1",
             side: "right",
             top: 52,
-            brand: "ALÉYA · Reel 01",
-            title: "ALÉYA Reel — 01",
-            note: "Local recap clip.",
+            title: "Sip & Paint Vol. 2",
+            note: "Role: Event coordination & guestlist.",
             mp4: "aleya-1.mp4"
           },
           {
             id: "reel-aleya-2",
             side: "right",
             top: 360,
-            brand: "ALÉYA · Reel 02",
-            title: "ALÉYA Reel — 02",
-            note: "Local recap clip.",
+            title: "AFTER THE SHOW",
+            note: "Role: On-site production & floor lead.",
             mp4: "aleya-2.mp4"
           }
         ]
@@ -1465,9 +1466,7 @@
         box.innerHTML = `
           <div class="side-reel-bar"><span>${item.title}</span><button class="saver-close" type="button" title="Hide">×</button></div>
           <div class="side-reel-body">
-            <div class="side-reel-brand">${item.brand}</div>
-            <div class="side-reel-title">${item.title}</div>
-            <div class="side-reel-note">${item.note}</div>
+            ${item.note ? `<div class="side-reel-note"><strong>${item.note}</strong></div>` : ""}
             ${mediaHtml}
           </div>
         `;
@@ -1554,13 +1553,6 @@
     };
 
     projectBoxes.forEach((btn) => btn.addEventListener("click", () => selectProject(btn.dataset.project)));
-    document.getElementById("closeProjectDrawerBtn").addEventListener("click", () => {
-      activeProjectKey = null;
-      projectDrawer.hidden = true;
-      projectBoxes.forEach((btn) => { btn.classList.remove("active"); btn.setAttribute("aria-expanded", "false"); });
-      sideReelLayer.innerHTML = "";
-      sideReelLayer.classList.remove("active");
-    });
 
     const opsDrawer = document.getElementById("opsDrawer");
     const opsDrawerTitle = document.getElementById("opsDrawerTitle");
@@ -1588,11 +1580,6 @@
     };
 
     opsButtons.forEach((btn) => btn.addEventListener("click", () => selectOps(btn.dataset.ops)));
-    document.getElementById("closeOpsDrawerBtn").addEventListener("click", () => {
-      activeOpsKey = null;
-      opsDrawer.hidden = true;
-      opsButtons.forEach((btn) => { btn.classList.remove("active"); btn.setAttribute("aria-expanded", "false"); });
-    });
 
     window.addEventListener("resize", () => {
       if (activeProjectKey) renderProjectReels(activeProjectKey);
@@ -1852,47 +1839,55 @@
     const DJ_SETS = [
       {
         title: "1. Grain de1ay RENATE - 18th December 2029",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035974%3Fsecret_token%3Ds-lmCaNE9di9Q&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/grain-de1ay-renate-18th/s-lmCaNE9di9Q"
       },
       {
         title: "2. ancitent roots, dreamy, deep , upper",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465035377%3Fsecret_token%3Ds-Lyk491gs2a6&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/ancitent-roots-dreamy-deep/s-Lyk491gs2a6"
       },
       {
         title: "3. tantra, jungle raw, rough end... love apex",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465034570%3Fsecret_token%3Ds-nMdwotEQD1g&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/tantra-jungle-raw-rough-end/s-nMdwotEQD1g"
       },
       {
         title: "4. sookk sook skoookkkk rumbaaaaa",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2465032662%3Fsecret_token%3Ds-2ZzUPXKSF78&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/sookk-sook-skoookkkk-rumbaaaaa/s-2ZzUPXKSF78"
       },
       {
         title: "5. dr martins, 22, bills, rent , weed",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2450375049%3Fsecret_token%3Ds-BpfmmrVS531&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/dr-martins-22-bills-rent-weed/s-BpfmmrVS531"
       },
       {
         title: "6. Story of dance and techno - Once upon a time in Wiesenstraße",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2444728389%3Fsecret_token%3Ds-9vuS1T5EqDM&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/story-of-dance-and-techno/s-9vuS1T5EqDM"
       },
       {
         title: "7. YouTube Set — Grain Delay",
+        plays: "YT",
         mode: "YT",
         ytIndex: 0
       },
       {
         title: "8. want some beef (20s Ringtone)",
+        plays: "WAV",
         mode: "LINK",
         url: "https://soundcloud.com/inkalap/want-some-beef",
         ringtoneUrl: "want-some-beef-20s.wav",
@@ -1901,30 +1896,35 @@
       },
       {
         title: "9. MILK IN MY BLOOD***",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2231541209&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/milk-in-my-blood"
       },
       {
         title: "10. Snax club 2025 - Man Meat in Action",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2081536944&color=%23bc4c14&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/snax-club-2025-man-meat-in-action"
       },
       {
         title: "11. Shadows of my fungus***",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2333115806&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/techno-was-black-at-first"
       },
       {
         title: "12. who are you ? when u r not i !",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2352175661&color=%23bc4c14&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/who-are-you-if-you-are-not-i"
       },
       {
         title: "13. what if our walls became our floor",
+        plays: "—",
         mode: "EMBED",
         embedSrc: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2355922820&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false",
         url: "https://soundcloud.com/inkalap/fibbikeys"
@@ -1934,6 +1934,7 @@
     const setsPlaylistEl = document.getElementById("setsPlaylist");
     const setPlayerMount = document.getElementById("setPlayerMount");
     let setIdx = 0, currentTrackSec = 0, trackDurationSec = 3600, ringPreviewAudio = null, scWidget = null;
+    let livePlaysMap = {};
     const COMMENT_STORAGE_KEY = "graindelay_set_comments_v1";
 
     const loadSetComments = () => { try { return JSON.parse(localStorage.getItem(COMMENT_STORAGE_KEY) || "{}"); } catch { return {}; } };
@@ -1969,18 +1970,33 @@
     const renderSetsPlaylist = () => {
       setsPlaylistEl.innerHTML = "";
       DJ_SETS.forEach((item, i) => {
+        const count = livePlaysMap[String(i)] || item.plays || "";
+        const playsBadge = count ? `<span class="set-plays">${count}</span>` : "";
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "set-row" + (i === setIdx ? " active" : "");
         btn.innerHTML = `
           <span class="set-row-left">
             <span class="set-row-title">${item.title}</span>
           </span>
-          <span class="set-led" aria-hidden="true"></span>
+          <span class="set-row-right">
+            ${playsBadge}
+            <span class="set-led" aria-hidden="true"></span>
+          </span>
         `;
         btn.addEventListener("click", () => { setIdx = i; currentTrackSec = 0; trackDurationSec = 3600; renderSetPlayer(); });
         setsPlaylistEl.appendChild(btn);
       });
     };
+
+    fetch("plays.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((data) => {
+        if (data && typeof data === "object") {
+          livePlaysMap = data;
+          renderSetsPlaylist();
+        }
+      })
+      .catch(() => {});
 
     const bindSoundCloudWidget = (iframe) => {
       scWidget = null;
