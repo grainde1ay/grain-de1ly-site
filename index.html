@@ -125,12 +125,12 @@
     .side-reel-note { margin-bottom: 6px; line-height: 1.3; }
     @media (max-width: 980px) { .side-reel-win { display: none; } }
 
-    /* Pop-up sticker around Booking/Contact */
+    /* Pop-up Tech Rider sticker (compact, only on button click) */
     .sticker-layer { position: fixed; inset: 0 0 42px 0; pointer-events: none; z-index: 270; display: none; }
     .sticker-layer.active { display: block; }
     .sticker-pop {
       position: fixed;
-      width: 248px;
+      width: 180px;
       background: var(--ramp-amber);
       border: 2px solid #071827;
       box-shadow: 4px 4px 0 var(--px-shadow);
@@ -158,10 +158,13 @@
       font-size: 10px; line-height: 1; padding: 0;
       cursor: pointer;
     }
-    .sticker-body { padding: 6px; }
+    .sticker-body { padding: 6px; background: transparent; }
     .sticker-body img {
       width: 100%; height: auto; display: block;
-      border-radius: 0; border: 2px solid #071827; background: #ffffff;
+      border-radius: 0; border: 0;
+      background: transparent;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(2px 2px 0 #071827);
     }
 
     .desktop-layout { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; height: 100%; }
@@ -217,11 +220,11 @@
       min-height: 240px;
     }
     #win-contact {
-      top: 96px;
-      width: min(520px, calc(100vw - 32px));
+      top: 120px;
+      width: min(440px, calc(100vw - 32px));
       height: auto;
       min-height: 0;
-      max-height: calc(100vh - 152px);
+      max-height: calc(100vh - 176px);
     }
     #win-contact.maximized,
     #win-yt.maximized,
@@ -265,7 +268,7 @@
     .body p { margin: 0 0 10px; }
     .body ul { margin: 6px 0 6px 20px; padding: 0; }
 
-    /* Booking/Contact (#win-contact) with Press Card + Tech Rider */
+    /* Booking/Contact (#win-contact) compact press card */
     #win-contact .body { background: var(--ramp-amber); color: #071827; padding: 12px; }
     #win-contact .contact-card { background: rgba(255, 255, 255, 0.22); border: 2px solid #071827; padding: 12px 14px; box-shadow: 3px 3px 0 #071827; }
     .press-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(7, 24, 39, 0.35); }
@@ -273,12 +276,6 @@
     .press-region { font-family: "Courier New", monospace; font-size: 11px; font-weight: bold; background: #6b1206; color: #ffffff; padding: 2px 6px; border: 1px solid #071827; }
     #win-contact .contact-meta { display: grid; gap: 5px; margin-bottom: 10px; font-size: 12px; color: #071827; }
     #win-contact .contact-meta strong, #win-contact a.xp-link { color: #071827; }
-    .rider-box { margin-top: 10px; background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; padding: 10px 12px; }
-    .rider-title { font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 0.8px; color: var(--ramp-gold); text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-    .rider-list { margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: 11.5px; line-height: 1.35; }
-    .rider-diagram { margin-top: 8px; padding: 6px; background: #ffffff; border: 1px solid #071827; }
-    .rider-diagram img { width: 100%; height: auto; display: block; }
-    .press-preview { margin-top: 10px; padding: 7px 9px; background: #1c0f0a; color: #fff3e6; border: 2px solid #071827; font-family: "Courier New", monospace; font-size: 10.5px; line-height: 1.4; word-break: break-word; }
 
     /* Standalone PIN window (#win-pin) */
     #win-pin .body { background: var(--ramp-amber); color: #071827; padding: 10px; }
@@ -449,8 +446,8 @@
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
   <div class="saver-layer off" id="saverLayer" aria-label="Bouncing Gig Screensavers"></div>
   <div class="side-reel-layer" id="sideReelLayer" aria-label="DANCÆ Side Reels"></div>
-  <div class="sticker-layer" id="stickerLayer" aria-label="Booking Sticker">
-    <div class="sticker-pop" id="sticker-setup" style="top: 96px; right: 24px;">
+  <div class="sticker-layer" id="stickerLayer" aria-label="Tech Rider Sticker">
+    <div class="sticker-pop" id="sticker-setup" style="top: 120px; right: 24px;">
       <div class="sticker-bar"><span>140cm Booth</span><button class="sticker-x" type="button">×</button></div>
       <div class="sticker-body">
         <img src="tech-rider-sticker.png" alt="3x CDJ-2000NXS2 and Allen & Heath Xone:96 — 140 cm" />
@@ -650,27 +647,8 @@
               <a class="btn" href="https://soundcloud.com/graindelay" target="_blank" rel="noreferrer">SoundCloud</a>
               <a class="btn btn-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=manyuabhi1625@gmail.com&su=Booking%20%E2%80%94%20Grain%20Delay" target="_blank" rel="noreferrer">Gmail</a>
               <button class="btn btn-primary" id="copyPressBtn" type="button">Copy Press Line</button>
-              <button class="btn" id="toggleStickersBtn" type="button">Toggle Stickers</button>
+              <button class="btn" id="openRiderStickerBtn" type="button">Tech Rider</button>
             </div>
-
-            <div class="rider-box">
-              <div class="rider-title">
-                <span>Tech Rider</span>
-                <button class="btn" id="copyRiderBtn" type="button" style="padding:2px 7px;font-size:10px;">Copy Rider</button>
-              </div>
-              <ul class="rider-list" id="riderList">
-                <li><strong>Mixer:</strong> 1× Allen &amp; Heath Xone:96 or Xone:92 (no substitutions without approval)</li>
-                <li><strong>Players:</strong> 3× Pioneer DJ CDJ-2000NXS2 (linked)</li>
-                <li><strong>FX Space:</strong> Room left of mixer for Boss RV-5 digital reverb (brought by artist)</li>
-                <li><strong>Booth / Riser:</strong> ≥ 1 m² (140 cm width layout); 2× ear-level stereo monitors with independent volume (prefer not JBL/Mackie)</li>
-                <li><strong>Floor &amp; Guestlist:</strong> Club PA system + reasonable artist guestlist</li>
-              </ul>
-              <div class="rider-diagram">
-                <img src="tech-rider-sticker.png" alt="3x CDJ-2000NXS2 and Allen & Heath Xone:96 — 140 cm" />
-              </div>
-            </div>
-
-            <div class="press-preview" id="pressLineText">Grain Delay (Berlin / EU) — Vinyl / CDJ-3000 (AIFF &amp; WAV) · RA: ra.co/dj/n30.w4v · SC: soundcloud.com/graindelay · Booking: manyuabhi1625@gmail.com</div>
           </div>
         </div>
         <div class="resize-handle" data-resize title="Resize window"></div>
@@ -938,13 +916,13 @@
 
     const syncStickersVisibility = () => {
       const contactOpen = winContactEl && winContactEl.dataset.closed !== "true" && !winContactEl.classList.contains("hidden");
-      stickerLayer.classList.toggle("active", Boolean(contactOpen));
+      if (!contactOpen) stickerLayer.classList.remove("active");
     };
 
     renderSideReels();
     window.addEventListener("resize", () => { renderSideReels(); syncSideReelsVisibility(); });
 
-    // Draggable & closeable pop-up sticker
+    // Draggable & closeable Tech Rider sticker
     const stickers = Array.from(document.querySelectorAll(".sticker-pop"));
     stickers.forEach((sticker) => {
       const bar = sticker.querySelector(".sticker-bar");
@@ -981,19 +959,15 @@
     };
 
     const copyPressBtn = document.getElementById("copyPressBtn");
-    const copyRiderBtn = document.getElementById("copyRiderBtn");
-    const toggleStickersBtn = document.getElementById("toggleStickersBtn");
-    const pressLineText = document.getElementById("pressLineText").textContent.trim();
+    const openRiderStickerBtn = document.getElementById("openRiderStickerBtn");
+    const pressLine = "Grain Delay (Berlin / EU) — Vinyl / CDJ-3000 (AIFF & WAV) · RA: ra.co/dj/n30.w4v · SC: soundcloud.com/graindelay · Booking: manyuabhi1625@gmail.com";
 
-    copyPressBtn.addEventListener("click", () => copyWithFeedback(copyPressBtn, pressLineText, "Copy Press Line"));
-    copyRiderBtn.addEventListener("click", () => {
-      const riderText = Array.from(document.querySelectorAll("#riderList li")).map((li) => `- ${li.textContent.trim()}`).join("\n");
-      copyWithFeedback(copyRiderBtn, `Grain Delay — Tech Rider\n${riderText}`, "Copy Rider");
-    });
-    toggleStickersBtn.addEventListener("click", () => {
+    copyPressBtn.addEventListener("click", () => copyWithFeedback(copyPressBtn, pressLine, "Copy Press Line"));
+    openRiderStickerBtn.addEventListener("click", () => {
       stickerLayer.classList.add("active");
-      const anyHidden = stickers.some((s) => s.classList.contains("hidden"));
-      stickers.forEach((s) => s.classList.toggle("hidden", !anyHidden));
+      stickers.forEach((s) => s.classList.remove("hidden"));
+      topZ += 1;
+      stickerLayer.style.zIndex = topZ;
     });
 
     musicBtn.addEventListener("click", async () => {
@@ -1036,7 +1010,6 @@
       const win = document.getElementById(id); if (!win) return;
       win.dataset.closed = "false"; win.classList.remove("hidden"); bringToFront(win); startMenu.classList.remove("open");
       syncTaskbar(); syncSideReelsVisibility(); syncStickersVisibility();
-      if (id === "win-contact") stickers.forEach((s) => s.classList.remove("hidden"));
       if (id === "win-sets") renderSetPlayer();
       if (id === "win-about") { audio.pause(); aboutAudio.play().catch(() => {}); }
     };
